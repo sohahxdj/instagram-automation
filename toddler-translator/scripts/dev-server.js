@@ -1,22 +1,11 @@
-// Local dev server: serves public/ and routes /api/* to the same handlers Vercel runs.
-// Usage: TOKEN_SECRET=... DEV_OPEN_ACCESS=1 node scripts/dev-server.js  (PORT defaults to 3030)
-const http = require("http");
-const fs = require("fs");
-const path = require("path");
-
-if (!process.env.TOKEN_SECRET) process.env.TOKEN_SECRET = "dev-secret-dev-secret-dev-secret";
+// Local preview of the static site. Usage: npm run dev → http://localhost:3030
+const http = require("http"), fs = require("fs"), path = require("path");
 const PUBLIC = path.join(__dirname, "..", "public");
-const API = { "/api/activate": require("../api/activate"), "/api/library": require("../api/library") };
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
-  ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png", ".svg": "image/svg+xml", ".ico": "image/x-icon" };
-
-http.createServer(async (req, res) => {
+  ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png", ".svg": "image/svg+xml", ".txt": "text/plain" };
+http.createServer((req, res) => {
   const url = new URL(req.url, "http://localhost");
-  if (API[url.pathname]) {
-    try { await API[url.pathname](req, res); } catch (e) { console.error(e); res.statusCode = 500; res.end("error"); }
-    return;
-  }
-  let file = path.normalize(path.join(PUBLIC, url.pathname === "/" ? "index.html" : url.pathname));
+  const file = path.normalize(path.join(PUBLIC, url.pathname === "/" ? "index.html" : url.pathname));
   if (!file.startsWith(PUBLIC)) { res.statusCode = 403; return res.end(); }
   fs.readFile(file, (err, data) => {
     if (err) { res.statusCode = 404; return res.end("Not found"); }

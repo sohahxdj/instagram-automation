@@ -10,7 +10,7 @@
   };
 
   const S = {
-    token: store.get("token", null),
+    welcomed: store.get("welcomed", false),
     library: null,
     index: null,
     profile: store.get("profile", null),
@@ -77,43 +77,25 @@
     S.index = window.TTSearch.createIndex(lib);
   }
 
-  async function fetchLibrary() {
-    const res = await fetch("/api/library", { headers: { Authorization: "Bearer " + S.token } });
-    if (res.status === 401) { signOut(true); throw new Error("unauthorized"); }
-    if (!res.ok) throw new Error("network");
-    const lib = await res.json();
-    store.set("lib", lib);
-    return lib;
-  }
-
-  async function boot() {
-    if (!S.token) return render();
-    const cached = store.get("lib", null);
-    if (cached && cached.situations) {
-      useLibrary(cached);
-      render();
-      fetchLibrary().then((lib) => { if (lib.version !== cached.version) { useLibrary(lib); render(); } }).catch(() => { /* offline is fine */ });
-      return;
-    }
-    $app.innerHTML = `<div class="boot"><div class="boot-logo">🧠</div></div>`;
-    try { useLibrary(await fetchLibrary()); } catch { /* handled below */ }
+  function boot() {
+    if (window.TT_LIBRARY) useLibrary(window.TT_LIBRARY);
     render();
   }
 
-  function signOut(expired) {
-    S.token = null; store.del("token"); store.del("lib"); S.library = null;
-    if (expired) toast("Please unlock again with your key");
-    go("#/");
-  }
+  // Android/Chrome "Install app" prompt (iPhone uses Share → Add to Home Screen).
+  let installPrompt = null;
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installPrompt = e; });
+  const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
   // ───────────────────────── rendering ─────────────────────────
   function render() {
     const { parts, params } = route();
     window.scrollTo(0, 0);
 
-    if (!S.token) return show(viewUnlock(), false);
     if (!S.library) return show(viewOffline(), false);
-    if (!S.profile && parts[0] !== "profile") return show(viewProfile(true), false);
+    if (!S.welcomed && parts[0] !== "install") return show(viewWelcome(), false);
+    if (!S.profile && parts[0] !== "profile" && parts[0] !== "install") return show(viewProfile(true), false);
 
     const tab = parts[0] || "home";
     let html;
@@ -128,10 +110,11 @@
       case "calm": html = viewCalm(); break;
       case "profile": html = viewProfile(!S.profile); break;
       case "science": html = viewScience(); break;
+      case "install": html = viewInstall(); break;
       default: html = viewHome();
     }
-    show(html, !(parts[0] === "profile" && !S.profile) && parts[0] !== "calm");
-    for (const a of $tabs.querySelectorAll("a")) a.classList.toggle("active", a.dataset.tab === ({ result: "home", s: "browse", cat: "browse", science: "profile", calm: "home" }[tab] || tab));
+    show(html, S.welcomed && !!S.profile && parts[0] !== "calm");
+    for (const a of $tabs.querySelectorAll("a")) a.classList.toggle("active", a.dataset.tab === ({ result: "home", s: "browse", cat: "browse", science: "profile", install: "profile", calm: "home" }[tab] || tab));
     if (parts[0] === "calm") startCalm();
     const ta = document.getElementById("what");
     if (ta && !parts[0]) ta.value = S.draft.text;
@@ -148,8 +131,8 @@
     return `<div class="top"><a class="brand" href="#/"><div class="brand-logo">🧠</div><div class="brand-name">The Toddler Translator<small>Science-backed words for hard moments</small></div></a></div>`;
   }
 
-  // ── Unlock ──
-  function viewUnlock() {
+  // ── Welcome (first open) ──
+  function viewWelcome() {
     return `<section class="unlock">
       <div class="unlock-hero">
         <div class="big">🧠</div>
@@ -160,22 +143,35 @@
           <div class="a">“You really wanted another cookie. I won't let you throw. You can stomp your feet.”</div>
         </div>
       </div>
-      <form class="card stack" data-form="unlock">
-        <label class="field"><span>Your access key</span>
-          <input class="input" name="key" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" required />
-        </label>
-        <button class="btn btn-primary btn-block" type="submit">Unlock lifetime access</button>
-        <div class="error" id="unlock-error" hidden></div>
-        <p class="hint">Your key is in your purchase confirmation email. Paste it once — the app remembers you on this device.</p>
-      </form>
+      <div class="stack">
+        <button class="btn btn-primary btn-block" data-act="welcome">Get started →</button>
+        ${isStandalone() ? "" : `<a class="btn btn-line btn-block" href="#/install">📲 Add it to my home screen</a>`}
+      </div>
       <p class="disclaimer">Educational tool, not medical advice.</p>
     </section>`;
   }
 
+  // ── Install help ──
+  function viewInstall() {
+    const ios = isIOS();
+    const steps = ios
+      ? ["Open this page in <b>Safari</b> (not inside Instagram/TikTok/Gmail).", "Tap the <b>Share</b> button <span class='tag'>⬆︎</span> at the bottom of the screen.", "Scroll and tap <b>“Add to Home Screen”</b>.", "Tap <b>Add</b>. The app icon appears on your home screen — open it from there anytime, even offline."]
+      : ["Open this page in <b>Chrome</b> (not inside Instagram/TikTok/Gmail).", "Tap the <b>⋮ menu</b> at the top right.", "Tap <b>“Install app”</b> or <b>“Add to Home screen”</b>.", "Tap <b>Install</b>. The app icon appears on your home screen — open it from there anytime, even offline."];
+    return `${header("Back")}<div class="stack-lg">
+      <div><div class="eyebrow">${ios ? "iPhone / iPad" : "Android"}</div><h1 style="margin-top:6px">Install the app</h1>
+      <p class="muted">It takes 10 seconds — no app store needed.</p></div>
+      ${isStandalone() ? `<div class="note note-sky">✅ You're already using the installed app.</div>` : ""}
+      ${installPrompt && !isStandalone() ? `<button class="btn btn-primary btn-block" data-act="install">📲 Install now</button>` : ""}
+      <div class="card"><ol class="steps">${steps.map((x) => `<li>${x}</li>`).join("")}</ol></div>
+      <p class="hint" style="text-align:center">${ios ? "On Android? Use Chrome → ⋮ → Install app." : "On iPhone? Use Safari → Share → Add to Home Screen."}</p>
+      ${S.welcomed ? "" : `<button class="btn btn-ghost btn-block" data-act="welcome">Continue →</button>`}
+    </div>`;
+  }
+
   function viewOffline() {
     return `${header()}<div class="card empty"><div class="ico">📡</div><h2>Couldn't load your library</h2>
-      <p class="muted">Check your internet connection and try again. After the first load, the app works offline.</p>
-      <button class="btn btn-primary" data-act="retry">Try again</button></div>`;
+      <p class="muted">Please reload the page.</p>
+      <button class="btn btn-primary" data-act="retry">Reload</button></div>`;
   }
 
   // ── Profile ──
@@ -214,7 +210,7 @@
       <a class="row" href="#/science"><span class="grow"><b>📚 The science behind the app</b><small>Principles & research sources</small></span><span class="chev">›</span></a>
       <button class="row" data-act="theme"><span class="grow"><b>🌓 Appearance</b><small>${esc(themeLabel())}</small></span><span class="chev">›</span></button>
       <button class="row" data-act="clear-data"><span class="grow"><b>🧹 Clear my history</b><small>Removes saved items and patterns from this device</small></span></button>
-      <button class="row" data-act="signout"><span class="grow"><b>Sign out on this device</b></span></button>
+      <a class="row" href="#/install"><span class="grow"><b>📲 Install on my home screen</b><small>Use it like an app, even offline</small></span><span class="chev">›</span></a>
       <p class="disclaimer">The Toddler Translator is an educational tool based on published child-development research. It is not medical, psychological or emergency advice. If you're worried about your child's health, development or safety, contact your pediatrician or local emergency services.</p>
     </div>`}`;
   }
@@ -505,23 +501,6 @@
     e.preventDefault();
     const kind = form.dataset.form;
 
-    if (kind === "unlock") {
-      const btn = form.querySelector("button[type=submit]"), err = document.getElementById("unlock-error");
-      btn.disabled = true; btn.textContent = "Checking…"; err.hidden = true;
-      try {
-        const res = await fetch("/api/activate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: form.key.value.trim() }) });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.token) throw new Error(data.error || "That key didn't work.");
-        S.token = data.token; store.set("token", data.token);
-        useLibrary(await fetchLibrary());
-        toast("Unlocked — welcome! 💛");
-        go("#/");
-      } catch (ex) {
-        err.textContent = ex.message === "Failed to fetch" ? "No connection. Check your internet and try again." : ex.message;
-        err.hidden = false; btn.disabled = false; btn.textContent = "Unlock lifetime access";
-      }
-    }
-
     if (kind === "profile") {
       const temperament = [...form.querySelectorAll("[data-temp][aria-pressed=true]")].map((b) => b.dataset.temp);
       S.profile = { name: form.name.value.trim(), birth: form.birth.value, temperament, verbal: form.verbal.value, siblings: form.siblings.checked };
@@ -557,7 +536,9 @@
 
     const act = t.dataset.act, sid = t.dataset.sid;
     if (act === "back") { if (history.length > 1) history.back(); else go("#/"); }
-    if (act === "retry") boot();
+    if (act === "retry") location.reload();
+    if (act === "welcome") { S.welcomed = true; store.set("welcomed", true); go(S.profile ? "#/" : "#/profile"); }
+    if (act === "install" && installPrompt) { installPrompt.prompt(); installPrompt.userChoice.finally(() => { installPrompt = null; render(); }); }
     if (act === "save") {
       if (S.saved.has(sid)) { S.saved.delete(sid); toast("Removed from saved"); } else { S.saved.add(sid); toast("Saved ♥"); }
       store.set("saved", [...S.saved]);
@@ -582,7 +563,6 @@
         S.saved = new Set(); S.log = []; S.recent = []; store.del("saved"); store.del("log"); store.del("recent"); toast("Cleared"); render();
       }
     }
-    if (act === "signout") { if (confirm("Sign out on this device? You'll need your key to unlock again.")) signOut(false); }
   });
 
   function shareSituation(s) {
@@ -596,7 +576,7 @@
   applyTheme();
   boot();
 
-  if ("serviceWorker" in navigator && location.protocol === "https:") {
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => { /* optional */ }));
   }
 })();

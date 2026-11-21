@@ -1,6 +1,6 @@
 // Offline support: cache the app shell. The library itself is cached by the app in localStorage.
-const CACHE = "tt-shell-v1";
-const SHELL = ["/", "/index.html", "/css/app.css", "/js/app.js", "/js/search.js", "/js/safety.js", "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png"];
+const CACHE = "tt-shell-v2";
+const SHELL = ["/", "/index.html", "/css/app.css", "/js/app.js", "/js/library.js", "/js/search.js", "/js/safety.js", "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png"];
 
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => {
