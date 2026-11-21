@@ -19,20 +19,21 @@ toddler-translator/
 └── scripts/              ← البناء والاختبار والمعاينة المحلية
 ```
 
-## 🚀 النشر (Netlify — مجاني، سحب وإفلات)
-1. أنشئ حساباً مجانياً على [netlify.com](https://app.netlify.com/signup).
-2. اذهب إلى [app.netlify.com/drop](https://app.netlify.com/drop) واسحب مجلد **`public`** (أو المجلد المفكوك `toddler-translator-site`).
-3. **Site configuration → Change site name** ← اختر اسماً غير سهل التخمين، مثل `toddler-translator-k7q4`.
-4. الرابط النهائي: `https://toddler-translator-k7q4.netlify.app`.
+## 🚀 النشر (Vercel — مجاني)
+1. أنشئ مستودعاً جديداً على GitHub (مثلاً `toddler-translator-app`) وارفع **محتويات** مجلد `public` إلى جذره عبر **Add file → Upload files**.
+2. على [vercel.com](https://vercel.com) ← **Add New → Project** ← اختر المستودع.
+3. **Project Name:** `toddler-translator-k7q4` · **Framework Preset:** Other · لا Build Command ← **Deploy**.
+4. الرابط النهائي: `https://toddler-translator-k7q4.vercel.app`.
 
-**للتحديث لاحقاً:** Netlify ← موقعك ← **Deploys** ← اسحب المجلد الجديد (الرابط لا يتغير، والمشترون يحصلون على التحديث تلقائياً).
+**للتحديث لاحقاً:** ارفع الملفات الجديدة إلى نفس مستودع GitHub ← Vercel ينشر تلقائياً خلال دقيقة (الرابط لا يتغير).
+`public/vercel.json` يخفي الموقع عن محركات البحث ويضمن وصول التحديثات فوراً.
 
 ## 💳 البيع على Payhip
 - المنتج: **Digital Download** بسعر $37.
 - الملف المرفق: **`Toddler-Translator-Access-Guide.pdf`** (فيه الرابط + QR + خطوات التثبيت).
 - المشترية تدفع ← تحمّل الـ PDF ← تفتح الرابط ← تضيفه للشاشة الرئيسية.
 
-> ⚠️ **صراحة:** بدون مفاتيح، أي شخص يملك الرابط يستطيع فتح التطبيق. لتقليل ذلك: اسم موقع غير قابل للتخمين + الموقع مخفي عن محركات البحث (`robots.txt` + `noindex`). إن انتشر الرابط، غيّر اسم الموقع في Netlify وحدّث الـ PDF في Payhip (Payhip يسمح بتحديث الملف لكل المشترين).
+> ⚠️ **صراحة:** بدون مفاتيح، أي شخص يملك الرابط يستطيع فتح التطبيق. لتقليل ذلك: اسم موقع غير قابل للتخمين + الموقع مخفي عن محركات البحث (`robots.txt` + `noindex`). إن انتشر الرابط، أضف نطاقاً جديداً في Vercel (Settings → Domains) واحذف القديم، وحدّث الـ PDF في Payhip (Payhip يسمح بتحديث الملف لكل المشترين).
 
 ## ✍️ إضافة/تعديل مواقف
 عدّل أي ملف في `lib/library/situations-*.js` ثم:
@@ -42,7 +43,7 @@ npm run build     # يتحقق من المكتبة ويولّد public/js/librar
 npm test          # يختبر محرك البحث
 npm run dev       # معاينة على http://localhost:3030
 ```
-ثم ارفع مجلد `public` من جديد إلى Netlify. (غيّر `VERSION` في `lib/library/index.js` و `CACHE` في `public/sw.js` عند كل إصدار.)
+ثم ارفع محتويات `public` من جديد إلى مستودع GitHub الخاص بالموقع. (غيّر `VERSION` في `lib/library/index.js` و `CACHE` في `public/sw.js` عند كل إصدار.)
 
 ## ⚖️ ملاحظات
 - المحتوى مكتوب بكلماتنا — لا نسخ من الكتب. نذكر "Based on" وليس "Endorsed by".

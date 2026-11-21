@@ -1,6 +1,0 @@
-/sw.js
-  Cache-Control: no-cache
-/js/*
-  Cache-Control: no-cache
-/*
-  X-Robots-Tag: noindex, nofollow
