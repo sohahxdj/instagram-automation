@@ -1,0 +1,12 @@
+{
+  "name": "toddler-translator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Toddler Translator — type what happened, get the science-backed words to say.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "validate": "node scripts/validate-library.js",
+    "test": "node scripts/validate-library.js && node scripts/test-search.js"
+  }
+}
