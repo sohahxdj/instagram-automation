@@ -316,7 +316,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   <div class="sec-head reveal"><span class="eyebrow">السعر</span><h2>ادفعي مرة واحدة. يبقى معك للأبد.</h2><p class="lead muted">بدون اشتراك شهري، وبدون إعلانات، وكل التحديثات القادمة مجاناً.</p></div>
   <div class="price reveal">
     <span class="tag">وصول مدى الحياة</span>
-    <div class="amt"><span id="price-amt">$29</span> <small id="price-sub">مرة واحدة</small></div>
+    <div class="amt"><span id="price-amt">$19.99</span> <small id="price-sub">مرة واحدة</small></div>
     <ul>
       <li><span data-n="situations">153</span> موقفاً مع التفسير والخطوات والجمل</li>
       <li><span data-n="phrases">287</span> جملة جاهزة بصيغة طفلك</li>
@@ -356,8 +356,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 <script>
 /* ═══ الإعدادات: غيّري هذه القيم فقط ═══ */
 const CONFIG = {
-  CHECKOUT_URL: "#price",   // ضعي هنا رابط صفحة الدفع (Payhip أو غيره)
-  PRICE: "$29",             // السعر الظاهر
+  CHECKOUT_URL: "https://payhip.com/buy?s=1&cart_links%5B%5D=1nz5S&qty%5B1nz5S%5D=1",   // رابط صفحة الدفع (Payhip)
+  PRICE: "$19.99",          // السعر الظاهر
   PRICE_SUB: "مرة واحدة",
 };
 document.getElementById("price-amt").textContent = CONFIG.PRICE;
