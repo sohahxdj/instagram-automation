@@ -1,0 +1,12 @@
+{
+  "name": "mama-tafham",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ماما تفهم — اكتبي الموقف، واحصلي على الكلمات بالحرف. تطبيق تربية عربي يعمل بدون إنترنت.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node scripts/validate-library.js && node scripts/build.js",
+    "dev": "node scripts/build.js && node scripts/dev-server.js",
+    "test": "node scripts/validate-library.js && node scripts/test-search.js"
+  }
+}

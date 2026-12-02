@@ -1,0 +1,20 @@
+module.exports = [
+  { id: "tantrums", name: "نوبات الغضب والبكاء", emoji: "😤" },
+  { id: "aggression", name: "الضرب والعض والرمي", emoji: "👊" },
+  { id: "listening", name: "العناد وعدم السمع", emoji: "🙉" },
+  { id: "sleep", name: "النوم", emoji: "🌙" },
+  { id: "weaning", name: "الرضاعة والفطام واللهّاية", emoji: "🍼" },
+  { id: "eating", name: "الأكل والوجبات", emoji: "🍽️" },
+  { id: "potty", name: "نزع الحفاض والحمّام", emoji: "🚽" },
+  { id: "screens", name: "الجوال والشاشات", emoji: "📱" },
+  { id: "siblings", name: "الإخوة والمولود الجديد", emoji: "👶" },
+  { id: "routines", name: "اللبس والأسنان والاستحمام", emoji: "🪥" },
+  { id: "public", name: "في السوق والأماكن العامة", emoji: "🛒" },
+  { id: "separation", name: "التعلّق والمخاوف", emoji: "🫂" },
+  { id: "social", name: "المشاركة واللعب مع الآخرين", emoji: "🧸" },
+  { id: "words", name: "الكذب والألفاظ والتذمّر", emoji: "🗯️" },
+  { id: "family", name: "العائلة والضيوف والمناسبات", emoji: "🏡" },
+  { id: "school", name: "الحضانة والروضة", emoji: "🎒" },
+  { id: "emotions", name: "المشاعر والثقة بالنفس", emoji: "💗" },
+  { id: "parent", name: "عندما تتعبين أنتِ", emoji: "💛" }
+];
