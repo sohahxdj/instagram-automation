@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&family=Reem+Kufi+Fun:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:540px;height:960px;background:#000;overflow:hidden;font-family:'Tajawal',sans-serif}
+#stage{position:relative;width:540px;height:960px;background:radial-gradient(ellipse at 50% 52%,#120a10 0%,#000 70%);overflow:hidden}
+#flash{position:absolute;inset:0;opacity:0;z-index:1}
+#title{position:absolute;top:58px;left:12px;right:12px;text-align:center;color:#fff;font-weight:900;font-size:44px;line-height:1.3;z-index:3;text-shadow:0 3px 0 #000,0 0 18px rgba(0,0,0,.9)}
+#title .y{color:#FFD54A}
+#title .p{color:#FF6FA5}
+#title .bar{display:inline-block;background:#FF4D6D;color:#fff;padding:0 14px;border-radius:12px;margin-top:8px;font-size:40px}
+#scene{position:absolute;top:296px;left:0;width:540px;height:488px;z-index:2;filter:drop-shadow(0 0 3px rgba(255,255,255,.35)) drop-shadow(0 0 10px rgba(255,120,180,.25))}
+#cap{position:absolute;top:780px;left:0;right:0;text-align:center;font-weight:900;font-size:50px;color:#fff;z-index:3;text-shadow:0 0 14px rgba(0,0,0,.9)}
+#cta{position:absolute;top:872px;left:50%;margin-left:-105px;width:210px;text-align:center;border:2.5px solid #F3C969;color:#F3C969;border-radius:100px;padding:6px 0;font-size:19px;font-weight:900;opacity:0;z-index:3;box-shadow:0 0 14px rgba(243,201,105,.5)}
+#end{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:5;background:#000}
+#end .ring{width:190px;height:190px;border-radius:50%;padding:7px}
+#end .logo{width:100%;height:100%;border-radius:50%;overflow:hidden;box-shadow:0 0 40px rgba(243,201,105,.6)}
+#end .logo img{width:100%;height:135%;object-fit:cover;object-position:top}
+#end h1{font-family:'Reem Kufi Fun';color:#F3DDB0;font-size:54px;margin-top:22px;text-shadow:0 0 18px rgba(243,201,105,.5)}
+#end p{color:#E9C7D2;font-size:20px;font-weight:700;margin-top:6px}
+#end .btn{margin-top:24px;border:2.5px solid #F3C969;color:#F3C969;border-radius:100px;padding:7px 30px;font-size:20px;font-weight:900}
+</style></head><body>
+<div id="stage">
+  <div id="flash"></div>
+  <div id="title"></div>
+  <svg id="scene" viewBox="0 0 520 470"></svg>
+  <div id="cap"></div>
+  <div id="cta">الرابط في البايو 👆</div>
+  <div id="end"><div class="ring" id="ring"><div class="logo"><img src="product.png"></div></div>
+    <h1>صندوق الشوق</h1><p>هديتك لنفسك.. خليه يشتاق لك من جديد</p><div class="btn">الرابط في البايو</div></div>
+</div>
+<script src="engine.js"></script>
+<script>const N = new URLSearchParams(location.search).get('n') || '1';
+document.write(`<script src="timing${N}.js"><\/script><script src="scenes${N}.js"><\/script>`);</script>
+</body></html>
