@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=El+Messiri:wght@600;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#3A1D2E;--night2:#5A2B45;--rose:#D98BA0;--rose2:#F4C9D4;--cream:#FFF9F6;--sand:#F7EEE9;--gold:#D4AF72;--gold2:#EFD3A0;--ink:#3B2530;--muted:#8C6B78}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#222;font-family:'Tajawal',sans-serif;color:var(--ink)}
+.art{position:relative;overflow:hidden;margin-bottom:40px}
+.ruqaa{font-family:'El Messiri',serif;font-weight:700}
+.gold-txt{background:linear-gradient(135deg,#B8894A,#EFD3A0 45%,#C9A060 70%,#F3DDB0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+
+/* ========== 1) PROFILE 1080x1080 ========== */
+#profile{width:1080px;height:1080px;background:radial-gradient(circle at 50% 40%,#FFF4F1 0%,#F9DCE3 55%,#EDB9C6 100%)}
+#profile .ring{position:absolute;inset:70px;border-radius:50%;border:6px solid rgba(212,175,114,.55)}
+#profile .ring2{position:absolute;inset:92px;border-radius:50%;border:2px solid rgba(212,175,114,.35)}
+#profile .logo{width:430px;margin-top:-40px}
+#profile .name{font-size:122px;line-height:1;margin-top:-10px;color:#7A3550}
+#profile .tag{font-size:40px;font-weight:800;color:var(--night2);letter-spacing:1px;margin-top:26px;background:rgba(255,255,255,.6);padding:8px 34px;border-radius:100px}
+
+/* ========== 2) TIKTOK VIDEO COVER 1080x1920 ========== */
+#cover{width:1080px;height:1920px;background:radial-gradient(900px 900px at 50% 45%,#4A1E38 0%,#1B0C15 70%,#0E060B 100%);color:#fff}
+#cover .top{position:absolute;top:210px;left:0;right:0;text-align:center}
+#cover .q{font-size:70px;font-weight:900;line-height:1.35;padding:0 80px}
+#cover .q span{color:var(--rose)}
+#cover .neon{position:absolute;top:780px;left:0;right:0;text-align:center;font-family:'Reem Kufi';font-weight:700;font-size:330px;line-height:1;color:#FFD9E4;
+  text-shadow:0 0 12px #FF6E9C,0 0 40px #FF3F7F,0 0 90px #FF3F7F,0 0 160px #C21F5A}
+#cover .fig{position:absolute;top:1170px;left:0;right:0;display:flex;justify-content:center;gap:170px}
+#cover .fig svg{height:430px;filter:drop-shadow(0 0 10px rgba(255,255,255,.6))}
+#cover .num{position:absolute;bottom:210px;left:0;right:0;text-align:center;font-size:50px;font-weight:800}
+#cover .num b{display:inline-block;background:var(--rose);color:#1B0C15;border-radius:16px;padding:4px 26px;margin-inline-start:12px}
+#cover .brand{position:absolute;bottom:110px;left:0;right:0;text-align:center;font-size:40px;opacity:.75}
+#cover .safe{position:absolute;top:0;bottom:0;right:0;width:160px}
+
+/* ========== 3) PRODUCT COVER 1200x1600 ========== */
+#product{width:1200px;height:1600px;background:linear-gradient(160deg,#4A2239 0%,#2A1220 100%);color:#fff}
+#product .frame{position:absolute;inset:40px;border:3px solid rgba(212,175,114,.6);border-radius:34px}
+#product .frame2{position:absolute;inset:58px;border:1px solid rgba(212,175,114,.35);border-radius:26px}
+#product .glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(217,139,160,.35),transparent 65%);top:120px;left:150px}
+#product .kicker{position:absolute;top:150px;left:0;right:0;text-align:center;font-size:34px;letter-spacing:10px;font-weight:800;color:var(--gold2)}
+#product .logo{position:absolute;top:240px;left:50%;transform:translateX(-50%);width:360px}
+#product .title{position:absolute;top:610px;left:0;right:0;text-align:center;font-size:150px;line-height:1}
+#product .sub{position:absolute;top:880px;left:0;right:0;text-align:center;font-size:52px;font-weight:800;line-height:1.5;padding:0 120px}
+#product .sub span{color:var(--rose2)}
+#product .chips{position:absolute;top:1080px;left:0;right:0;display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:0 110px}
+#product .chip{border:2px solid rgba(212,175,114,.55);border-radius:100px;padding:12px 30px;font-size:34px;font-weight:700;background:rgba(255,255,255,.04)}
+#product .seal{position:absolute;bottom:130px;left:0;right:0;text-align:center;font-size:32px;color:var(--gold2);font-weight:700;letter-spacing:2px}
+#product .badge{position:absolute;top:110px;left:110px;width:190px;height:190px;border-radius:50%;background:linear-gradient(135deg,#B8894A,#EFD3A0,#C9A060);color:var(--night);transform:rotate(-12deg);box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#product .badge b{font-size:64px;line-height:1}
+#product .badge span{font-size:26px;font-weight:800}
+
+/* ========== 4) TABLET MOCKUP 2000x1400 ========== */
+#mock{width:2000px;height:1400px;background:radial-gradient(1200px 800px at 60% 40%,#FFF4F1 0%,#F7E4E7 50%,#EFCFD7 100%)}
+#mock .tablet{position:absolute;top:150px;left:450px;width:860px;height:1120px;background:#16121A;border-radius:60px;padding:34px;box-shadow:0 60px 120px rgba(58,29,46,.35),inset 0 0 0 3px #3a3340;transform:rotate(-4deg)}
+#mock .tablet .scr{width:100%;height:100%;border-radius:28px;overflow:hidden}
+#mock .tablet .cam{position:absolute;top:14px;left:50%;width:10px;height:10px;border-radius:50%;background:#333}
+#mock .phone{position:absolute;top:470px;left:1370px;width:370px;height:760px;background:#16121A;border-radius:62px;padding:16px;box-shadow:0 50px 100px rgba(58,29,46,.4);transform:rotate(6deg)}
+#mock .phone .scr{width:100%;height:100%;border-radius:48px;overflow:hidden;background:var(--cream);padding:60px 26px 20px}
+#mock .float{position:absolute;background:#fff;border-radius:100px;padding:20px 36px;font-size:36px;font-weight:800;box-shadow:0 20px 50px rgba(58,29,46,.15);white-space:nowrap}
+#mock .card{position:absolute;background:#fff;border-radius:30px;padding:26px 30px;box-shadow:0 20px 50px rgba(58,29,46,.15);width:340px}
+#mock .card b{font-size:36px;color:var(--night);display:block}
+#mock .card span{font-size:24px;color:var(--muted)}
+#mock .card i{font-style:normal;font-size:52px}
+
+/* mini app screen inside phone */
+.app .brand{font-size:16px;letter-spacing:4px;font-weight:900;color:var(--rose)}
+.app h4{font-size:34px;font-weight:900;color:var(--night);margin-top:6px}
+.app .day{margin-top:18px;background:linear-gradient(135deg,var(--night),var(--night2));color:#fff;border-radius:24px;padding:20px}
+.app .day small{opacity:.75;font-size:18px}
+.app .day b{display:block;font-size:24px;margin-top:4px}
+.app .bar{height:10px;background:rgba(255,255,255,.2);border-radius:10px;margin-top:14px;overflow:hidden}
+.app .bar i{display:block;height:100%;width:23%;background:var(--gold)}
+.app .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.app .grid div{background:#fff;border:1px solid #F1DFE2;border-radius:20px;padding:14px;font-size:18px;font-weight:800;color:var(--night)}
+.app .grid em{display:block;font-style:normal;font-size:32px}
+.app .grid span{display:block;font-weight:500;font-size:14px;color:var(--muted)}
+.app .msg{margin-top:16px;background:#FBEFF2;border:2px dashed var(--rose);border-radius:20px;padding:16px;font-size:19px;font-weight:700;color:var(--night);line-height:1.6}
+
+/* ========== 5) STORY 1080x1920 ========== */
+#story{width:1080px;height:1920px;background:linear-gradient(180deg,#FFF6F3 0%,#F9DFE6 55%,#F2C6D2 100%)}
+#story .hook{position:absolute;top:150px;left:0;right:0;text-align:center;padding:0 70px}
+#story .hook .s{display:inline-block;background:var(--night);color:#fff;font-size:34px;font-weight:800;padding:10px 30px;border-radius:100px}
+#story .hook h1{font-size:86px;font-weight:900;line-height:1.25;color:var(--night);margin-top:30px}
+#story .hook h1 span{color:#B4476C;position:relative}
+#story .hook p{font-size:44px;font-weight:700;color:#6A3B50;margin-top:22px;line-height:1.5}
+#story .prod{position:absolute;top:720px;left:50%;transform:translateX(-50%) rotate(-3deg);width:450px;height:600px;border-radius:26px;overflow:hidden;box-shadow:0 50px 90px rgba(58,29,46,.4)}
+#story .bullets{position:absolute;top:780px;right:40px;display:flex;flex-direction:column;gap:22px}
+#story .bul{background:#fff;border-radius:100px;padding:16px 28px;font-size:32px;font-weight:800;box-shadow:0 14px 34px rgba(58,29,46,.14);color:var(--night);white-space:nowrap}
+#story .bubble{position:absolute;background:#fff;border-radius:40px 40px 40px 8px;padding:22px 32px;font-size:36px;font-weight:800;box-shadow:0 20px 40px rgba(58,29,46,.18);color:var(--night)}
+#story .price{position:absolute;bottom:335px;left:0;right:0;text-align:center}
+#story .price .old{font-size:40px;color:var(--muted);text-decoration:line-through;font-weight:700}
+#story .price .now{font-size:120px;font-weight:900;color:var(--night);line-height:1}
+#story .price .now small{font-size:48px}
+#story .cta{position:absolute;bottom:170px;left:110px;right:110px;height:140px;border-radius:100px;background:linear-gradient(135deg,#C9A060,#EFD3A0 50%,#C9A060);display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900;color:var(--night);box-shadow:0 20px 50px rgba(201,160,96,.55)}
+#story .foot{position:absolute;bottom:90px;left:0;right:0;text-align:center;font-size:32px;font-weight:700;color:#6A3B50}
+</style></head><body>
+
+<!-- reusable logo -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B8894A"/><stop offset=".5" stop-color="#F0D7A6"/><stop offset="1" stop-color="#C39A58"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 200 200">
+      <g fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M100 66 C70 46 64 16 86 14 C95 13 100 21 100 27 C100 21 105 13 114 14 C136 16 130 46 100 66 Z"/>
+        <path d="M100 66 C90 74 74 78 62 74 M100 66 C110 74 126 78 138 74"/>
+        <rect x="36" y="82" width="128" height="28" rx="9"/>
+        <rect x="46" y="110" width="108" height="72" rx="10"/>
+        <path d="M100 82 V182"/>
+        <path d="M70 140 c0 -7 9 -9 11 -2 c2 -7 11 -5 11 2 c0 8 -11 13 -11 13 s-11 -5 -11 -13z" stroke-width="4"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- 1 PROFILE -->
+<div id="profile" class="art center">
+  <div class="ring"></div><div class="ring2"></div>
+  <svg class="logo" viewBox="0 0 200 200" style="height:330px"><use href="#logo"/></svg>
+  <div class="name ruqaa">صندوق الشوق</div>
+  <div class="tag">للمتزوجات 💌</div>
+</div>
+
+<!-- 2 TIKTOK COVER -->
+<div id="cover" class="art">
+  <div class="top"><div class="q">علامات إنه <span>يشتاق لك</span><br>بس ما يعرف يقولها 🥺</div></div>
+  <div class="neon">يشتاق</div>
+  <div class="fig">
+    <svg viewBox="0 0 120 300" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><circle cx="60" cy="40" r="28"/><path d="M60 68 L22 190 H98 Z"/><path d="M45 190 V290 M75 190 V290 M38 110 L10 160 M82 110 L110 160"/><path d="M30 14 Q60 -6 90 14" stroke="#FF8FB1"/></svg>
+    <svg viewBox="0 0 120 300" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><circle cx="60" cy="40" r="28"/><path d="M60 68 V190 M60 190 L35 290 M60 190 L85 290 M60 100 L20 160 M60 100 L100 160"/><path d="M50 36 h4 M66 36 h4 M50 52 q10 6 20 0"/><text x="88" y="10" font-size="34" fill="#FF6E9C" stroke="none">♥</text></svg>
+  </div>
+  <div class="num">العلامة الثالثة أخطرهم 😱🔥</div>
+  <div class="brand ruqaa">صندوق الشوق</div>
+</div>
+
+<!-- 3 PRODUCT COVER -->
+<div id="product" class="art">
+  <div class="glow"></div><div class="frame"></div><div class="frame2"></div>
+  <div class="badge center"><b>30</b><span>يوم</span></div>
+  <div class="kicker">SHOUQ BOX • للمتزوجات</div>
+  <svg class="logo" viewBox="0 0 200 200"><use href="#logo"/></svg>
+  <div class="title ruqaa gold-txt">صندوق الشوق</div>
+  <div class="sub">خطة 30 يوم تخلّيه <span>هو اللي يشتاق</span><br>ويبادر.. بدون ما تلاحقينه</div>
+  <div class="chips">
+    <div class="chip">💌 100 رسالة شوق</div><div class="chip">🔥 60 تحدي لهفة</div>
+    <div class="chip">💬 60 سؤال يفتح قلبه</div><div class="chip">🎁 40 كوبون دلع</div>
+    <div class="chip">🧠 دليل شفرة الرجل</div>
+  </div>
+  <div class="seal">✦ حلال 100% • 5 دقائق يومياً ✦</div>
+</div>
+
+<!-- 4 TABLET MOCKUP -->
+<div id="mock" class="art">
+  <div class="tablet"><div class="cam"></div><div class="scr"><img id="coverImg" style="width:100%;height:100%;object-fit:cover"></div></div>
+  <div class="phone"><div class="scr app">
+    <div class="brand">SHOUQ • 30 DAYS</div>
+    <h4>صندوق الشوق 💌</h4>
+    <div class="day"><small>مهمة اليوم 7 من 30</small><b>رسالة الغياب الذكي ⏳</b><div class="bar"><i></i></div></div>
+    <div class="grid">
+      <div><em>💌</em>رسائل الشوق<span>100 رسالة</span></div>
+      <div><em>🧠</em>شفرة الرجل<span>ليش يبرد</span></div>
+      <div><em>🔥</em>تحديات<span>60 تحدي</span></div>
+      <div><em>🎁</em>كوبونات<span>40 كوبون</span></div>
+    </div>
+    <div class="msg">"وحشتني ضحكتك.. وأنا أعدّ الساعات لين ترجع 🤍"<br><span style="font-size:15px;color:#8C6B78">رسالة رقم 12 • انسخيها وأرسليها</span></div>
+  </div></div>
+  <div class="float" style="top:80px;left:120px">💬 "وش فيك اليوم متغيرة؟ 😍"</div>
+  <div class="float" style="top:1250px;left:1480px;background:#3A1D2E;color:#fff">❤️ رجع يتصل من الدوام</div>
+  <div class="card" style="top:520px;left:50px"><i>📅</i><b>30 يوم</b><span>مهمة وحدة كل يوم</span></div>
+  <div class="card" style="top:860px;left:90px"><i>⏱️</i><b>5 دقائق</b><span>بس في اليوم</span></div>
+  <div class="card" style="top:150px;left:1600px"><i>✨</i><b>300+ فكرة</b><span>جاهزة على جوالك</span></div>
+</div>
+
+<!-- 5 STORY -->
+<div id="story" class="art">
+  <div class="hook">
+    <span class="s">للمتزوجات فقط 🤫</span>
+    <h1>يرجع من الدوام..<br>و<span>عينه على الجوال؟</span> 📱</h1>
+    <p>خليه هو اللي يشتاق لك ويدوّرك<br>بـ 5 دقائق في اليوم بس ✨</p>
+  </div>
+  <div class="prod"><img id="coverImg2" style="width:100%;height:100%;object-fit:cover"></div>
+  <div class="bubble" style="top:780px;left:40px">"اشتقت لك 🥺"</div>
+  <div class="bubble" style="top:1220px;left:40px;background:var(--night);color:#fff;border-radius:40px 40px 8px 40px">"وش فيك متغيرة؟ 😍"</div>
+  <div class="bubble" style="top:1120px;right:40px;font-size:30px">✅ حلال 100%</div>
+  <div class="bubble" style="top:880px;right:40px;font-size:30px">⚡ وصول فوري</div>
+  <div class="price"><div class="old">289 ريال</div><div class="now">16.99$ <small>فقط</small></div></div>
+  <div class="cta">ابدئي خطة الشوق الآن 👆</div>
+  <div class="foot">🔒 الرابط في البايو • ضمان 14 يوم</div>
+</div>
+</body></html>
