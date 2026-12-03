@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>صندوق الشوق | للمتزوجات — خطة 30 يوم ترجّع الشوق</title>
+  <meta name="description" content="صندوق الشوق: خطة 30 يوم + رسائل وأسئلة وتحديات جاهزة ترجع الشوق بينك وبين زوجك. حلال 100%، وصول فوري على الجوال.">
+  <meta property="og:title" content="صندوق الشوق | للمتزوجات">
+  <meta property="og:description" content="خطة 30 يوم ترجّع الشوق — 5 دقائق يومياً، حلال 100%، وصول فوري.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#3A1D2E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --night:#3A1D2E;      /* أساسي داكن (بنفسجي نبيذي) */
+      --night-2:#5A2B45;
+      --rose:#D98BA0;       /* وردي الشعار */
+      --rose-soft:#FBEFF2;
+      --cream:#FFF9F6;
+      --sand:#F7EEE9;
+      --line:#F1DFE2;
+      --gold:#D4AF72;
+      --gold-2:#EFD3A0;
+      --ink:#3B2530;
+      --muted:#8C6B78;
+      --ok:#1F7A4A;
+      --danger:#C0392B;
+      --radius:22px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Tajawal',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    img{max-width:100%;display:block}
+    a{color:inherit}
+    .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+    .center{text-align:center}
+    h1,h2,h3{color:var(--night);font-weight:900;line-height:1.25}
+    h2{font-size:clamp(26px,5vw,36px)}
+    section{padding:56px 0}
+    .pill{display:inline-flex;align-items:center;gap:8px;border-radius:100px;padding:6px 14px;font-size:12px;font-weight:800}
+    .pill-soft{background:#fff;border:1px solid var(--line);color:var(--night-2)}
+    .pill-gold{background:#FFF6E6;border:1px solid #F3E1BD;color:#8A6A35}
+    .pill-red{background:#FDECEC;border:1px solid #F7CACA;color:var(--danger)}
+    .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block;animation:blink 1.6s infinite}
+    @keyframes blink{50%{opacity:.35}}
+    .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 10px 30px rgba(58,29,46,.06)}
+    .grid{display:grid;gap:16px}
+    @media(min-width:820px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+
+    /* أزرار */
+    .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border:0;border-radius:100px;cursor:pointer;
+      font-family:inherit;font-weight:900;font-size:18px;color:var(--night);text-decoration:none;
+      background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 50%,var(--gold) 100%);
+      box-shadow:0 12px 28px rgba(212,175,114,.45);position:relative;overflow:hidden;transition:transform .2s}
+    .btn:hover{transform:scale(1.015)}
+    .btn .tag{background:var(--night);color:#fff;font-size:11px;padding:4px 10px;border-radius:100px}
+    .pulse{animation:pulse 2s infinite}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(212,175,114,.7)}70%{box-shadow:0 0 0 14px rgba(212,175,114,0)}100%{box-shadow:0 0 0 0 rgba(212,175,114,0)}}
+    .btn:after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:shim 2.6s infinite}
+    @keyframes shim{100%{left:100%}}
+    .trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;font-size:12px;color:var(--muted);margin-top:10px}
+
+    /* شريط علوي */
+    .topbar{background:linear-gradient(135deg,var(--night),var(--night-2));color:#fff;font-size:12.5px;font-weight:700;padding:9px 12px;
+      display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+
+    /* الهيرو */
+    .hero{background:radial-gradient(1200px 500px at 80% -10%,#FCE3EA 0%,transparent 60%),var(--sand);padding:36px 0 56px}
+    .hero-grid{display:grid;gap:34px;align-items:center}
+    @media(min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr}}
+    .hero h1{font-size:clamp(30px,6vw,48px);margin-top:16px}
+    .hero h1 .hl{position:relative;display:inline-block;z-index:0}
+    .hero h1 .hl:after{content:'';position:absolute;bottom:6px;right:0;left:0;height:12px;background:rgba(217,139,160,.35);z-index:-1;transform:rotate(-1deg)}
+    .hero p.sub{margin-top:14px;font-size:18px;font-weight:500;color:#5E3B4A}
+    .chip{background:var(--night);color:#fff;padding:1px 8px;border-radius:6px;font-weight:800;white-space:nowrap}
+    .stats{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+    .stat{width:92px;height:92px;border-radius:50%;background:#fff;border:2px solid var(--rose);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 8px 24px rgba(217,139,160,.2)}
+    .stat b{font-size:20px;color:var(--night);line-height:1}
+    .stat span{font-size:11px;font-weight:700;color:var(--muted);margin-top:3px;line-height:1.2}
+    .pricebox{margin-top:26px;padding:18px}
+    .price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .old{color:var(--muted);text-decoration:line-through;font-size:14px}
+    .off{background:var(--night);color:#fff;font-size:11px;font-weight:900;padding:2px 8px;border-radius:6px}
+    .now{font-size:40px;font-weight:900;color:var(--night);line-height:1}
+    .now small{font-size:18px}
+    .save{font-size:12px;font-weight:800;color:var(--ok);background:#EAF7EF;padding:4px 10px;border-radius:100px}
+
+    /* موكب الجوال */
+    .phone-wrap{display:flex;justify-content:center;position:relative}
+    .phone{width:280px;height:560px;background:#151015;border:6px solid #2A2228;border-radius:46px;padding:10px;box-shadow:0 30px 80px rgba(58,29,46,.3);animation:float 6s ease-in-out infinite}
+    @keyframes float{50%{transform:translateY(-10px)}}
+    .screen{width:100%;height:100%;background:var(--cream);border-radius:34px;overflow:hidden;padding:14px 16px;display:flex;flex-direction:column}
+    .notch{width:80px;height:20px;background:#000;border-radius:20px;margin:0 auto 10px}
+    .screen .brand{font-size:11px;letter-spacing:3px;font-weight:900;color:var(--rose)}
+    .screen h3{font-size:21px;margin-top:6px}
+    .day{margin-top:12px;background:linear-gradient(135deg,var(--night),var(--night-2));color:#fff;border-radius:18px;padding:12px}
+    .day small{opacity:.75;font-size:11px}
+    .day b{display:block;font-size:14px;margin-top:2px}
+    .bar{height:7px;background:rgba(255,255,255,.2);border-radius:10px;margin-top:10px;overflow:hidden}
+    .bar i{display:block;height:100%;width:23%;background:var(--gold)}
+    .mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+    .mini div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px;font-size:11px;font-weight:800;color:var(--night)}
+    .mini em{display:block;font-style:normal;font-size:18px}
+    .mini span{display:block;font-weight:500;font-size:9.5px;color:var(--muted);line-height:1.3}
+    .bubble{position:absolute;background:#fff;border:1px solid var(--line);border-radius:100px;padding:8px 14px;font-size:12px;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.1);white-space:nowrap}
+    .b1{top:18%;left:0}
+    .b2{bottom:22%;right:0;background:var(--night);color:#fff;border:0}
+    @media(max-width:420px){.b1{left:-4px}.b2{right:-4px}}
+
+    /* المشكلة */
+    .prob{padding:24px;border-radius:var(--radius);border:1px solid rgba(0,0,0,.04)}
+    .prob .ic{width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 10px rgba(0,0,0,.05)}
+    .prob h3{font-size:18px;margin-top:12px}
+    .prob p{font-size:14.5px;color:#6A4B58;margin-top:6px}
+    .bridge{display:inline-flex;gap:8px;align-items:center;background:var(--night);color:#fff;padding:12px 20px;border-radius:100px;font-weight:800;font-size:14.5px;margin-top:28px}
+
+    /* شفرة الرجل */
+    .dark{background:linear-gradient(160deg,#1E0F18 0%,#3A1D2E 100%);color:#F7E9EE}
+    .dark h2{color:#fff}
+    .secret{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:22px}
+    .secret .n{font-size:13px;font-weight:900;color:var(--gold);letter-spacing:2px}
+    .secret h3{color:#fff;font-size:18px;margin-top:6px}
+    .secret p{font-size:14px;opacity:.85;margin-top:6px}
+    .lock{margin-top:12px;font-size:12px;font-weight:800;color:var(--rose);display:flex;align-items:center;gap:6px}
+
+    /* المحتوى */
+    .item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:18px}
+    .item .num{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--rose);font-weight:900;flex-shrink:0}
+    .item .t{font-weight:800;font-size:15px}
+    .item .d{font-size:12px;color:var(--muted)}
+    .item .v{text-align:left;flex-shrink:0}
+    .item .v s{font-size:12px;color:var(--muted);display:block}
+    .item .v b{font-size:12px;color:var(--ok)}
+    .badge{font-size:10px;background:var(--night);color:#fff;padding:2px 8px;border-radius:100px;margin-right:6px;vertical-align:middle}
+    .total{background:var(--night);color:#fff;border-radius:var(--radius);padding:22px;margin-top:16px;position:relative;overflow:hidden}
+    .total:before{content:'';position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(217,139,160,.25);filter:blur(30px);top:-90px;right:-90px}
+    .total *{position:relative}
+    .total .lbl{font-size:12px;letter-spacing:2px;opacity:.7;font-weight:800}
+
+    /* البونص */
+    .bonus{display:flex;gap:12px;padding:16px}
+    .bonus .ic{width:44px;height:44px;border-radius:50%;background:var(--rose-soft);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+    .bonus b{font-size:15px}
+    .bonus p{font-size:13px;color:var(--muted)}
+
+    /* خطوات */
+    .step{padding:24px;text-align:center}
+    .step .ic{width:52px;height:52px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,var(--night),var(--night-2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
+    .step .n{font-size:12px;font-weight:900;letter-spacing:3px;color:var(--rose);margin-top:10px}
+    .step h3{font-size:17px}
+    .step p{font-size:13.5px;color:#6A4B58;margin-top:6px}
+
+    /* آراء */
+    .rev{padding:22px}
+    .rev .who{display:flex;align-items:center;gap:10px}
+    .rev .av{width:40px;height:40px;border-radius:50%;background:var(--rose-soft);display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--night)}
+    .stars{color:var(--gold);letter-spacing:2px;margin-right:auto}
+    .rev p{font-size:14px;margin-top:12px}
+    .shot{border-radius:16px;border:1px solid var(--line);margin-top:12px}
+
+    /* أسئلة */
+    details{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:10px;transition:box-shadow .2s}
+    details[open]{box-shadow:0 8px 24px rgba(217,139,160,.15);border-color:#EBC6D0}
+    summary{list-style:none;cursor:pointer;padding:18px 20px;font-weight:800;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    summary::-webkit-details-marker{display:none}
+    summary:after{content:'+';width:28px;height:28px;flex-shrink:0;border-radius:50%;background:var(--sand);display:flex;align-items:center;justify-content:center;font-weight:900;transition:transform .2s}
+    details[open] summary:after{transform:rotate(45deg);background:var(--night);color:#fff}
+    details p{padding:0 20px 18px;font-size:14px;color:#6A4B58}
+
+    /* الختام */
+    .final{display:grid;overflow:hidden;padding:0}
+    @media(min-width:860px){.final{grid-template-columns:1.1fr .9fr}}
+    .final .l{padding:28px}
+    .final .r{background:var(--night);color:#fff;padding:28px}
+    .final .r h3{color:#fff;font-size:21px}
+    .checks{list-style:none;margin-top:14px}
+    .checks li{display:flex;gap:10px;font-size:14px;margin-bottom:10px}
+    .checks li:before{content:'✓';width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--night);font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+    .cd{display:flex;gap:8px;direction:ltr;margin-top:12px}
+    .cd div{background:#1A1218;color:#fff;border-radius:12px;min-width:60px;padding:8px;text-align:center}
+    .cd b{font-size:22px;display:block;line-height:1}
+    .cd small{font-size:10px;opacity:.7}
+    .guarantee{display:flex;gap:12px;align-items:center;background:var(--rose-soft);border:1px dashed var(--rose);border-radius:18px;padding:14px;margin-top:16px}
+    .seal{width:58px;height:58px;border-radius:50%;background:#fff;border:2px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;color:var(--night);font-size:13px;line-height:1.1;flex-shrink:0}
+
+    footer{background:#1C1218;color:#CDB7C0;padding:30px 0;font-size:12.5px}
+    footer b{color:#fff}
+    footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
+    footer a{text-decoration:none;opacity:.8}
+
+    /* شريط الشراء اللاصق للجوال */
+    .sticky{position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);
+      padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .3s;box-shadow:0 -10px 30px rgba(0,0,0,.08)}
+    .sticky.show{transform:none}
+    .sticky .btn{width:auto;min-height:48px;padding:0 22px;font-size:15px;flex-shrink:0}
+    @media(min-width:900px){.sticky{display:none}}
+    .hidden{display:none!important}
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     ⚙️ الإعدادات — عدّلي هنا فقط، كل الصفحة تتحدث تلقائياً
+     ============================================================ -->
+<script>
+  window.CONFIG = {
+    // رابط الدفع (Payhip أو غيره). ⚠️ استبدليه برابط منتج "صندوق الشوق" بعد إنشائه
+    checkoutUrl: "https://payhip.com/buy?s=1&qty%5BqtBYv%5D=1&cart_links%5B%5D=qtBYv",
+
+    priceSAR: 57,          // السعر الحالي بالريال
+    priceUSD: "15.20",     // يقابله بالدولار
+    oldPriceSAR: 289,      // السعر قبل الخصم (يُستخدم في كل الصفحة)
+
+    // نهاية العرض الحقيقية (YYYY-MM-DDTHH:MM:SS+03:00). اتركيه null لإخفاء العدّاد.
+    // العدّاد هنا حقيقي: لا يرجع من جديد بعد التحديث.
+    offerEndsAt: null,     // مثال: "2026-12-12T23:59:59+03:00"
+
+    // عدد المشتريات الحقيقي — ضعي رقم صحيح من Payhip أو null لإخفائه
+    buyersCount: null,     // مثال: 412
+
+    whatsapp: "",          // رقم واتساب الدعم بصيغة دولية بدون + مثال: "9665XXXXXXXX"
+    tiktok: "https://www.tiktok.com/@sandouq.alshouq",
+
+    // ⭐ آراء العميلات الحقيقية فقط (انسخيها من رسائل الواتساب/الإيميل بإذنهن).
+    // القسم يختفي تلقائياً إذا القائمة فاضية. يمكن إضافة صورة لقطة شاشة في shot.
+    reviews: [
+      // { name: "ن. — الرياض", meta: "متزوجة 6 سنوات", text: "...", shot: "review1.jpg" },
+    ],
+  };
+</script>
+
+<div class="topbar">
+  <span>⚡ وصول فوري على الجوال</span>
+  <span>🛡️ ضمان استرجاع 14 يوم</span>
+  <span>🔒 دفع آمن • مدى • Apple Pay</span>
+</div>
+
+<!-- ======================= HERO ======================= -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill pill-soft"><span class="dot"></span>
+        <span data-buyers-text>جديد من عائلة صندوق المودة 💌</span>
+      </span>
+      <h1>يحبك… بس ما عاد<br><span class="hl">يشتاق لك مثل أول؟</span></h1>
+      <p class="sub">
+        <b style="color:var(--night)">صندوق الشوق</b> خطة
+        <span class="chip">30 يوم + 300 فكرة جاهزة</span>
+        ترجّع اللهفة بينكم بـ <b>5 دقائق يومياً</b> —
+        <u style="text-decoration-color:var(--rose);text-decoration-thickness:3px;text-underline-offset:5px">بدون ما تلاحقينه ولا ترخصين نفسك</u>
+      </p>
+
+      <div class="stats">
+        <div class="stat"><b>30</b><span>يوم خطة<br>جاهزة</span></div>
+        <div class="stat"><b>300</b><span>فكرة<br>ورسالة</span></div>
+        <div class="stat"><b>100%</b><span>حلال<br>ومحترم</span></div>
+      </div>
+
+      <div class="card pricebox">
+        <div class="price-row">
+          <div><span class="old"><span data-old></span> ر.س</span> <span class="off" data-off></span></div>
+          <span class="pill pill-red hidden" data-cd-pill>⏳ ينتهي العرض خلال <span data-cd-inline></span></span>
+        </div>
+        <div class="price-row" style="margin-top:8px">
+          <div class="now"><span data-price></span> <small>ريال</small> <small style="color:var(--muted);font-weight:700">= <bdi dir="ltr">$<span data-usd></span></bdi></small></div>
+          <span class="save">وفّري <span data-save></span> ريال</span>
+        </div>
+        <a class="btn pulse buy" style="margin-top:14px" href="#">💝 أبي صندوق الشوق الآن بـ <span data-price></span> ريال</a>
+        <div class="trust"><span>🛡️ ضمان 14 يوم</span><span>⚡ وصول فوري</span><span>🔒 دفع آمن 100%</span></div>
+      </div>
+    </div>
+
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="brand">SHOUQ • 30 DAYS</div>
+          <h3>صندوق الشوق 💌</h3>
+          <div class="day">
+            <small>مهمة اليوم 7 من 30</small>
+            <b>رسالة الغياب الذكي ⏳</b>
+            <div class="bar"><i></i></div>
+          </div>
+          <div class="mini">
+            <div><em>💌</em>رسائل الشوق<span>100 رسالة جاهزة</span></div>
+            <div><em>🧠</em>شفرة الرجل<span>ليش يبرد وكيف يرجع</span></div>
+            <div><em>🔥</em>تحديات اللهفة<span>60 تحدي خفيف</span></div>
+            <div><em>🎁</em>كوبونات الدلع<span>40 كوبون</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="bubble b1">💬 "وش فيك اليوم متغيرة؟ 😍"</div>
+      <div class="bubble b2">❤️ رجع يتصل من الدوام</div>
+    </div>
+  </div>
+</header>
+
+<!-- ======================= المشكلة ======================= -->
+<section style="background:#fff">
+  <div class="wrap">
+    <div class="center" style="max-width:720px;margin:0 auto">
+      <span class="pill pill-gold">الشي اللي تحسينه وما تقولينه</span>
+      <h2 style="margin-top:14px">الشوق ما يموت فجأة…<br>يبرد شوي شوي وانتي ما تنتبهين</h2>
+    </div>
+    <div class="grid g3" style="margin-top:34px">
+      <div class="prob" style="background:#FDF0F3">
+        <div class="ic">📱</div>
+        <h3>يرجع من الدوام… على الجوال</h3>
+        <p>تسوين كل شي، تتزينين، تسألينه عن يومه… ويرد بكلمتين وعينه على الشاشة.</p>
+      </div>
+      <div class="prob" style="background:var(--sand)">
+        <div class="ic">🏃‍♀️</div>
+        <h3>دايماً انتي اللي تبادرين</h3>
+        <p>كل ما ركضتي وراه زاد بعد. تحسين إنك تطلبين الاهتمام، وهذا يجرحك أكثر من البرود نفسه.</p>
+      </div>
+      <div class="prob" style="background:#FFF6E6">
+        <div class="ic">🧊</div>
+        <h3>صرتوا شركاء سكن</h3>
+        <p>"وش الغدا؟" "جبتي العيال؟" وبس. لا غزل، لا رسائل، لا لهفة مثل أول سنة.</p>
+      </div>
+    </div>
+    <div class="center"><span class="bridge">💡 المشكلة مو فيك… المشكلة إنك تستخدمين أسلوب ما يفهمه عقل الرجل</span></div>
+  </div>
+</section>
+
+<!-- ======================= شفرة الرجل ======================= -->
+<section class="dark">
+  <div class="wrap">
+    <div class="center" style="max-width:720px;margin:0 auto">
+      <span class="pill" style="background:rgba(255,255,255,.08);color:var(--gold);border:1px solid rgba(255,255,255,.15)">اللي شفتيه في فيديوهاتنا… هنا بالتفصيل</span>
+      <h2 style="margin-top:14px">3 أسرار في عقل الرجل<br><span style="color:var(--rose)">تخليه هو اللي يشتاق ويلاحق</span></h2>
+    </div>
+    <div class="grid g3" style="margin-top:34px">
+      <div class="secret">
+        <div class="n">السر 01</div>
+        <h3>الرجل يشتاق للي "ممكن يخسره"</h3>
+        <p>مو للي متوفرة 24 ساعة. داخل الصندوق: كيف تصنعين مسافة ذكية بدون زعل ولا تجاهل جارح.</p>
+        <div class="lock">🔒 الخطوات كاملة داخل الصندوق</div>
+      </div>
+      <div class="secret">
+        <div class="n">السر 02</div>
+        <h3>جملة وحدة أقوى من 100 رسالة</h3>
+        <p>الرسائل الطويلة تخليه يمل. جمل قصيرة مدروسة تخليه يفكر فيك وهو في الدوام.</p>
+        <div class="lock">🔒 100 رسالة جاهزة للنسخ</div>
+      </div>
+      <div class="secret">
+        <div class="n">السر 03</div>
+        <h3>والثالث أخطرهم 😱</h3>
+        <p>الشي اللي يخلي الرجل البارد يرجع يطارد… بدون ما تطلبين منه أي شي.</p>
+        <div class="lock">🔒 اليوم 21 من الخطة</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= وش داخل الصندوق ======================= -->
+<section>
+  <div class="wrap grid g2" style="align-items:start;gap:34px">
+    <div>
+      <span class="pill pill-gold">وش داخل الصندوق؟</span>
+      <h2 style="margin-top:14px">قيمته الحقيقية<br><span style="color:var(--rose)"><span data-old></span> ريال</span><br>تاخذينه اليوم بـ <span data-price></span></h2>
+      <p style="margin-top:12px;color:#6A4B58;font-size:15px">كل شي جاهز على جوالك. لا طباعة، لا تفكير، لا إحراج. كل يوم تفتحين المهمة وتطبقينها في 5 دقائق، وتشوفين الفرق بنفسك.</p>
+      <div class="card bonus" style="margin-top:18px;background:var(--rose-soft)">
+        <div class="ic" style="background:#fff">🤫</div>
+        <div><b>هدية سرية داخل الصندوق</b><p>قائمة "الكلمات اللي تذوّب الرجل" + اختبار لغة الحب لزوجك</p></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="grid" style="gap:10px" id="items"></div>
+      <div class="total">
+        <div class="lbl">TOTAL VALUE</div>
+        <div style="font-size:22px;font-weight:900;text-decoration:line-through;opacity:.6"><span data-old></span> ر.س</div>
+        <div style="font-size:36px;font-weight:900;line-height:1.1"><span data-price></span> ر.س <small style="font-size:16px;opacity:.8">= <bdi dir="ltr">$<span data-usd></span></bdi></small></div>
+        <span class="pill" style="background:var(--gold);color:var(--night);margin-top:8px">وفّري <span data-save></span> ريال اليوم</span>
+        <a class="btn pulse buy" style="margin-top:16px" href="#">نعم، أبي كل هذا بـ <span data-price></span> ريال</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= البونص ======================= -->
+<section style="background:#FFF6E6;border-block:1px solid #F3E1BD;padding:44px 0">
+  <div class="wrap">
+    <span class="pill pill-red">🎁 هدايا مع الطلب</span>
+    <h2 style="margin-top:12px">اطلبيه اليوم وتاخذين هديتين مجاناً</h2>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card bonus"><div class="ic">🌙</div><div><b>هدية 1: 30 رسالة "قبل النوم" (قيمتها 47 ريال)</b><p>رسائل هادية تخليه ينام وهو يفكر فيك ويصحى يدورك.</p></div></div>
+      <div class="card bonus"><div class="ic">📵</div><div><b>هدية 2: خطة "ليلة بدون جوال" (قيمتها 37 ريال)</b><p>4 سهرات جاهزة خطوة بخطوة ترجعه لك بدل الشاشة.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= كيف يشتغل ======================= -->
+<section style="background:#fff">
+  <div class="wrap center">
+    <h2>كيف يشتغل؟ 3 خطوات بس</h2>
+    <p style="color:var(--muted);margin-top:6px">ما تحتاجين خبرة ولا جرأة… الخطة تمشيك يوم بيوم</p>
+    <div class="grid g3" style="margin-top:30px">
+      <div class="card step"><div class="ic">📲</div><div class="n">01</div><h3>يوصلك الرابط فوراً</h3><p>على الإيميل بعد الدفع مباشرة. تفتحينه من الجوال بدون تحميل تطبيق.</p></div>
+      <div class="card step"><div class="ic">✨</div><div class="n">02</div><h3>افتحي مهمة اليوم</h3><p>رسالة، سؤال، أو تحدي خفيف. 5 دقائق بس، ومتدرجة من الهادي للجريء الحلال.</p></div>
+      <div class="card step"><div class="ic">💞</div><div class="n">03</div><h3>خليه هو يلاحظ</h3><p>من أول أسبوع بيسألك "وش فيك متغيرة؟" — وهنا يبدأ الشوق يرجع.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= آراء (تظهر فقط إذا فيه آراء حقيقية) ======================= -->
+<section id="reviews" class="hidden" style="background:var(--sand)">
+  <div class="wrap">
+    <h2>بنات جربوه قبلك…<br>وهذا اللي صار</h2>
+    <div class="grid g3" style="margin-top:26px" id="reviewsList"></div>
+  </div>
+</section>
+
+<!-- ======================= أسئلة ======================= -->
+<section>
+  <div class="wrap" style="max-width:860px">
+    <h2 class="center">أسئلة تسألها البنات قبلك</h2>
+    <div style="margin-top:26px">
+      <details><summary>وش الفرق بينه وبين صندوق المودة؟</summary><p>صندوق المودة ألعاب وتحديات تكسر الروتين. صندوق الشوق خطة 30 يوم مرتبة يوم بيوم، تركز على فهم نفسية الرجل وكيف تخلينه هو اللي يشتاق ويبادر. يكملون بعض، وكل واحد ينفع لحاله.</p></details>
+      <details><summary>هل المحتوى حلال؟ أخاف يكون فيه شي محرج</summary><p>حلال 100% ومحترم، بدون صور ولا شي مخل. كله رسائل وأسئلة وتحديات زوجية متدرجة، وانتي تختارين اللي يناسبك.</p></details>
+      <details><summary>زوجي بارد وما يتفاعل، بينفع معه؟</summary><p>الخطة مبنية على هالحالة بالذات. ما تطلبين منه شي مباشر، الأسلوب غير مباشر ويخليه هو يتحرك. وإذا ما ناسبك عندك ضمان الاسترجاع.</p></details>
+      <details><summary>كم وقت يحتاج يومياً؟ عندي عيال وشغل</summary><p>5 دقائق في اليوم. مهمة وحدة بس، تقدرين تسوينها وانتي في المطبخ أو قبل النوم.</p></details>
+      <details><summary>كيف يوصلني بعد الدفع؟</summary><p>فوراً على إيميلك رابط تفتحينه من الجوال. ما يحتاج طباعة ولا تحميل تطبيق.</p></details>
+      <details><summary>وش يصير لو ما عجبني؟</summary><p>عندك ضمان 14 يوم: راسلينا ونرجع لك المبلغ كامل بدون أسئلة.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= الختام ======================= -->
+<section style="background:var(--sand)">
+  <div class="wrap" style="max-width:1000px">
+    <div class="card final">
+      <div class="l">
+        <div class="hidden" data-cd-block>
+          <span class="pill pill-red"><span class="dot" style="background:var(--danger)"></span> ينتهي العرض خلال</span>
+          <div class="cd"><div><b data-h>00</b><small>ساعة</small></div><div><b data-m>00</b><small>دقيقة</small></div><div><b data-s>00</b><small>ثانية</small></div></div>
+        </div>
+        <h2 style="margin-top:18px">لا تنتظرين الشوق<br>يرجع لحاله</h2>
+        <p style="color:#6A4B58;margin-top:8px;font-size:15px">بعد 7 أيام من الخطة، ممكن تسمعين منه الجملة اللي اشتقتي لها: "وش فيك اليوم؟ 😍"</p>
+        <div style="margin-top:16px">
+          <span class="old">السعر الأصلي: <span data-old></span> ر.س</span>
+          <div class="now" style="margin-top:4px"><span data-price></span> ر.س <small style="color:var(--muted)">= <bdi dir="ltr">$<span data-usd></span></bdi></small></div>
+        </div>
+        <a class="btn pulse buy" style="margin-top:16px" href="#">احصلي على صندوق الشوق الآن <span class="tag">وصول فوري</span></a>
+        <div class="trust"><span>💳 مدى • Apple Pay • Visa • Mastercard</span></div>
+        <div class="guarantee">
+          <div class="seal">ضمان<br>14 يوم</div>
+          <div style="font-size:13.5px"><b>ضمان رضا كامل:</b> جربيه 14 يوم، وإذا ما حسيتي بفرق نرجع لك فلوسك كاملة. المخاطرة كلها علينا.</div>
+        </div>
+      </div>
+      <div class="r">
+        <span class="pill" style="background:rgba(255,255,255,.1);color:var(--gold)">💝 صندوق الشوق</span>
+        <h3 style="margin-top:12px">وش تاخذين بالضبط؟</h3>
+        <ul class="checks">
+          <li>خطة 30 يوم مرتبة يوم بيوم</li>
+          <li>100 رسالة شوق جاهزة للنسخ</li>
+          <li>60 تحدي لهفة خفيف (5 دقائق)</li>
+          <li>60 سؤال يفتح قلبه ويخليه يتكلم</li>
+          <li>40 كوبون دلع قابلة للإرسال واتساب</li>
+          <li>دليل "شفرة الرجل" المختصر</li>
+          <li>هديتين: رسائل قبل النوم + ليلة بدون جوال</li>
+        </ul>
+        <p style="font-size:11.5px;opacity:.65;margin-top:18px;text-align:center">* منتج رقمي يوصلك فوراً بعد الدفع<br>* للمتزوجات فقط • محتوى محترم وحلال</p>
+      </div>
+    </div>
+    <p class="center" style="font-size:12px;color:var(--muted);margin-top:18px">🔒 خصوصيتك تهمنا. ما نشارك بياناتك أبداً، والدفع مشفّر.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>صندوق الشوق • من عائلة صندوق المودة</b>
+    <div style="opacity:.75;margin-top:4px">منتج رقمي للمتزوجات فقط • حلال 100% • جميع الحقوق محفوظة <span id="yr"></span></div>
+    <div class="links">
+      <a href="#" data-tiktok>تيك توك</a>
+      <a href="#" data-wa class="hidden">تواصلي معنا واتساب</a>
+      <span>سياسة الاسترجاع: 14 يوم</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <div style="flex:1;line-height:1.3">
+    <div class="old" style="font-size:11px"><span data-old></span> ر.س</div>
+    <div style="font-weight:900;font-size:18px;color:var(--night)"><span data-price></span> ر.س <span class="off" data-off></span></div>
+    <div class="hidden" data-cd-sticky style="font-size:10.5px;color:var(--danger);font-weight:800">⏳ <span data-cd-inline></span></div>
+  </div>
+  <a class="btn pulse buy" href="#">أبيه الآن</a>
+</div>
+
+<script>
+(function(){
+  var C = window.CONFIG;
+  var $$ = function(s){ return document.querySelectorAll(s); };
+  var set = function(sel, v){ $$(sel).forEach(function(el){ el.textContent = v; }); };
+
+  // الأسعار
+  var off = Math.round((1 - C.priceSAR / C.oldPriceSAR) * 100);
+  set('[data-price]', C.priceSAR);
+  set('[data-usd]', C.priceUSD);
+  set('[data-old]', C.oldPriceSAR);
+  set('[data-save]', C.oldPriceSAR - C.priceSAR);
+  set('[data-off]', 'خصم ' + off + '%');
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // روابط الشراء
+  $$('.buy').forEach(function(a){ a.href = C.checkoutUrl; a.target = '_blank'; a.rel = 'noopener'; });
+  $$('[data-tiktok]').forEach(function(a){ a.href = C.tiktok; a.target = '_blank'; });
+  if (C.whatsapp) $$('[data-wa]').forEach(function(a){ a.href = 'https://wa.me/' + C.whatsapp; a.target = '_blank'; a.classList.remove('hidden'); });
+
+  // عدد المشتريات (فقط إذا رقم حقيقي)
+  if (C.buyersCount) set('[data-buyers-text]', C.buyersCount.toLocaleString('ar-SA') + ' سيدة طلبت صندوق الشوق');
+
+  // محتوى الصندوق — القيم مجموعها = السعر الأصلي تقريباً
+  var items = [
+    { t: 'خطة الشوق 30 يوم', d: 'مهمة وحدة كل يوم • 5 دقائق', v: 97, tag: 'الأساس' },
+    { t: '100 رسالة شوق جاهزة', d: 'انسخي وأرسلي • للصبح والدوام والليل', v: 47 },
+    { t: '60 تحدي لهفة خفيف', d: 'يرجع الضحكة والمبادرة', v: 47 },
+    { t: '60 سؤال يفتح قلبه', d: 'يخليه يتكلم بدون إحراج', v: 37, tag: 'الأكثر حباً' },
+    { t: '40 كوبون دلع', d: 'ترسلينها واتساب أو تطبعينها', v: 27 },
+    { t: 'دليل شفرة الرجل', d: 'ليش يبرد… وكيف يرجع يلاحق', v: 34 },
+  ];
+  document.getElementById('items').innerHTML = items.map(function(it, i){
+    return '<div class="item"><div style="display:flex;gap:12px;align-items:center">' +
+      '<div class="num">' + (i + 1) + '</div><div><div class="t">' + it.t +
+      (it.tag ? '<span class="badge">' + it.tag + '</span>' : '') + '</div><div class="d">' + it.d + '</div></div></div>' +
+      '<div class="v"><s>' + it.v + ' ر.س</s><b>ضمن الصندوق</b></div></div>';
+  }).join('');
+
+  // آراء حقيقية فقط
+  if (C.reviews && C.reviews.length) {
+    var esc = function(s){ var d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; };
+    document.getElementById('reviewsList').innerHTML = C.reviews.map(function(r){
+      return '<div class="card rev"><div class="who"><div class="av">' + esc((r.name || '؟')[0]) + '</div><div><b style="font-size:14px">' + esc(r.name) +
+        '</b><div style="font-size:11.5px;color:var(--muted)">' + esc(r.meta) + '</div></div><div class="stars">★★★★★</div></div>' +
+        '<p>"' + esc(r.text) + '"</p>' + (r.shot ? '<img class="shot" loading="lazy" src="' + esc(r.shot) + '" alt="رسالة عميلة">' : '') + '</div>';
+    }).join('');
+    document.getElementById('reviews').classList.remove('hidden');
+  }
+
+  // عدّاد حقيقي لموعد ثابت
+  var end = C.offerEndsAt ? new Date(C.offerEndsAt).getTime() : 0;
+  function tick(){
+    var left = Math.floor((end - Date.now()) / 1000);
+    if (!end || left <= 0) {
+      ['[data-cd-block]','[data-cd-pill]','[data-cd-sticky]'].forEach(function(s){ $$(s).forEach(function(e){ e.classList.add('hidden'); }); });
+      return false;
+    }
+    var h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
+    var p = function(n){ return String(n).padStart(2, '0'); };
+    set('[data-h]', p(h)); set('[data-m]', p(m)); set('[data-s]', p(s));
+    set('[data-cd-inline]', p(h) + ':' + p(m) + ':' + p(s));
+    ['[data-cd-block]','[data-cd-pill]','[data-cd-sticky]'].forEach(function(sel){ $$(sel).forEach(function(e){ e.classList.remove('hidden'); }); });
+    return true;
+  }
+  if (tick()) { var iv = setInterval(function(){ if (!tick()) clearInterval(iv); }, 1000); }
+
+  // شريط الشراء على الجوال
+  var sticky = document.getElementById('sticky');
+  addEventListener('scroll', function(){ sticky.classList.toggle('show', scrollY > 650); }, { passive: true });
+})();
+</script>
+</body>
+</html>
