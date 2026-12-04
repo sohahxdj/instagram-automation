@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@700&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:540px;height:960px;background:#000;overflow:hidden}
+#stage{position:relative;width:540px;height:960px;overflow:hidden;background:#000}
+#bg{position:absolute;inset:0;width:540px;height:960px}
+#dim{position:absolute;inset:0;background:#000;opacity:0;z-index:2}
+#fx{position:absolute;inset:0;z-index:6;pointer-events:none}
+#txt{position:absolute;left:24px;right:24px;top:0;z-index:4;text-align:center;font-family:'Noto Naskh Arabic',serif;font-weight:700;font-size:38px;line-height:1.36;color:#fff;
+  text-shadow:0 2px 8px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9);-webkit-text-stroke:.5px #fff}
+#txt .l{display:block;position:relative}
+#txt .g{color:#F2A93B;-webkit-text-stroke:.5px #F2A93B}
+#txt .b{display:inline-block;background:#fff;color:#0b0b0b;border-radius:10px;padding:0 13px 2px;margin-top:6px;text-shadow:none;-webkit-text-stroke:.5px #0b0b0b;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+#txt .s{display:inline-block;position:relative}
+#txt .s i{position:absolute;right:-4px;top:54%;height:4px;background:#E3263A;border-radius:2px}
+#wm{position:absolute;top:738px;left:0;right:0;text-align:center;z-index:4;color:rgba(255,255,255,.42);font:500 11px Arial;letter-spacing:4px;direction:ltr}
+</style></head><body>
+<div id="stage">
+  <svg id="bg" viewBox="0 0 540 960"></svg>
+  <div id="dim"></div>
+  <div id="txt"></div>
+  <div id="wm">@ s a n d o u q . a l s h o u q</div>
+  <svg id="fx" viewBox="0 0 540 960"></svg>
+</div>
+<script src="engine.js"></script>
+<script src="cine.js"></script>
+<script>const N = new URLSearchParams(location.search).get('n') || '5';
+document.write(`<script src="timing${N}.js"><\/script><script src="cine${N}.js"><\/script>`);</script>
+</body></html>

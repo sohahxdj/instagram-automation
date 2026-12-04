@@ -1,0 +1,20 @@
+// تجاهليه يرجع؟ (قالب سينمائي)
+setupCine({ segments: [
+  { bg: 'face', lines: ['2', 'b3', '3'] },
+  { bg: 'walkaway', lines: ['2', '4', '4'] },
+  { bg: 'eye', lines: ['2', '1', 'b2'] },
+  { bg: 'spot', lines: ['g3', '2', 'b2'] },
+  { bg: 'mask', lines: ['3', '2', 'b3'] },
+  { bg: 'crack', lines: ['4', '2', '3'] },
+  { bg: 'couch', lines: ['4', '1', 'b3'] },
+  { bg: 'clock', lines: ['2', 'b2'] },
+  { bg: 'sea', lines: ['2', 's2'] },
+  { bg: 'hand', lines: ['3', 'b2'] },
+  { bg: 'phone', lines: ['3', 'b2'] },
+  { bg: 'swirl', lines: ['2', '1'] },
+  { bg: 'reach', lines: ['2', '3', 'b2'] },
+  { bg: 'cold', lines: ['3', '3', '4', 'b2'] },
+  { bg: 'redroom', lines: ['3', 'g3'] },
+  { bg: 'product', lines: ['5', '4', '3'], ty: 190 },
+  { bg: 'cta', lines: ['2', 'b5', '2', 'g2'], ty: 700, wm: false },
+] });
