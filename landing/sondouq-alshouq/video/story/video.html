@@ -22,7 +22,9 @@ html,body{width:540px;height:960px;background:#000;overflow:hidden;font-family:'
 #end .btn{margin-top:24px;border:2.5px solid #F3C969;color:#F3C969;border-radius:100px;padding:7px 30px;font-size:20px;font-weight:900}
 </style></head><body>
 <div id="stage">
+  <svg id="bg" viewBox="0 0 540 960" style="position:absolute;inset:0;width:540px;height:960px;z-index:0"></svg>
   <div id="flash"></div>
+  <div id="vig" style="position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)"></div>
   <div id="title"></div>
   <svg id="scene" viewBox="0 0 520 470"></svg>
   <div id="cap"></div>
@@ -30,7 +32,7 @@ html,body{width:540px;height:960px;background:#000;overflow:hidden;font-family:'
   <div id="end"><div class="ring" id="ring"><div class="logo"><img src="product.png"></div></div>
     <h1>صندوق الشوق</h1><p>هديتك لنفسك.. خليه يشتاق لك من جديد</p><div class="btn">الرابط في البايو</div></div>
 </div>
-<script src="engine.js"></script>
+<script src="engine.js"></script><script src="peepsdata.js"></script><script src="peeps.js"></script>
 <script>const N = new URLSearchParams(location.search).get('n') || '1';
 document.write(`<script src="timing${N}.js"><\/script><script src="scenes${N}.js"><\/script>`);</script>
 </body></html>

@@ -163,8 +163,26 @@ function setupVideo(cfg) {
     let inner = '';
     try { inner = sc.draw(ctx); } catch (e) { inner = ''; console.error(e); }
     const enter = ease(lt / 0.22);
+    if (cfg.pro) {
+      // مونتاج احترافي: دفع كاميرا، ضربة زوم، انتقال سريع بضبابية حركة، نبضة على الكلمات المهمة
+      const dir = si % 2 ? -1 : 1, cam = sc.cam || (si % 3 === 2 ? 'out' : 'in');
+      const push = cam === 'out' ? 1.1 - 0.08 * ease(ctx.p) : 1 + 0.09 * ease(ctx.p);
+      const punch = sc.flash ? 1 + 0.22 * (1 - ease(lt / 0.35)) : 1;
+      let beat = 1; for (const w of words) if (hl.has(norm(w.w)) && t >= w.t && t < w.t + .25) beat = 1 + .035 * (1 - (t - w.t) / .25);
+      const tin = clamp(lt / 0.2), slide = (1 - ease(tin)) * 140 * dir, drift = Math.sin(t * .6) * 6 + (ctx.p - .5) * 14 * dir;
+      $('scene').style.filter = tin < 1 ? `blur(${(1 - tin) * 9}px) drop-shadow(0 0 3px rgba(255,255,255,.3))` : '';
+      $('scene').innerHTML = `<g transform="translate(${260 + slide + drift} 235) scale(${push * punch * beat}) translate(-260 -235)" opacity="${clamp(tin * 2) * (1 - endA)}">${inner}</g>`;
+      // خلفية: جزيئات بوكيه + خط ضوء عند الانتقال
+      const bc = sc.color || '#FF6FA5';
+      $('bg').innerHTML = [...Array(22)].map((_, i) => { const sp = .15 + (i * 37 % 10) / 40, y = (960 - ((t * 40 * sp * 3 + i * 97) % 1060)); const x = (i * 131 % 540) + Math.sin(t * sp + i) * 20; const r = 2 + (i * 7 % 9);
+        return `<circle cx="${x}" cy="${y}" r="${r}" fill="${i % 3 ? bc : '#F3C969'}" opacity="${.05 + (i % 4) * .03}" filter="url(#bk)"/>`; }).join('') +
+        `<defs><filter id="sb"><feGaussianBlur stdDeviation="18"/></filter><filter id="bk"><feGaussianBlur stdDeviation="2.5"/></filter><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="${bc}" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>` +
+        (lt < .35 && si > 0 ? `<rect x="${-300 + ease(lt / .35) * 1100 * (dir > 0 ? 1 : 1)}" y="-100" width="200" height="1160" fill="url(#sw)" filter="url(#sb)" transform="skewX(-14)" opacity="${1 - lt / .35}"/>` : '') +
+        `<ellipse cx="270" cy="${540 + Math.sin(t * .8) * 10}" rx="300" ry="260" fill="${bc}" opacity="${.05 + .02 * Math.sin(t * 2)}" filter="url(#gl)"/><defs><filter id="gl"><feGaussianBlur stdDeviation="60"/></filter></defs>`;
+    } else {
     const zoom = 1 + 0.035 * ctx.p;
     $('scene').innerHTML = `<g transform="translate(260 235) scale(${(0.94 + 0.06 * enter) * zoom}) translate(-260 -235)" opacity="${enter * (1 - endA)}">${inner}</g>`;
+    }
     // الوميض
     const fl = sc.flash ? (lt < .1 ? lt / .1 : clamp(1 - (lt - .1) / .8)) : 0;
     $('flash').style.opacity = fl * .8;
@@ -178,7 +196,7 @@ function setupVideo(cfg) {
       cap.textContent = cw.w.replace(/["]/g, '');
       cap.style.color = c;
       cap.style.opacity = ease((t - cw.t) / 0.08);
-      cap.style.transform = `scale(${0.85 + 0.15 * easeBack((t - cw.t) / 0.18)})`;
+      cap.style.transform = cfg.pro ? `scale(${0.7 + 0.3 * easeBack((t - cw.t) / 0.16)}) rotate(${isHl ? (1 - clamp((t - cw.t) / .2)) * -4 : 0}deg)` : `scale(${0.85 + 0.15 * easeBack((t - cw.t) / 0.18)})`;
       cap.style.textShadow = isHl ? `0 0 18px ${c}, 0 3px 0 #000` : '0 3px 0 #000';
     } else cap.style.opacity = 0;
     $('cta').style.opacity = ctaAt && t >= ctaAt.t0 ? ease((t - ctaAt.t0) / 0.4) * (1 - endA) : 0;
