@@ -14,7 +14,7 @@
   const tint = (hex, k) => { const n = parseInt(hex.slice(1), 16); const r = n >> 16, g = (n >> 8) & 255, b = n & 255; const m = v => Math.round(v * k).toString(16).padStart(2, '0'); return '#' + m(r) + m(g) + m(b); };
   window.peep = function (o) {
     const c = o.c || '#FF6FA5';
-    const col = { line: c, skin: o.skin || tint(c, .16), hair: o.hairC || tint(c, .32), pants: o.pants || tint(c, .1), shoes: tint(c, .22), top: o.top || tint(c, .5), outer: o.outer || tint(c, .26), cloth2: tint(c, .14) };
+    const col = { line: c, skin: o.skin || tint(c, .16), hair: o.hairC || tint(c, .32), pants: o.pants || tint(c, .1), shoes: tint(c, .22), top: o.top || tint(c, .5), outer: o.outer || tint(c, .26), cloth2: tint(c, .14), ...(o.pal || {}) };
     const bk = 'body/' + o.body, B = D.parts[bk], nk = D.necks[bk];
     const [, , bw, bh] = B.vb.split(' ').map(Number);
     const neckX = (nk[1] + nk[2]) / 2, neckY = nk[0], hs = (o.headScale || 1) * (nk[2] - nk[1]) / 130;
@@ -29,6 +29,6 @@
     const s = (o.h || 300) / (bh + 470), fx = o.flip ? -1 : 1;
     const t = o.t || 0, br = o.t != null ? 1 + Math.sin(t * 2.2 + (o.x || 0)) * .008 : 1;
     const bob = o.walk ? -Math.abs(Math.sin(t * 7)) * 6 : 0, lean = o.walk ? Math.sin(t * 7) * 1.5 : (o.lean || 0);
-    return `<g opacity="${o.alpha == null ? 1 : o.alpha}" transform="translate(${o.x || 0} ${(o.y || 430) + bob}) rotate(${lean}) scale(${s * fx} ${s * br}) translate(${-bw / 2} ${-bh})" style="filter:drop-shadow(0 0 ${3 / s}px ${c}aa)">${fig}</g>`;
+    return `<g opacity="${o.alpha == null ? 1 : o.alpha}" transform="translate(${o.x || 0} ${(o.y || 430) + bob}) rotate(${lean}) scale(${s * fx} ${s * br}) translate(${-bw / 2} ${-bh})" style="${o.noglow ? '' : `filter:drop-shadow(0 0 ${3 / s}px ${c}aa)`}">${fig}</g>`;
   };
 })();
