@@ -59,7 +59,7 @@ function wife(x,y,s=1,o={}){
 function brain(){return `<path d="M-22 4 Q-30 -10 -18 -20 Q-12 -32 2 -26 Q16 -32 22 -18 Q32 -8 24 6 Q20 18 6 16 Q0 22 -8 16 Q-22 18 -22 4Z" fill="#E7A0A8" stroke="#B5546A" stroke-width="3"/><path d="M-12 -14 Q-4 -6 -12 2 M4 -18 Q12 -8 4 0 Q12 8 6 12 M-2 -24 V14" fill="none" stroke="#B5546A" stroke-width="2.5"/>`;}
 const EMO=(e,x,y,s=1)=>`<text x="${x}" y="${y}" font-size="${34*s}" text-anchor="middle" dominant-baseline="middle">${e}</text>`;
 const pill=(txt,x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-70" y="-17" width="140" height="34" rx="9" fill="#B3252D"/><text x="0" y="6" font-family="Tajawal" font-weight="700" font-size="16" fill="#fff" text-anchor="middle">${txt}</text></g>`;
-const bubbleTxt=(txt,x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-80" y="-18" width="160" height="36" rx="12" fill="#F2DCC5"/><text x="0" y="6" font-family="Tajawal" font-weight="700" font-size="16" fill="#2A0F16" text-anchor="middle">${txt}</text></g>`;
+const bubbleTxt=(txt,x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="${-Math.max(60,txt.length*4.4+16)}" y="-18" width="${2*Math.max(60,txt.length*4.4+16)}" height="36" rx="12" fill="#F2DCC5"/><text x="0" y="6" font-family="Tajawal" font-weight="700" font-size="16" fill="#2A0F16" text-anchor="middle">${txt}</text></g>`;
 const P={
  man:(o,t)=>man(o.x||270,o.y||620,o.s||1,{t,flip:o.flip,brain:o.brain}),
  wife:(o,t)=>wife(o.x||270,o.y||620,o.s||1,{t,flip:o.flip,glow:o.glow,col:o.col}),
