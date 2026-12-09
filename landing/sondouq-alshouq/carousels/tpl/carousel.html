@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&family=Reem+Kufi:wght@600;700&family=El+Messiri:wght@600;700&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Tajawal',sans-serif}
+.light{background:#FBEFF2;color:#3A1D2E}
+.dark{background:#24101C;color:#FFF6F3}
+.rose{background:#D98BA0;color:#2A0F1A}
+.gold{background:#EFD3A0;color:#3A1D2E}
+.grain{position:absolute;inset:0;opacity:.10;mix-blend-mode:multiply;pointer-events:none}
+.dark .grain{mix-blend-mode:screen;opacity:.07}
+.top{position:absolute;top:56px;left:72px;right:72px;display:flex;justify-content:space-between;align-items:center;font:700 26px 'Tajawal';z-index:3}
+.brand{display:flex;align-items:center;gap:12px;font-family:'El Messiri';font-size:32px}
+.cnt{direction:ltr;font:800 24px 'Tajawal';padding:8px 20px;border-radius:100px;border:2.5px solid currentColor;opacity:.7}
+.bot{position:absolute;bottom:56px;left:72px;right:72px;display:flex;justify-content:space-between;align-items:center;font:700 26px 'Tajawal';z-index:3;opacity:.75}
+.swipe{display:flex;align-items:center;gap:10px;font-weight:800}
+.body{position:absolute;left:80px;right:80px;top:180px;bottom:170px;display:flex;flex-direction:column;justify-content:center;z-index:2}
+.kick{font:800 34px 'Tajawal';letter-spacing:1px;margin-bottom:26px;display:inline-block;padding:8px 24px;border-radius:100px;align-self:flex-start}
+.light .kick{background:#3A1D2E;color:#FBEFF2}.dark .kick{background:#EFD3A0;color:#3A1D2E}.rose .kick,.gold .kick{background:#2A0F1A;color:#fff}
+.h{font:900 112px/1.12 'Tajawal';letter-spacing:-1px}
+.h2{font:900 88px/1.18 'Tajawal'}
+.h3{font:800 64px/1.3 'Tajawal'}
+.p{font:700 44px/1.55 'Tajawal';opacity:.85}
+.mk{position:relative;display:inline;z-index:0}
+.light .mk{color:#B0456F}.dark .mk{color:#EFD3A0}.rose .mk,.gold .mk{color:#fff;text-shadow:0 3px 0 #2A0F1A}
+.ul{background:linear-gradient(transparent 62%,#EFD3A0 62%,#EFD3A0 92%,transparent 92%);padding:0 6px}
+.dark .ul{background:linear-gradient(transparent 62%,#8E2F56 62%,#8E2F56 92%,transparent 92%)}
+.strike{position:relative;opacity:.55}
+.strike:after{content:'';position:absolute;right:-8px;left:-8px;top:52%;height:9px;background:#C0392B;border-radius:5px;transform:rotate(-3deg)}
+.big{position:absolute;font:700 620px/1 'Reem Kufi';opacity:.07;left:-30px;bottom:-110px;z-index:1;direction:ltr}
+.q{height:110px;margin-bottom:18px}
+.light .q{color:#D98BA0}.dark .q{color:#EFD3A0}
+.quote{font:800 80px/1.35 'Tajawal'}
+.note{margin-top:40px;font:700 40px/1.5 'Tajawal';padding-right:28px;border-right:8px solid #D98BA0;opacity:.9}
+.dark .note{border-color:#EFD3A0}
+.pair{display:flex;flex-direction:column;gap:30px}
+.row{display:flex;align-items:center;gap:26px;padding:30px 36px;border-radius:28px;font:800 54px/1.35 'Tajawal'}
+.row .ic{flex:0 0 76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 44px 'Tajawal';color:#fff}
+.no{background:rgba(192,57,43,.10)}.no .ic{background:#C0392B}
+.yes{background:rgba(31,122,74,.12)}.yes .ic{background:#1F7A4A}
+.dark .no{background:rgba(192,57,43,.22)}.dark .yes{background:rgba(31,160,90,.2)}
+.tab{width:360px;height:480px;border-radius:44px;background:#111;border:5px solid #3a3a3a;box-shadow:0 0 0 12px #050505,0 40px 80px rgba(0,0,0,.45);padding:22px;transform:rotate(-4deg)}
+.tab div{width:100%;height:100%;border-radius:22px;overflow:hidden}.tab img{width:100%;height:100%;object-fit:cover}
+.cta{display:inline-flex;align-items:center;gap:14px;font:900 48px 'Tajawal';padding:26px 54px;border-radius:100px;background:linear-gradient(90deg,#D4AF72,#EFD3A0);color:#3A1D2E;box-shadow:0 14px 40px rgba(212,175,114,.45)}
+.chips{display:flex;flex-wrap:wrap;gap:16px;margin-top:30px}
+.chip{font:800 34px 'Tajawal';padding:12px 28px;border-radius:100px;border:3px solid currentColor}
+.list{display:flex;flex-direction:column;gap:22px;margin-top:20px}
+.li{display:flex;gap:22px;align-items:flex-start;font:800 52px/1.35 'Tajawal'}
+.li b{flex:0 0 70px;height:70px;border-radius:18px;display:flex;align-items:center;justify-content:center;font:900 38px 'Tajawal'}
+.light .li b{background:#3A1D2E;color:#FBEFF2}.dark .li b{background:#EFD3A0;color:#3A1D2E}
+</style></head><body>
+<div id="root"></div>
+<script>
+const P=new URLSearchParams(location.search),C=P.get('c')||'A',I=+(P.get('i')||1);
+document.write(`<script src="${C}.js"><\/script>`);
+</script>
+<script>
+const heart=c=>`<svg width="34" height="30" viewBox="-40 -40 80 66"><path d="M0 22 C-40 -6 -26 -36 0 -18 C26 -36 40 -6 0 22Z" fill="${c}"/></svg>`;
+const grain=`<svg class="grain" width="1080" height="1350"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1080" height="1350" filter="url(#n)"/></svg>`;
+const QM=c=>`<svg width='120' height='96' viewBox='0 0 120 96'><path d='M50 8 Q14 22 12 62 Q12 88 34 88 Q54 88 54 66 Q54 46 32 46 Q34 28 54 20Z M110 8 Q74 22 72 62 Q72 88 94 88 Q114 88 114 66 Q114 46 92 46 Q94 28 114 20Z' fill='${c}'/></svg>`;
+const S=window.CAR.slides,n=S.length,sl=S[I-1];
+const theme=sl.t||'light';const hc={light:'#B0456F',dark:'#EFD3A0',rose:'#2A0F1A',gold:'#B0456F'}[theme];
+const arrow=`<svg width="40" height="24" viewBox="0 0 40 24"><path d="M38 12 H4 M14 2 L4 12 L14 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const html=sl.html.replace('<div class="q">«</div>',`<div class="q">${QM(theme==='dark'?'#EFD3A0':'#D98BA0')}</div>`);
+document.getElementById('root').innerHTML=`<div class="s ${theme}">${grain}
+ ${sl.big?`<div class="big">${sl.big}</div>`:''}
+ <div class="top"><div class="brand">${heart(hc)}صندوق الشوق</div><div class="cnt">${I} / ${n}</div></div>
+ <div class="body">${html}</div>
+ <div class="bot"><div style="direction:ltr">@sandouq.alshouq</div>${I<n?`<div class="swipe">${sl.swipe||'اسحبي'} ${arrow}</div>`:`<div>🔖 احفظيه</div>`}</div>
+</div>`;
+</script></body></html>
