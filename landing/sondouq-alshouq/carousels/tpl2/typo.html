@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800;900&family=Aref+Ruqaa:wght@400;700&family=Montserrat:wght@800;900&display=block" rel="stylesheet">
+<style>
+:root{--dk:#0E0D0D;--lt:#EEE8E0;--ink:#121111;--acc:#C8102E;--acc2:#D8303F;--mut:#B9B1A8;--mutd:#4A4542;--gold1:#EFD3A0;--gold2:#D4AF72}
+body.brand{--dk:#24101C;--lt:#FBEFF2;--ink:#24101C;--acc:#B0456F;--acc2:#E08FA8;--mut:#CDB3C0;--mutd:#5A3B4C}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Alexandria',sans-serif}
+.s.dark{background:var(--dk);color:var(--lt)}.s.light{background:var(--lt);color:var(--ink)}
+.grain{position:absolute;inset:0;opacity:.09;z-index:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.gl{position:absolute;background:currentColor;opacity:.12;z-index:1}
+.cx{position:absolute;width:30px;height:30px;z-index:1;opacity:.45}
+.cx:before,.cx:after{content:'';position:absolute;background:currentColor}
+.cx:before{left:14px;top:0;width:2px;height:30px}.cx:after{top:14px;left:0;height:2px;width:30px}
+.ghost{position:absolute;z-index:1;font:900 520px/1 'Alexandria';color:transparent;-webkit-text-stroke:3px var(--acc);opacity:.32;white-space:nowrap}
+.light .ghost{opacity:.22}
+.top{position:absolute;top:72px;left:80px;right:80px;height:56px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.brandn{display:flex;align-items:center;gap:18px;font:700 28px 'Alexandria'}
+.logo{width:54px;height:54px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 3px rgba(0,0,0,.25)}
+.cnt{font:800 26px 'Montserrat';letter-spacing:1px}
+.light .cnt{color:var(--acc)}
+.bot{position:absolute;bottom:52px;left:80px;right:80px;display:flex;align-items:center;gap:30px;z-index:5;font:700 28px 'Alexandria'}
+.bot .ln{flex:1;height:2px;background:currentColor;position:relative}
+.bot .ln:after{content:'';position:absolute;left:0;top:-14px;width:26px;height:26px;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:translate(4px,1px) rotate(45deg);transform-origin:center}
+.c{position:absolute;left:80px;right:80px;top:200px;z-index:4}
+.kick{display:flex;align-items:center;gap:16px;font:700 34px 'Alexandria';color:var(--acc2);margin-bottom:22px}
+.light .kick{color:var(--acc)}
+.kick i{width:18px;height:18px;border-radius:50%;background:var(--acc);display:inline-block}
+.h{font:900 132px/1.12 'Alexandria';letter-spacing:-2px}
+.h2{font:800 96px/1.2 'Alexandria';letter-spacing:-1px}
+.h3{font:800 80px/1.25 'Alexandria'}
+.band{position:relative;margin-left:0;margin-right:-80px;width:1000px;margin-right:0;background:var(--acc);color:#F8F1EA;padding:0 44px;display:flex;align-items:center;font:900 110px/1 'Alexandria';letter-spacing:-1px}
+.bandw{position:relative;right:0;width:1000px;left:auto;margin-left:-80px}
+.band.blk{background:#121111;color:#F4EEE6}
+body.brand .band.blk{background:var(--dk);color:var(--lt)}
+.p{font:600 42px/1.6 'Alexandria';color:var(--mut)}
+.light .p{color:var(--mutd)}
+.p b{color:inherit;font-weight:700}
+.dark .p b{color:var(--lt)}.light .p b{color:var(--ink)}
+.hand{font:700 64px/1.45 'Aref Ruqaa';color:var(--acc2)}
+.light .hand{color:var(--acc)}
+.hand.w{color:var(--lt)}.light .hand.w{color:var(--ink)}
+.rule{height:9px;width:120px;background:var(--acc);margin-right:0}
+.num{position:absolute;left:80px;top:205px;font:900 210px/1 'Montserrat';color:transparent;-webkit-text-stroke:3.5px var(--acc);letter-spacing:-6px;direction:ltr;z-index:4}
+.lbl{font:800 34px 'Alexandria';color:var(--acc2);margin-top:18px}
+.light .lbl{color:var(--acc)}
+.box{position:absolute;left:80px;width:920px;top:860px;height:340px;padding:50px 40px 0 40px;border-right:14px solid var(--acc);z-index:4}
+.dark .box{background:var(--lt);color:var(--ink)}.light .box{background:var(--dk);color:var(--lt)}
+.box .bl{font:700 34px 'Alexandria';color:var(--acc);margin-bottom:14px}
+.light .box .bl{color:var(--acc2)}
+.box .bt{font:400 54px/1.5 'Aref Ruqaa'}
+.prod{display:flex;justify-content:center;align-items:center;position:relative;margin:10px 0}
+.prod:before{content:'';position:absolute;width:560px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,175,114,.35),transparent)}
+.prod img{position:relative;height:420px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.wbar{width:920px;height:92px;background:var(--lt);color:var(--ink);display:flex;align-items:center;justify-content:center;font:900 64px 'Alexandria'}
+.chips{display:flex;justify-content:center;gap:14px;margin-top:6px}
+.chips span{font:700 28px 'Alexandria';padding:8px 20px;border:2px solid var(--gold2);color:var(--gold1);border-radius:100px}
+</style></head><body>
+<div id="root"></div>
+<script>
+const HEART=`<svg width="34" height="34" viewBox="0 0 24 24"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EFD3A0"/><stop offset="1" stop-color="#C99A55"/></linearGradient></defs><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z" fill="url(#hg)"/></svg>`;
+const Q=new URLSearchParams(location.search);const theme=Q.get('t')||'ref';const I=+(Q.get('i')||1);
+if(theme==='brand')document.body.classList.add('brand');
+const S=window.SLIDES=[
+// 1 cover
+{bg:'dark',ghost:{t:'شوق',x:-60,y:180},html:`
+<div class="kick"><i></i>صار معك؟</div>
+<div class="h">ليش الشوق..</div>
+<div class="band bandw" style="height:240px;margin-top:40px;justify-content:flex-start">يبرد فجأة؟</div>
+<div class="p" style="margin-top:80px;font-size:46px;line-height:1.5"><b>بعد أحلى بداية بينكم؟</b><br>مو لأنه ما يحبك.. ولا لأنك تغيّرتي</div>
+<div class="rule" style="margin-top:110px"></div>
+<div class="hand w" style="margin-top:70px;font-size:60px">والسبب الثالث.. أغلب الزوجات ما ينتبهون له</div>`},
+// 2
+{bg:'light',num:'01',html:`
+<div class="rule" style="width:90px;height:8px"></div><div class="lbl">الروتين</div>
+<div class="h3" style="margin-top:110px">صرتوا شركاء سكن</div>
+<div class="p" style="margin-top:18px">شغل، بيت، جوال.. واليوم يخلص بدون لحظة وحدة لكم أنتم الاثنين. الحب ما مات.. بس نام.</div>
+<div class="hand" style="margin-top:22px">الشوق يجوع.. إذا ما أطعمتيه</div>`,
+box:{l:'يعني:',t:'لحظة صغيرة ما توقّعها..<br>أقوى من سهرة كاملة مخطّطة.'}},
+// 3
+{bg:'dark',num:'02',html:`
+<div class="rule" style="width:90px;height:8px"></div><div class="lbl">الكلام</div>
+<div class="h3" style="margin-top:110px">صار كلامكم مهام</div>
+<div class="p" style="margin-top:18px">«جبت الأغراض؟ دفعت الفاتورة؟» كل حواركم طلبات. والرجل يقرب من اللي يحس معها إنه حبيب.. مو موظف.</div>
+<div class="hand" style="margin-top:22px">الكلمة الحلوة.. تفتح اللي سكّره الروتين</div>`,
+box:{l:'يعني:',t:'اسأليه سؤال ما له دخل بالبيت..<br>وشوفي كيف يتغيّر وجهه.'}},
+// 4
+{bg:'light',num:'03',html:`
+<div class="rule" style="width:90px;height:8px"></div><div class="lbl">الصادم</div>
+<div class="h3" style="margin-top:110px">ينتظر خطوتك</div>
+<div class="p" style="margin-top:18px">هو بعد يحس بالبرود.. بس ما يعرف يبدأ، ويخاف ينرفض. فيسكت.. وتسكتين.. ويكبر الصمت.</div>
+<div class="hand" style="margin-top:22px">أحد لازم يبدأ.. ليش ما تكونين أنتي؟</div>`,
+box:{l:'بس انتبهي:',t:'البداية مو تنازل ولا ضعف..<br>البداية ذكاء.'}},
+// 5 summary
+{bg:'light',ghost:{t:'شرارة',x:-40,y:880},html:`
+<div class="kick" style="margin-bottom:6px;font-size:40px">والخلاصة..</div>
+<div class="h2">البرود مو نهاية</div>
+<div class="band blk bandw" style="height:150px;margin-top:40px;font-size:84px;white-space:nowrap;justify-content:flex-start">شوق ينتظر شرارة</div>
+<div class="h3" style="color:var(--acc);margin-top:50px">واللي تشعلها..</div>
+<div style="font:600 46px/1.4 'Alexandria';margin-top:10px">هي اللي تعرف وش تقول.. ومتى.</div>
+<div class="rule" style="margin-top:56px;width:130px"></div>
+<div class="hand" style="margin-top:30px;font-size:60px;line-height:1.5">كوني السبب اللي يرجع فيه الشوق..<br>مو اللي تستناه.</div>`},
+// 6 CTA
+{bg:'dark',ghost:{t:'شوق',x:-60,y:900},cta:1,html:`
+<div class="h2" style="font-size:70px;line-height:1.3;white-space:nowrap">تبين تعرفين وش تقولين..<br>كل يوم؟</div>
+<div class="band bandw" style="height:130px;margin-top:30px;font-size:80px;white-space:nowrap;justify-content:flex-start">بدون ما تحتاري؟</div>
+<div class="p" style="margin-top:28px;font-size:36px;line-height:1.55"><b>«صندوق الشوق»</b> فيه ١٠٠ رسالة جاهزة، ٦٠ تحدّي، ٦٠ سؤال.. وخطة ٣٠ يوم ترجّع الشرارة خطوة بخطوة.</div>
+<div class="prod" style="margin-top:14px"><img src="product.png" style="height:330px"></div>`,
+after:`<div class="wbar" style="position:absolute;left:80px;top:1112px;z-index:5">الرابط في البايو</div>`}
+];
+const n=S.length,d=S[I-1];
+const lines=`<div class="gl" style="left:80px;top:0;bottom:0;width:1px"></div><div class="gl" style="left:1000px;top:0;bottom:0;width:1px"></div><div class="gl" style="top:150px;left:0;right:0;height:1px"></div><div class="gl" style="top:1230px;left:0;right:0;height:1px"></div>`+[[80,150],[1000,150],[80,1230],[1000,1230]].map(([x,y])=>`<div class="cx" style="left:${x-15}px;top:${y-15}px"></div>`).join('');
+const p2=v=>String(v).padStart(2,'0');
+document.getElementById('root').innerHTML=`<div class="s ${d.bg}"><div class="grain"></div>${lines}
+${d.ghost?`<div class="ghost" style="left:${d.ghost.x}px;top:${d.ghost.y}px">${d.ghost.t}</div>`:''}
+<div class="top"><div class="brandn"><div class="logo">${HEART}</div>صندوق الشوق</div><div class="cnt">${p2(I)} / ${p2(n)}</div></div>
+${d.num?`<div class="num">${d.num}</div>`:''}
+<div class="c">${d.html}</div>
+${d.after||''}
+${d.box?`<div class="box"><div class="bl">${d.box.l}</div><div class="bt">${d.box.t}</div></div>`:''}
+<div class="bot">${I<n?'<span>اسحبي</span><div class="ln"></div>':'<span>احفظيها.. وأرسليها لصديقة تحتاجها</span><div class="ln"></div>'}</div></div>`;
+</script></body></html>
