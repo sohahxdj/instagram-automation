@@ -55,59 +55,55 @@ body.brand .band.blk{background:var(--dk);color:var(--lt)}
 .wbar{width:920px;height:92px;background:var(--lt);color:var(--ink);display:flex;align-items:center;justify-content:center;font:900 64px 'Alexandria'}
 .chips{display:flex;justify-content:center;gap:14px;margin-top:6px}
 .chips span{font:700 28px 'Alexandria';padding:8px 20px;border:2px solid var(--gold2);color:var(--gold1);border-radius:100px}
+
+.stage{position:relative;height:400px;display:flex;justify-content:center;align-items:center;perspective:1500px;margin-top:6px}
+.stage:before{content:'';position:absolute;width:600px;height:440px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,175,114,.38),transparent)}
+.floor{position:absolute;bottom:2px;width:360px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(4px)}
+.ipad{position:relative;width:286px;height:374px;border-radius:30px;padding:13px;background:linear-gradient(135deg,#4a4a4e,#1c1c1f 40%,#2c2c30);transform:rotateY(-24deg) rotateX(8deg) rotateZ(-2deg);transform-style:preserve-3d;
+box-shadow:1px 0 0 #8d8d92,2px 0 0 #6e6e73,3px 1px 0 #5a5a5e,4px 1px 0 #4a4a4e,5px 1px 0 #3c3c40,6px 2px 0 #333336,7px 2px 0 #2b2b2e,8px 2px 0 #242427,24px 30px 50px rgba(0,0,0,.65),inset 0 0 0 1.5px rgba(255,255,255,.18)}
+.ipad .scr{position:relative;width:100%;height:100%;border-radius:18px;overflow:hidden;background:#000}
+.ipad .scr img{width:100%;height:100%;object-fit:cover;display:block}
+.ipad .scr:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.06) 32%,transparent 33%,transparent 100%)}
+.ipad .cam{position:absolute;top:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#111;box-shadow:0 0 0 1px #333}
+.ipad .btn{position:absolute;top:-3px;right:40px;width:44px;height:3px;border-radius:2px;background:#3a3a3e}
 </style></head><body>
 <div id="root"></div>
+<script>
+window.IPAD=`<div class="stage"><div class="floor"></div><div class="ipad"><div class="btn"></div><div class="scr"><img src="product.png"></div><div class="cam"></div></div></div>`;
+window.cover=o=>({bg:'dark',ghost:{t:o.g,x:-60,y:180},html:`
+<div class="kick"><i></i>${o.k}</div>
+<div class="h" style="font-size:${o.hs||132}px;white-space:nowrap">${o.h}</div>
+<div class="band bandw" style="height:240px;margin-top:40px;justify-content:flex-start;white-space:nowrap;font-size:${o.bs||110}px">${o.b}</div>
+<div class="p" style="margin-top:80px;font-size:46px;line-height:1.5"><b>${o.p1}</b><br>${o.p2}</div>
+<div class="rule" style="margin-top:110px"></div>
+<div class="hand w" style="margin-top:70px;font-size:60px">${o.hand}</div>`});
+window.point=(bg,num,o)=>({bg,num,html:`
+<div class="rule" style="width:90px;height:8px"></div><div class="lbl">${o.l}</div>
+<div class="h3" style="margin-top:110px;white-space:nowrap;font-size:${o.hs||80}px">${o.h}</div>
+<div class="p" style="margin-top:18px">${o.p}</div>
+<div class="hand" style="margin-top:22px;font-size:${o.ws||64}px">${o.hand}</div>`,box:{l:o.bl||'يعني:',t:o.bt}});
+window.sum=o=>({bg:'light',ghost:{t:o.g,x:-40,y:880},html:`
+<div class="kick" style="margin-bottom:6px;font-size:40px">والخلاصة..</div>
+<div class="h2" style="white-space:nowrap">${o.h}</div>
+<div class="band blk bandw" style="height:150px;margin-top:40px;font-size:${o.bs||84}px;white-space:nowrap;justify-content:flex-start">${o.b}</div>
+<div class="h3" style="color:var(--acc);margin-top:50px">${o.r}</div>
+<div style="font:600 46px/1.4 'Alexandria';margin-top:10px">${o.l}</div>
+<div class="rule" style="margin-top:56px;width:130px"></div>
+<div class="hand" style="margin-top:30px;font-size:60px;line-height:1.5">${o.hand}</div>`});
+window.cta=o=>({bg:'dark',ghost:{t:'شوق',x:-60,y:900},html:`
+<div class="h2" style="font-size:${o.hs||70}px;line-height:1.3;white-space:nowrap">${o.h}</div>
+<div class="band bandw" style="height:130px;margin-top:30px;font-size:${o.bs||72}px;white-space:nowrap;justify-content:flex-start">${o.b}</div>
+<div class="p" style="margin-top:28px;font-size:36px;line-height:1.55">${o.p}</div>
+${IPAD}`,
+after:`<div class="wbar" style="position:absolute;left:80px;top:1112px;z-index:5">الرابط في البايو</div>`});
+document.write('<script src="'+(new URLSearchParams(location.search).get('c')||'k0')+'.js"><\/script>');
+</script>
 <script>
 const HEART=`<svg width="34" height="34" viewBox="0 0 24 24"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EFD3A0"/><stop offset="1" stop-color="#C99A55"/></linearGradient></defs><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z" fill="url(#hg)"/></svg>`;
 const Q=new URLSearchParams(location.search);const theme=Q.get('t')||'ref';const I=+(Q.get('i')||1);
 if(theme==='brand')document.body.classList.add('brand');
-const S=window.SLIDES=[
-// 1 cover
-{bg:'dark',ghost:{t:'شوق',x:-60,y:180},html:`
-<div class="kick"><i></i>صار معك؟</div>
-<div class="h">ليش الشوق..</div>
-<div class="band bandw" style="height:240px;margin-top:40px;justify-content:flex-start">يبرد فجأة؟</div>
-<div class="p" style="margin-top:80px;font-size:46px;line-height:1.5"><b>بعد أحلى بداية بينكم؟</b><br>مو لأنه ما يحبك.. ولا لأنك تغيّرتي</div>
-<div class="rule" style="margin-top:110px"></div>
-<div class="hand w" style="margin-top:70px;font-size:60px">والسبب الثالث.. أغلب الزوجات ما ينتبهون له</div>`},
-// 2
-{bg:'light',num:'01',html:`
-<div class="rule" style="width:90px;height:8px"></div><div class="lbl">الروتين</div>
-<div class="h3" style="margin-top:110px">صرتوا شركاء سكن</div>
-<div class="p" style="margin-top:18px">شغل، بيت، جوال.. واليوم يخلص بدون لحظة وحدة لكم أنتم الاثنين. الحب ما مات.. بس نام.</div>
-<div class="hand" style="margin-top:22px">الشوق يجوع.. إذا ما أطعمتيه</div>`,
-box:{l:'يعني:',t:'لحظة صغيرة ما توقّعها..<br>أقوى من سهرة كاملة مخطّطة.'}},
-// 3
-{bg:'dark',num:'02',html:`
-<div class="rule" style="width:90px;height:8px"></div><div class="lbl">الكلام</div>
-<div class="h3" style="margin-top:110px">صار كلامكم مهام</div>
-<div class="p" style="margin-top:18px">«جبت الأغراض؟ دفعت الفاتورة؟» كل حواركم طلبات. والرجل يقرب من اللي يحس معها إنه حبيب.. مو موظف.</div>
-<div class="hand" style="margin-top:22px">الكلمة الحلوة.. تفتح اللي سكّره الروتين</div>`,
-box:{l:'يعني:',t:'اسأليه سؤال ما له دخل بالبيت..<br>وشوفي كيف يتغيّر وجهه.'}},
-// 4
-{bg:'light',num:'03',html:`
-<div class="rule" style="width:90px;height:8px"></div><div class="lbl">الصادم</div>
-<div class="h3" style="margin-top:110px">ينتظر خطوتك</div>
-<div class="p" style="margin-top:18px">هو بعد يحس بالبرود.. بس ما يعرف يبدأ، ويخاف ينرفض. فيسكت.. وتسكتين.. ويكبر الصمت.</div>
-<div class="hand" style="margin-top:22px">أحد لازم يبدأ.. ليش ما تكونين أنتي؟</div>`,
-box:{l:'بس انتبهي:',t:'البداية مو تنازل ولا ضعف..<br>البداية ذكاء.'}},
-// 5 summary
-{bg:'light',ghost:{t:'شرارة',x:-40,y:880},html:`
-<div class="kick" style="margin-bottom:6px;font-size:40px">والخلاصة..</div>
-<div class="h2">البرود مو نهاية</div>
-<div class="band blk bandw" style="height:150px;margin-top:40px;font-size:84px;white-space:nowrap;justify-content:flex-start">شوق ينتظر شرارة</div>
-<div class="h3" style="color:var(--acc);margin-top:50px">واللي تشعلها..</div>
-<div style="font:600 46px/1.4 'Alexandria';margin-top:10px">هي اللي تعرف وش تقول.. ومتى.</div>
-<div class="rule" style="margin-top:56px;width:130px"></div>
-<div class="hand" style="margin-top:30px;font-size:60px;line-height:1.5">كوني السبب اللي يرجع فيه الشوق..<br>مو اللي تستناه.</div>`},
-// 6 CTA
-{bg:'dark',ghost:{t:'شوق',x:-60,y:900},cta:1,html:`
-<div class="h2" style="font-size:70px;line-height:1.3;white-space:nowrap">تبين تعرفين وش تقولين..<br>كل يوم؟</div>
-<div class="band bandw" style="height:130px;margin-top:30px;font-size:80px;white-space:nowrap;justify-content:flex-start">بدون ما تحتاري؟</div>
-<div class="p" style="margin-top:28px;font-size:36px;line-height:1.55"><b>«صندوق الشوق»</b> فيه ١٠٠ رسالة جاهزة، ٦٠ تحدّي، ٦٠ سؤال.. وخطة ٣٠ يوم ترجّع الشرارة خطوة بخطوة.</div>
-<div class="prod" style="margin-top:14px"><img src="product.png" style="height:330px"></div>`,
-after:`<div class="wbar" style="position:absolute;left:80px;top:1112px;z-index:5">الرابط في البايو</div>`}
-];
+const S=window.SLIDES;
+
 const n=S.length,d=S[I-1];
 const lines=`<div class="gl" style="left:80px;top:0;bottom:0;width:1px"></div><div class="gl" style="left:1000px;top:0;bottom:0;width:1px"></div><div class="gl" style="top:150px;left:0;right:0;height:1px"></div><div class="gl" style="top:1230px;left:0;right:0;height:1px"></div>`+[[80,150],[1000,150],[80,1230],[1000,1230]].map(([x,y])=>`<div class="cx" style="left:${x-15}px;top:${y-15}px"></div>`).join('');
 const p2=v=>String(v).padStart(2,'0');
