@@ -35,3 +35,5 @@ reels/*/part_*.mp4
 reels/*/r_*.log
 reels/*/*.wav
 studio/__pycache__/
+backup-work.zip
+backup-instagram.bundle
