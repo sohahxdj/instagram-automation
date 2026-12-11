@@ -39,3 +39,6 @@ backup-work.zip
 backup-instagram.bundle
 reels/*/sfx.wav
 reels/*/mix.wav
+reels/*/build.log
+reels/*/parts.txt
+reels/*/video_only.mp4
