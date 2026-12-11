@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800;900&family=Aref+Ruqaa:wght@400;700&family=Montserrat:wght@800;900&display=block" rel="stylesheet">
+<style>
+:root{--dk:#24101C;--lt:#FBEFF2;--ink:#24101C;--acc:#B0456F;--acc2:#E08FA8;--mut:#CDB3C0;--mutd:#5A3B4C;--gold1:#EFD3A0;--gold2:#D4AF72}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:540px;height:960px;overflow:hidden;background:#000}
+#st{position:absolute;left:0;top:0;width:1080px;height:1920px;transform:scale(.5);transform-origin:0 0;overflow:hidden;font-family:'Alexandria'}
+.bg{position:absolute;inset:0}
+.dark{background:var(--dk);color:var(--lt)}.light{background:var(--lt);color:var(--ink)}.acc{background:var(--acc);color:#FFF6F8}
+.grain{position:absolute;inset:0;opacity:.09;pointer-events:none;z-index:9;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.gl{position:absolute;background:currentColor;opacity:.12}
+.cx{position:absolute;width:30px;height:30px;opacity:.45}
+.cx:before,.cx:after{content:'';position:absolute;background:currentColor}
+.cx:before{left:14px;top:0;width:2px;height:30px}.cx:after{top:14px;left:0;height:2px;width:30px}
+.ghost{position:absolute;font:900 560px/1 'Alexandria';color:transparent;-webkit-text-stroke:3px var(--acc);opacity:.3;white-space:nowrap}
+.acc .ghost{-webkit-text-stroke-color:#fff;opacity:.18}
+.top{position:absolute;top:120px;left:80px;right:80px;display:flex;justify-content:space-between;align-items:center;z-index:8;font:700 32px 'Alexandria'}
+.brandn{display:flex;align-items:center;gap:18px}
+.logo{width:62px;height:62px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center}
+.acc .logo{background:var(--dk)}
+.handle{font:800 26px 'Montserrat';opacity:.75;direction:ltr}
+.c{position:absolute;left:80px;right:80px;top:360px;bottom:300px;display:flex;flex-direction:column;justify-content:center;z-index:5}
+.e{will-change:transform,opacity}
+.kick{display:flex;align-items:center;gap:18px;font:800 42px 'Alexandria';color:var(--acc2);margin-bottom:26px}
+.light .kick{color:var(--acc)}.acc .kick{color:#fff}
+.kick i{width:22px;height:22px;border-radius:50%;background:var(--acc);display:inline-block}
+.h{font:900 128px/1.15 'Alexandria';letter-spacing:-2px}
+.h2{font:800 96px/1.22 'Alexandria';letter-spacing:-1px}
+.h3{font:800 76px/1.3 'Alexandria'}
+.p{font:600 50px/1.6 'Alexandria';color:var(--mut)}.light .p{color:var(--mutd)}
+.p b{font-weight:800}.dark .p b{color:var(--lt)}.light .p b{color:var(--ink)}
+.hand{font:700 76px/1.45 'Aref Ruqaa';color:var(--acc2)}.light .hand{color:var(--acc)}.acc .hand{color:#fff}
+.band{width:1000px;background:var(--acc);color:#FFF6F8;padding:0 80px 0 40px;display:flex;align-items:center;font:900 120px/1 'Alexandria';white-space:nowrap;height:240px}
+.band.blk{background:var(--dk);color:var(--lt)}
+.wrapb{margin-left:-80px;margin-right:0;display:flex;justify-content:flex-start}
+.rule{height:10px;width:140px;background:var(--acc)}
+.num{font:900 240px/1 'Montserrat';color:transparent;-webkit-text-stroke:4px var(--acc);letter-spacing:-6px;direction:ltr;align-self:flex-end}
+.vs{display:flex;flex-direction:column;gap:26px}
+.vs .row{display:flex;align-items:center;gap:30px;padding:36px 40px;font:800 64px/1.3 'Alexandria'}
+.vs .row.a{background:rgba(255,255,255,.07);border-right:12px solid var(--mut)}
+.vs .row.b{background:var(--acc);color:#fff}
+.vs .row small{display:block;font:600 36px 'Alexandria';opacity:.8;margin-bottom:6px}
+.li{display:flex;align-items:center;gap:26px;font:800 62px/1.3 'Alexandria';padding:20px 0;border-bottom:2px solid rgba(36,16,28,.15)}
+.li i{font-style:normal;flex:0 0 84px;height:84px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font:900 40px 'Montserrat'}
+.big{font:900 170px/1.1 'Alexandria';letter-spacing:-3px}
+.pill{align-self:flex-start;background:#fff;color:var(--acc);font:900 54px 'Alexandria';padding:26px 50px;border-radius:100px}
+.stage{position:relative;height:640px;display:flex;justify-content:center;align-items:center;perspective:1600px}
+.stage:before{content:'';position:absolute;width:820px;height:640px;border-radius:50%;background:radial-gradient(closest-side,rgba(212,175,114,.38),transparent)}
+.floor{position:absolute;bottom:10px;width:520px;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(6px)}
+.ipad{position:relative;width:440px;height:576px;border-radius:44px;padding:20px;background:linear-gradient(135deg,#4a4a4e,#1c1c1f 40%,#2c2c30);transform-style:preserve-3d;
+box-shadow:1px 0 0 #8d8d92,2px 0 0 #6e6e73,4px 1px 0 #5a5a5e,6px 1px 0 #4a4a4e,8px 2px 0 #3c3c40,10px 2px 0 #333336,12px 3px 0 #2b2b2e,36px 44px 70px rgba(0,0,0,.65),inset 0 0 0 2px rgba(255,255,255,.18)}
+.ipad .scr{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#000}
+.ipad .scr img{width:100%;height:100%;object-fit:cover;display:block}
+.ipad .scr:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.06) 32%,transparent 33%)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.chips span{font:700 38px 'Alexandria';padding:12px 28px;border:2.5px solid var(--gold2);color:var(--gold1);border-radius:100px}
+.wbar{height:130px;background:var(--lt);color:var(--ink);display:flex;align-items:center;justify-content:center;font:900 80px 'Alexandria'}
+.bot{position:absolute;bottom:150px;left:80px;right:80px;height:8px;background:currentColor;opacity:.15;z-index:8}
+#prog{position:absolute;bottom:150px;right:80px;height:8px;background:var(--acc);z-index:9}
+.acc #prog{background:#fff}
+#wipe{position:absolute;top:0;bottom:0;width:1300px;background:var(--acc);z-index:20}
+</style></head><body><div id="st"></div>
+<script>
+const HEART=`<svg width="38" height="38" viewBox="0 0 24 24"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EFD3A0"/><stop offset="1" stop-color="#C99A55"/></linearGradient></defs><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z" fill="url(#hg)"/></svg>`;
+window.IPAD=`<div class="stage"><div class="floor"></div><div class="ipad" id="ipad"><div class="scr"><img src="product.png"></div></div></div>`;
+document.write('<script src="'+(new URLSearchParams(location.search).get('r')||'r1')+'.js"><\/script>');
+</script>
+<script>
+const SC=window.SCENES;let acc=0;SC.forEach(s=>{s.t0=acc;acc+=s.d});window.TOTAL=acc;
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-x,3),bo=x=>{const c=1.7;x=x-1;return 1+(c+1)*x*x*x+c*x*x};
+const lines=`<div class="gl" style="left:80px;top:0;bottom:0;width:1px"></div><div class="gl" style="left:1000px;top:0;bottom:0;width:1px"></div><div class="gl" style="top:250px;left:0;right:0;height:1px"></div><div class="gl" style="top:1690px;left:0;right:0;height:1px"></div>`+[[80,250],[1000,250],[80,1690],[1000,1690]].map(([x,y])=>`<div class="cx" style="left:${x-15}px;top:${y-15}px"></div>`).join('');
+let cur=-1;const st=document.getElementById('st');
+function build(i){const s=SC[i];
+ st.innerHTML=`<div class="bg ${s.bg}" id="bg">${lines}${s.ghost?`<div class="ghost" id="gh" style="left:${s.ghost.x}px;top:${s.ghost.y}px">${s.ghost.t}</div>`:''}
+ <div class="top"><div class="brandn"><div class="logo">${HEART}</div>صندوق الشوق</div><div class="handle">@sandouq.alshouq</div></div>
+ <div class="c" id="c">${s.el.map((e,k)=>`<div class="e" id="e${k}" ${e.st?`style="${e.st}"`:''}>${e.h}</div>`).join('')}</div>
+ <div class="bot"></div><div id="prog"></div><div class="grain"></div></div><div id="wipe"></div>`;cur=i;
+ st.querySelectorAll('.band').forEach(b=>{b.style.overflow='hidden';let f=parseFloat(getComputedStyle(b).fontSize);while(b.scrollWidth>b.clientWidth&&f>40){f-=3;b.style.fontSize=f+'px';}});}
+window.render=t=>{let i=SC.findIndex(s=>t>=s.t0&&t<s.t0+s.d);if(i<0)i=SC.length-1;if(i!==cur)build(i);const s=SC[i],lt=t-s.t0;
+ s.el.forEach((e,k)=>{const n=document.getElementById('e'+k);const p=cl((lt-(e.at||0))/(e.dur||.4));let tr='',op=1,clip='';
+  switch(e.a||'up'){case'up':tr=`translateY(${(1-eo(p))*60}px)`;op=eo(p);break;
+   case'slam':tr=`scale(${1+.35*(1-eo(p))})`;op=cl(p*2.5);break;
+   case'pop':tr=`scale(${.5+.5*bo(p)})`;op=cl(p*3);break;
+   case'band':clip=p<1?`inset(-40px -40px -40px calc(${(1-eo(p))*100}% - 100px))`:"none";break;
+   case'fade':op=eo(p);break;
+   case'left':tr=`translateX(${(1-eo(p))*-120}px)`;op=eo(p);break;}
+  if(e.shake&&lt>e.at&&lt<e.at+.5){const a=(1-(lt-e.at)/.5)*8;tr+=` translate(${Math.sin(lt*90)*a}px,${Math.cos(lt*70)*a}px)`}
+  n.style.transform=tr;n.style.opacity=op;n.style.clipPath=clip;n.style.webkitClipPath=clip;});
+ document.getElementById('c').style.transform=`scale(${1+.03*lt/s.d})`;
+ const g=document.getElementById('gh');if(g)g.style.transform=`translateX(${-lt*25}px)`;
+ const ip=document.getElementById('ipad');if(ip)ip.style.transform=`rotateY(${-24+10*Math.sin(lt*.9)}deg) rotateX(8deg) rotateZ(-2deg) translateY(${Math.sin(lt*1.6)*10}px)`;
+ document.getElementById('prog').style.width=(920*t/TOTAL)+'px';
+ // wipe at scene start
+ const w=document.getElementById('wipe');const wp=lt/.28;w.style.display=(i>0&&wp<1)?'block':'none';if(i>0&&wp<1)w.style.left=(-1300+eo(wp)*(1300+1080+200)-0)+'px';
+ w.style.left=(i>0&&wp<1)?(1080-eo(wp)*2400)+'px':'';};
+render(+(new URLSearchParams(location.search).get('t')||0));
+</script></body></html>
