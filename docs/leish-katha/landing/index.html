@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ليش الرجال كذا؟ وش بيدك تسوين؟ | ليش كذا؟</title>
+<meta name="description" content="كتاب «ليش الرجال كذا؟»: 25 سؤال عن الرجّال، مع تفسير من دراسات علم النفس وخطوات عملية لكل موقف. يوصلك فورًا PDF.">
+<meta property="og:title" content="ليش الرجال كذا؟ وش بيدك تسوين؟">
+<meta property="og:description" content="افهميه أكثر من ما يفهم نفسه، ووش بيدك تسوين بأمثلة عملية لكل خطوة 🤍">
+<meta property="og:image" content="assets/mockup-bundle.png">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marhey:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1B2D;--navy2:#14243C;--deep:#0A1220;--gold:#C9A24B;--gold2:#F6DE9C;--sand:#EFE4D2;--rose:#C97B84;--rose2:#E3A0A8;--ink:#1B2433}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Tajawal,system-ui,sans-serif;background:var(--deep);color:var(--sand);line-height:1.8;font-size:17px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.display{font-family:Marhey,Tajawal,sans-serif;font-weight:700;line-height:1.3}
+.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rose{color:var(--rose2)}
+section{padding:72px 0;position:relative}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 18%,#fff6,transparent),radial-gradient(1.5px 1.5px at 80% 12%,#fff5,transparent),radial-gradient(2px 2px at 90% 60%,#fff4,transparent),radial-gradient(1.5px 1.5px at 6% 70%,#fff4,transparent),radial-gradient(1.5px 1.5px at 50% 40%,#fff3,transparent)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(10,18,32,.85);backdrop-filter:blur(10px);border-bottom:1px solid #C9A24B22}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{width:40px;height:40px;border-radius:50%}
+.logo span{font-family:Marhey;font-size:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,#FBE7AE 0%,#E2BD66 55%,#C9A24B 100%);color:var(--deep);font-weight:800;font-size:19px;text-decoration:none;border:0;border-radius:16px;padding:16px 30px;cursor:pointer;box-shadow:0 10px 30px rgba(201,162,75,.35),inset 0 -3px 0 rgba(0,0,0,.15);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(201,162,75,.45),inset 0 -3px 0 rgba(0,0,0,.15)}
+.btn.sm{font-size:15px;padding:10px 18px;border-radius:12px}
+.btn.ghost{background:transparent;color:var(--gold2);border:1.5px solid var(--gold);box-shadow:none}
+
+/* hero */
+.hero{padding:56px 0 64px;background:radial-gradient(ellipse at 70% 30%,#22385A 0%,#14243C 45%,#0A1220 100%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.badge{display:inline-block;background:#C97B8422;border:1px solid #C97B8466;color:var(--rose2);font-weight:700;font-size:15px;padding:6px 16px;border-radius:40px}
+.hero h1{font-size:clamp(34px,5.4vw,60px);margin:18px 0 10px}
+.hero p.lead{font-size:clamp(18px,2.2vw,21px);color:#d9cfbd;margin:0 0 24px;max-width:540px}
+.price{display:flex;align-items:baseline;gap:12px;margin:0 0 18px}
+.price b{font-size:44px;font-weight:800;color:#fff}
+.price s{color:#8f99aa;font-size:20px}
+.price small{color:#b9ad95;font-size:15px}
+.trust{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px;color:#b9ad95;font-size:14.5px}
+.trust span{display:flex;align-items:center;gap:6px}
+.pay{display:flex;gap:8px;margin-top:14px;align-items:center;flex-wrap:wrap}
+.pay i{font-style:normal;background:#fff;color:#1a1f36;font-weight:800;font-size:12.5px;padding:5px 10px;border-radius:7px;letter-spacing:.3px}
+.pay i.pp{color:#003087}.pay i.pp em{color:#009cde;font-style:normal}
+.pay i.mc{background:#fff;display:flex;align-items:center;gap:2px}
+.mcd{width:14px;height:14px;border-radius:50%;display:inline-block}
+.hero .art{position:relative}
+.hero .art:before{content:"";position:absolute;inset:8% 6%;background:radial-gradient(circle,#FFC97055 0%,transparent 65%);filter:blur(10px)}
+.hero .art img{position:relative;filter:drop-shadow(0 30px 50px #0009);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* pain */
+.pain{background:var(--navy2)}
+.h2{font-size:clamp(28px,4vw,42px);text-align:center;margin:0 0 10px}
+.sub{text-align:center;color:#b9ad95;margin:0 auto 40px;max-width:640px}
+.qgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:860px;margin:0 auto}
+.qcard{background:#0F1B2D;border:1px solid #C9A24B33;border-radius:16px;padding:16px 20px;display:flex;gap:12px;align-items:flex-start;font-size:17.5px}
+.qcard:before{content:"؟";font-family:Marhey;color:var(--gold);font-size:24px;line-height:1.2}
+.note{text-align:center;margin-top:34px;font-size:19px}
+
+/* inside */
+.parts{display:grid;gap:14px;max-width:860px;margin:0 auto}
+details{background:linear-gradient(180deg,#14243C,#0F1B2D);border:1px solid #C9A24B33;border-radius:18px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:20px 22px;display:flex;align-items:center;gap:14px;font-size:20px;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary .n{width:40px;height:40px;border-radius:12px;background:#C9A24B22;border:1px solid #C9A24B66;color:var(--gold2);display:grid;place-items:center;font-family:Marhey;flex:none}
+summary:after{content:"+";margin-right:auto;color:var(--gold);font-size:26px;transition:transform .2s}
+details[open] summary:after{transform:rotate(45deg)}
+details ul{margin:0;padding:0 64px 20px 22px;color:#d9cfbd}
+details li{margin:6px 0}
+.anatomy{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:900px;margin:44px auto 0}
+.an{background:#0F1B2D;border:1px solid #C9A24B33;border-radius:18px;padding:22px;text-align:center}
+.an .ic{font-size:30px}
+.an h3{margin:8px 0 4px;font-size:19px;color:var(--gold2)}
+.an p{margin:0;color:#b9ad95;font-size:15.5px}
+
+/* sample */
+.sample{background:var(--navy2)}
+.page{max-width:720px;margin:0 auto;background:#FFFDF8;color:var(--ink);border-radius:20px;padding:34px 34px 26px;box-shadow:0 30px 80px #0008;position:relative}
+.page .tag{display:inline-block;background:var(--navy2);color:var(--gold2);font-weight:700;font-size:14px;padding:3px 14px;border-radius:30px}
+.page h3{font-family:Marhey;font-size:28px;color:var(--navy2);margin:10px 0 4px;line-height:1.4}
+.page .lbl{color:#B5872F;font-weight:800;margin:16px 0 4px}
+.page p{margin:0 0 8px}
+.page .fade{position:absolute;left:0;right:0;bottom:0;height:150px;border-radius:0 0 20px 20px;background:linear-gradient(180deg,transparent,#FFFDF8 75%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:20px}
+.page .fade span{background:var(--navy2);color:var(--gold2);font-weight:700;padding:8px 18px;border-radius:30px;font-size:15px}
+
+/* diff */
+.diff{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:960px;margin:0 auto}
+.dc{border-radius:18px;padding:24px;background:#0F1B2D;border:1px solid #C9A24B33}
+.dc h3{margin:0 0 8px;font-size:19px}
+.dc .free{color:#8f99aa;font-size:15px;margin-bottom:10px;text-decoration:line-through;text-decoration-color:#C97B8488}
+.dc p{margin:0;color:#d9cfbd;font-size:16px}
+
+/* offer */
+.offer{background:radial-gradient(ellipse at 50% 0%,#22385A 0%,#0F1B2D 55%,#0A1220 100%)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:900px;margin:0 auto;align-items:stretch}
+.plan{background:#0F1B2D;border:1px solid #C9A24B44;border-radius:24px;padding:26px;display:flex;flex-direction:column;position:relative}
+.plan.best{border:2px solid var(--gold);background:linear-gradient(180deg,#1A2B46,#0F1B2D);box-shadow:0 20px 60px rgba(201,162,75,.18)}
+.plan .ribbon{position:absolute;top:-14px;right:50%;transform:translateX(50%);background:var(--rose);color:#fff;font-weight:800;font-size:14px;padding:5px 16px;border-radius:30px;white-space:nowrap}
+.plan img{margin:4px auto 14px;max-height:230px;width:auto}
+.plan h3{margin:0;font-size:22px;text-align:center}
+.plan .pp{text-align:center;margin:8px 0 14px}
+.plan .pp b{font-size:40px;color:#fff}
+.plan .pp s{color:#8f99aa;margin-right:8px}
+.plan ul{list-style:none;padding:0;margin:0 0 20px;flex:1}
+.plan li{padding:7px 0;border-bottom:1px dashed #C9A24B26;display:flex;gap:10px}
+.plan li:before{content:"✓";color:var(--gold);font-weight:800}
+.plan .btn{width:100%}
+.secure{text-align:center;color:#8f99aa;font-size:14px;margin-top:18px}
+
+/* faq */
+.faq{max-width:780px;margin:0 auto;display:grid;gap:12px}
+.faq details summary{font-size:18px}
+.faq details p{margin:0;padding:0 22px 20px;color:#d9cfbd}
+
+/* final */
+.final{text-align:center;background:var(--navy2)}
+.final h2{font-size:clamp(28px,4.4vw,46px);margin:0 0 12px}
+footer{padding:34px 0 110px;text-align:center;color:#7d879a;font-size:14px;border-top:1px solid #C9A24B22}
+footer a{color:var(--gold2);text-decoration:none}
+
+/* sticky mobile bar */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(10,18,32,.96);border-top:1px solid #C9A24B44;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none;align-items:center;gap:12px;transform:translateY(110%);transition:transform .3s}
+.sticky.show{transform:none}
+.sticky .p{display:flex;flex-direction:column;line-height:1.2}
+.sticky .p b{font-size:22px;color:#fff}
+.sticky .p small{color:#b9ad95;font-size:12.5px}
+.sticky .btn{flex:1;padding:14px;font-size:17px}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:820px){
+ body{font-size:16px}
+ section{padding:56px 0}
+ .hero{padding-top:28px}
+ .hero .wrap{grid-template-columns:1fr;text-align:center}
+ .hero .art{order:-1;max-width:290px;margin:0 auto}
+ .hero p.lead{margin-inline:auto}
+ .price,.trust,.pay{justify-content:center}
+ .qgrid,.anatomy,.diff,.plans{grid-template-columns:1fr}
+ .plan.best{order:-1}
+ .page{padding:24px 20px 20px}
+ .sticky{display:flex}
+ .top .btn{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ====== إعداد الدفع: غيّري هذه الروابط بروابط منتجاتك في Payhip ====== -->
+<script>
+window.SHOP = {
+  bookUrl:   "https://payhip.com/b/XXXXX",   // رابط منتج الكتاب في Payhip
+  bundleUrl: "https://payhip.com/b/YYYYY",   // رابط منتج الباقة (الكتاب + الرسائل)
+  bookPrice: "7.99", bundlePrice: "11.99", bundleWas: "15.98",
+  instagram: "https://instagram.com/leish_katha"
+};
+</script>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><img src="assets/logo.png" alt="ليش كذا؟"><span>ليش <span class="gold">كذا؟</span></span></a>
+    <a class="btn sm" href="#offer">خذي الكتاب</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="stars"></div>
+  <div class="wrap">
+    <div>
+      <span class="badge">الطبعة الخليجية · الجزء الأول</span>
+      <h1 class="display">خليه ما يشوف غيرك…<br><span class="gold">بدون ما تلحقينه</span></h1>
+      <p class="lead">25 سؤال عن الرجّال توجعك كل يوم، مع التفسير من دراسات علم النفس، و<b class="rose">وش بيدك تسوين</b> بخطوات عملية وجمل جاهزة لكل موقف 🤍</p>
+      <div class="price"><b><bdi dir="ltr">$<span data-price="bundle">11.99</span></bdi></b><s><bdi dir="ltr">$<span data-price="was">15.98</span></bdi></s><small>الكتاب + هدية «وش أقول له؟»</small></div>
+      <a class="btn" href="#offer">خذيه الحين، يوصلك فورًا ←</a>
+      <div class="pay"><i>VISA</i><i class="mc"><span class="mcd" style="background:#EB001B"></span><span class="mcd" style="background:#F79E1B;margin-right:-6px"></span></i><i class="pp">Pay<em>Pal</em></i><i>Apple Pay</i></div>
+      <div class="trust"><span>⚡ يوصلك على إيميلك فورًا</span><span>📱 PDF يفتح على الجوال</span><span>🔒 دفع آمن عن طريق Payhip</span></div>
+    </div>
+    <div class="art"><img src="assets/mockup-bundle.png" alt="كتاب ليش الرجال كذا؟ مع كتيب وش أقول له؟" width="1000" height="800"></div>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section class="pain">
+  <div class="wrap">
+    <h2 class="h2 display reveal">تعرفين هالإحساس؟</h2>
+    <p class="sub reveal">إذا مرّت عليك وحدة من هالأسئلة… هالكتاب مكتوب لك</p>
+    <div class="qgrid">
+      <div class="qcard reveal">ليش قبل كان يسولف معك لين الفجر… والحين ولا كلمة؟</div>
+      <div class="qcard reveal">ليش يسولف مع الكل… ومعك ساكت؟</div>
+      <div class="qcard reveal">ليش يتعلّق باللي ما تعطيه وجه؟</div>
+      <div class="qcard reveal">ليش تعجبه زميلته بالدوام… حتى لو انتي أحلى؟</div>
+      <div class="qcard reveal">ليش قالها أول… وبعدين برد؟</div>
+      <div class="qcard reveal">ليش يطلع الاستراحة كل ليلة… وانتي تنطرينه؟</div>
+      <div class="qcard reveal">ليش يغار… وما فيه أحد؟</div>
+      <div class="qcard reveal">ليش ماسك جواله وانتي تكلمينه؟</div>
+    </div>
+    <p class="note reveal">مو العيب فيك… <span class="gold display">بس لازم تفهمين ليش كذا</span></p>
+  </div>
+</section>
+
+<!-- INSIDE -->
+<section>
+  <div class="wrap">
+    <h2 class="h2 display reveal">وش بتلقين <span class="gold">داخل الكتاب؟</span></h2>
+    <p class="sub reveal">5 فصول · 25 سؤال · كل سؤال بصفحة مرتّبة تقرينها بدقيقتين</p>
+    <div class="parts reveal">
+      <details open><summary><span class="n">١</span>ليش تغيّر؟</summary><ul><li>ليش قبل كان يسولف معك لين الفجر… والحين ولا كلمة؟</li><li>ليش يسولف مع الكل… ومعك ساكت؟</li><li>ليش يرد بـ«طيب» بس؟</li><li>ليش يرجع من الدوام وما له خلق يتكلم؟</li><li>ليش يتغيّر بعد الملكة؟</li></ul></details>
+      <details><summary><span class="n">٢</span>ليش عينه تروح؟</summary><ul><li>ليش يتعلّق باللي ما تعطيه وجه؟</li><li>ليش يشوف ستوري غيرك… وستوريك لا؟</li><li>ليش تعجبه زميلته بالدوام… حتى لو انتي أحلى؟</li><li>ليش يطالع غيرك وانتي جنبه؟</li><li>ليش يقارنك بأمه وأخواته؟</li></ul></details>
+      <details><summary><span class="n">٣</span>ليش يغار؟ وليش يبتعد؟</summary><ul><li>ليش يغار… وما فيه أحد؟</li><li>ليش إذا غار يعصّب ويبعد؟</li><li>ليش قالها أول… وبعدين برد؟</li><li>ليش يرجع لك… بعد ما تطنشينه؟</li><li>ليش يلمّح للثانية… وهو مرتاح معك؟</li></ul></details>
+      <details><summary><span class="n">٤</span>ليش يطفش؟</summary><ul><li>ليش يطفش بعد أول سنة زواج؟</li><li>ليش يطلع الاستراحة كل ليلة… وانتي تنطرينه؟</li><li>ليش ما يمدحك مثل أول؟</li><li>ليش ما يحس فيك إلا إذا زعلتي؟</li><li>ليش ماسك جواله وانتي تكلمينه؟</li></ul></details>
+      <details><summary><span class="n">٥</span>وش بيدك تسوين؟</summary><ul><li>ليش ما يعتذر حتى لو غلطان؟</li><li>ليش يزعل من شي صغير… وينسى الكبير؟</li><li>ليش يضحك لك… بس يعجبه اللي تضحك له؟</li><li>ليش يحس إنك دايمًا اللي تحاولين؟</li><li>ليش فيه رجّال يقدر يحب نفس المرأة عشرين سنة؟</li></ul></details>
+    </div>
+    <div class="anatomy">
+      <div class="an reveal"><div class="ic">🔬</div><h3>وش اللي يصير فعلًا؟</h3><p>التفسير بكلام بسيط، مع دراسات حقيقية من علم النفس ومصادرها بآخر الكتاب</p></div>
+      <div class="an reveal"><div class="ic">🪜</div><h3>وش بيدك تسوين؟</h3><p>خطوات عملية تقدرين تبدين فيها من الليلة</p></div>
+      <div class="an reveal"><div class="ic">💬</div><h3>قوليها كذا</h3><p>جملة جاهزة تقولينها له، وغلطة لازم تتجنبينها</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SAMPLE -->
+<section class="sample">
+  <div class="wrap">
+    <h2 class="h2 display reveal">شوفي صفحة <span class="gold">من الداخل</span></h2>
+    <p class="sub reveal">كذا مكتوب كل سؤال بالكتاب</p>
+    <div class="page reveal">
+      <span class="tag">سؤال 2</span>
+      <h3>ليش يسولف مع الكل… ومعك ساكت؟</h3>
+      <div class="lbl">◆ وش اللي يصير فعلًا؟</div>
+      <p>العالم جون غوتمان درس آلاف الأزواج في مختبره، وقاس نبضهم وقت النقاش. لقى إن الرجّال وقت التوتر نبضه يرتفع أسرع ويطوّل أكثر لين يهدأ، ولقى إن أغلب اللي «ينسحبون ويسكتون» وقت الخلاف رجال.</p>
+      <p>مع ربعه ما فيه ضغط ولا محاسبة، فيسولف براحته. معك، إذا فيه شي معلّق بينكم، المخ يدخل وضع حماية…</p>
+      <div class="lbl">◆ وش بيدك تسوين؟</div>
+      <p>1. إذا حسيتي إنه سكت وسط نقاش، اقترحي استراحة 20 دقيقة بدل ما…</p>
+      <div style="height:70px"></div>
+      <div class="fade"><span>🔒 كمّلي القراءة داخل الكتاب</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFF -->
+<section>
+  <div class="wrap">
+    <h2 class="h2 display reveal">وش يفرق عن <span class="gold">الحكي اللي ببلاش؟</span></h2>
+    <p class="sub reveal">الريلز تعطيك نص الجواب… الكتاب يعطيك الباقي</p>
+    <div class="diff">
+      <div class="dc reveal"><div class="free">نصيحة عامة: «تجاهليه وبيرجع»</div><h3>🔬 مبني على دراسات</h3><p>كل جواب له تفسير من أبحاث علم النفس، مو رأي شخصي ولا تجارب صديقة.</p></div>
+      <div class="dc reveal"><div class="free">«افهميه وخلاص»</div><h3>🪜 خطوات واضحة</h3><p>لكل سؤال 3 خطوات عملية، وجملة جاهزة تقولينها، وغلطة تتجنبينها.</p></div>
+      <div class="dc reveal"><div class="free">محتوى متفرّق بين مية حساب</div><h3>📚 كل شي بمكان واحد</h3><p>25 سؤال مرتبة بفهرس، ترجعين لها وقت ما تحتاجين، على جوالك.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="offer" id="offer">
+  <div class="stars"></div>
+  <div class="wrap">
+    <h2 class="h2 display reveal">اختاري <span class="gold">اللي يناسبك</span></h2>
+    <p class="sub reveal">دفعة وحدة، بدون اشتراك، ويوصلك الملف على إيميلك فورًا</p>
+    <div class="plans">
+      <div class="plan reveal">
+        <img src="assets/cover-book.jpg" alt="غلاف كتاب ليش الرجال كذا؟" width="500" height="750">
+        <h3>الكتاب</h3>
+        <div class="pp"><b><bdi dir="ltr">$<span data-price="book">7.99</span></bdi></b></div>
+        <ul><li>«ليش الرجال كذا؟» الجزء الأول</li><li>25 سؤال · 5 فصول</li><li>دراسات + خطوات + جمل جاهزة</li><li>PDF يفتح على الجوال والكمبيوتر</li></ul>
+        <a class="btn ghost buy" data-buy="book" href="#">خذي الكتاب</a>
+      </div>
+      <div class="plan best reveal">
+        <span class="ribbon">أفضل قيمة 🤍</span>
+        <img src="assets/mockup-bundle.png" alt="الباقة: الكتاب مع كتيب الرسائل الجاهزة" width="1000" height="800">
+        <h3>الباقة الكاملة</h3>
+        <div class="pp"><b><bdi dir="ltr">$<span data-price="bundle">11.99</span></bdi></b><s><bdi dir="ltr">$<span data-price="was">15.98</span></bdi></s></div>
+        <ul><li>كتاب «ليش الرجال كذا؟» كامل</li><li>+ «وش أقول له؟» 40 رسالة جاهزة</li><li>رسائل لـ8 مواقف: التطنيش، الزعل، بعد الخلاف، الحدود…</li><li>انسخي، عدّلي، أرسلي</li></ul>
+        <a class="btn buy" data-buy="bundle" href="#">خذي الباقة ←</a>
+      </div>
+    </div>
+    <p class="secure">🔒 الدفع آمن عن طريق Payhip · فيزا · ماستركارد · PayPal</p>
+  </div>
+</section>
+
+<!--
+  ====== آراء القارئات ======
+  حطي هنا آراء حقيقية فقط (سكرينات من الخاص بعد إذنهن وإخفاء الأسماء). لا تكتبين آراء من عندك.
+  <section><div class="wrap"><h2 class="h2 display">وش قالوا القارئات؟</h2> ... </div></section>
+-->
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <h2 class="h2 display reveal">أسئلة <span class="gold">تتكرر</span></h2>
+    <div class="faq reveal">
+      <details><summary>كيف يوصلني الكتاب؟</summary><p>بعد الدفع مباشرة يطلع لك رابط التحميل، ويوصلك نفس الرابط على إيميلك. الملف PDF تقدرين تفتحينه على الجوال أو الآيباد أو الكمبيوتر.</p></details>
+      <details><summary>وش طرق الدفع؟</summary><p>الدفع عن طريق منصة Payhip الآمنة: فيزا، ماستركارد، وPayPal. وأحيانًا Apple Pay حسب جهازك.</p></details>
+      <details><summary>الكتاب بأي لهجة؟</summary><p>باللهجة الخليجية البسيطة، كأن صديقتك الكبيرة تسولف معك، مو كتاب أكاديمي ثقيل.</p></details>
+      <details><summary>يناسب المتزوجة ولا المخطوبة؟</summary><p>يناسب الاثنين، ويناسب أي وحدة تبي تفهم الرجّال اللي بحياتها. الأسئلة تغطي من أول التعارف لين سنوات الزواج.</p></details>
+      <details><summary>ما وصلني الإيميل، وش أسوي؟</summary><p>شيكي على مجلد الرسائل غير المرغوب فيها (Spam). وإذا ما لقيتيه، راسلينا بالخاص على إنستغرام ونرسله لك.</p></details>
+      <details><summary>هل الكتاب بديل عن مختص؟</summary><p>لا. الكتاب للتوعية والفهم. وإذا كانت علاقتك فيها أذى أو تهديد، من حقك تطلبين مساعدة مختصة فورًا.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="stars"></div>
+  <div class="wrap">
+    <h2 class="display reveal">لا تضيعين ليلة ثانية<br><span class="gold">وانتي تسألين «ليش كذا؟»</span></h2>
+    <p class="sub reveal">الجواب، ووش بيدك تسوين، صار بين يدينك</p>
+    <a class="btn buy" data-buy="bundle" href="#">خذي الباقة بـ <bdi dir="ltr">$<span data-price="bundle">11.99</span></bdi> ←</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>تابعينا على إنستغرام <a id="ig" dir="ltr" href="https://instagram.com/leish_katha">@leish_katha</a></p>
+    <p>© <span id="yr"></span> ليش كذا؟ · جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <div class="p"><b><bdi dir="ltr">$<span data-price="bundle">11.99</span></bdi></b><small>الكتاب + الهدية</small></div>
+  <a class="btn buy" data-buy="bundle" href="#">خذيه الحين</a>
+</div>
+
+<script src="https://payhip.com/payhip.js"></script>
+<script>
+(function(){
+  var S = window.SHOP;
+  // الأسعار
+  document.querySelectorAll('[data-price]').forEach(function(el){
+    var k = el.getAttribute('data-price');
+    el.textContent = k==='book'?S.bookPrice:k==='bundle'?S.bundlePrice:S.bundleWas;
+  });
+  // أزرار الشراء: تفتح نافذة الدفع من Payhip
+  document.querySelectorAll('.buy').forEach(function(a){
+    var url = a.getAttribute('data-buy')==='book' ? S.bookUrl : S.bundleUrl;
+    var id = url.split('/b/')[1] || '';
+    a.href = url;
+    a.classList.add('payhip-buy-button');
+    a.setAttribute('data-theme','none');
+    a.setAttribute('data-product', id);
+  });
+  document.getElementById('ig').href = S.instagram;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  // الشريط الثابت بالجوال
+  var st = document.getElementById('sticky'), hero = document.querySelector('.hero'), offer = document.getElementById('offer');
+  function onScroll(){
+    var past = hero.getBoundingClientRect().bottom < 0;
+    var r = offer.getBoundingClientRect(), inOffer = r.top < innerHeight && r.bottom > 0;
+    st.classList.toggle('show', past && !inOffer);
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  // ظهور تدريجي
+  var io = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>

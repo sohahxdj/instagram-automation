@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محرر غلاف الريلز – ليش كذا؟</title>
+<style>
+@font-face{font-family:Marhey;src:url(fonts/marhey-700.woff2)}
+@font-face{font-family:Tajawal;src:url(fonts/tajawal-700.woff2);font-weight:700}
+*{box-sizing:border-box}body{margin:0;font-family:Tajawal,sans-serif;background:#0B1424;color:#EFE4D2;display:flex;gap:28px;padding:24px;flex-wrap:wrap;justify-content:center}
+.panel{width:340px;background:#14243C;border:1px solid #C9A24B44;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;height:fit-content}
+h1{font-family:Marhey;color:#DDB761;margin:0 0 4px;font-size:26px}
+label{font-size:14px;color:#cdbf9f;display:flex;flex-direction:column;gap:6px}
+input[type=text],select{background:#0B1424;border:1px solid #C9A24B66;color:#fff;border-radius:10px;padding:10px;font:inherit;font-size:16px}
+input[type=range]{accent-color:#C9A24B}
+.row{display:flex;gap:10px;align-items:center}
+button{background:linear-gradient(180deg,#F6DE9C,#C9A24B);color:#0B1424;border:0;border-radius:12px;padding:13px;font:inherit;font-size:17px;cursor:pointer}
+button.ghost{background:transparent;color:#DDB761;border:1px solid #C9A24B}
+.hint{font-size:13px;color:#9aa6b8;line-height:1.7}
+canvas{width:360px;height:640px;border-radius:14px;box-shadow:0 20px 60px #0008;cursor:crosshair;background:#14243C}
+.mode{display:flex;gap:8px}.mode button{flex:1;padding:9px;font-size:14px}.mode button.on{outline:3px solid #fff}
+</style></head><body>
+<div class="panel">
+  <h1>غلاف الريلز</h1>
+  <label>صورة من الفيديو (أفضل لقطة)<input type="file" id="img" accept="image/*"></label>
+  <label>السطر الأول (أبيض)<input type="text" id="l1" value="ليش يسولف مع الكل…"></label>
+  <label>السطر الثاني (ذهبي)<input type="text" id="l2" value="ومعك ساكت؟"></label>
+  <label>حجم الخط<input type="range" id="fs" min="70" max="140" value="104"></label>
+  <div class="hint">اضغطي على الصورة لتحديد مكان العنصر الأحمر:</div>
+  <div class="mode"><button id="mArrow" class="on">سهم</button><button id="mCircle">دائرة</button><button id="mNone">بدون</button></div>
+  <label>اتجاه السهم<input type="range" id="ang" min="0" max="360" value="300"></label>
+  <label>حجم العنصر الأحمر<input type="range" id="sz" min="60" max="260" value="150"></label>
+  <button id="dl">⬇️ تحميل الغلاف PNG</button>
+  <button class="ghost" id="reset">إعادة الضبط</button>
+  <div class="hint">المقاس 1080×1920. الكلام موضوع داخل منطقة القص في شبكة البروفايل (3:4) حتى ما ينقطع.</div>
+</div>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+const S={img:null,l1:'',l2:'',fs:104,mode:'arrow',px:620,py:700,ang:300,sz:150};
+const $=id=>document.getElementById(id);
+function cover(img){const r=Math.max(1080/img.width,1920/img.height),w=img.width*r,h=img.height*r;x.drawImage(img,(1080-w)/2,(1920-h)/2,w,h);}
+function placeholder(){const g=x.createRadialGradient(540,800,50,540,900,1100);g.addColorStop(0,'#2a4166');g.addColorStop(1,'#0B1424');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ x.fillStyle='#EFE4D255';x.font='60px Tajawal';x.textAlign='center';x.fillText('ارفعي لقطة من الفيديو',540,820);}
+function arrow(){x.save();x.translate(S.px,S.py);x.rotate(S.ang*Math.PI/180);const L=S.sz*1.6;
+ x.strokeStyle='#E53935';x.fillStyle='#E53935';x.lineWidth=S.sz/7;x.lineCap='round';x.shadowColor='#0007';x.shadowBlur=14;
+ x.beginPath();x.moveTo(-L,0);x.quadraticCurveTo(-L*.5,-L*.35,-S.sz*.35,0);x.stroke();
+ x.beginPath();x.moveTo(0,0);x.lineTo(-S.sz*.55,-S.sz*.32);x.lineTo(-S.sz*.48,S.sz*.3);x.closePath();x.fill();x.restore();}
+function circle(){x.save();x.strokeStyle='#E53935';x.lineWidth=S.sz/9;x.shadowColor='#0007';x.shadowBlur=14;x.beginPath();x.ellipse(S.px,S.py,S.sz*.75,S.sz*.85,0,0,Math.PI*2);x.stroke();x.restore();}
+function wrapFit(t,max,size,font){x.font=size+'px '+font;while(x.measureText(t).width>max&&size>40){size-=4;x.font=size+'px '+font;}return size;}
+function draw(){x.clearRect(0,0,1080,1920);S.img?cover(S.img):placeholder();
+ const g=x.createLinearGradient(0,1050,0,1920);g.addColorStop(0,'rgba(11,20,36,0)');g.addColorStop(.45,'rgba(11,20,36,.82)');g.addColorStop(1,'rgba(11,20,36,.97)');x.fillStyle=g;x.fillRect(0,1050,1080,870);
+ if(S.mode==='arrow')arrow();if(S.mode==='circle')circle();
+ x.textAlign='center';x.direction='rtl';x.shadowColor='#000a';x.shadowBlur=18;x.shadowOffsetY=6;
+ let f1=wrapFit(S.l1,960,S.fs,'Marhey');x.fillStyle='#FFFFFF';x.fillText(S.l1,540,1395);
+ let f2=wrapFit(S.l2,960,S.fs,'Marhey');const gg=x.createLinearGradient(0,1430,0,1530);gg.addColorStop(0,'#F6DE9C');gg.addColorStop(1,'#C9A24B');x.fillStyle=gg;x.fillText(S.l2,540,1395+f1*1.2);
+ x.shadowBlur=0;x.shadowOffsetY=0;x.direction='ltr';x.font='600 32px Tajawal, Helvetica, Arial, sans-serif';x.fillStyle='#EFE4D299';x.fillText('@leish_katha',540,1840);}
+function sync(){S.l1=$('l1').value;S.l2=$('l2').value;S.fs=+$('fs').value;S.ang=+$('ang').value;S.sz=+$('sz').value;draw();}
+['l1','l2','fs','ang','sz'].forEach(i=>$(i).addEventListener('input',sync));
+$('img').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{S.img=im;draw();};im.src=URL.createObjectURL(f);};
+c.addEventListener('click',e=>{const r=c.getBoundingClientRect();S.px=(e.clientX-r.left)*1080/r.width;S.py=(e.clientY-r.top)*1920/r.height;draw();});
+const modes={mArrow:'arrow',mCircle:'circle',mNone:'none'};Object.keys(modes).forEach(id=>$(id).onclick=()=>{S.mode=modes[id];Object.keys(modes).forEach(k=>$(k).classList.toggle('on',k===id));draw();});
+$('dl').onclick=()=>{const a=document.createElement('a');a.download='غلاف-'+(S.l1||'ريل').slice(0,20)+'.png';a.href=c.toDataURL('image/png');a.click();};
+$('reset').onclick=()=>location.reload();
+window.renderCover=(o)=>new Promise(res=>{Object.assign(S,o);if(o.src){const im=new Image();im.onload=()=>{S.img=im;draw();res();};im.src=o.src;}else{draw();res();}});
+document.fonts.load('100px Marhey').then(()=>document.fonts.load('30px Tajawal')).then(sync);
+</script></body></html>
