@@ -71,32 +71,31 @@ def wrap(txt, f, maxw):
 def item_img(kind, txt, dark):
     fg = WHITE if dark else BURG
     if kind == "num":
-        im = Image.new("RGBA", (150, 150)); d = ImageDraw.Draw(im); d.ellipse((6, 6, 144, 144), fill=GOLD + (255,), outline=WHITE + (255,) if dark else BURG + (255,), width=5)
-        d.text((75, 80), txt, font=font("Tajawal-ExtraBold.ttf", 86), fill=INK + (255,), anchor="mm"); return im
-    size = {"t": 104, "n": 74, "h": 76, "b": 64}[kind]; f = font("Tajawal-ExtraBold.ttf", size)
-    maxw = 900 if kind != "b" else 820
-    while kind == "t" and f.getlength(txt, direction="rtl") > 960 and size > 70: size -= 4; f = font("Tajawal-ExtraBold.ttf", size)
-    lines = wrap(txt, f, maxw); lh = int(size * 1.32); tw = max(f.getlength(l, direction="rtl") for l in lines)
-    if kind == "h":
-        w, h = int(tw) + 70, lh * len(lines) + 34
-        im = Image.new("RGBA", (w + 20, h + 20)); d = ImageDraw.Draw(im)
-        d.rounded_rectangle((14, 16, w + 14, h + 16), 22, fill=(0, 0, 0, 90)); d.rounded_rectangle((6, 6, w + 6, h + 6), 22, fill=GOLD + (255,))
-        for j, l in enumerate(lines): d.text((w / 2 + 6, 6 + 17 + lh * j + lh / 2), l, font=f, fill=INK + (255,), anchor="mm", direction="rtl")
+        im = Image.new("RGBA", (84, 84)); d = ImageDraw.Draw(im); d.ellipse((4, 4, 80, 80), fill=GOLD + (255,) if dark else BURG + (255,))
+        d.text((42, 46), txt, font=font("Tajawal-ExtraBold.ttf", 50), fill=(INK if dark else WHITE) + (255,), anchor="mm"); return im
+    size = {"t": 96, "n": 84, "h": 70, "b": 56, "s": 58}[kind]; f = font("Tajawal-ExtraBold.ttf", size)
+    maxw = 940 if kind != "b" else 760
+    while kind in ("t", "n") and len(txt.split()) <= 3 and f.getlength(txt, direction="rtl") > 980 and size > 60: size -= 4; f = font("Tajawal-ExtraBold.ttf", size)
+    lines = wrap(txt, f, maxw); lh = int(size * 1.28); tw = max(f.getlength(l, direction="rtl") for l in lines)
+    if kind == "h":   # gold highlight bar(s), one per line, tight
+        w = int(tw) + 60; h = lh * len(lines) + 6
+        im = Image.new("RGBA", (w, h)); d = ImageDraw.Draw(im)
+        for j, l in enumerate(lines):
+            lw_ = f.getlength(l, direction="rtl") + 52; y0 = j * lh
+            d.rectangle((w / 2 - lw_ / 2, y0 + 2, w / 2 + lw_ / 2, y0 + lh - 4), fill=GOLD + (255,))
+            d.text((w / 2, y0 + lh / 2), l, font=f, fill=INK + (255,), anchor="mm", direction="rtl")
         return im
     if kind == "b":
-        w, h = int(tw) + 90, lh * len(lines) + 70
-        im = Image.new("RGBA", (w + 20, h + 70)); d = ImageDraw.Draw(im)
-        d.rounded_rectangle((10, 50, w + 10, h + 50), 26, fill=(58, 10, 24, 235) if dark else (255, 250, 242, 245), outline=GOLD + (255,), width=6)
-        lab = "قولي له"; lf = font("Tajawal-ExtraBold.ttf", 40); lw_ = lf.getlength(lab, direction="rtl") + 50
-        d.rounded_rectangle((w / 2 + 10 - lw_ / 2, 22, w / 2 + 10 + lw_ / 2, 82), 18, fill=GOLD + (255,))
-        d.text((w / 2 + 10, 54), lab, font=lf, fill=INK + (255,), anchor="mm", direction="rtl")
-        for j, l in enumerate(lines): d.text((w / 2 + 10, 50 + 42 + lh * j + lh / 2), l, font=f, fill=(WHITE if dark else BURG) + (255,), anchor="mm", direction="rtl")
+        w, h = int(tw) + 80, lh * len(lines) + 44
+        im = Image.new("RGBA", (w + 12, h + 12)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle((6, 6, w + 6, h + 6), 22, fill=(46, 8, 20, 150) if dark else (255, 250, 242, 200), outline=GOLD + (255,), width=4)
+        for j, l in enumerate(lines): d.text((w / 2 + 6, 6 + 22 + lh * j + lh / 2), l, font=f, fill=fg + (255,), anchor="mm", direction="rtl")
         return im
-    w, h = int(tw) + 40, lh * len(lines) + 30
+    w, h = int(tw) + 40, lh * len(lines) + 16
     im = Image.new("RGBA", (w, h)); d = ImageDraw.Draw(im)
-    for j, l in enumerate(lines): d.text((w / 2, 15 + lh * j + lh / 2), l, font=f, fill=fg + (255,), anchor="mm", direction="rtl")
-    sh = Image.new("RGBA", (w, h), (0, 0, 0, 0)); a = Image.new("L", (w, h), 0); a.paste(im.getchannel("A"), (0, 5))
-    sh.putalpha(a.filter(ImageFilter.GaussianBlur(7)).point(lambda v: int(v * (0.7 if dark else 0.25)))); sh.alpha_composite(im); return sh
+    for j, l in enumerate(lines): d.text((w / 2, 8 + lh * j + lh / 2), l, font=f, fill=fg + (255,), anchor="mm", direction="rtl")
+    sh = Image.new("RGBA", (w, h), (0, 0, 0, 0)); a = Image.new("L", (w, h), 0); a.paste(im.getchannel("A"), (0, 4))
+    sh.putalpha(a.filter(ImageFilter.GaussianBlur(6)).point(lambda v: int(v * (0.55 if dark else 0.15)))); sh.alpha_composite(im); return sh
 @functools.lru_cache(None)
 def pill(txt, size=50):
     f = font("Tajawal-ExtraBold.ttf", size); w = int(f.getlength(txt, direction="rtl")) + 80; h = int(size * 1.9)
@@ -148,8 +147,12 @@ def paste(img, im, cx, cy, a=1.0, s=1.0):
 # ---------------------------------------------------------------- characters
 def chars_layer(s, t):
     cam = s.get("cam", "wide"); u = t - s["t"]
-    sc, fy = (190, 2330) if cam == "close" else (112, 1760)
+    sc, fy = (150, 2420) if cam == "close" else (80, 1790)
     sf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(sf)
+    st = s.get("set")
+    if st == "sofa": CT.sofa(c, 540, fy - 0.6 * sc, sc)
+    if st == "cafe":
+        for ch in s.get("chars", []): CT.chair(c, ch["x"] - 0.2 * sc * ch.get("f", 1), fy - 0.15 * sc, sc, ch.get("f", 1))
     for i, ch in enumerate(s.get("chars", [])):
         k = eo((u - ch.get("in", 0)) / 0.25)
         if k <= 0: continue
@@ -159,6 +162,7 @@ def chars_layer(s, t):
         if cam != "close":
             c.save(); c.translate(x, y); c.scale(ss * 1.5, ss * 0.28); c.arc(0, 0, 1, 0, 2 * math.pi); c.restore(); c.set_source_rgba(0, 0, 0, 0.22 * k); c.fill()
         CT.person(c, ch["k"], x, y, ss, ch.get("pose", "down"), ch.get("expr", "smile"), ch.get("f", 1), ch.get("look", 0.0), ch.get("extra"), t, ch.get("tilt", 0))
+    if st == "cafe": CT.cafe(c, 540, fy - 0.1 * sc, sc, t)
     b = np.ndarray((H, W, 4), np.uint8, sf.get_data()).copy()[..., [2, 1, 0, 3]]
     a = b[..., 3:4].astype(np.float32) / 255; rgb = np.where(a > 0, b[..., :3] / np.maximum(a, 1e-3), 0).clip(0, 255)
     return Image.fromarray(np.concatenate([rgb, a * 255], 2).astype(np.uint8), "RGBA")
@@ -200,13 +204,13 @@ def items_block(img, s, t, dark):
     its = [(t0, k, x) for t0, k, x in s["items"]]
     if not its: return
     ims = [item_img(k, x, dark) for _, k, x in its]
-    gap = 26; tot = sum(i.height for i in ims) + gap * (len(ims) - 1)
-    y = s.get("ty", 250 if s.get("chars") else (H - tot) / 2 - 60)
+    gap = 14; tot = sum(i.height for i in ims) + gap * (len(ims) - 1)
+    y = s.get("ty", 230 if s.get("chars") else max(330, (H - tot) / 2 - 220))
     for (t0, k, x), im in zip(its, ims):
         u = t - t0
         if u >= 0:
             kk = eo(u / 0.18)
-            if k in ("num", "h", "b"): paste(img, im, W / 2, y + im.height / 2, kk, back(u / 0.28))
+            if k in ("num", "h", "b") and s.get("bounce", True): paste(img, im, W / 2, y + im.height / 2, kk, back(u / 0.28))
             else: paste(img, im, W / 2, y + im.height / 2 + 26 * (1 - kk), kk)
         y += im.height + gap
 
@@ -252,7 +256,7 @@ def render(t):
     for t0, k_, p in s["els"]:
         if p.get("top"): draw_el(img, t, t0, k_, p)
     if kind != "end":
-        ImageDraw.Draw(img).text((W // 2, 120), "د. مها أحمد", font=font("Tajawal-Bold.ttf", 34), fill=(GOLD if dark else BURG) + (200,), anchor="mm", direction="rtl")
+        ImageDraw.Draw(img).text((W // 2, 66), "د. مها أحمد", font=font("Tajawal-Bold.ttf", 30), fill=(WHITE if dark else BURG) + (210,), anchor="mm", direction="rtl")
     img = img.convert("RGB"); fx = s.get("fx", ("punch",)); cam = s.get("cam", "wide")
     z = 1.0 + (0.05 * eo(u / s["d"]) if cam == "push" else 0); dx = dy = 0
     if cam == "pan": dx = -30 + 60 * eo(u / s["d"]); z = max(z, 1.06)
