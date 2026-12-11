@@ -1,0 +1,33 @@
+# كرتون صامت ٣ — «سوّت له كل شي.. وتزوّج عليها»
+W_ = lambda **k: dict(dict(k="w", x=330, pose="down", expr="smile", f=1, look=0.6), **k)
+M_ = lambda **k: dict(dict(k="m", x=750, pose="down", expr="smile", f=-1, look=-0.6), **k)
+SCENES = [
+  dict(d=0.85, bg="dark", cam="close", fx=("flash", "shake"), snd="hit", items=[("t", "سوّت له كل شي..")],
+       chars=[W_(x=540, pose="give", extra="gift", expr="happy", look=0)]),
+  dict(d=0.8, bg="dark", cam="close", fx=("flash", "shake"), snd="hit", items=[("h", "وتزوّج عليها!")],
+       chars=[M_(x=540, pose="give", extra="ring", expr="smirk", f=1, look=0.4)], els=[(0.1, "emoji", dict(ch="💍", x=860, y=880, size=140, top=1))]),
+  dict(d=0.85, bg="dark", cam="push", fx=("shake",), snd="hit", ty=380, items=[("t", "الطيبة الزايدة.."), ("h", "تقتل الحب")],
+       els=[(0.15, "emoji", dict(ch="💔", x=540, y=1250, size=300, pulse=0.05))]),
+  dict(d=0.5, kind="tvoff"),
+  dict(d=2.4, bg="dark", cam="wide", items=[("n", "الرجل يملّ من اللي.."), ("h", "ما تقول «لا» أبداً")],
+       chars=[W_(pose="give", extra="cup", expr="happy"), M_(pose="phone", expr="bored", look=0)]),
+  dict(d=2.3, bg="cream", cam="pan", items=[("n", "كل شي له.."), ("n", "وقبل لا يطلب")],
+       chars=[W_(x=540, pose="give", extra="gift", expr="smile", look=0)], els=[(0.6, "emoji", dict(ch="🎁", x=220, y=900, size=110)), (0.9, "emoji", dict(ch="☕", x=860, y=900, size=110))]),
+  dict(d=2.4, bg="dark", cam="close", items=[("n", "ولما تتعب.."), ("h", "ما أحد يشوفها")],
+       chars=[W_(x=540, pose="face", expr="cry", look=0)]),
+  dict(d=2.5, bg="dark", cam="wide", fx=("punch",), items=[("n", "الاحترام ما ينطلب.."), ("h", "ينزرع")],
+       els=[(0.6, "emoji", dict(ch="🌱", x=540, y=1300, size=200))]),
+  dict(d=2.3, bg="cream", cam="close", items=[("num", "١"), ("h", "قولي «لا».. بابتسامة")],
+       chars=[W_(x=540, pose="hips", expr="smirk", look=0)]),
+  dict(d=2.3, bg="dark", cam="close", items=[("num", "٢"), ("h", "خلّي وقت خاص فيك")],
+       chars=[W_(x=540, pose="heart", expr="happy", look=0)], els=[(0.7, "emoji", dict(ch="💅", x=860, y=950, size=120, top=1))]),
+  dict(d=2.8, bg="dark", cam="wide", items=[("num", "٣"), ("b", "«أحبك.. بس أحب نفسي بعد»")],
+       chars=[W_(x=540, expr="shy", look=0.2)]),
+  dict(d=2.4, bg="dark", cam="close", fx=("shake",), snd="hit", items=[("n", "هنا يشوفك.."), ("h", "ملكة ما تتعوّض")],
+       chars=[M_(x=540, expr="love", f=1, look=0.2, pose="heart")], els=[(0.4, "emoji", dict(ch="👑", x=540, y=760, size=130, top=1))]),
+  dict(d=2.3, bg="dark", cam="push", items=[("n", "ويرجع يتقرّب.."), ("h", "كأنه يخاف يخسرك")],
+       chars=[W_(x=380, expr="smirk"), M_(x=700, pose="give", extra="bouquet", expr="love")], els=[(0.6, "float", dict(n=10))]),
+  dict(d=2.3, bg="dark", cam="wide", items=[("n", "وعشان كذا جمعت لك.."), ("h", "كيف تكونين غالية بدون ما تخسرينه")]),
+  dict(d=3.8, bg="dark", kind="product", snd="none", ty=230, items=[("n", "في باقة"), ("h", "«الهالة المسيطرة»")]),
+  dict(d=1.4, bg="dark", kind="end"),
+]

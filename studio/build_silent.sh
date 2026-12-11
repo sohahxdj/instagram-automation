@@ -1,9 +1,9 @@
 #!/bin/bash
 # usage (from studio/): bash build_silent.sh ../reels/<name>   (needs <dir>/spec.py)
 set -e
-V=$1; D=$(VID=$V python3 silent_engine.py dur); N=$(python3 -c "print(int($D*30))"); B=$((N/4)); rm -f $V/part_*.mp4
-for a in 0 $B $((2*B)) $((3*B)); do e=$((a+B)); [ $a -eq $((3*B)) ] && e=$N; VID=$V python3 silent_engine.py $a $e > $V/r_$a.log 2>&1 & done; wait
-VID=$V python3 silent_engine.py audio
+V=$1; D=$(VID=$V python3 ${ENGINE:-silent_engine.py} dur); N=$(python3 -c "print(int($D*30))"); B=$((N/4)); rm -f $V/part_*.mp4
+for a in 0 $B $((2*B)) $((3*B)); do e=$((a+B)); [ $a -eq $((3*B)) ] && e=$N; VID=$V python3 ${ENGINE:-silent_engine.py} $a $e > $V/r_$a.log 2>&1 & done; wait
+VID=$V python3 ${ENGINE:-silent_engine.py} audio
 ls $V/part_*.mp4 | sort | sed "s#^#file '#;s/\$/'/;s#file '$V/#file '#" > $V/parts.txt
 ffmpeg -y -loglevel error -f concat -safe 0 -i $V/parts.txt -c copy $V/video_only.mp4
 ffmpeg -y -loglevel error -i $V/sfx.wav -af "loudnorm=I=-15:TP=-1.5:LRA=14" -ar 48000 $V/mix.wav
