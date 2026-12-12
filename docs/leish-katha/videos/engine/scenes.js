@@ -114,7 +114,7 @@
     if (out) hd = `<path d="M${-r - 12} ${hy + 4} A${r + 12} ${r + 14} 0 1 1 ${r + 12} ${hy + 4} L${r + 22} ${hy + 76} Q0 ${hy + 90} ${-r - 22} ${hy + 76} Z" fill="${C.abaya}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>
         ${face(0, hy + 8, r - 3, o)}${headOutline(0, hy + 8, r - 3)}
         <path d="M${-r + 1} ${hy - 2} Q0 ${hy - r - 10} ${r - 1} ${hy - 2} Q0 ${hy - 18} ${-r + 1} ${hy - 2} Z" fill="${C.abaya}"/>`;
-    else hd = `<path d="M${-r - 6} ${hy - 6} Q${-r - 14} ${hy + 120} ${-r - 4} ${hy + 170} L${r + 4} ${hy + 170} Q${r + 14} ${hy + 120} ${r + 6} ${hy - 6} Z" fill="${C.hair}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>
+    else hd = `<path d="M${-r - 6} ${hy - 6} Q${-r - 14} ${hy + 90} ${-r - 6} ${hy + 125} L${r + 6} ${hy + 125} Q${r + 14} ${hy + 90} ${r + 6} ${hy - 6} Z" fill="${C.hair}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>
         ${face(0, hy + 6, r, o)}${headOutline(0, hy + 6, r)}
         <path d="M${-r - 6} ${hy + 6} Q${-r + 2} ${hy - r - 18} 0 ${hy - r - 12} Q${r - 2} ${hy - r - 18} ${r + 6} ${hy + 6} Q${r - 6} ${hy - 18} 4 ${hy - 20} Q${-r + 4} ${hy - 16} ${-r - 6} ${hy + 6} Z" fill="${C.hair}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>`;
     const sway = sit ? 0 : Math.sin((o.t || 0) * 1.4 + x * .013) * 1.4;

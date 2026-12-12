@@ -63,7 +63,13 @@ const SC={
 const DEFCAMS=[[[540,650,1.0],[540,620,1.08]],[[560,640,1.08],[520,660,1.0]],[[520,660,1.02],[560,620,1.1]]];
 const PITCH=1500, TR=0.9, ZB=1.18, VH=810;
 const lerp=(a,b,k)=>a+(b-a)*k, io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
-window.setup=function(tl){TL=tl;document.querySelector('#banner b').textContent=tl.cta;document.getElementById('wm').textContent=tl.handle;
+async function bakeVignette(){ // rasterise the filtered vignette once: much faster frames
+  const v=document.getElementById('vig'),svg=v.querySelector('svg');if(!svg)return;
+  const x=new XMLSerializer().serializeToString(svg).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" ');
+  const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x);await img.decode();
+  const c=document.createElement('canvas');c.width=1080;c.height=1920;c.getContext('2d').drawImage(img,0,0);
+  const out=new Image();out.src=c.toDataURL('image/png');await out.decode();out.style.cssText='width:100%;height:100%;display:block';v.innerHTML='';v.appendChild(out);}
+window.setup=async function(tl){await bakeVignette();TL=tl;document.querySelector('#banner b').textContent=tl.cta;document.getElementById('wm').textContent=tl.handle;
   const mid=tl.segments.findIndex(s=>s.start>=tl.total*0.45);if(mid>=0&&!tl.segments[mid].banner)tl.segments[mid].midBanner=true;
   const idx={};ROOMS=[];SEGR=tl.segments.map((s,i)=>{const d=SC[s.scene]||{room:s.scene};
     if(!(d.room in idx)){idx[d.room]=ROOMS.length;ROOMS.push({x:ROOMS.length*PITCH,out:!!d.out});}

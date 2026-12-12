@@ -34,16 +34,17 @@ if (vdir && vdir !== true) {
     if (!one) { console.error('voice files not found in', vdir); process.exit(1); }
     // split one file on pauses ≥0.45s into exactly N parts
     const tmp = path.join(path.dirname(out), `.${id}_split`); fs.mkdirSync(tmp, { recursive: true });
-    const err = require('child_process').spawnSync('ffmpeg', ['-i', one, '-af', 'silencedetect=n=-38dB:d=0.3', '-f', 'null', '-']).stderr.toString();
+    const err = require('child_process').spawnSync('ffmpeg', ['-i', one, '-af', 'silencedetect=n=-38dB:d=0.2', '-f', 'null', '-']).stderr.toString();
     const sil = [...err.matchAll(/silence_start: ([\d.]+)[\s\S]*?silence_end: ([\d.]+) \| silence_duration: ([\d.]+)/g)].map(m => ({ s: +m[1], e: +m[2], d: +m[3] }));
     const N = video.segments.length, total = dur(one);
     // pick the N-1 pauses that best match where each line should end (by text length), favouring longer pauses
     const c = sil.filter(x => x.s > 0.2 && x.e < total - 0.2), M = c.length;
     if (M < N - 1) { console.error(`found ${M + 1} parts but script has ${N} lines; record with clearer pauses or one file per line`); process.exit(1); }
-    const L = video.segments.map(x => (x.tts || x.text).replace(/\s/g, '').length), sum = L.reduce((a, b) => a + b, 0);
-    const s0 = sil.length && sil[0].s < 0.05 ? sil[0].e : 0, s1 = sil.length && sil[sil.length - 1].e > total - 0.05 ? sil[sil.length - 1].s : total;
-    let cum = 0; const B = L.slice(0, -1).map(l => (cum += l, s0 + (s1 - s0) * cum / sum));
-    const mid = j => (c[j].s + c[j].e) / 2, cost = (k, j) => (mid(j) - B[k]) ** 2 - 3 * c[j].d;
+    // compare in voiced time (pauses removed) so long "…" pauses don't skew the targets
+    const L = video.segments.map(x => (x.tts || x.text).replace(/[\s…،.؟?!]/g, '').length), sum = L.reduce((a, b) => a + b, 0);
+    const V = t => t - sil.reduce((acc, x) => acc + Math.max(0, Math.min(t, x.e) - x.s), 0), VT = V(total);
+    let cum = 0; const B = L.slice(0, -1).map(l => (cum += l, VT * cum / sum));
+    const mid = j => (c[j].s + c[j].e) / 2, cost = (k, j) => (V(mid(j)) - B[k]) ** 2 - 2 * c[j].d;
     const dp = [], bk = [];
     for (let k = 0; k < N - 1; k++) { dp.push([]); bk.push([]); for (let j = 0; j < M; j++) {
       if (k === 0) { dp[k][j] = cost(0, j); continue; }
