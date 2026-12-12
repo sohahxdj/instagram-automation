@@ -34,11 +34,25 @@ if (vdir && vdir !== true) {
     if (!one) { console.error('voice files not found in', vdir); process.exit(1); }
     // split one file on pauses ≥0.45s into exactly N parts
     const tmp = path.join(path.dirname(out), `.${id}_split`); fs.mkdirSync(tmp, { recursive: true });
-    const err = require('child_process').spawnSync('ffmpeg', ['-i', one, '-af', 'silencedetect=n=-38dB:d=0.45', '-f', 'null', '-']).stderr.toString();
+    const err = require('child_process').spawnSync('ffmpeg', ['-i', one, '-af', 'silencedetect=n=-38dB:d=0.3', '-f', 'null', '-']).stderr.toString();
     const sil = [...err.matchAll(/silence_start: ([\d.]+)[\s\S]*?silence_end: ([\d.]+) \| silence_duration: ([\d.]+)/g)].map(m => ({ s: +m[1], e: +m[2], d: +m[3] }));
     const N = video.segments.length, total = dur(one);
-    const cuts = sil.filter(x => x.s > 0.2 && x.e < total - 0.2).sort((a, b) => b.d - a.d).slice(0, N - 1).sort((a, b) => a.s - b.s);
-    if (cuts.length < N - 1) { console.error(`found ${cuts.length + 1} parts but script has ${N} lines; record with clearer pauses or one file per line`); process.exit(1); }
+    // pick the N-1 pauses that best match where each line should end (by text length), favouring longer pauses
+    const c = sil.filter(x => x.s > 0.2 && x.e < total - 0.2), M = c.length;
+    if (M < N - 1) { console.error(`found ${M + 1} parts but script has ${N} lines; record with clearer pauses or one file per line`); process.exit(1); }
+    const L = video.segments.map(x => (x.tts || x.text).replace(/\s/g, '').length), sum = L.reduce((a, b) => a + b, 0);
+    const s0 = sil.length && sil[0].s < 0.05 ? sil[0].e : 0, s1 = sil.length && sil[sil.length - 1].e > total - 0.05 ? sil[sil.length - 1].s : total;
+    let cum = 0; const B = L.slice(0, -1).map(l => (cum += l, s0 + (s1 - s0) * cum / sum));
+    const mid = j => (c[j].s + c[j].e) / 2, cost = (k, j) => (mid(j) - B[k]) ** 2 - 3 * c[j].d;
+    const dp = [], bk = [];
+    for (let k = 0; k < N - 1; k++) { dp.push([]); bk.push([]); for (let j = 0; j < M; j++) {
+      if (k === 0) { dp[k][j] = cost(0, j); continue; }
+      let best = Infinity, bi = -1; for (let i = 0; i < j; i++) if (dp[k - 1][i] < best) { best = dp[k - 1][i]; bi = i; }
+      dp[k][j] = best + cost(k, j); bk[k][j] = bi; } }
+    let j = 0; for (let x = 1; x < M; x++) if (dp[N - 2][x] < dp[N - 2][j]) j = x;
+    const pick = []; for (let k = N - 2; k >= 0; k--) { pick.unshift(j); j = bk[k][j]; }
+    const cuts = pick.map(i => c[i]);
+    console.log('line cuts at', cuts.map(x => ((x.s + x.e) / 2).toFixed(2)).join(' '));
     const bounds = [0, ...cuts.map(c => (c.s + c.e) / 2), total];
     voiceFiles = [];
     for (let i = 0; i < N; i++) {

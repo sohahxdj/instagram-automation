@@ -6,17 +6,17 @@
 html,body{margin:0;background:#000}
 #stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0F1B2D;font-family:Tajawal,sans-serif}
 #bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 62%,#1E3150 0%,#14243C 45%,#0B1424 100%)}
-.layer{position:absolute;left:0;top:620px;width:1080px;height:1300px}
+.layer{position:absolute;left:0;top:300px;width:1080px;height:1620px}
 .layer svg{width:100%;height:100%;display:block}
-#vig{position:absolute;inset:0;pointer-events:none;z-index:5;background:
- radial-gradient(ellipse 62% 44% at 50% 64%,rgba(15,27,45,0) 55%,rgba(15,27,45,.85) 88%,#0F1B2D 100%),
- linear-gradient(180deg,#0F1B2D 0,#0F1B2D 600px,rgba(15,27,45,.0) 760px)}
-#card{position:absolute;z-index:6;left:70px;right:70px;top:330px;height:270px;background:#F4ECDD;border:2px solid #d8ccb4;box-shadow:0 10px 30px rgba(0,0,0,.35), inset 0 0 0 10px #F4ECDD, inset 0 0 0 12px #e2d6bf;
+.room rect:not([stroke]):not([fill^="url"]):not([opacity]),.room path:not([stroke]):not([fill^="url"]):not([opacity]){stroke:#3A2630;stroke-width:2.6;stroke-linejoin:round}
+#vig{position:absolute;inset:0;pointer-events:none;z-index:5}
+#vig svg{width:100%;height:100%;display:block}
+#card{position:absolute;z-index:6;left:70px;right:70px;top:150px;height:215px;background:#F4ECDD;border:2px solid #d8ccb4;box-shadow:0 10px 30px rgba(0,0,0,.35), inset 0 0 0 10px #F4ECDD, inset 0 0 0 12px #e2d6bf;
  display:flex;align-items:center;justify-content:center;padding:28px 46px;box-sizing:border-box}
-#txt{direction:rtl;text-align:center;font-weight:700;font-size:50px;line-height:1.55;color:#1B2433;display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px}
+#txt{direction:rtl;text-align:center;font-weight:700;font-size:45px;line-height:1.5;color:#1B2433;display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px}
 #txt span{opacity:0;transition:none;display:inline-block}
 #txt span.hl{background:linear-gradient(180deg,transparent 18%,rgba(201,162,75,.55) 18%,rgba(201,162,75,.55) 88%,transparent 88%);padding:0 6px;border-radius:4px}
-#wm{position:absolute;z-index:6;left:84px;top:612px;font-size:24px;color:#EFE4D2;opacity:.65;direction:ltr;font-family:Georgia,serif;font-style:italic}
+#wm{position:absolute;z-index:6;left:84px;top:378px;font-size:24px;color:#EFE4D2;opacity:.65;direction:ltr;font-family:Georgia,serif;font-style:italic}
 #banner{position:absolute;z-index:7;left:90px;right:90px;top:-160px;height:118px;background:#FFFDF8;border-radius:26px;box-shadow:0 12px 40px rgba(0,0,0,.45);display:flex;align-items:center;gap:20px;padding:0 26px;box-sizing:border-box;direction:rtl}
 #banner img{width:78px;height:78px;border-radius:50%}
 #banner .t{flex:1;line-height:1.25}
@@ -27,7 +27,14 @@ html,body{margin:0;background:#000}
 <div id="stage">
   <div id="bg"></div>
   <div class="layer" id="A"></div>
-  <div id="vig"></div>
+  <div id="vig"><svg viewBox="0 0 1080 1920"><defs>
+  <filter id="blob" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="110"/><feGaussianBlur stdDeviation="75"/></filter>
+  <mask id="hole"><rect width="1080" height="1920" fill="#fff"/><ellipse cx="540" cy="1130" rx="560" ry="800" fill="#000" filter="url(#blob)"/></mask>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .15  0 0 0 0 .2  0 0 0 .55 0"/></filter>
+  <linearGradient id="topband" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F1B2D"/><stop offset=".72" stop-color="#0F1B2D"/><stop offset="1" stop-color="#0F1B2D" stop-opacity="0"/></linearGradient></defs>
+  <rect width="1080" height="1920" fill="#0F1B2D" opacity=".9" mask="url(#hole)"/>
+  <rect width="1080" height="440" fill="url(#topband)"/>
+  <rect width="1080" height="1920" filter="url(#grain)" opacity=".35"/></svg></div>
   <div id="card"><div id="txt"></div></div>
   <div id="wm"></div>
   <div id="banner"><img src="../../landing/assets/logo.png"><div class="t"><small>ليش كذا؟</small><b></b></div><div class="f">تابعي</div></div>
@@ -54,7 +61,7 @@ const SC={
  cafe:{room:'cafe'}, cafe2:{room:'cafe',cam:[[540,800,1.12],[540,780,1.2]]}, cafe3:{room:'cafe',fn:(p,t)=>unwrap(S.cafe3(p,t)),cam:[[550,680,1.35],[560,653,1.5]]}
 };
 const DEFCAMS=[[[540,650,1.0],[540,620,1.08]],[[560,640,1.08],[520,660,1.0]],[[520,660,1.02],[560,620,1.1]]];
-const PITCH=1500, TR=0.9;
+const PITCH=1500, TR=0.9, ZB=1.18, VH=810;
 const lerp=(a,b,k)=>a+(b-a)*k, io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 window.setup=function(tl){TL=tl;document.querySelector('#banner b').textContent=tl.cta;document.getElementById('wm').textContent=tl.handle;
   const mid=tl.segments.findIndex(s=>s.start>=tl.total*0.45);if(mid>=0&&!tl.segments[mid].banner)tl.segments[mid].midBanner=true;
@@ -64,7 +71,7 @@ window.setup=function(tl){TL=tl;document.querySelector('#banner b').textContent=
   SEGR[0].cam=[[540,700,0.86],SEGR[0].cam[1]]; // opening push-in
 };
 function inRoom(i,p){const c=SEGR[i].cam,k=ease(p),R=ROOMS[SEGR[i].r],z=lerp(c[0][2],c[1][2],k);let x=lerp(c[0][0],c[1][0],k),y=lerp(c[0][1],c[1][1],k);
-  if(z>=1){const hx=540/z,hy=650/z;x=clamp(x,hx,1080-hx);y=clamp(y,hy,1300-hy);} // stay inside the room
+  const zz=z*ZB,hx=540/zz,hy=VH/zz;if(hx<=540)x=clamp(x,hx,1080-hx);if(hy<=650)y=clamp(y,hy,1300-hy); // stay inside the room
   return [R.x+x,y,z];}
 function camAt(T){const segs=TL.segments;let i=segs.findIndex(s=>T>=s.start&&T<s.end);if(i<0)i=segs.length-1;
   const s=segs[i],t=T-s.start,p=clamp(t/(s.end-s.start));const end=inRoom(i,p);
@@ -84,15 +91,15 @@ function gapDeco(x){ // street between rooms: facade + lamp
   for(let r=0;r<4;r++)for(let c=0;c<2;c++){const lit=((r*7+c*3+x/PITCH)%3)<1.6;win+=`<rect x="${gx+90+c*130}" y="${380+r*190}" width="70" height="110" rx="6" fill="${lit?'#F2C879':'#2B2236'}" opacity="${lit?.85:1}"/>`;}
   return `<rect x="${gx+50}" y="220" width="${w-100}" height="1080" fill="#241A2C"/><path d="M${gx+40} 220 h${w-80} l-30 -60 h${-(w-140)}z" fill="#1A1220"/>${win}${W.lamp(gx+w/2-160,1300)}${W.lamp(gx+w/2+160,1300)}`;}
 function frameSVG(T,cx,cy,z,blur,i){
-  const hw=540/z+60,x0=cx-hw,x1=cx+hw;let g=W.sky(x0-2000,x1+2000)+W.ground(x0-2000,x1+2000,1300);
+  const hw=540/(z*ZB)+60,x0=cx-hw,x1=cx+hw;let g=W.sky(x0-2000,x1+2000)+W.ground(x0-2000,x1+2000,1300);
   // stars
   for(let k=Math.floor((x0-400)/300);k<=Math.ceil((x1+400)/300);k++){const sx=k*300+((k*137)%200),sy=-300+((k*89)%500);g+=`<circle cx="${sx}" cy="${sy}" r="${2+(k%3)}" fill="#F6E9C6" opacity=".55"/>`;}
   ROOMS.forEach((R,r)=>{
     if(R.x+PITCH>x0-200&&R.x-PITCH<x1+200)g+=gapDeco(R.x);
     if(R.x+1080+60<x0||R.x-60>x1)return;
-    g+=`<g transform="translate(${R.x} 0)">${R.out?'':W.shell()}<svg x="0" y="0" width="1080" height="1300" viewBox="0 0 1080 1300" overflow="hidden">${roomContent(r,i,T)}</svg></g>`;});
+    g+=`<g transform="translate(${R.x} 0)">${R.out?'':W.shell()}<svg x="0" y="0" width="1080" height="1300" viewBox="0 0 1080 1300" overflow="hidden" class="room">${roomContent(r,i,T)}</svg></g>`;});
   const f=blur>0.3?`<filter id="mb" x="-5%" y="0" width="110%" height="100%" filterUnits="objectBoundingBox"><feGaussianBlur stdDeviation="${blur.toFixed(1)} ${(blur*.12).toFixed(1)}"/></filter>`:'';
-  return `<svg viewBox="0 0 1080 1300">${DEFS}<defs>${f}</defs><rect x="0" y="0" width="1080" height="1300" fill="#140F1C"/><g ${f?'filter="url(#mb)"':''}><g transform="translate(540 650) scale(${z}) translate(${-cx} ${-cy})">${g}</g></g></svg>`;}
+  return `<svg viewBox="0 0 1080 1620">${DEFS}<defs>${f}</defs><rect x="0" y="0" width="1080" height="1620" fill="#140F1C"/><g ${f?'filter="url(#mb)"':''}><g transform="translate(540 ${VH}) scale(${z*ZB}) translate(${-cx} ${-cy})">${g}</g></g></svg>`;}
 function words(seg){return seg.text.split(/\s+/).filter(Boolean);}
 function setCap(k){if(capKey===k)return;capKey=k;const s=TL.segments[k];document.getElementById('txt').innerHTML=words(s).map(w=>`<span class="${w===s.hl?'hl':''}">${w}</span>`).join('');}
 window.seek=function(T){

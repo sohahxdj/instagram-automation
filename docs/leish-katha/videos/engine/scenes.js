@@ -40,67 +40,93 @@
       ${eyes}${mouth}${glasses}`;
   }
 
-  // ---------- characters (x = centre, y = feet) ----------
+  // ---------- characters (x = centre, y = feet) — slim, tall, hand-inked ----------
+  const INK = '#3A2630', IW = 3.2;
+  // limb: ink outline + colour, ends in a small hand
+  const limb = (d, col, w, hx, hy, skin = true) => `<path d="${d}" stroke="${INK}" stroke-width="${w + IW * 2}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    ${skin ? `<circle cx="${hx}" cy="${hy}" r="${w * .55}" fill="${C.skin}" stroke="${INK}" stroke-width="${IW * .8}"/>` : ''}`;
+  // arm presets relative to a shoulder (sx, sy); side = -1 left / +1 right
+  function arm(kind, side, sx, sy, col, t = 0, w = 15) {
+    const k = side;
+    let d, hx, hy;
+    if (kind === 'down') { hx = sx + k * 14; hy = sy + 175; d = `M${sx} ${sy} Q${sx + k * 22} ${sy + 90} ${hx} ${hy}`; }
+    else if (kind === 'wave') { hx = sx + k * 70; hy = sy - 40 - Math.sin(t * 5) * 18; d = `M${sx} ${sy} Q${sx + k * 70} ${sy + 50} ${hx} ${hy}`; }
+    else if (kind === 'point') { hx = sx + k * 150; hy = sy + 10; d = `M${sx} ${sy} Q${sx + k * 70} ${sy + 30} ${hx} ${hy}`; }
+    else if (kind === 'front') { hx = sx - k * 26; hy = sy + 120; d = `M${sx} ${sy} Q${sx + k * 16} ${sy + 90} ${hx} ${hy}`; }
+    else if (kind === 'hip') { hx = sx + k * 10; hy = sy + 120; d = `M${sx} ${sy} Q${sx + k * 50} ${sy + 60} ${hx} ${hy}`; }
+    else if (kind === 'hair') { hx = sx + k * 6; hy = sy - 70; d = `M${sx} ${sy} Q${sx + k * 60} ${sy - 10} ${hx} ${hy}`; }
+    else if (kind === 'hold') { hx = sx + k * 40; hy = sy + 110; d = `M${sx} ${sy} Q${sx + k * 40} ${sy + 60} ${hx} ${hy}`; }
+    else { hx = sx + k * 14; hy = sy + 175; d = `M${sx} ${sy} Q${sx + k * 22} ${sy + 90} ${hx} ${hy}`; }
+    return { svg: limb(d, col, w, hx, hy), hx, hy };
+  }
+  const headOutline = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${INK}" stroke-width="${IW}"/>`;
+
   function man(x, y, o = {}) {
-    const s = o.s || 1, sit = o.sit, hy = sit ? -300 : -400;
-    const r = 46;
-    const red = o.red !== false;
-    const body = sit
-      ? `<path d="M-72 -250 q72 -28 144 0 l10 170 h-164 z" fill="${C.thobe}" stroke="${C.thobeS}" stroke-width="3"/>
-         <path d="M-70 -84 h150 q20 0 20 20 v18 h-170 z" fill="${C.thobe}" stroke="${C.thobeS}" stroke-width="3"/>
-         <path d="M70 -50 v50" stroke="${C.thobe}" stroke-width="34"/><path d="M58 0 h34" stroke="#3a2a20" stroke-width="10" stroke-linecap="round"/>`
-      : `<path d="M-72 -345 q72 -30 144 0 l22 330 h-188 z" fill="${C.thobe}" stroke="${C.thobeS}" stroke-width="3"/>
-         <path d="M0 -330 v100" stroke="${C.thobeS}" stroke-width="2"/>
-         <path d="M-38 -6 h28 M10 -6 h28" stroke="#3a2a20" stroke-width="11" stroke-linecap="round"/>`;
-    const armY = sit ? -235 : -330;
-    let arms;
-    if (o.phone) arms = `<path d="M-60 ${armY} q-26 80 18 130 l40 -6" stroke="${C.thobe}" stroke-width="30" fill="none" stroke-linecap="round"/><rect x="-6" y="${armY + 104}" width="30" height="48" rx="6" fill="#26364f"/><rect x="-2" y="${armY + 108}" width="22" height="38" rx="3" fill="#9FD3FF"/>`;
-    else if (o.gesture) arms = `<path d="M60 ${armY} q50 40 70 ${-30 - Math.sin((o.t || 0) * 5) * 18}" stroke="${C.thobe}" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M-60 ${armY} q-20 90 -8 150" stroke="${C.thobe}" stroke-width="30" fill="none" stroke-linecap="round"/>`;
-    else if (o.point) arms = `<path d="M60 ${armY} q60 0 120 -20" stroke="${C.thobe}" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M-60 ${armY} q-20 90 -8 150" stroke="${C.thobe}" stroke-width="30" fill="none" stroke-linecap="round"/>`;
-    else if (o.hand) arms = `<path d="M60 ${armY} q30 90 0 150" stroke="${C.thobe}" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M-60 ${armY} q-20 90 -8 150" stroke="${C.thobe}" stroke-width="30" fill="none" stroke-linecap="round"/>`;
-    else arms = `<path d="M-62 ${armY} q-24 90 -10 160 M62 ${armY} q24 90 10 160" stroke="${C.thobe}" stroke-width="30" fill="none" stroke-linecap="round"/>`;
-    const hd = `
-      <path d="M${-r - 14} ${hy - 6} q-6 70 -30 112 l${2 * r + 88} 0 q-24 -42 -30 -112 z" fill="${C.shmagh}" stroke="${C.thobeS}" stroke-width="2"/>
-      ${red ? `<path d="M${-r - 14} ${hy - 6} q-6 70 -30 112 l${2 * r + 88} 0 q-24 -42 -30 -112 z" fill="url(#chk)" opacity=".85"/>` : ''}
-      ${face(0, hy + 6, r, o)}
-      <path d="M${-r - 10} ${hy + 2} q${r + 10} -${r + 46} ${2 * r + 20} 0 q-${r + 10} -16 -${2 * r + 20} 0 z" fill="${C.shmagh}" stroke="${C.thobeS}" stroke-width="2"/>
-      ${red ? `<path d="M${-r - 10} ${hy + 2} q${r + 10} -${r + 46} ${2 * r + 20} 0 q-${r + 10} -16 -${2 * r + 20} 0 z" fill="url(#chk)" opacity=".85"/>` : ''}
-      <ellipse cx="0" cy="${hy - 30}" rx="${r + 4}" ry="12" fill="none" stroke="${C.agal}" stroke-width="9"/>
-      <ellipse cx="0" cy="${hy - 40}" rx="${r - 2}" ry="10" fill="none" stroke="${C.agal}" stroke-width="7"/>`;
-    return `<g transform="translate(${x} ${y}) scale(${(o.flip ? -1 : 1) * s} ${s})">${body}${arms}${hd}</g>`;
+    const s = (o.s || 1) * 1.18, sit = o.sit, hy = sit ? -300 : -405, r = 33, red = o.red !== false;
+    const sh = sit ? -250 : -352; // shoulder line
+    let body;
+    if (sit) body = `<path d="M-40 ${sh} Q0 ${sh - 14} 40 ${sh} L46 -96 L-44 -96 Z" fill="${C.thobe}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>
+        <path d="M-44 -100 H74 Q92 -100 92 -82 V-60 H-46 Z" fill="${C.thobe}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>
+        <path d="M78 -62 V-6" stroke="${INK}" stroke-width="${22 + IW * 2}"/><path d="M78 -62 V-6" stroke="${C.thobe}" stroke-width="22"/>
+        <path d="M70 -2 h28" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`;
+    else body = `<path d="M-38 ${sh} Q0 ${sh - 14} 38 ${sh} Q48 -180 52 -10 L-52 -10 Q-48 -180 -38 ${sh} Z" fill="${C.thobe}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>
+        <path d="M0 ${sh + 6} V${sh + 90}" stroke="${C.thobeS}" stroke-width="2.4"/><path d="M-8 ${sh + 10} h16" stroke="${C.thobeS}" stroke-width="2"/>
+        <path d="M-30 -4 h22 M8 -4 h22" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`;
+    let A = '', ph = '';
+    const L = (k, side) => arm(k, side, side * 36, sh + 12, C.thobe, o.t || 0);
+    if (o.phone) { const a = L('front', 1), b = L('front', -1); A = b.svg + a.svg; ph = `<rect x="${(a.hx + b.hx) / 2 - 14}" y="${a.hy - 44}" width="28" height="46" rx="5" fill="#2A3550" stroke="${INK}" stroke-width="2.5"/><rect x="${(a.hx + b.hx) / 2 - 10}" y="${a.hy - 40}" width="20" height="34" rx="3" fill="#8FB3E8"/>`; }
+    else if (o.gesture) A = L('down', -1).svg + L('wave', 1).svg;
+    else if (o.point) A = L('down', -1).svg + L('point', 1).svg;
+    else if (o.hand) A = L('down', -1).svg + L('hold', 1).svg;
+    else A = L('down', -1).svg + L('down', 1).svg;
+    // shmagh drape + face + top fold + agal
+    const hd = `<path d="M${-r - 10} ${hy - 8} Q${-r - 16} ${hy + 60} ${-r - 26} ${hy + 92} L${r + 26} ${hy + 92} Q${r + 16} ${hy + 60} ${r + 10} ${hy - 8} Z" fill="${C.shmagh}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>
+      ${red ? `<path d="M${-r - 10} ${hy - 8} Q${-r - 16} ${hy + 60} ${-r - 26} ${hy + 92} L${r + 26} ${hy + 92} Q${r + 16} ${hy + 60} ${r + 10} ${hy - 8} Z" fill="url(#chk)" opacity=".8"/>` : ''}
+      ${face(0, hy + 6, r, o)}${headOutline(0, hy + 6, r)}
+      <path d="M${-r - 8} ${hy + 2} Q0 ${hy - r - 40} ${r + 8} ${hy + 2} Q0 ${hy - 14} ${-r - 8} ${hy + 2} Z" fill="${C.shmagh}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>
+      ${red ? `<path d="M${-r - 8} ${hy + 2} Q0 ${hy - r - 40} ${r + 8} ${hy + 2} Q0 ${hy - 14} ${-r - 8} ${hy + 2} Z" fill="url(#chk)" opacity=".8"/>` : ''}
+      <ellipse cx="0" cy="${hy - 22}" rx="${r + 2}" ry="8" fill="none" stroke="${C.agal}" stroke-width="6.5"/>
+      <ellipse cx="0" cy="${hy - 30}" rx="${r - 4}" ry="7" fill="none" stroke="${C.agal}" stroke-width="5"/>`;
+    const sway = sit ? 0 : Math.sin((o.t || 0) * 1.6 + x * .01) * 1.2;
+    return `<g transform="translate(${x} ${y}) scale(${(o.flip ? -1 : 1) * s} ${s}) rotate(${sway})">${body}${o.phone ? '' : A}${hd}${o.phone ? A + ph : ''}</g>`;
   }
 
   function woman(x, y, o = {}) {
-    const s = o.s || 1, sit = o.sit, out = o.abaya, hy = sit ? -290 : -385, r = 44;
+    const s = (o.s || 1) * 1.18, sit = o.sit, out = o.abaya, hy = sit ? -292 : -392, r = 31;
     const dress = out ? C.abaya : (o.dress || C.rose), dress2 = out ? C.abaya2 : (o.dress2 || C.rose2);
-    const body = sit
-      ? `<path d="M-62 -240 q62 -26 124 0 l10 160 h-144 z" fill="${dress}"/><path d="M-62 -84 h140 q20 0 20 20 v20 h-160 z" fill="${dress2}"/><path d="M70 -50 v50" stroke="${dress}" stroke-width="30"/>`
-      : `<path d="M-58 -330 q58 -26 116 0 q34 150 50 322 h-216 q16 -172 50 -322 z" fill="${dress}"/>
-         <path d="M-20 -320 q20 160 4 312" stroke="${dress2}" stroke-width="3" fill="none" opacity=".6"/>
-         ${out ? '' : `<path d="M-30 -6 h22 M8 -6 h22" stroke="#4a2c22" stroke-width="9" stroke-linecap="round"/>`}`;
-    const armY = sit ? -228 : -318;
-    let arms;
-    if (o.cup) arms = `<path d="M50 ${armY} q34 70 4 120" stroke="${dress}" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M-50 ${armY} q-18 80 -6 140" stroke="${dress}" stroke-width="26" fill="none" stroke-linecap="round"/><rect x="40" y="${armY + 104}" width="30" height="36" rx="4" fill="#fff"/><rect x="40" y="${armY + 112}" width="30" height="9" fill="${C.rose}"/>`;
-    else if (o.gesture) arms = `<path d="M50 ${armY} q50 20 64 ${-40 - Math.sin((o.t || 0) * 6) * 16}" stroke="${dress}" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M-50 ${armY} q-50 20 -64 ${-30 - Math.cos((o.t || 0) * 6) * 12}" stroke="${dress}" stroke-width="26" fill="none" stroke-linecap="round"/>`;
-    else if (o.hair2) arms = `<path d="M50 ${armY} q40 -30 20 -90" stroke="${dress}" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M-50 ${armY} q-18 80 -6 140" stroke="${dress}" stroke-width="26" fill="none" stroke-linecap="round"/>`;
-    else if (o.baby) arms = `<path d="M-50 ${armY} q20 70 70 70 M50 ${armY} q10 60 -20 70" stroke="${dress}" stroke-width="26" fill="none" stroke-linecap="round"/><ellipse cx="10" cy="${armY + 66}" rx="44" ry="26" fill="#F4E6D6"/><circle cx="-24" cy="${armY + 58}" r="20" fill="${C.skin}"/>`;
-    else arms = `<path d="M-52 ${armY} q-18 80 -6 140 M52 ${armY} q18 80 6 140" stroke="${dress}" stroke-width="26" fill="none" stroke-linecap="round"/>`;
-    const hd = out
-      ? `<path d="M${-r - 18} ${hy + 10} a${r + 18} ${r + 22} 0 1 1 ${2 * r + 36} 0 l14 120 h${-2 * r - 64} z" fill="${C.abaya}"/>
-         ${face(0, hy + 8, r - 2, o)}
-         <path d="M${-r - 4} ${hy - 4} q${r + 4} -${r + 20} ${2 * r + 8} 0 q-${r + 4} -22 -${2 * r + 8} 0 z" fill="${C.abaya}"/>`
-      : `<path d="M${-r - 8} ${hy - 10} q-8 150 -6 200 h${2 * r + 28} q2 -50 -6 -200 z" fill="${C.hair}"/>
-         ${face(0, hy + 6, r, o)}
-         <path d="M${-r - 6} ${hy + 6} q2 -${r + 22} ${r + 6} -${r + 16} q${r + 2} -6 ${r + 6} ${r + 16} q-30 -30 -${r + 6} -26 q-${r - 20} 8 -${r + 6} 26 z" fill="${C.hair}"/>`;
-    return `<g transform="translate(${x} ${y}) scale(${(o.flip ? -1 : 1) * s} ${s})">${body}${arms}${hd}</g>`;
+    const sh = sit ? -242 : -340;
+    let body;
+    if (sit) body = `<path d="M-34 ${sh} Q0 ${sh - 12} 34 ${sh} L42 -96 L-40 -96 Z" fill="${dress}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>
+        <path d="M-40 -100 H70 Q88 -100 88 -82 V-58 H-42 Z" fill="${dress2}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>
+        <path d="M74 -62 V-4" stroke="${INK}" stroke-width="${20 + IW * 2}"/><path d="M74 -62 V-4" stroke="${dress}" stroke-width="20"/>`;
+    else body = `<path d="M-32 ${sh} Q0 ${sh - 12} 32 ${sh} Q44 -200 66 -6 Q0 4 -66 -6 Q-44 -200 -32 ${sh} Z" fill="${dress}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>
+        <path d="M-10 ${sh + 40} Q-4 -160 -16 -10 M16 ${sh + 80} Q22 -140 30 -8" stroke="${dress2}" stroke-width="3" fill="none" opacity=".75"/>
+        ${out ? '' : `<path d="M-14 ${sh + 8} Q0 ${sh + 22} 14 ${sh + 8}" stroke="${INK}" stroke-width="2.4" fill="none"/>`}`;
+    const L = (k, side) => arm(k, side, side * 31, sh + 12, dress, o.t || 0, 13);
+    let A = '', extra = '';
+    if (o.cup) { const a = L('front', 1); A = L('down', -1).svg + a.svg; extra = `<rect x="${a.hx - 12}" y="${a.hy - 30}" width="24" height="30" rx="4" fill="#F6E1D3" stroke="${INK}" stroke-width="2.5"/><path d="M${a.hx - 6} ${a.hy - 40} q4 -8 0 -14" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>`; }
+    else if (o.gesture) A = arm('wave', -1, -31, sh + 12, dress, (o.t || 0) + 1, 13).svg + L('wave', 1).svg;
+    else if (o.hair2) A = L('down', -1).svg + L('hair', 1).svg;
+    else if (o.baby) { A = L('front', -1).svg + L('front', 1).svg; extra = `<ellipse cx="0" cy="${sh + 100}" rx="40" ry="22" fill="#F4E6D6" stroke="${INK}" stroke-width="2.5"/><circle cx="-26" cy="${sh + 92}" r="16" fill="${C.skin}" stroke="${INK}" stroke-width="2.5"/>`; }
+    else A = L('down', -1).svg + L('down', 1).svg;
+    let hd;
+    if (out) hd = `<path d="M${-r - 12} ${hy + 4} A${r + 12} ${r + 14} 0 1 1 ${r + 12} ${hy + 4} L${r + 22} ${hy + 76} Q0 ${hy + 90} ${-r - 22} ${hy + 76} Z" fill="${C.abaya}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>
+        ${face(0, hy + 8, r - 3, o)}${headOutline(0, hy + 8, r - 3)}
+        <path d="M${-r + 1} ${hy - 2} Q0 ${hy - r - 10} ${r - 1} ${hy - 2} Q0 ${hy - 18} ${-r + 1} ${hy - 2} Z" fill="${C.abaya}"/>`;
+    else hd = `<path d="M${-r - 6} ${hy - 6} Q${-r - 14} ${hy + 120} ${-r - 4} ${hy + 170} L${r + 4} ${hy + 170} Q${r + 14} ${hy + 120} ${r + 6} ${hy - 6} Z" fill="${C.hair}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>
+        ${face(0, hy + 6, r, o)}${headOutline(0, hy + 6, r)}
+        <path d="M${-r - 6} ${hy + 6} Q${-r + 2} ${hy - r - 18} 0 ${hy - r - 12} Q${r - 2} ${hy - r - 18} ${r + 6} ${hy + 6} Q${r - 6} ${hy - 18} 4 ${hy - 20} Q${-r + 4} ${hy - 16} ${-r - 6} ${hy + 6} Z" fill="${C.hair}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>`;
+    const sway = sit ? 0 : Math.sin((o.t || 0) * 1.4 + x * .013) * 1.4;
+    return `<g transform="translate(${x} ${y}) scale(${(o.flip ? -1 : 1) * s} ${s}) rotate(${sway})">${out ? '' : ''}${body}${A}${extra}${hd}</g>`;
   }
 
   function kid(x, y, s = 1, girl = false) {
     return `<g transform="translate(${x} ${y}) scale(${s})">
-      <path d="M-26 -110 q26 -12 52 0 l8 104 h-68 z" fill="${girl ? C.rose : C.thobe}" stroke="${girl ? 'none' : C.thobeS}" stroke-width="2"/>
-      ${girl ? `<path d="M-26 -150 q-4 60 -2 80 h56 q2 -20 -2 -80 z" fill="${C.hair}"/>` : ''}
-      ${face(0, -138, 24, { mood: 'happy' })}
-      ${girl ? `<path d="M-26 -140 q26 -36 52 0 q-26 -14 -52 0z" fill="${C.hair}"/>` : `<path d="M-24 -148 q24 -26 48 0 q-24 -8 -48 0z" fill="#3B2418"/>`}
+      ${girl ? `<path d="M-22 -150 q-6 60 -2 90 h48 q4 -30 -2 -90 z" fill="${C.hair}" stroke="${INK}" stroke-width="2.4"/>` : ''}
+      <path d="M-18 -112 q18 -8 36 0 l10 106 h-56 z" fill="${girl ? C.rose : C.thobe}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>
+      ${face(0, -136, 20, { mood: 'happy' })}${headOutline(0, -136, 20)}
+      ${girl ? `<path d="M-22 -136 q22 -34 44 0 q-22 -12 -44 0z" fill="${C.hair}"/>` : `<path d="M-21 -142 q21 -24 42 0 q-21 -8 -42 0z" fill="#3B2418"/>`}
     </g>`;
   }
 
@@ -144,8 +170,8 @@
   const mirror = (x, y, inner) => `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="0" rx="120" ry="170" fill="#C9A24B"/><ellipse cx="0" cy="0" rx="104" ry="154" fill="#DCE6EE"/><clipPath id="mclip"><ellipse cx="0" cy="0" rx="104" ry="154"/></clipPath><g clip-path="url(#mclip)">${inner}</g></g>`;
   const thought = (x, y, inner, op = 1) => `<g opacity="${op}" transform="translate(${x} ${y})"><circle cx="-60" cy="96" r="10" fill="#fff"/><circle cx="-36" cy="70" r="16" fill="#fff"/><ellipse cx="0" cy="0" rx="110" ry="80" fill="#fff" stroke="#3a2a20" stroke-width="3"/>${inner}</g>`;
   const head = (x, y, o = {}) => o.girl
-    ? `<g transform="translate(${x} ${y})"><circle r="40" fill="${C.abaya}" cy="-4"/>${face(0, 2, 30, { mood: o.mood })}<path d="M-34 -6 q34 -40 68 0 q-34 -16 -68 0z" fill="${C.abaya}"/></g>`
-    : `<g transform="translate(${x} ${y})"><path d="M-40 -10 q-4 40 -16 60 h112 q-12 -20 -16 -60 z" fill="#fff"/><path d="M-40 -10 q-4 40 -16 60 h112 q-12 -20 -16 -60 z" fill="url(#chk)" opacity=".7"/>${face(0, 2, 30, { mood: o.mood })}<path d="M-34 -4 q34 -44 68 0 q-34 -12 -68 0z" fill="#fff"/><ellipse cx="0" cy="-24" rx="32" ry="7" fill="none" stroke="${C.agal}" stroke-width="6"/></g>`;
+    ? `<g transform="translate(${x} ${y})"><path d="M-30 30 Q0 18 30 30 L40 80 H-40 Z" fill="${C.abaya}" stroke="${INK}" stroke-width="2.6"/><path d="M-36 0 A36 38 0 1 1 36 0 L42 44 Q0 52 -42 44 Z" fill="${C.abaya}" stroke="${INK}" stroke-width="2.6"/>${face(0, 2, 26, { mood: o.mood })}${headOutline(0, 2, 26)}</g>`
+    : `<g transform="translate(${x} ${y})"><path d="M-30 30 Q0 18 30 30 L40 80 H-40 Z" fill="${C.thobe}" stroke="${INK}" stroke-width="2.6"/><path d="M-34 -10 Q-38 30 -46 50 H46 Q38 30 34 -10 Z" fill="#fff" stroke="${INK}" stroke-width="2.6"/><path d="M-34 -10 Q-38 30 -46 50 H46 Q38 30 34 -10 Z" fill="url(#chk)" opacity=".7"/>${face(0, 2, 26, { mood: o.mood })}${headOutline(0, 2, 26)}<path d="M-30 -4 Q0 -46 30 -4 Q0 -14 -30 -4Z" fill="#fff" stroke="${INK}" stroke-width="2.4"/><ellipse cx="0" cy="-22" rx="28" ry="6" fill="none" stroke="${C.agal}" stroke-width="5"/></g>`;
   const doorLit = (x, y, op = 1) => `<g transform="translate(${x} ${y})"><rect x="-120" y="-420" width="240" height="420" fill="#3a2a20"/><rect x="-104" y="-404" width="208" height="404" fill="url(#doorGlow)"/>
      <g fill="#6B3A26" opacity="${0.55 * op}"><circle cx="10" cy="-300" r="34"/><path d="M-30 -300 q40 -40 80 0 l30 300 h-140z"/></g></g>`;
   const blackboard = (x, y, w = 560, h = 300) => `<g transform="translate(${x} ${y})"><rect x="${-w / 2 - 14}" y="${-h / 2 - 14}" width="${w + 28}" height="${h + 28}" fill="${C.wood}"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" fill="#2F5243"/></g>`;
@@ -226,7 +252,7 @@
     let g = `${room({ wall: '#E6D2B8', floorY: 1160 })}`;
     [[300, 900], [760, 900]].forEach(([x, y], i) => {
       g += man(x, y + 210, { s: .9, mood: 'neutral', red: i === 0 });
-      g += thought(x + 40, y - 380, `<g opacity="${fade}">${head(0, 6, { girl: true })}</g><text x="${0}" y="${30}" font-family="Marhey" font-size="90" fill="#C9A24B" opacity="${1 - fade}" text-anchor="middle">؟</text>`);
+      g += thought(x + 40, y - 560, `<g opacity="${fade}">${head(0, 6, { girl: true })}</g><text x="${0}" y="${30}" font-family="Marhey" font-size="90" fill="#C9A24B" opacity="${1 - fade}" text-anchor="middle">؟</text>`);
     });
     return g;
   };
@@ -273,7 +299,7 @@
   };
   S.couple = (p, t) => `${corridor(.6)}${woman(380, 1150, { mood: 'happy', look: 1 })}${man(600, 1150, { mood: 'happy', look: -1, hand: true })}${floatHearts(490, 640, t, 3, 1.2)}`;
   S.couple2 = (p, t) => `${corridor(.6)}${man(540, 1180, { mood: 'neutral', s: 1.1 })}
-    ${thought(300, 360, heart(0, 0, 2.2))}${thought(800, 360, `<path transform="translate(0 10) scale(1.6)" d="M0 -40 q24 26 16 46 q14 -6 14 -22 q14 24 0 44 q-14 18 -30 18 q-16 0 -30 -18 q-14 -20 0 -44 q0 16 14 22 q-8 -20 16 -46z" fill="#F07A2E"/>`)}`;
+    ${thought(300, 330, heart(0, 0, 2.2))}${thought(800, 330, `<path transform="translate(0 10) scale(1.6)" d="M0 -40 q24 26 16 46 q14 -6 14 -22 q14 24 0 44 q-14 18 -30 18 q-16 0 -30 -18 q-14 -20 0 -44 q0 16 14 22 q-8 -20 16 -46z" fill="#F07A2E"/>`)}`;
   // V3
   const diningRoom = () => `${room({ wall: '#E9D3BC', floorY: 1110 })}<circle cx="300" cy="300" r="180" fill="url(#warm)"/><circle cx="780" cy="300" r="180" fill="url(#warm)"/>
     <path d="M300 150 v80 M780 150 v80" stroke="#5a3a24" stroke-width="5"/><path d="M270 230 h60 l-10 34 h-40z M750 230 h60 l-10 34 h-40z" fill="#F6E1B6"/>`;
@@ -288,7 +314,7 @@
   S.lineup = (p, t) => `${room({ wall: '#E3CDB4', floorY: 1110 })}${label(540, 330, 'دراسة بكندا', { fs: 40, w: 300 })}${crowd5()}`;
   S.lineup2 = (p, t) => `${room({ wall: '#E3CDB4', floorY: 1110 })}${crowd5()}${label(700, 700, 'دمها خفيف', { fs: 28, w: 180 })}${label(930, 640, 'تضحك على مزحه', { fs: 28, w: 230 })}`;
   S.lineup3 = (p, t) => `${room({ wall: '#E3CDB4', floorY: 1110 })}${crowd5({ point: true })}${label(700, 700, 'دمها خفيف', { fs: 28, w: 180 })}${label(930, 640, 'تضحك على مزحه', { fs: 28, w: 230 })}
-    <circle cx="920" cy="${830}" r="${80 + 5 * Math.sin(t * 6)}" fill="none" stroke="#E53935" stroke-width="7" opacity="${ease(p * 3)}"/>${p > .3 ? floatHearts(920, 600, t, 3, 1) : ''}`;
+    <circle cx="920" cy="${765}" r="${80 + 5 * Math.sin(t * 6)}" fill="none" stroke="#E53935" stroke-width="7" opacity="${ease(p * 3)}"/>${p > .3 ? floatHearts(920, 600, t, 3, 1) : ''}`;
   const cafeRoom = (t) => `${room({ wall: '#E2C7A8', floorY: 1120 })}<circle cx="250" cy="300" r="170" fill="url(#warm)"/><circle cx="830" cy="300" r="170" fill="url(#warm)"/>
     <g transform="translate(540 330)"><circle r="70" fill="#FFF8EC" stroke="#3a2a20" stroke-width="5"/><path d="M0 0 L0 -50" stroke="#3a2a20" stroke-width="5" transform="rotate(${t * 30})"/><path d="M0 0 L36 0" stroke="#3a2a20" stroke-width="5" transform="rotate(${t * 3})"/></g>
     <path d="M900 1120 q-40 -200 40 -300 M960 1120 q30 -220 -20 -320" stroke="#4E8A55" stroke-width="16" fill="none"/>`;
