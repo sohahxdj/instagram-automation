@@ -14,8 +14,7 @@ html,body{margin:0;background:#000}
 #card{position:absolute;z-index:6;left:70px;right:70px;top:330px;height:270px;background:#F4ECDD;border:2px solid #d8ccb4;box-shadow:0 10px 30px rgba(0,0,0,.35), inset 0 0 0 10px #F4ECDD, inset 0 0 0 12px #e2d6bf;
  display:flex;align-items:center;justify-content:center;padding:28px 46px;box-sizing:border-box}
 #txt{direction:rtl;text-align:center;font-weight:700;font-size:50px;line-height:1.55;color:#1B2433;display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px}
-#txt span{opacity:0;transition:none}
-#txt span.on{opacity:1}
+#txt span{opacity:0;transition:none;display:inline-block}
 #txt span.hl{background:linear-gradient(180deg,transparent 18%,rgba(201,162,75,.55) 18%,rgba(201,162,75,.55) 88%,transparent 88%);padding:0 6px;border-radius:4px}
 #wm{position:absolute;z-index:6;left:84px;top:612px;font-size:24px;color:#EFE4D2;opacity:.65;direction:ltr;font-family:Georgia,serif;font-style:italic}
 #banner{position:absolute;z-index:7;left:90px;right:90px;top:-160px;height:118px;background:#FFFDF8;border-radius:26px;box-shadow:0 12px 40px rgba(0,0,0,.45);display:flex;align-items:center;gap:20px;padding:0 26px;box-sizing:border-box;direction:rtl}
@@ -27,7 +26,7 @@ html,body{margin:0;background:#000}
 </style></head><body>
 <div id="stage">
   <div id="bg"></div>
-  <div class="layer" id="A"></div><div class="layer" id="B"></div>
+  <div class="layer" id="A"></div>
   <div id="vig"></div>
   <div id="card"><div id="txt"></div></div>
   <div id="wm"></div>
@@ -35,32 +34,79 @@ html,body{margin:0;background:#000}
 </div>
 <script src="scenes.js"></script>
 <script>
-const {S,DEFS,ease,clamp}=window.LK;
-let TL=null, curSeg=-1;
-// cameras: varied gentle moves
-const CAMS=[[1.02,1.10,0,-20,0,-30],[1.10,1.02,-20,10,-40,0],[1.04,1.12,20,-10,-10,-40],[1.08,1.03,0,0,-30,10]];
-function cam(i,p){const c=CAMS[i%CAMS.length],k=ease(p),z=c[0]+(c[1]-c[0])*k,x=c[2]+(c[3]-c[2])*k,y=c[4]+(c[5]-c[4])*k;
-  return `translate(${540+x} ${650+y}) scale(${z}) translate(-540 -650)`;}
-function svg(scene,p,t,i){const f=S[scene]||S.office;return `<svg viewBox="0 0 1080 1300">${DEFS}<g transform="${cam(i,p)}">${f(p,t)}</g></svg>`;}
+const {S,DEFS,ease,clamp}=window.LK, W=window.LKW;
+let TL=null, ROOMS=[], SEGR=[], capKey=null;
+const unwrap=s=>s.replace(/^\s*<g transform="[^"]*">/,'').replace(/<\/g>\s*$/,'');
+// scene -> room / content / in-room camera [[cx,cy,z],[cx,cy,z]]  (room coords 1080×1300)
+const SC={
+ office:{room:'office'}, officeDays:{room:'office',cam:[[560,700,1.12],[600,690,1.24]]}, officeDays2:{room:'office',cam:[[600,690,1.24],[640,620,1.42]]},
+ mirror:{room:'mirror'}, lecture:{room:'hall',fn:(p,t)=>S.hall(p,t,'rows'),cam:[[540,560,1.0],[540,700,1.1]]},
+ lecture4:{room:'hall',fn:(p,t)=>S.hall(p,t,'four'),cam:[[540,860,1.32],[540,900,1.42]]},
+ counters:{room:'hall',fn:(p,t)=>S.hall(p,t,'counts'),cam:[[540,900,1.42],[540,880,1.36]]},
+ board:{room:'board'}, forgot:{room:'forgot'},
+ doorway:{room:'doorway'}, closeup:{room:'doorway',fn:(p,t)=>unwrap(S.closeup(p,t)),cam:[[520,700,1.3],[533,687,1.5]]},
+ oldtown:{room:'oldtown',out:1}, oldtown2:{room:'oldtown',out:1,cam:[[540,900,1.15],[540,880,1.3]]},
+ tent:{room:'tent',out:1}, kids:{room:'kids',out:1}, mother:{room:'mother',out:1}, kids2:{room:'kids2'},
+ lab:{room:'lab'}, lab2:{room:'lab',cam:[[600,900,1.2],[580,860,1.32]]},
+ couple:{room:'couple'}, couple2:{room:'couple2'},
+ dinner:{room:'dinner'}, dinner2:{room:'dinner',fn:(p,t)=>unwrap(S.dinner2(p,t)),cam:[[640,700,1.3],[662,697,1.45]]},
+ lineup:{room:'lineup'}, lineup2:{room:'lineup',cam:[[700,780,1.2],[760,760,1.3]]}, lineup3:{room:'lineup',cam:[[800,820,1.3],[860,800,1.45]]},
+ cafe:{room:'cafe'}, cafe2:{room:'cafe',cam:[[540,800,1.12],[540,780,1.2]]}, cafe3:{room:'cafe',fn:(p,t)=>unwrap(S.cafe3(p,t)),cam:[[550,680,1.35],[560,653,1.5]]}
+};
+const DEFCAMS=[[[540,650,1.0],[540,620,1.08]],[[560,640,1.08],[520,660,1.0]],[[520,660,1.02],[560,620,1.1]]];
+const PITCH=1500, TR=0.9;
+const lerp=(a,b,k)=>a+(b-a)*k, io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 window.setup=function(tl){TL=tl;document.querySelector('#banner b').textContent=tl.cta;document.getElementById('wm').textContent=tl.handle;
-  // mid banner: first segment starting after 45% of the video
-  const mid=tl.segments.findIndex(s=>s.start>=tl.total*0.45);if(mid>=0&&!tl.segments[mid].banner)tl.segments[mid].midBanner=true;};
+  const mid=tl.segments.findIndex(s=>s.start>=tl.total*0.45);if(mid>=0&&!tl.segments[mid].banner)tl.segments[mid].midBanner=true;
+  const idx={};ROOMS=[];SEGR=tl.segments.map((s,i)=>{const d=SC[s.scene]||{room:s.scene};
+    if(!(d.room in idx)){idx[d.room]=ROOMS.length;ROOMS.push({x:ROOMS.length*PITCH,out:!!d.out});}
+    return {r:idx[d.room],fn:d.fn||S[s.scene]||S.office,cam:d.cam||DEFCAMS[i%DEFCAMS.length]};});
+  SEGR[0].cam=[[540,700,0.86],SEGR[0].cam[1]]; // opening push-in
+};
+function inRoom(i,p){const c=SEGR[i].cam,k=ease(p),R=ROOMS[SEGR[i].r],z=lerp(c[0][2],c[1][2],k);let x=lerp(c[0][0],c[1][0],k),y=lerp(c[0][1],c[1][1],k);
+  if(z>=1){const hx=540/z,hy=650/z;x=clamp(x,hx,1080-hx);y=clamp(y,hy,1300-hy);} // stay inside the room
+  return [R.x+x,y,z];}
+function camAt(T){const segs=TL.segments;let i=segs.findIndex(s=>T>=s.start&&T<s.end);if(i<0)i=segs.length-1;
+  const s=segs[i],t=T-s.start,p=clamp(t/(s.end-s.start));const end=inRoom(i,p);
+  if(i===0||t>=TR)return end;
+  const a=inRoom(i-1,1),e=io(t/TR),b=inRoom(i,clamp(TR/(s.end-s.start)));
+  const x=lerp(a[0],b[0],e),y=lerp(a[1],b[1],e);let z=lerp(a[2],b[2],e);
+  if(SEGR[i].r!==SEGR[i-1].r){const dist=Math.abs(b[0]-a[0])/PITCH,bump=Math.min(.62,.3+.1*dist);z*=1-bump*Math.sin(Math.PI*e);}
+  // after the transition window, continue from b smoothly
+  return [x,y,z];}
+function roomContent(r,i,T){const segs=TL.segments;
+  let j=-1;if(SEGR[i].r===r)j=i;else if(i>0&&SEGR[i-1].r===r)j=i-1;
+  else{for(let k=i;k>=0;k--)if(SEGR[k].r===r){j=k;break;} if(j<0)j=SEGR.findIndex(x=>x.r===r);}
+  const s=segs[j],tt=j===i?T-s.start:(j<i?s.end-s.start:0),pp=clamp(tt/(s.end-s.start));
+  return SEGR[j].fn(pp,tt);}
+function gapDeco(x){ // street between rooms: facade + lamp
+  const w=PITCH-1080, gx=x+1080;let win='';
+  for(let r=0;r<4;r++)for(let c=0;c<2;c++){const lit=((r*7+c*3+x/PITCH)%3)<1.6;win+=`<rect x="${gx+90+c*130}" y="${380+r*190}" width="70" height="110" rx="6" fill="${lit?'#F2C879':'#2B2236'}" opacity="${lit?.85:1}"/>`;}
+  return `<rect x="${gx+50}" y="220" width="${w-100}" height="1080" fill="#241A2C"/><path d="M${gx+40} 220 h${w-80} l-30 -60 h${-(w-140)}z" fill="#1A1220"/>${win}${W.lamp(gx+w/2-160,1300)}${W.lamp(gx+w/2+160,1300)}`;}
+function frameSVG(T,cx,cy,z,blur,i){
+  const hw=540/z+60,x0=cx-hw,x1=cx+hw;let g=W.sky(x0-2000,x1+2000)+W.ground(x0-2000,x1+2000,1300);
+  // stars
+  for(let k=Math.floor((x0-400)/300);k<=Math.ceil((x1+400)/300);k++){const sx=k*300+((k*137)%200),sy=-300+((k*89)%500);g+=`<circle cx="${sx}" cy="${sy}" r="${2+(k%3)}" fill="#F6E9C6" opacity=".55"/>`;}
+  ROOMS.forEach((R,r)=>{
+    if(R.x+PITCH>x0-200&&R.x-PITCH<x1+200)g+=gapDeco(R.x);
+    if(R.x+1080+60<x0||R.x-60>x1)return;
+    g+=`<g transform="translate(${R.x} 0)">${R.out?'':W.shell()}<svg x="0" y="0" width="1080" height="1300" viewBox="0 0 1080 1300" overflow="hidden">${roomContent(r,i,T)}</svg></g>`;});
+  const f=blur>0.3?`<filter id="mb" x="-5%" y="0" width="110%" height="100%" filterUnits="objectBoundingBox"><feGaussianBlur stdDeviation="${blur.toFixed(1)} ${(blur*.12).toFixed(1)}"/></filter>`:'';
+  return `<svg viewBox="0 0 1080 1300">${DEFS}<defs>${f}</defs><rect x="0" y="0" width="1080" height="1300" fill="#140F1C"/><g ${f?'filter="url(#mb)"':''}><g transform="translate(540 650) scale(${z}) translate(${-cx} ${-cy})">${g}</g></g></svg>`;}
 function words(seg){return seg.text.split(/\s+/).filter(Boolean);}
+function setCap(k){if(capKey===k)return;capKey=k;const s=TL.segments[k];document.getElementById('txt').innerHTML=words(s).map(w=>`<span class="${w===s.hl?'hl':''}">${w}</span>`).join('');}
 window.seek=function(T){
   const segs=TL.segments;let i=segs.findIndex(s=>T>=s.start&&T<s.end);if(i<0)i=segs.length-1;
-  const s=segs[i],p=clamp((T-s.start)/(s.end-s.start)),t=T-s.start;
-  // scene with crossfade when scene changes
-  const prev=i>0?segs[i-1]:null,fade=0.45;
-  const A=document.getElementById('A'),B=document.getElementById('B');
-  A.innerHTML=svg(s.scene,p,t,i);A.style.opacity=1;
-  if(prev&&prev.scene!==s.scene&&t<fade){B.innerHTML=svg(prev.scene,1,(prev.end-prev.start)+t,i-1);B.style.opacity=1-t/fade;A.style.opacity=t/fade;B.style.zIndex=0;A.style.zIndex=1;}
-  else{B.innerHTML='';}
-  // caption word reveal (speech-paced)
-  if(i!==curSeg){const tx=document.getElementById('txt');tx.innerHTML=words(s).map(w=>`<span class="${w===s.hl?'hl':''}">${w}</span>`).join('');curSeg=i;}
-  const sp=document.querySelectorAll('#txt span'),n=sp.length,talk=(s.speech||(s.end-s.start)*0.85);
-  sp.forEach((el,k)=>el.classList.toggle('on',t>=k/n*talk*0.92));
-  // card pulse in on segment start
-  const card=document.getElementById('card');card.style.transform=`scale(${0.97+0.03*ease(t/0.25)})`;
+  const s=segs[i],p=clamp((T-s.start)/(s.end-s.start)),t=T-s.start,prev=i>0?segs[i-1]:null;
+  const [cx,cy,z]=camAt(T),[nx,,nz]=camAt(T+1/30);
+  const speed=Math.abs(nx-cx)*((z+nz)/2); // screen px per frame
+  const blur=Math.min(14,speed*0.11);
+  document.getElementById('A').innerHTML=frameSVG(T,cx,cy,z,blur,i);
+  // captions: old text fades out, then new words fade in one by one
+  const FO=0.28,tx=document.getElementById('txt');
+  if(prev&&t<FO){setCap(i-1);tx.style.opacity=1-ease(t/FO);tx.querySelectorAll('span').forEach(e=>{e.style.opacity=1;e.style.transform='none';});}
+  else{setCap(i);tx.style.opacity=1;const sp=tx.querySelectorAll('span'),n=sp.length,st=prev?FO:0,talk=(s.speech||(s.end-s.start)*0.85)*0.92-st;
+    sp.forEach((e,k)=>{const o=ease((t-st-k/n*Math.max(talk,.5))/0.18);e.style.opacity=o;e.style.transform=`translateY(${(1-o)*10}px)`;});}
   // banner
   const show=(s.banner||s.midBanner);let y=-160;
   if(show){const inT=ease(t/0.5);y=-160+(40+160)*inT; if(s.midBanner&&p>0.8)y=40-(200)*ease((p-0.8)/0.2);}

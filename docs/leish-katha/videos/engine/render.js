@@ -67,6 +67,14 @@ console.log(`${id}: ${segments.length} segments, ${total.toFixed(1)}s${voiceFile
   await p.evaluate(tl => window.setup(tl), { segments, total, cta: data.cta, handle: data.handle });
   const stage = await p.$('#stage');
 
+  if (opt('trans')) { // frames inside each transition, for checking camera moves
+    const dir = path.join(path.dirname(out), `${id}-trans`); fs.mkdirSync(dir, { recursive: true });
+    for (let i = 1; i < segments.length; i++) for (const d of [0.15, 0.35, 0.5, 0.7]) {
+      await p.evaluate(T => window.seek(T), segments[i].start + d);
+      await stage.screenshot({ path: path.join(dir, `${String(i + 1).padStart(2, '0')}-${d}.jpg`), type: 'jpeg', quality: 70 });
+    }
+    console.log('trans ->', dir); await b.close(); return;
+  }
   if (opt('stills')) {
     const dir = path.join(path.dirname(out), `${id}-stills`); fs.mkdirSync(dir, { recursive: true });
     for (let i = 0; i < segments.length; i++) {

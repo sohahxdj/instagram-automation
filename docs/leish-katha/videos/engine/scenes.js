@@ -297,5 +297,34 @@
   S.cafe2 = (p, t) => `${cafeRoom(t)}${man(390, 1110, { sit: true, s: .95, mood: 'talk', gesture: true, t, look: 1 })}${woman(700, 1110, { sit: true, s: .95, mood: 'laugh', flip: true })}${cafeTable()}${floatHearts(700, 620, t, 3, 1)}`;
   S.cafe3 = (p, t) => `<g transform="translate(-300 -330) scale(1.5)">${S.cafe2(p, t)}</g>`;
 
+
+  // ---------- unified lecture hall (one room, camera moves inside it) ----------
+  S.hall = (p, t, state = 'rows') => {
+    let g = `${room({ wall: '#E6D2B8', floorY: 1180 })}${blackboard(540, 300, 600, 250)}${label(540, 500, '١٣٠ طالب وطالبة', { fs: 34 })}
+      ${[150, 930].map(x => `<rect x="${x - 50}" y="180" width="100" height="250" rx="50" fill="#2B3A55"/>`).join('')}`;
+    const rows = [{ y: 700, n: 7, s: .85 }, { y: 840, n: 6, s: .95 }];
+    rows.forEach((r, ri) => { const gap = 1080 / (r.n + 1); for (let i = 0; i < r.n; i++) g += `<g transform="translate(${gap * (i + 1)} ${r.y}) scale(${r.s})">${head(0, 0, { girl: (i + ri) % 3 === 0 })}</g>`; g += `<rect x="40" y="${r.y + 38 * r.s}" width="1000" height="${40 * r.s}" fill="${C.wood}"/>`; });
+    const fy = 1010, xs = state === 'rows' ? [180, 360, 540, 720, 900] : [180, 420, 660, 900];
+    xs.forEach((x, i) => {
+      const girl = state !== 'rows' || i % 2 === 0, op = state === 'counts' && i === 0 ? .2 : 1;
+      g += `<g opacity="${op}" transform="translate(${x} ${fy}) scale(1.15)">${head(0, 0, { girl })}</g>`;
+      if (state === 'four') g += `<circle cx="${x}" cy="${fy}" r="${62 + 5 * Math.sin(t * 6 + i)}" fill="none" stroke="#E53935" stroke-width="6" opacity="${ease(t / 0.5)}"/>`;
+      if (state === 'counts') { const n = Math.round([0, 5, 10, 15][i] * clamp(p * 1.4)); g += tagPill(x, fy - 110, counterTxt(n)); }
+    });
+    return g + `<rect x="40" y="${fy + 44}" width="1000" height="56" fill="${C.wood}"/><rect x="60" y="${fy + 100}" width="960" height="90" fill="${C.wood2}"/>`;
+  };
+
+  // ---------- the world between rooms ----------
+  const world = {
+    shell: (w = 1080, h = 1300) => `<rect x="-46" y="-120" width="${w + 92}" height="${h + 166}" fill="#3A2A3E"/>
+      <rect x="-70" y="-150" width="${w + 140}" height="44" fill="#2A1E2E"/>
+      ${Array.from({ length: Math.floor((w + 92) / 60) }, (_, i) => `<rect x="${-46 + i * 60}" y="-106" width="56" height="20" fill="#33253A"/>`).join('')}
+      <rect x="-6" y="-6" width="${w + 12}" height="${h + 12}" fill="#1A1220"/>`,
+    lamp: (x, y) => `<g transform="translate(${x} ${y})"><circle cx="0" cy="-560" r="150" fill="url(#warm)" opacity=".6"/><rect x="-8" y="-540" width="16" height="540" fill="#1A1220"/><rect x="-26" y="-600" width="52" height="64" rx="8" fill="#FFE3A6"/><rect x="-34" y="-610" width="68" height="16" fill="#1A1220"/></g>`,
+    ground: (x0, x1, y) => `<rect x="${x0}" y="${y}" width="${x1 - x0}" height="900" fill="#1E1626"/><rect x="${x0}" y="${y}" width="${x1 - x0}" height="16" fill="#2E2236"/>`,
+    sky: (x0, x1) => `<rect x="${x0}" y="-2000" width="${x1 - x0}" height="5200" fill="#140F1C"/>`
+  };
+  window.LKW = world;
+
   window.LK = { S, DEFS, C, ease, clamp };
 })();
