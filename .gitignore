@@ -33,3 +33,6 @@ next-env.d.ts
 
 # paid product files (repo is public)
 docs/leish-katha/product/
+
+# rendered video previews and check frames
+docs/leish-katha/videos/out/
