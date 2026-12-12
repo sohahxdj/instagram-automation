@@ -244,8 +244,8 @@ def render(t):
             sx, sy = rr_.uniform(120, 960), rr_.uniform(cy - 400, cy + 380); tw = max(0, math.sin(t * 3 + rr_.uniform(0, 6))) * k
             if tw > 0.05: paste(img, emoji("✨", 64), sx, sy, tw, 0.6 + 0.5 * tw)
         if u > 1.3:
-            uu = u - 1.3; paste(img, pill("الرابط أعلى صفحتي"), 520, 1690, eo(uu / 0.15), back(uu / 0.3) * (1 + 0.03 * math.sin(t * 7)))
-            paste(img, emoji("👆", 96), 880, 1680 - abs(math.sin(t * 6)) * 28, eo((uu - 0.2) / 0.2))
+            uu = u - 1.3; paste(img, pill(s.get("pill", "الرابط أعلى صفحتي")), 520, 1690, eo(uu / 0.15), back(uu / 0.3) * (1 + 0.03 * math.sin(t * 7)))
+            paste(img, emoji(s.get("pe", "👆"), 96), 880, 1680 - abs(math.sin(t * 6)) * 28, eo((uu - 0.2) / 0.2))
     if kind == "end":
         k = eo(u / 0.4); paste(img, LOGO, 540, 860, k, 0.8 + 0.2 * k)
         ImageDraw.Draw(img).text((540, 1080), "د. مها أحمد", font=font("Tajawal-ExtraBold.ttf", 64), fill=GOLD + (int(255 * k),), anchor="mm", direction="rtl")

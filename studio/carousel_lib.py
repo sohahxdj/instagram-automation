@@ -147,7 +147,7 @@ def check(img, x, y, r=24):
     d = ImageDraw.Draw(img); d.ellipse((x - r, y - r, x + r, y + r), fill=RED + (255,))
     d.line((x - r * .45, y, x - r * .1, y + r * .38, x + r * .5, y - r * .35), fill=CREAM + (255,), width=6, joint="curve")
 
-def offer(n, tag, h1, h2, foot, benefits=None):
+def offer(n, tag, h1, h2, foot, benefits=None, link="الرابط في البايو"):
     """striking product slide: big book + app, glow, light sweep, bundle ribbon, benefit checks, link bar."""
     img = surface(BLACK); grid(img, CREAM, 18); header(img, n, True)
     outline_text(img, (W + 60, 560), "الهالة", "Alexandria.ttf", 330, (48, 10, 16), 4)
@@ -180,7 +180,7 @@ def offer(n, tag, h1, h2, foot, benefits=None):
     for i, b in enumerate(benefits):
         y = 1062 + i * 50; check(img, W - 104, y, 17); text(img, (W - 136, y), b, "ReadexPro.ttf", 32, CREAM, "rm")
     d.rectangle((80, 1140, W - 80, 1218), fill=CREAM + (255,))
-    text(img, (W / 2, 1179), "الرابط في البايو", "Alexandria.ttf", 46, INK, "mm")
+    text(img, (W / 2, 1179), link, "Alexandria.ttf", 46 if font("Alexandria.ttf", 46).getlength(link, direction="rtl") < 860 else 38, INK, "mm")
     footer(img, True, foot); return img
 import math
 

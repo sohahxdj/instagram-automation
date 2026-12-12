@@ -1,0 +1,31 @@
+# كرتون ١١ — «يرجع للي كسرته.. ويترك اللي ضحّت عشانه»
+W_ = lambda **k: dict(dict(k="w", x=345, pose="down", expr="smile", f=1, look=0.5), **k)
+M_ = lambda **k: dict(dict(k="m", x=735, pose="down", expr="smile", f=-1, look=-0.5), **k)
+SCENES = [
+  dict(d=0.9, bg="dark", cam="close", fx=("flash", "shake"), snd="hit", items=[("t", "رجع للي كسرته..")],
+       chars=[M_(x=540, pose="phone", expr="love", f=1, look=0.3)], els=[(0.12, "notif", dict(who="الحب القديم", msg="أدري إني غلطت.. بس وحشتني", y=720))]),
+  dict(d=0.8, bg="dark", cam="close", fx=("flash", "shake"), snd="hit", items=[("h", "وترك اللي ضحّت عشانه!")],
+       chars=[W_(x=540, expr="cry", look=0)]),
+  dict(d=0.9, bg="dark", cam="wide", set="sofa", fx=("shake",), snd="hit", items=[("t", "مو حب.. شي أخطر")],
+       chars=[W_(expr="shock", look=0.3), M_(pose="phone", expr="smirk", look=0.2)]),
+  dict(d=0.5, kind="tvoff"),
+  dict(d=2.3, bg="dark", cam="wide", items=[("n", "اللي كسرته.."), ("h", "تركت عنده سؤال ما انحل")],
+       chars=[M_(x=540, pose="chin", expr="worried", f=1, look=0.3)]),
+  dict(d=2.4, bg="dark", cam="push", items=[("n", "ليش راحت؟"), ("h", "وش كان ناقصني؟")],
+       chars=[M_(x=540, pose="phone", expr="sad", f=1, look=0.3)]),
+  dict(d=2.4, bg="cream", cam="close", items=[("n", "واللي ضحّت.."), ("n", "عطته الجواب قبل السؤال")],
+       chars=[W_(x=540, pose="give", extra="gift", expr="smile", look=0.3)]),
+  dict(d=2.4, bg="dark", cam="wide", set="sofa", items=[("n", "الرجل ما يتعلق بالراحة.."), ("h", "يتعلق باللغز")],
+       chars=[W_(pose="give", extra="cup", expr="smile"), M_(pose="phone", expr="bored", look=0.3)]),
+  dict(d=2.0, bg="cream", cam="wide", items=[("t", "قاسية؟ يمكن"), ("n", "بس هذي الحقيقة")]),
+  dict(d=2.4, bg="dark", cam="wide", set="cafe", items=[("num", "١"), ("n", "لا تشرحين"), ("h", "كل مشاعرك")],
+       chars=[W_(pose="chin", expr="smirk"), M_(expr="worried")]),
+  dict(d=2.4, bg="cream", cam="close", items=[("num", "٢"), ("n", "تضحيتك"), ("h", "خليها تنشاف.. مو تنقال")],
+       chars=[W_(x=540, pose="hips", expr="happy", look=0)]),
+  dict(d=2.9, bg="dark", cam="wide", set="sofa", items=[("num", "٣"), ("s", "قولي له"), ("b", "فيني أشياء.. ما بعد عرفتها")],
+       chars=[W_(expr="smirk"), M_(expr="shock")], els=[(1.6, "hearts", dict(a=(345, 1060), b=(735, 1040)))]),
+  dict(d=2.5, bg="dark", cam="push", items=[("n", "وبيبقى يدوّر.."), ("h", "على اللغز اللي فيك")],
+       chars=[W_(x=380, expr="happy"), M_(x=700, pose="give", extra="roses", expr="love")], els=[(0.6, "float", dict(n=10))]),
+  dict(d=4.2, bg="dark", kind="product", snd="none", ty=230, pill="اكتبي «سيطرة» بالتعليقات", pe="👇", items=[("n", "علّقي «سيطرة»"), ("h", "ويوصلك سر الباقة بالخاص")]),
+  dict(d=1.4, bg="dark", kind="end"),
+]
