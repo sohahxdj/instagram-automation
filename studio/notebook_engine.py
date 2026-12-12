@@ -284,12 +284,12 @@ def render(t):
         if u > 1.2: v = u - 1.2; paste(img, txt(c["l2"], 62, BURG), 690, 420 + 14 * (1 - eo(v / 0.3)), eo(v / 0.3))
         if u > 2.0:
             v = u - 2.0; k = eo(v / 0.45)
-            paste(img, BOOK, 215 - 420 * (1 - k), 560 + 6 * math.sin(t * 2), 1); paste(img, APP, 330 - 420 * (1 - k), 600 - 6 * math.sin(t * 2), 1)
+            paste(img, BOOK, 245 - 420 * (1 - k), 560 + 6 * math.sin(t * 2), 1); paste(img, APP, 375 - 420 * (1 - k), 600 - 6 * math.sin(t * 2), 1)
             paste(img, txt(c["l3"], 66, ruq=True), 690, 515 + 14 * (1 - k), k)
         if u > 3.2:
             v = u - 3.2; paste(img, pill(c.get("link", "الرابط أعلى صفحتي")), 690, 640, eo(v / 0.12), back(v / 0.35) * (1 + 0.025 * math.sin(t * 6)))
     # floating watermark (logo + name), like the reference's handle tag
-    wa = 0.55 * (0.6 + 0.4 * math.sin(t * 1.3))
+    wa = 0.55 * (0.6 + 0.4 * math.sin(t * 1.3)) * (1 - eo((t - T_CTA) / 0.3))
     paste(img, LOGO_S, 972, 492, wa); paste(img, txt("د. مها أحمد", 30, (150, 140, 130), wt=600), 972, 548, wa)
     if t >= T_END:
         u = t - T_END; k = eo(u / 0.4)
