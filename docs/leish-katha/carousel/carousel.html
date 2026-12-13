@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Marhey;src:url(../reel-cover/fonts/marhey-700.woff2)}
+@font-face{font-family:Tajawal;font-weight:700;src:url(../reel-cover/fonts/tajawal-700.woff2)}
+html,body{margin:0;background:#000}
+#s{position:relative;width:1080px;height:1350px;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#1E3150 0%,#14243C 50%,#0B1424 100%);font-family:Tajawal,sans-serif}
+#scene{position:absolute;left:0;top:430px;width:1080px;height:840px}
+#scene svg{width:100%;height:100%;display:block}
+#fx{position:absolute;inset:0;pointer-events:none}
+#card{position:absolute;left:60px;right:60px;top:70px;height:320px;background:#F4ECDD;border:2px solid #d8ccb4;box-shadow:0 12px 36px rgba(0,0,0,.4),inset 0 0 0 10px #F4ECDD,inset 0 0 0 12px #e2d6bf;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 50px;box-sizing:border-box;text-align:center}
+#card .k{font-size:30px;color:#B9636E;margin-bottom:8px;letter-spacing:0}
+#card .t{font-weight:700;font-size:50px;line-height:1.45;color:#1B2433}
+#card .t b{background:linear-gradient(180deg,transparent 14%,rgba(201,162,75,.55) 14%,rgba(201,162,75,.55) 90%,transparent 90%);padding:0 6px;border-radius:4px}
+#card .t i{font-style:normal;background:linear-gradient(180deg,transparent 14%,rgba(224,70,94,.35) 14%,rgba(224,70,94,.35) 90%,transparent 90%);padding:0 6px;border-radius:4px}
+.hook #card{top:60px;height:360px;border:none;background:#FFF8EC}
+.hook #card .t{font-family:Marhey;font-size:60px;line-height:1.35}
+#foot{position:absolute;left:0;right:0;bottom:0;height:80px;display:flex;align-items:center;justify-content:space-between;padding:0 50px;box-sizing:border-box;color:#EFE4D2;font-size:26px}
+#foot .h{direction:ltr;font-family:Georgia,serif;font-style:italic;opacity:.8;display:flex;align-items:center;gap:12px}
+#foot img{width:46px;height:46px;border-radius:50%}
+#foot .n{opacity:.75}
+#swipe{position:absolute;left:40px;bottom:105px;background:#E0465E;color:#fff;font-weight:700;font-size:40px;padding:14px 36px 18px;border:3px solid #fff;border-radius:40px;box-shadow:0 8px 24px rgba(0,0,0,.35);display:none}
+</style></head><body>
+<div id="s"><div id="scene"></div><div id="fx"></div><div id="card"><div class="k"></div><div class="t"></div></div><div id="swipe">مرّري ←</div>
+<div id="foot"><div class="n"></div><div class="h"><img src="../landing/assets/logo.png">@leish_katha</div></div></div>
+<script src="../videos/engine/scenes.js"></script>
+<script>
+const L=window.LK;L.now=1.2;
+const {man,woman,W2,label,heart,floatHearts,sparkle,thought,speech,bigQ,beatHeart,ecg,livingRoom,studyRoom,darkStudio,homeRoom,room,sofa,lamp,windowNight,chair,TXT,meter,phoneItem,rose,doorLit,AR,INK,DEFS}=L;
+const tag=(x,y,t,bg='#E0465E',fs=34,col='#fff')=>{const w=t.length*fs*.56+60;return `<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-36" width="${w}" height="68" rx="34" fill="${bg}" stroke="${INK}" stroke-width="3"/>${TXT(0,fs*.34,t,fs,col)}</g>`;};
+const brokenHeart=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-4 40 L-60 -2 a32 32 0 0 1 56 -38 l-10 26 l16 14 l-12 22z" fill="#E0465E" stroke="${INK}" stroke-width="4"/><path d="M8 40 L64 -2 a32 32 0 0 0 -56 -38 l-6 24 l16 16 l-12 22z" fill="#E0465E" stroke="${INK}" stroke-width="4" transform="translate(14 6) rotate(8)"/></g>`;
+const timer=(x,y,txt,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-120" width="28" height="24" rx="4" fill="${INK}"/><circle r="92" fill="#FFF8EC" stroke="${INK}" stroke-width="6"/><path d="M0 0 L0 -64 A64 64 0 0 1 61 -20 Z" fill="#E0465E" opacity=".85"/><circle r="8" fill="${INK}"/>${tag(0,150,txt,'#1B2433',34)}</g>`;
+const card4=(x,y,n,w,col='#FFF8EC',tc='#1B2433',rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="-110" y="-140" width="220" height="280" rx="18" fill="${col}" stroke="${INK}" stroke-width="4"/>${TXT(0,-30,n,96,'#E0465E','Marhey')}${TXT(0,90,w,40,tc)}</g>`;
+const shield=`<g transform="translate(0 -30)"><path d="M0 -70 L56 -50 Q56 30 0 60 Q-56 30 -56 -50Z" fill="#9FB6D8" stroke="${INK}" stroke-width="4"/><path d="M0 -50 V40" stroke="#fff" stroke-width="6" opacity=".6"/></g>`;
+const cup=`<g><rect x="-14" y="-34" width="28" height="34" rx="5" fill="#F6E1D3" stroke="${INK}" stroke-width="2.5"/><path d="M-6 -44 q4 -8 0 -14 M6 -44 q4 -8 0 -14" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/></g>`;
+const clip=`<g><rect x="-26" y="-60" width="52" height="68" rx="4" fill="#D9B07A" stroke="${INK}" stroke-width="2.5"/><rect x="-20" y="-52" width="40" height="54" fill="#fff"/><path d="M-14 -40 h28 M-14 -30 h28 M-14 -20 h20" stroke="#888" stroke-width="2.5"/></g>`;
+const X=(x,y)=>`<g transform="translate(${x} ${y})" stroke="#E0465E" stroke-width="12" stroke-linecap="round"><path d="M-22 -22 L22 22 M22 -22 L-22 22"/></g>`;
+const V=(x,y)=>`<path transform="translate(${x} ${y})" d="M-24 0 L-6 20 L26 -22" stroke="#3FA36B" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const greenBubble=(x,y,t)=>speech(x,y,t,{fs:30}).replace('#FFFDF7','#E3F4E8');
+
+const SL=[
+ {hook:1,vb:'110 470 860 669',k:'دراسة استمرت أكثر من ٤٠ سنة',t:'عالم نفس يعرف إذا <i>بتتطلقون…</i><br>من ربع ساعة كلام بس 😳',swipe:1,
+  sc:()=>`${livingRoom(0)}${W2(300,1180,{mood:'angry',look:1,armR:'point'})}${man(780,1180,{mood:'sad',look:-1,armL:'hip',armR:'hip'})}${timer(540,590,'١٥ دقيقة',.62)}${brokenHeart(540,880,1.35)}${tag(300,540,'٩٠٪',"#E0465E",44)}`},
+ {k:'عالم النفس جون جوتمان',t:'راقب <b>آلاف</b> الأزواج وهم يتناقشون…<br>وتوقّع مين بيتطلق بدقة تقارب ٩٠٪',
+  sc:()=>`${studyRoom()}<rect x="330" y="480" width="420" height="260" rx="14" fill="#1F2333" stroke="${INK}" stroke-width="5"/>${ecg(360,610,360,1,14,'#E0465E')}${chair(260,1180)}${chair(560,1180,true)}${man(260,1170,{sit:true,mood:'angry',look:1})}${W2(560,1170,{sit:true,flip:true,mood:'sad',look:1})}${man(880,1180,{mood:'think',glasses:true,look:-1,armR:'front',item:clip})}`},
+ {k:'ولقى ٤ علامات',t:'سمّاها <b>«فرسان النهاية»</b>…<br>وإذا كثرت بينكم، العلاقة بخطر',
+  sc:()=>`${darkStudio()}${card4(195,860,'١','انتقاد','#FFF8EC','#1B2433',-6)}${card4(425,830,'٢','احتقار','#FFF8EC','#1B2433',-2)}${card4(655,830,'٣','دفاع','#FFF8EC','#1B2433',2)}${card4(885,860,'٤','تجاهل','#FFF8EC','#1B2433',6)}`},
+ {k:'١- الانتقاد',t:'تهاجمين <b>شخصه</b>… مو تصرّفه<br>«انت دايم تنسى!» بدل «زعلت لأنك نسيت»',
+  sc:()=>`${livingRoom(0)}${W2(300,1180,{mood:'angry',look:1,armR:'point'})}${man(800,1180,{mood:'sad',look:-1})}${speech(320,560,'انت دايم تنسى!',{fs:32})}${X(520,520)}${greenBubble(760,520,'زعلت لأنك نسيت')}${V(960,470)}`},
+ {k:'٢- الاحتقار',t:'سخرية، تدوير عيون، كلام من فوق…<br><i>أقوى</i> علامة تتوقّع الطلاق',
+  sc:()=>`${livingRoom(0)}${man(300,1180,{mood:'sad',look:1})}${W2(780,1180,{mood:'think',look:-1,armR:'hip',armL:'hip'})}${speech(760,560,'هه… طبعًا انت فاهم كل شي',{fs:30,tx:60})}${tag(540,380,'الأخطر','#E0465E',36)}`},
+ {k:'٣- الدفاعية',t:'بدل ما يسمع… يرد الكورة:<br>«مو أنا… <b>انتي</b> السبب!»',
+  sc:()=>`${livingRoom(0)}${W2(300,1180,{mood:'worry',look:1})}${man(760,1180,{mood:'angry',look:-1,armL:'front',itemL:shield})}${speech(760,540,'مو أنا… انتي السبب!',{fs:32,tx:40})}`},
+ {k:'٤- التجاهل',t:'يسكت… ويطلع من النقاش.<br>مو لأنه ما يهتم، <b>نبضه</b> يتجاوز ١٠٠ و«يفيض»',
+  sc:()=>`${room({wall:'#E3CDB4',floorY:1120})}${doorLit(880,1120)}${W2(250,1180,{mood:'sad',talk:true,armR:'point'})}${man(640,1180,{mood:'closed',flip:true,walk:false})}${beatHeart(640,560,1,14,.8)}${tag(640,460,'+١٠٠ نبضة','#E0465E',30)}${ecg(140,600,280,1,14,'#E0465E')}`},
+ {k:'الخبر الحلو؟',t:'لكل علامة… <b>دواء</b>',
+  sc:()=>`${darkStudio()}${[['بدل الانتقاد','«أحس… وأحتاج»'],['بدل الاحتقار','تقدير وشكر'],['بدل الدفاع','«معك حق بجزء»'],['بدل التجاهل','استراحة ٢٠ دقيقة']].map((a,i)=>{const x=i%2?770:310,y=i<2?620:930;return `<g transform="translate(${x} ${y})"><rect x="-220" y="-120" width="440" height="240" rx="20" fill="#E3F4E8" stroke="${INK}" stroke-width="4"/>${TXT(0,-40,a[0],32,'#7a8394')}${TXT(0,30,a[1],42,'#1B2433')}${V(-170,-60)}</g>`}).join('')}`},
+ {k:'وإذا سكت وطلع؟',t:'لا تلحقينه… عطيه <b>٢٠ دقيقة</b> يهدأ،<br>وبعدها كمّلوا السالفة بهدوء 🤍',
+  sc:()=>`${homeRoom(0)}${sofa(330,1130)}${W2(330,1110,{sit:true,mood:'happy',armR:'front',item:cup})}${man(780,1180,{mood:'happy',look:-1,armR:'hold',item:rose(1.2)})}${timer(560,520,'٢٠ دقيقة',.8)}${floatHearts(560,800,1.4,3,1.2)}`},
+ {k:'احفظي البوست 📌',t:'وتابعيني… <b>لتفهمين ليش كذا</b>',cta:1,
+  sc:()=>`<rect width="1080" height="1300" fill="#14243C"/><circle cx="540" cy="820" r="420" fill="url(#warm)" opacity=".5"/><image href="../landing/assets/mockup-book.png" x="190" y="470" width="700" height="560"/>${TXT(540,1130,'تبين تفهمينه أكثر؟ الكتاب بالرابط في البايو',40,'#F6DE9C')}`},
+];
+window.draw=function(i){const d=SL[i],s=document.getElementById('s');s.className=d.hook?'hook':'';
+  document.querySelector('#card .k').textContent=d.k||'';document.querySelector('#card .t').innerHTML=d.t;
+  document.getElementById('swipe').style.display=d.swipe?'block':'none';document.querySelector('#foot .n').textContent=`${AR(i+1)} / ${AR(SL.length)}`;
+  document.getElementById('scene').innerHTML=`<svg viewBox="${d.vb||'40 420 1000 778'}" preserveAspectRatio="xMidYMid slice">${DEFS}${d.sc()}</svg>`;
+  document.getElementById('fx').innerHTML=`<svg viewBox="0 0 1080 1350" width="1080" height="1350"><defs><filter id="blob" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="2" seed="${7+i}"/><feDisplacementMap in="SourceGraphic" scale="110"/><feGaussianBlur stdDeviation="60"/></filter><mask id="hole"><rect width="1080" height="1350" fill="#fff"/><ellipse cx="540" cy="860" rx="560" ry="520" fill="#000" filter="url(#blob)"/></mask><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .15  0 0 0 0 .2  0 0 0 .55 0"/></filter></defs><rect width="1080" height="1350" fill="#0F1B2D" opacity=".88" mask="url(#hole)"/><rect width="1080" height="1350" filter="url(#grain)" opacity=".3"/></svg>`;
+  return SL.length;};
+</script></body></html>
