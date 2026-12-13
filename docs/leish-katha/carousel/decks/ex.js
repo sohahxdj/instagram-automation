@@ -1,0 +1,22 @@
+// «ما تقدرين تنسينه؟ مخك مدمن عليه» — Fisher et al. 2010; Langeslag & Sanchez 2018
+window.SL=[
+ {hook:1,vb:'110 470 860 669',k:'دراسة صوّرت مخ ناس توّهم انهجروا',t:'ما تقدرين تنسينه؟<br>مخك يتعامل معه مثل <i>الإدمان</i> 😳',swipe:1,
+  sc:()=>`${homeRoom(0)}${sofa(330,1150)}${W2(330,1130,{sit:true,mood:'sad',look:1,armR:'front',item:phoneItem(1)})}<path d="M420 840 Q560 760 640 700" stroke="#FF5A6E" stroke-width="6" stroke-dasharray="14 12" fill="none"/>${brainArt(760,640,1,.85)}${glowSpot(730,640,34)}${tag(760,820,'إدمان','#E0465E',40)}`},
+ {k:'عالمة الأنثروبولوجيا هيلين فيشر',t:'صوّرت مخ ناس توّهم <b>انهجروا</b>…<br>وهم يشوفون صورة اللي يحبونه',
+  sc:()=>`${studyRoom()}<rect x="560" y="470" width="400" height="300" rx="16" fill="#1F2333" stroke="${INK}" stroke-width="5"/><rect x="590" y="500" width="340" height="240" rx="8" fill="#F4ECDD"/>${man(760,960,{s:.5,mood:'happy'})}${W2(360,1180,{mood:'sad',look:1})}${W2(880,1180,{mood:'think',look:-1,glasses:true,armR:'front',item:clip,dress:'#5E8FD1',dress2:'#4A78B5',hairCol:'#8A5A3A'})}`},
+ {k:'النتيجة',t:'اشتغلت نفس مناطق المخ<br>اللي تشتغل عند <i>الإدمان</i>',
+  sc:()=>`${darkStudio()}${brainArt(540,830,1,1.5)}${glowSpot(470,860,40)}${glowSpot(610,800,32)}${tag(250,620,'المكافأة','#E0465E',34)}${tag(830,620,'الرغبة','#E0465E',34)}${tag(540,1090,'نفس مناطق الإدمان','#1B2433',36)}`},
+ {k:'عشان كذا',t:'كل ما تدخلين حسابه أو تقرين رسايله…<br>كأنك تعطين مخك <b>جرعة</b>',
+  sc:()=>`${homeRoom(0)}${bigPhone(640,830,`<circle cx="0" cy="-230" r="56" fill="#E9CFC0" stroke="${INK}" stroke-width="3"/>${TXT(0,-140,'حسابه',36)}${TXT(0,-100,'آخر ظهور: قبل دقيقة',24,'#7a8394')}${chatB(0,-20,'وحشتيني',false)}${chatB(0,60,'وانت أكثر 🤍',true)}${chatB(0,140,'نتكلم بكرة؟',false)}`,.85)}${W2(270,1180,{mood:'worry',look:1,armR:'front',item:phoneItem(1)})}${tag(640,450,'جرعة 💉','#E0465E',38)}`},
+ {k:'والمشكلة',t:'تحسين براحة لحظة…<br>وبعدها <i>الشوق</i> يرجع أقوى',
+  sc:()=>`${darkStudio()}${W2(540,1180,{mood:'sad'})}${beatHeart(820,700,0,0,.8,'#F28AA0')}${tag(820,830,'راحة دقيقة','#1B2433',32)}${beatHeart(260,690,0,0,1.6)}${tag(260,860,'شوق أكبر','#E0465E',34)}<path d="M720 600 Q540 470 380 590" stroke="#FFF8EC" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M390 560 l-16 34 l38 4" stroke="#FFF8EC" stroke-width="8" fill="none" stroke-linecap="round"/>`},
+ {k:'بس الخبر الحلو: نفس الدراسة لقت',t:'كل ما مرّت أيام أكثر…<br>خفّ نشاط منطقة <b>التعلّق</b> بالمخ',
+  sc:()=>`${darkStudio()}${[['أول أسبوع',1.5,1],['بعد شهر',1.1,.75],['بعد شهور',.7,.45]].map(([l,s,o],i)=>`<g opacity="${o}">${beatHeart(830-i*290,760,0,0,s)}</g>${tag(830-i*290,960,l,'#1B2433',32)}`).join('')}<path d="M180 1060 H900" stroke="#FFF8EC" stroke-width="6"/><path d="M200 1042 l-26 18 l26 18" stroke="#FFF8EC" stroke-width="6" fill="none"/>`},
+ {k:'وش يساعدك؟ ١',t:'<b>وقّفي الجرعات:</b> لا تفتحين حسابه،<br>وأخفي الصور والمحادثات من قدّامك',
+  sc:()=>`${homeRoom(0)}${bigPhone(690,830,`${TXT(0,-240,'الإعدادات',38)}${['كتم حسابه','أرشفة المحادثة','إخفاء الصور'].map((t,i)=>`<g transform="translate(0 ${-130+i*130})"><rect x="-150" y="-46" width="300" height="92" rx="20" fill="#fff" stroke="${INK}" stroke-width="3"/>${TXT(20,12,t,30)}${V(-110,0)}</g>`).join('')}`,.85)}${W2(290,1180,{mood:'neutral',look:1,armR:'point'})}`},
+ {k:'٢- تذكّري عيوبه (دراسة ٢٠١٨)',t:'التفكير بعيوبه <b>يخفف الحب</b>…<br>حتى لو ضايقك شوي بالبداية',
+  sc:()=>`${studyRoom()}${paper(690,800,['ما يرد عليّ','ما يعتذر أبدًا','يجرحني بكلامه'],'عيوبه',3)}${W2(300,1180,{mood:'think',look:1,armR:'hold',item:'<path d="M0 0 l26 -60" stroke="#1B2433" stroke-width="8" stroke-linecap="round"/>'})}`},
+ {k:'٣- اشغلي نفسك',t:'الانشغال بشي تحبينه <b>يحسّن مزاجك</b>…<br>وكل يوم يمر، يصير أخف 🤍',
+  sc:()=>`${homeRoom(0)}${sofa(540,1150)}${W2(430,1130,{sit:true,mood:'laugh',cup:true})}${W2(660,1130,{sit:true,flip:true,mood:'happy',dress:'#7FA88A',dress2:'#6B9476',hairCol:'#6B3A26',cup:true})}${floatHearts(540,700,1.4,3,1.2)}`},
+ CTA(),
+];

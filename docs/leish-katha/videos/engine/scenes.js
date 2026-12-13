@@ -490,5 +490,5 @@
   };
   window.LKW = world;
 
-  window.LK = { S, DEFS, C, ease, clamp, AR, INK, man, woman, W2, label, heart, floatHearts, sparkle, thought, speech, bigQ, beatHeart, ecg, livingRoom, studyRoom, darkStudio, homeRoom, room, sofa, lamp, windowNight, frame, chair, TXT, meter, phoneItem, rose, gift, doorLit, spotlight };
+  window.LK = { S, DEFS, C, ease, clamp, AR, INK, man, woman, W2, label, heart, floatHearts, sparkle, thought, speech, bigQ, beatHeart, ecg, livingRoom, studyRoom, darkStudio, homeRoom, room, sofa, lamp, windowNight, frame, chair, TXT, meter, phoneItem, rose, gift, doorLit, spotlight, brainArt, bigPhone, chatB, qCard, candle, plate, pollBoard, silhouette, oldBook, archWin };
 })();

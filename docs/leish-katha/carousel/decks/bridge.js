@@ -1,0 +1,22 @@
+// «جسر الخوف» — Dutton & Aron (1974)
+window.SL=[
+ {hook:1,vb:'110 500 860 669',k:'تجربة حقيقية من ١٩٧٤',t:'تبينه ينجذب لك أكثر؟<br><i>خوّفيه</i> شوي 😳',swipe:1,
+  sc:()=>`${canyon()}${ropeBridge()}${man(470,ropeY(470)+4,{mood:'shock',look:1,armR:'front'})}${W2(640,ropeY(640)+4,{mood:'laugh',flip:true,look:-1})}${beatHeart(470,760,0,0,.45)}${floatHearts(560,620,1.3,3,1.1)}${sway(300,700)}`},
+ {k:'الجسر المخيف',t:'جسر معلّق يتمرجح…<br>على ارتفاع <b>٧٠ متر</b> فوق النهر',
+  sc:()=>`${canyon()}${ropeBridge()}${man(540,ropeY(540)+4,{mood:'worry',armL:'hip',armR:'hip'})}${sway(540,560)}${tag(880,700,'٧٠ متر','#E0465E',40)}<path d="M880 750 V1200" stroke="#FFF8EC" stroke-width="5" stroke-dasharray="14 10"/>`},
+ {k:'التجربة: استبيان بنص الجسر',t:'بنت توقّف الرجال وتسألهم…<br>وبالأخير تعطيهم <b>رقمها</b>',
+  sc:()=>`${canyon()}${ropeBridge()}${man(380,ropeY(380)+4,{mood:'worry',look:1})}${W2(680,ropeY(680)+4,{mood:'happy',look:-1,armR:'front',item:clip})}${note(540,800,'٠٥٠ ••• ••••')}`},
+ {k:'وعلى جسر ثاني',t:'جسر خشب ثابت وواطي… ما يخوّف أبدًا<br>نفس البنت، ونفس <b>الرقم</b>',
+  sc:()=>`${calm()}${man(380,1070,{mood:'neutral',look:1})}${W2(680,1070,{mood:'happy',look:-1,armR:'front',item:clip})}${note(540,830,'٠٥٠ ••• ••••',5)}`},
+ {k:'النتيجة',t:'رجال الجسر المخيف اتصلوا عليها<br><i>أكثر بأربع مرات</i> 📞',
+  sc:()=>`${darkStudio()}${bars(540,1060,[['الجسر المخيف',.9,'٥٠٪','#E0465E'],['الجسر الثابت',.22,'١٢٪','#9FB6D8']])}`},
+ {k:'ليش؟',t:'قلبه يدق من الخوف… بس <b>مخه</b> يغلط<br>ويحسب إن الدقات بسببها هي 💓',
+  sc:()=>`${canyon()}${ropeBridge()}${man(420,ropeY(420)+4,{mood:'love',look:1})}${W2(680,ropeY(680)+4,{mood:'happy',look:-1})}${beatHeart(420,800,0,0,.55)}${thought(560,560,heart(0,-6,3.2))}`},
+ {k:'يعني',t:'أي شي يرفع <b>نبضه</b> وهو معك…<br>ممكن يربطه فيك أنتي',
+  sc:()=>`${darkStudio()}${man(380,1180,{mood:'happy',look:1})}${W2(700,1180,{mood:'laugh',look:-1})}${beatHeart(540,640,0,0,1.1)}${ecg(200,520,680,1,14,'#E0465E')}`},
+ {k:'جرّبيها 😉',t:'أشياء ترفع النبض… <b>وتقرّبكم</b>',
+  sc:()=>`${darkStudio()}${tipCards([['فيلم رعب','وتمسكين يده'],['لعبة بالملاهي','سرعة وصراخ'],['رياضة سوا','مشي أو جري'],['مغامرة جديدة','مكان أول مرة'] ],'#FFF8EC',0)}`},
+ {k:'بس انتبهي',t:'هالشي يقوّي انجذاب <b>موجود</b>…<br>ما يصنع حب من الصفر 🤍',
+  sc:()=>`${darkStudio()}<rect x="160" y="470" width="760" height="300" rx="12" fill="#BFD8FF" opacity=".85" stroke="${INK}" stroke-width="5"/>${TXT(540,640,'رعب',80,'#1B2433','Marhey')}${chair(380,1180)}${chair(700,1180,true)}${W2(380,1170,{sit:true,mood:'shock',look:1,armR:'front',item:popcorn})}${man(700,1170,{sit:true,flip:true,mood:'laugh',look:-1})}${floatHearts(540,860,1.3,3,1)}`},
+ CTA(),
+];
