@@ -5,6 +5,7 @@ import sys, subprocess
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 SRC = "../reels/rose-template/source.mp4"
+MUSIC = "../reels/rose-template/music.m4a"   # music taken from the user's ready-made example
 W, H = 1080, 1920
 Y0 = 560            # top of the text block (≈ 29% of the frame, like the originals)
 
@@ -31,9 +32,9 @@ def overlay(lines, path):
 if __name__ == "__main__":
     out_dir, lines = sys.argv[1], sys.argv[2:]
     ov = f"{out_dir}/overlay.png"; overlay(lines, ov)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", SRC, "-loop", "1", "-i", ov,
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", SRC, "-loop", "1", "-i", ov, "-i", MUSIC,
                     "-filter_complex",
                     f"[0:v]scale={W}:{H}:flags=lanczos,setsar=1[b];[1:v]format=rgba[t];[b][t]overlay=0:0:shortest=1[v]",
-                    "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-preset", "slow", "-crf", "19", "-pix_fmt", "yuv420p",
+                    "-map", "[v]", "-map", "2:a", "-shortest", "-c:v", "libx264", "-preset", "slow", "-crf", "19", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", f"{out_dir}/final.mp4"], check=True)
     print("BUILT", out_dir)
