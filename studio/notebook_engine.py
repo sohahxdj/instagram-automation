@@ -28,8 +28,9 @@ def RUQ(size): return font("ArefRuqaa-Bold.ttf", size)
 # ---------------------------------------------------------------- timeline
 HOOK, ITEMS, CTA = SPEC["HOOK"], SPEC["ITEMS"], SPEC["CTA"]
 HOOK_D = HOOK.get("d", 4.8); ITEM_D = SPEC.get("ITEM_D", 6.4)
-T_ITEMS = [HOOK_D + i * ITEM_D for i in range(len(ITEMS))]
-T_CTA = HOOK_D + len(ITEMS) * ITEM_D; CTA_D = CTA.get("d", 6.0); T_END = T_CTA + CTA_D; DUR = T_END + 2.6
+T_ITEMS = SPEC.get("T_ITEMS") or [HOOK_D + i * ITEM_D for i in range(len(ITEMS))]
+T_CTA = SPEC.get("T_CTA") or HOOK_D + len(ITEMS) * ITEM_D; CTA_D = CTA.get("d", 6.0); T_END = T_CTA + CTA_D; DUR = T_END + 2.6
+T_NEXT = T_ITEMS[1:] + [T_CTA]
 MAN_X, WOM_X, HY, BOT = 800, 280, 1280, 1576
 
 # ---------------------------------------------------------------- background
@@ -269,7 +270,7 @@ def render(t):
         u = t - h.get("t_line", 2.2)
         if u > 0: paste(img, txt(h["line"], 62), 540 + dx, 760 + 16 * (1 - eo(u / 0.3)), eo(u / 0.3))
     for i, it in enumerate(ITEMS):
-        t0 = T_ITEMS[i]; t1 = t0 + ITEM_D
+        t0 = T_ITEMS[i]; t1 = T_NEXT[i]
         if not (t0 <= t < t1): continue
         u = t - t0; dx = slide(t, t1) if i < len(ITEMS) else 0
         paste(img, num_img(it["n"]), 540 + dx, 315, 1, back(u / 0.3))
@@ -306,7 +307,7 @@ def sfx_times():
         for off, k in it.get("react", []): ev.append((t0 + off, {"crown": "ding", "stars": "sparkle", "stars_w": "sparkle", "hearts": "hearts", "haha": "giggle"}[k]))
         for off, who, e in it.get("expr", []):
             if e == "shock": ev.append((t0 + off, "boing"))
-        ev.append((t0 + ITEM_D - 0.4, "swoosh"))
+        ev.append((T_NEXT[i] - 0.4, "swoosh"))
     ev += [(T_CTA, "hearts"), (T_CTA, "tick"), (T_CTA + 1.2, "tick"), (T_CTA + 2.0, "whoosh"), (T_CTA + 3.2, "ting"), (T_END, "shimmer")]
     return sorted(ev)
 def audio():
