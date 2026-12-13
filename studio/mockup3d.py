@@ -43,7 +43,7 @@ def make(dark, out):
     m = Image.new("L", (W, H)); ImageDraw.Draw(m).polygon(front, fill=255); gs.putalpha(Image.fromarray(np.minimum(np.asarray(gs.getchannel("A")), np.asarray(m))))
     img.alpha_composite(gs.filter(ImageFilter.GaussianBlur(6)))
     # --- phone
-    ph = Image.open("assets/app.png").convert("RGBA"); pw, phh = 640, int(640 * ph.height / ph.width)
+    ph = Image.open("assets/app_red.png").convert("RGBA"); pw, phh = 640, int(640 * ph.height / ph.width)
     px0, py0 = 1330, 1040
     pq = [(px0, py0 + 40), (px0 + pw, py0), (px0 + pw, py0 + phh), (px0, py0 + phh - 30)]
     sh = Image.new("RGBA", (W, H)); ImageDraw.Draw(sh).ellipse((px0 - 120, py0 + phh - 60, px0 + pw + 160, py0 + phh + 90), fill=(0, 0, 0, 170 if dark else 110))
