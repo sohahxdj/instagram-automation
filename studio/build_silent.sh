@@ -6,7 +6,9 @@ for a in 0 $B $((2*B)) $((3*B)); do e=$((a+B)); [ $a -eq $((3*B)) ] && e=$N; VID
 VID=$V python3 ${ENGINE:-silent_engine.py} audio
 ls $V/part_*.mp4 | sort | sed "s#^#file '#;s/\$/'/;s#file '$V/#file '#" > $V/parts.txt
 ffmpeg -y -loglevel error -f concat -safe 0 -i $V/parts.txt -c copy $V/video_only.mp4
-if [ -n "$VOICE" ]; then
+if [ -n "$VOICE" ] && [ "$MUSIC" = "0" ]; then
+  ffmpeg -y -loglevel error -i "$VOICE" -i $V/sfx.wav -filter_complex "[0]aresample=48000,aformat=channel_layouts=stereo[v];[1]aresample=48000,aformat=channel_layouts=stereo,volume=0.9[s];[v][s]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11" -ar 48000 $V/mix.wav
+elif [ -n "$VOICE" ]; then
   python3 romantic_music.py $V/music.wav $D ${MUSIC:-1}
   ffmpeg -y -loglevel error -i "$VOICE" -i $V/music.wav -i $V/sfx.wav -filter_complex "[0]aresample=48000,aformat=channel_layouts=stereo,volume=1.0[v];[1]volume=0.22[m];[2]volume=0.45[s];[v][m][s]amix=inputs=3:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11" -ar 48000 $V/mix.wav
 elif [ -n "$MUSIC" ]; then

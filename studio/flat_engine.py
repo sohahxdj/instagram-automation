@@ -82,7 +82,7 @@ def stamp_img(txt):
     im = Image.new("RGBA", (w, h)); d = ImageDraw.Draw(im); d.rounded_rectangle((4, 4, w - 5, h - 5), 18, fill=(40, 30, 26, 190), outline=(240, 222, 200, 255), width=6)
     d.text((w / 2, h / 2 + 2), txt, font=f, fill=(240, 222, 200, 255), anchor="mm", direction="rtl"); return im.rotate(-14, expand=True, resample=Image.BICUBIC)
 def fit(im, h): return im.resize((int(im.width * h / im.height), h), Image.LANCZOS)
-BOOK = fit(Image.open("book_cut.png").convert("RGBA"), 600); APP = fit(Image.open("car4/tawari_app.png").convert("RGBA"), 640)
+BOOK = fit(Image.open("assets/book.png").convert("RGBA"), 560); APP = fit(Image.open("assets/app.png").convert("RGBA"), 600)
 @functools.lru_cache(None)
 def text_img(txt, col):
     size = 108; f = font("Lateef-ExtraBold.ttf", size)
@@ -238,7 +238,7 @@ def audio():
         elif kd == "whoosh":
             m = np.arange(int(.7 * SR)) / SR; e = np.sin(np.pi * m / .7) ** 2; w_ = np.convolve(rng.normal(0, 1, len(m)), np.ones(30) / 30, "same"); add(t0, 0.5 * w_ * e)
     pcm = (np.clip(out, -1, 1) * 32767).astype(np.int16)
-    w = wave.open(f"{VID}/music.wav", "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes()); w.close()
+    w = wave.open(f"{VID}/sfx.wav", "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes()); w.close()
 
 if __name__ == "__main__":
     a = sys.argv[1]
