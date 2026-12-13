@@ -14,30 +14,42 @@
 
   // ---------- faces ----------
   function face(cx, cy, r, o = {}) {
-    const m = o.mood || 'neutral', look = o.look || 0;
-    const ex = r * 0.36, ey = cy - r * 0.05, lx = look * r * 0.12;
+    const m = o.mood || 'neutral', look = o.look || 0, now = (window.LK && window.LK.now) || 0;
+    const ex = r * 0.36, ey = cy - r * 0.05, lx = look * r * 0.12, ly = m === 'think' ? -r * .1 : 0;
+    const blink = ((now + cx * .013 + cy * .007) % 3.7) < 0.13;
     let eyes;
-    if (o.heartEyes) {
+    if (o.heartEyes || m === 'love') {
       const h = (x) => `<path transform="translate(${x} ${ey}) scale(${r / 60})" d="M0 9s-11-7-11-15a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 8-11 15-11 15z" fill="#E0465E"/>`;
       eyes = h(cx - ex + lx) + h(cx + ex + lx);
     } else if (m === 'happy' || m === 'laugh') {
       eyes = `<path d="M${cx - ex - 7 + lx} ${ey + 2} q7 -8 14 0 M${cx + ex - 7 + lx} ${ey + 2} q7 -8 14 0" stroke="${C.eye}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
-    } else if (m === 'closed') {
-      eyes = `<path d="M${cx - ex - 7} ${ey} h14 M${cx + ex - 7} ${ey} h14" stroke="${C.eye}" stroke-width="4" stroke-linecap="round"/>`;
+    } else if (m === 'closed' || blink) {
+      eyes = `<path d="M${cx - ex - 7 + lx} ${ey} q7 4 14 0 M${cx + ex - 7 + lx} ${ey} q7 4 14 0" stroke="${C.eye}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    } else if (m === 'shock') {
+      eyes = `<circle cx="${cx - ex + lx}" cy="${ey}" r="${r * .15}" fill="#fff" stroke="${C.eye}" stroke-width="3"/><circle cx="${cx + ex + lx}" cy="${ey}" r="${r * .15}" fill="#fff" stroke="${C.eye}" stroke-width="3"/><circle cx="${cx - ex + lx}" cy="${ey}" r="${r * .06}" fill="${C.eye}"/><circle cx="${cx + ex + lx}" cy="${ey}" r="${r * .06}" fill="${C.eye}"/>`;
     } else {
-      eyes = `<ellipse cx="${cx - ex + lx}" cy="${ey}" rx="${r * .07}" ry="${r * .1}" fill="${C.eye}"/><ellipse cx="${cx + ex + lx}" cy="${ey}" rx="${r * .07}" ry="${r * .1}" fill="${C.eye}"/>`;
+      eyes = `<ellipse cx="${cx - ex + lx}" cy="${ey + ly}" rx="${r * .07}" ry="${r * .1}" fill="${C.eye}"/><ellipse cx="${cx + ex + lx}" cy="${ey + ly}" rx="${r * .07}" ry="${r * .1}" fill="${C.eye}"/>`;
     }
+    let brows = '';
+    const by = ey - r * .3, bw = r * .2;
+    if (m === 'shock') brows = `<path d="M${cx - ex - bw} ${by - 8} q${bw} -10 ${2 * bw} 0 M${cx + ex - bw} ${by - 8} q${bw} -10 ${2 * bw} 0" stroke="${C.eye}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+    else if (m === 'angry') brows = `<path d="M${cx - ex - bw} ${by - 6} l${2 * bw} 8 M${cx + ex + bw} ${by - 6} l${-2 * bw} 8" stroke="${C.eye}" stroke-width="4" stroke-linecap="round"/>`;
+    else if (m === 'sad' || m === 'worry') brows = `<path d="M${cx - ex - bw} ${by + 2} l${2 * bw} -8 M${cx + ex + bw} ${by + 2} l${-2 * bw} -8" stroke="${C.eye}" stroke-width="3.5" stroke-linecap="round"/>`;
+    else if (m === 'think') brows = `<path d="M${cx - ex - bw} ${by} q${bw} -6 ${2 * bw} 0 M${cx + ex - bw} ${by - 8} q${bw} -8 ${2 * bw} 2" stroke="${C.eye}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
     let mouth;
-    const my = cy + r * 0.42;
-    if (m === 'happy') mouth = `<path d="M${cx - r * .2} ${my - 4} q${r * .2} ${r * .2} ${r * .4} 0" stroke="#9C4A3E" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    const my = cy + r * 0.42, talking = o.talk || m === 'talk';
+    if (talking) { const k = Math.abs(Math.sin(now * 13 + cx)) * .7 + Math.abs(Math.sin(now * 7.3)) * .3; mouth = `<ellipse cx="${cx}" cy="${my}" rx="${r * .11}" ry="${r * .03 + k * r * .1}" fill="#9C3A3A"/>`; }
+    else if (m === 'happy' || m === 'love') mouth = `<path d="M${cx - r * .2} ${my - 4} q${r * .2} ${r * .2} ${r * .4} 0" stroke="#9C4A3E" stroke-width="4" fill="none" stroke-linecap="round"/>`;
     else if (m === 'laugh') mouth = `<path d="M${cx - r * .24} ${my - 6} q${r * .24} ${r * .34} ${r * .48} 0 z" fill="#9C3A3A"/>`;
-    else if (m === 'sad') mouth = `<path d="M${cx - r * .16} ${my + 4} q${r * .16} ${-r * .14} ${r * .32} 0" stroke="#9C4A3E" stroke-width="4" fill="none" stroke-linecap="round"/>`;
-    else if (m === 'talk') mouth = `<ellipse cx="${cx}" cy="${my}" rx="${r * .1}" ry="${r * .08 + Math.abs(Math.sin((o.t || 0) * 12)) * r * .06}" fill="#9C3A3A"/>`;
+    else if (m === 'sad' || m === 'angry') mouth = `<path d="M${cx - r * .16} ${my + 4} q${r * .16} ${-r * .14} ${r * .32} 0" stroke="#9C4A3E" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    else if (m === 'shock') mouth = `<ellipse cx="${cx}" cy="${my + 2}" rx="${r * .1}" ry="${r * .14}" fill="#9C3A3A"/>`;
+    else if (m === 'think' || m === 'worry') mouth = `<path d="M${cx - r * .12} ${my + 2} q${r * .12} -5 ${r * .24} -2" stroke="#9C4A3E" stroke-width="4" fill="none" stroke-linecap="round"/>`;
     else mouth = `<path d="M${cx - r * .1} ${my} h${r * .2}" stroke="#9C4A3E" stroke-width="4" stroke-linecap="round"/>`;
     const glasses = o.glasses ? `<g fill="none" stroke="#3a2a20" stroke-width="3.5"><circle cx="${cx - ex}" cy="${ey}" r="${r * .2}"/><circle cx="${cx + ex}" cy="${ey}" r="${r * .2}"/><path d="M${cx - ex + r * .2} ${ey} h${2 * ex - r * .4}"/></g>` : '';
+    const blush = m === 'love' || o.blush ? .9 : .55;
     return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${C.skin}"/>
-      <circle cx="${cx - r * .55}" cy="${cy + r * .22}" r="${r * .17}" fill="${C.cheek}" opacity=".55"/><circle cx="${cx + r * .55}" cy="${cy + r * .22}" r="${r * .17}" fill="${C.cheek}" opacity=".55"/>
-      ${eyes}${mouth}${glasses}`;
+      <circle cx="${cx - r * .55}" cy="${cy + r * .22}" r="${r * .17}" fill="${C.cheek}" opacity="${blush}"/><circle cx="${cx + r * .55}" cy="${cy + r * .22}" r="${r * .17}" fill="${C.cheek}" opacity="${blush}"/>
+      ${brows}${eyes}${mouth}${glasses}`;
   }
 
   // ---------- characters (x = centre, y = feet) — slim, tall, hand-inked ----------
@@ -74,11 +86,13 @@
         <path d="M0 ${sh + 6} V${sh + 90}" stroke="${C.thobeS}" stroke-width="2.4"/><path d="M-8 ${sh + 10} h16" stroke="${C.thobeS}" stroke-width="2"/>
         <path d="M-30 -4 h22 M8 -4 h22" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`;
     let A = '', ph = '';
-    const L = (k, side) => arm(k, side, side * 36, sh + 12, C.thobe, o.t || 0);
+    const coat = o.coat, clothes = coat || C.thobe;
+    const L = (k, side) => arm(k, side, side * 36, sh + 12, clothes, (window.LK && window.LK.now) || 0);
     if (o.phone) { const a = L('front', 1), b = L('front', -1); A = b.svg + a.svg; ph = `<rect x="${(a.hx + b.hx) / 2 - 14}" y="${a.hy - 44}" width="28" height="46" rx="5" fill="#2A3550" stroke="${INK}" stroke-width="2.5"/><rect x="${(a.hx + b.hx) / 2 - 10}" y="${a.hy - 40}" width="20" height="34" rx="3" fill="#8FB3E8"/>`; }
     else if (o.gesture) A = L('down', -1).svg + L('wave', 1).svg;
     else if (o.point) A = L('down', -1).svg + L('point', 1).svg;
     else if (o.hand) A = L('down', -1).svg + L('hold', 1).svg;
+    else if (o.armL || o.armR) { const l = L(o.armL || 'down', -1), rr = L(o.armR || 'down', 1); A = l.svg + rr.svg; if (o.item) ph = `<g transform="translate(${rr.hx} ${rr.hy})">${o.item}</g>`; if (o.itemL) ph += `<g transform="translate(${l.hx} ${l.hy})">${o.itemL}</g>`; }
     else A = L('down', -1).svg + L('down', 1).svg;
     // shmagh drape + face + top fold + agal
     const hd = `<path d="M${-r - 10} ${hy - 8} Q${-r - 16} ${hy + 60} ${-r - 26} ${hy + 92} L${r + 26} ${hy + 92} Q${r + 16} ${hy + 60} ${r + 10} ${hy - 8} Z" fill="${C.shmagh}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>
@@ -88,8 +102,19 @@
       ${red ? `<path d="M${-r - 8} ${hy + 2} Q0 ${hy - r - 40} ${r + 8} ${hy + 2} Q0 ${hy - 14} ${-r - 8} ${hy + 2} Z" fill="url(#chk)" opacity=".8"/>` : ''}
       <ellipse cx="0" cy="${hy - 22}" rx="${r + 2}" ry="8" fill="none" stroke="${C.agal}" stroke-width="6.5"/>
       <ellipse cx="0" cy="${hy - 30}" rx="${r - 4}" ry="7" fill="none" stroke="${C.agal}" stroke-width="5"/>`;
-    const sway = sit ? 0 : Math.sin((o.t || 0) * 1.6 + x * .01) * 1.2;
-    return `<g transform="translate(${x} ${y}) scale(${(o.flip ? -1 : 1) * s} ${s}) rotate(${sway})">${body}${o.phone ? '' : A}${hd}${o.phone ? A + ph : ''}</g>`;
+    const now = (window.LK && window.LK.now) || 0, sway = sit ? 0 : Math.sin(now * 1.6 + x * .01) * 1.2, bob = o.walk ? -Math.abs(Math.sin(now * 7)) * 10 : 0;
+    if (coat) { // 18th-century gentleman: long coat, cravat, grey hair with ribbon
+      body = sit ? body.split(C.thobe).join(coat) : `<path d="M-38 ${sh} Q0 ${sh - 14} 38 ${sh} Q50 -200 56 -110 L-56 -110 Q-50 -200 -38 ${sh} Z" fill="${coat}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>
+        <path d="M-14 ${sh + 4} L0 ${sh + 60} L14 ${sh + 4} Z" fill="#F5EFE4" stroke="${INK}" stroke-width="2.4"/><path d="M0 ${sh + 70} V-120" stroke="${INK}" stroke-width="2"/>${[0, 1, 2, 3].map(i => `<circle cx="8" cy="${sh + 90 + i * 40}" r="4" fill="#C9A24B"/>`).join('')}
+        <path d="M-30 -110 V-14 M30 -110 V-14" stroke="${INK}" stroke-width="${22 + IW * 2}"/><path d="M-30 -110 V-14 M30 -110 V-14" stroke="#EDE6DA" stroke-width="22"/><path d="M-44 -6 h28 M16 -6 h28" stroke="${INK}" stroke-width="11" stroke-linecap="round"/>`;
+      const hc = o.hair || '#D9D6D0';
+      const hd2 = `<path d="M-6 ${hy + 20} q-26 20 -14 56" stroke="${INK}" stroke-width="16" stroke-linecap="round" fill="none"/><path d="M-6 ${hy + 20} q-26 20 -14 56" stroke="${hc}" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M-14 ${hy + 40} l-16 -8 l2 18z" fill="#1E1E26"/>
+        ${face(0, hy + 8, r - 2, o)}${headOutline(0, hy + 8, r - 2)}
+        <path d="M${-r - 2} ${hy + 6} Q${-r} ${hy - r - 10} 0 ${hy - r - 8} Q${r} ${hy - r - 10} ${r + 2} ${hy + 6} Q${r - 6} ${hy - 16} 0 ${hy - 18} Q${-r + 6} ${hy - 16} ${-r - 2} ${hy + 6} Z" fill="${hc}" stroke="${INK}" stroke-width="${IW}"/>
+        <circle cx="${-r - 2}" cy="${hy + 12}" r="11" fill="${hc}" stroke="${INK}" stroke-width="2.6"/><circle cx="${r + 2}" cy="${hy + 12}" r="11" fill="${hc}" stroke="${INK}" stroke-width="2.6"/>`;
+      return `<g transform="translate(${x} ${y + bob}) scale(${(o.flip ? -1 : 1) * s} ${s}) rotate(${sway})">${body}${A}${hd2}${ph}</g>`;
+    }
+    return `<g transform="translate(${x} ${y + bob}) scale(${(o.flip ? -1 : 1) * s} ${s}) rotate(${sway})">${body}${o.phone ? '' : A}${hd}${o.phone ? A + ph : ph}</g>`;
   }
 
   function woman(x, y, o = {}) {
@@ -103,11 +128,12 @@
     else body = `<path d="M-32 ${sh} Q0 ${sh - 12} 32 ${sh} Q44 -200 66 -6 Q0 4 -66 -6 Q-44 -200 -32 ${sh} Z" fill="${dress}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>
         <path d="M-10 ${sh + 40} Q-4 -160 -16 -10 M16 ${sh + 80} Q22 -140 30 -8" stroke="${dress2}" stroke-width="3" fill="none" opacity=".75"/>
         ${out ? '' : `<path d="M-14 ${sh + 8} Q0 ${sh + 22} 14 ${sh + 8}" stroke="${INK}" stroke-width="2.4" fill="none"/>`}`;
-    const L = (k, side) => arm(k, side, side * 31, sh + 12, dress, o.t || 0, 13);
+    const L = (k, side) => arm(k, side, side * 31, sh + 12, dress, (window.LK && window.LK.now) || 0, 13);
     let A = '', extra = '';
     if (o.cup) { const a = L('front', 1); A = L('down', -1).svg + a.svg; extra = `<rect x="${a.hx - 12}" y="${a.hy - 30}" width="24" height="30" rx="4" fill="#F6E1D3" stroke="${INK}" stroke-width="2.5"/><path d="M${a.hx - 6} ${a.hy - 40} q4 -8 0 -14" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>`; }
     else if (o.gesture) A = arm('wave', -1, -31, sh + 12, dress, (o.t || 0) + 1, 13).svg + L('wave', 1).svg;
     else if (o.hair2) A = L('down', -1).svg + L('hair', 1).svg;
+    else if (o.armL || o.armR) { const l = L(o.armL || 'down', -1), rr = L(o.armR || 'down', 1); A = l.svg + rr.svg; if (o.item) extra = `<g transform="translate(${rr.hx} ${rr.hy})">${o.item}</g>`; if (o.itemL) extra += `<g transform="translate(${l.hx} ${l.hy})">${o.itemL}</g>`; }
     else if (o.baby) { A = L('front', -1).svg + L('front', 1).svg; extra = `<ellipse cx="0" cy="${sh + 100}" rx="40" ry="22" fill="#F4E6D6" stroke="${INK}" stroke-width="2.5"/><circle cx="-26" cy="${sh + 92}" r="16" fill="${C.skin}" stroke="${INK}" stroke-width="2.5"/>`; }
     else A = L('down', -1).svg + L('down', 1).svg;
     let hd;
@@ -117,8 +143,8 @@
     else hd = `<path d="M${-r - 6} ${hy - 6} Q${-r - 14} ${hy + 90} ${-r - 6} ${hy + 125} L${r + 6} ${hy + 125} Q${r + 14} ${hy + 90} ${r + 6} ${hy - 6} Z" fill="${C.hair}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>
         ${face(0, hy + 6, r, o)}${headOutline(0, hy + 6, r)}
         <path d="M${-r - 6} ${hy + 6} Q${-r + 2} ${hy - r - 18} 0 ${hy - r - 12} Q${r - 2} ${hy - r - 18} ${r + 6} ${hy + 6} Q${r - 6} ${hy - 18} 4 ${hy - 20} Q${-r + 4} ${hy - 16} ${-r - 6} ${hy + 6} Z" fill="${C.hair}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>`;
-    const sway = sit ? 0 : Math.sin((o.t || 0) * 1.4 + x * .013) * 1.4;
-    return `<g transform="translate(${x} ${y}) scale(${(o.flip ? -1 : 1) * s} ${s}) rotate(${sway})">${out ? '' : ''}${body}${A}${extra}${hd}</g>`;
+    const now = (window.LK && window.LK.now) || 0, sway = sit ? 0 : Math.sin(now * 1.4 + x * .013) * 1.4, bob = o.walk ? -Math.abs(Math.sin(now * 7)) * 10 : 0;
+    return `<g transform="translate(${x} ${y + bob}) scale(${(o.flip ? -1 : 1) * s} ${s}) rotate(${sway})">${out ? '' : ''}${body}${A}${extra}${hd}</g>`;
   }
 
   function kid(x, y, s = 1, girl = false) {
@@ -322,6 +348,109 @@
   S.cafe = (p, t) => `${cafeRoom(t)}${man(390, 1110, { sit: true, s: .95, mood: 'neutral', look: 1 })}${woman(700, 1110, { sit: true, s: .95, mood: 'neutral', flip: true, look: 1 })}${cafeTable()}${label(540, 520, '١٠ دقايق', { fs: 38, w: 210 })}`;
   S.cafe2 = (p, t) => `${cafeRoom(t)}${man(390, 1110, { sit: true, s: .95, mood: 'talk', gesture: true, t, look: 1 })}${woman(700, 1110, { sit: true, s: .95, mood: 'laugh', flip: true })}${cafeTable()}${floatHearts(700, 620, t, 3, 1)}`;
   S.cafe3 = (p, t) => `<g transform="translate(-300 -330) scale(1.5)">${S.cafe2(p, t)}</g>`;
+
+  // =================== batch 2 helpers ===================
+  const TXT = (x, y, t, fs = 34, col = '#1B2433', fam = 'Tajawal') => `<text x="${x}" y="${y}" font-family="${fam}" font-weight="700" font-size="${fs}" fill="${col}" text-anchor="middle" direction="rtl">${t}</text>`;
+  const speech = (x, y, txt, o = {}) => { // speech bubble; tail points to (x+tx, y+ty)
+    const w = o.w || txt.length * (o.fs || 34) * .55 + 70, h = o.h || 86, tx = o.tx ?? -40, ty = o.ty ?? 80, op = o.op ?? 1, sc = o.sc ?? 1;
+    return `<g opacity="${op}" transform="translate(${x} ${y}) scale(${sc})"><path d="M${-w / 2 + 20} ${-h / 2} h${w - 40} q20 0 20 20 v${h - 40} q0 20 -20 20 h${-w / 2 + 40 + tx + 20} l${-10} ${ty - h / 2} l${-14} ${-(ty - h / 2)} h${-(w / 2 + tx) + 4} q-20 0 -20 -20 v${-(h - 40)} q0 -20 20 -20z" fill="#FFFDF7" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>${TXT(0, (o.fs || 34) * .36, txt, o.fs || 34)}</g>`;
+  };
+  const pop = (t, d = .35, at = 0) => { const k = clamp((t - at) / d); return k <= 0 ? 0 : 1 + Math.sin(k * Math.PI) * .25 * (1 - k) - (1 - ease(k)) * (1); };
+  const popS = (t, at = 0) => { const k = clamp((t - at) / .4); return k <= 0 ? 0.001 : (k < .6 ? ease(k / .6) * 1.15 : 1.15 - .15 * ease((k - .6) / .4)); };
+  const bigQ = (x, y, s = 1, col = '#E0465E') => `<g transform="translate(${x} ${y}) scale(${-s} ${s})"><text x="0" y="0" font-family="Marhey" font-weight="700" font-size="200" fill="${col}" stroke="${INK}" stroke-width="5" text-anchor="middle" paint-order="stroke">؟</text></g>`;
+  const rose = (s = 1) => `<g transform="scale(${s})"><path d="M0 0 q-4 -40 4 -80" stroke="#3E7B4F" stroke-width="6" fill="none"/><path d="M2 -40 q18 -10 22 4 q-14 6 -22 -4z" fill="#4E9A5F" stroke="${INK}" stroke-width="2"/><circle cx="4" cy="-92" r="18" fill="#D8445E" stroke="${INK}" stroke-width="2.5"/><path d="M-6 -94 q10 -10 20 0 q-10 8 -20 0" stroke="#A3243C" stroke-width="2.5" fill="none"/></g>`;
+  const phoneItem = (glow = 0) => `<g><rect x="-16" y="-50" width="32" height="54" rx="6" fill="#2A3550" stroke="${INK}" stroke-width="2.5"/><rect x="-12" y="-46" width="24" height="42" rx="3" fill="#8FB3E8"/>${glow ? `<circle cx="0" cy="-25" r="40" fill="#BFD8FF" opacity="${.35 * glow}"/>` : ''}</g>`;
+  const gift = (x, y, s = 1, col = '#E0465E', rib = '#F6DE9C') => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-40" y="-60" width="80" height="60" rx="4" fill="${col}" stroke="${INK}" stroke-width="3"/><rect x="-46" y="-76" width="92" height="20" rx="4" fill="${col}" stroke="${INK}" stroke-width="3"/><path d="M0 -76 V0" stroke="${rib}" stroke-width="10"/><path d="M0 -76 q-26 -26 -30 -4 q4 8 30 4 q26 -26 30 -4 q-4 8 -30 4" fill="${rib}" stroke="${INK}" stroke-width="2.5"/></g>`;
+  const plate = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="56" ry="14" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M-36 -4 q36 -50 72 0z" fill="#E3A34B" stroke="${INK}" stroke-width="3"/><path d="M-10 -40 q-6 -14 4 -26 M10 -38 q-6 -14 4 -26" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/></g>`;
+  const meter = (x, y, v, lbl) => `<g transform="translate(${x} ${y})"><rect x="-130" y="-26" width="260" height="52" rx="26" fill="#FFF8EC" stroke="${INK}" stroke-width="3"/><rect x="-120" y="-16" width="${240 * clamp(v)}" height="32" rx="16" fill="${v < .35 ? '#E06A5E' : v < .7 ? '#E8B64B' : '#5FB27A'}"/>${heart(-160, -6, 1.2)}${lbl ? TXT(0, -44, lbl, 28, '#FFF8EC') : ''}</g>`;
+  const pollBoard = (x, y, a, b, la, lb, title, hiB) => `<g transform="translate(${x} ${y})"><rect x="-300" y="-200" width="600" height="400" rx="16" fill="#FFF8EC" stroke="${INK}" stroke-width="4"/>${TXT(0, -140, title, 38)}
+    <rect x="-200" y="${120 - 230 * a}" width="140" height="${230 * a}" fill="#D98A99" stroke="${INK}" stroke-width="3"/><rect x="60" y="${120 - 230 * b}" width="140" height="${230 * b}" fill="${hiB ? '#5E8FD1' : '#9FB6D8'}" stroke="${INK}" stroke-width="3"/>
+    <path d="M-250 120 H250" stroke="${INK}" stroke-width="4"/>${TXT(-130, 170, la, 36)}${TXT(130, 170, lb, 36)}</g>`;
+  const livingRoom = (t) => `${room({ wall: '#E9CFC0', floorY: 1120 })}${windowNight(800, 420, 280, 320)}${lamp(160, 1000)}${frame(420, 360, heart(0, -10, 1.4))}
+    <rect x="0" y="1120" width="1080" height="16" fill="${C.wood2}"/><ellipse cx="540" cy="1215" rx="380" ry="40" fill="#C98F8F" opacity=".55"/>`;
+  const studyRoom = () => `${room({ wall: '#DCD3C2', floorY: 1120 })}<rect x="0" y="1120" width="1080" height="16" fill="${C.wood2}"/>${spotlight(540, 40, 420)}`;
+  const chair = (x, y, flip = false, col = '#7C5A8C') => `<g transform="translate(${x} ${y}) scale(${flip ? -1 : 1} 1)"><rect x="-60" y="-120" width="120" height="22" rx="8" fill="${col}" stroke="${INK}" stroke-width="3"/><rect x="40" y="-300" width="24" height="200" rx="8" fill="${col}" stroke="${INK}" stroke-width="3"/><path d="M-50 -98 V0 M50 -98 V0" stroke="${INK}" stroke-width="9"/></g>`;
+  const candle = (x, y, t) => `<g transform="translate(${x} ${y})"><circle cx="0" cy="-90" r="120" fill="url(#warm)"/><rect x="-14" y="-70" width="28" height="70" fill="#F6EBD2" stroke="${INK}" stroke-width="3"/><path d="M0 ${-96 - 6 * Math.sin(t * 9)} q12 16 0 26 q-12 -10 0 -26z" fill="#FFC857" stroke="#E08A2E" stroke-width="2"/></g>`;
+  const oldRoom = (t) => `<rect width="1080" height="1300" fill="#5A3E2E"/>${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${i * 180}" y="0" width="180" height="1120" fill="${i % 2 ? '#62442F' : '#5A3E2E'}"/>`).join('')}
+    <g>${[0, 1, 2].map(r => `<rect x="60" y="${180 + r * 150}" width="300" height="16" fill="#3E2A1E"/>` + [0, 1, 2, 3, 4, 5, 6].map(i => `<rect x="${70 + i * 40}" y="${100 + r * 150}" width="30" height="80" fill="${['#8C3B3B', '#3B5A8C', '#6B8C3B', '#8C7A3B'][(i + r) % 4]}" stroke="${INK}" stroke-width="2"/>`).join('')).join('')}</g>
+    <rect x="0" y="1120" width="1080" height="180" fill="#3E2A1E"/><rect x="0" y="1120" width="1080" height="14" fill="#2C1E15"/>${windowNight(820, 380, 240, 300)}`;
+  const oldBook = (x, y, s = 1, glow = 0, open = 0) => `<g transform="translate(${x} ${y}) scale(${s})">${glow ? `<circle r="${150}" fill="url(#warm)" opacity="${glow}"/>` : ''}
+    ${open ? `<path d="M0 0 q-70 -26 -140 -10 v-90 q70 -16 140 10z" fill="#F3E6C8" stroke="${INK}" stroke-width="3"/><path d="M0 0 q70 -26 140 -10 v-90 q-70 -16 -140 10z" fill="#F3E6C8" stroke="${INK}" stroke-width="3"/><path d="M-110 -70 h80 M-110 -50 h70 M30 -70 h80 M30 -50 h70" stroke="#A89878" stroke-width="3"/>`
+      : `<rect x="-80" y="-110" width="160" height="110" rx="6" fill="#7A2E2E" stroke="${INK}" stroke-width="3.5"/><rect x="-70" y="-100" width="140" height="90" rx="4" fill="none" stroke="#C9A24B" stroke-width="3"/><circle cx="0" cy="-55" r="18" fill="none" stroke="#C9A24B" stroke-width="3"/>`}</g>`;
+  const brainArt = (x, y, t, s = 1) => `<g transform="translate(${x} ${y}) scale(${s * (1 + .02 * Math.sin(t * 4))})"><path d="M-150 0 q-40 -90 40 -140 q30 -70 110 -40 q80 -40 120 30 q90 20 60 110 q30 80 -50 110 q-30 60 -110 30 q-80 40 -120 -20 q-90 0 -50 -80z" fill="#F2A7B5" stroke="${INK}" stroke-width="5"/>
+    <path d="M-100 -60 q40 30 0 70 M-20 -120 q-10 60 40 80 M80 -100 q-20 50 30 90 M-60 60 q50 -20 90 20 M60 40 q30 -30 70 0" stroke="#C9687D" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
+  const darkStudio = () => `<rect width="1080" height="1300" fill="#2A2234"/><rect y="1100" width="1080" height="200" fill="#352B40"/>${spotlight(540, 0, 480)}`;
+  const qCard = (x, y, n, s = 1, rot = 0, txt = '') => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><rect x="-90" y="-120" width="180" height="240" rx="14" fill="#FFF8EC" stroke="${INK}" stroke-width="4"/><rect x="-76" y="-106" width="152" height="212" rx="10" fill="none" stroke="#C97B84" stroke-width="3"/>${TXT(0, 30, n, 84, '#C97B84', 'Marhey')}${txt}</g>`;
+  const bigPhone = (x, y, inner, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-190" y="-360" width="380" height="720" rx="46" fill="#1F2333" stroke="${INK}" stroke-width="5"/><rect x="-170" y="-330" width="340" height="650" rx="30" fill="#F4F1EC"/><rect x="-50" y="-348" width="100" height="14" rx="7" fill="#3A3F55"/>${inner}</g>`;
+  const chatB = (x, y, txt, me, op = 1) => { const w = txt.length * 17 + 50; return `<g opacity="${op}" transform="translate(${x} ${y})"><rect x="${me ? 150 - w : -150}" y="-30" width="${w}" height="60" rx="22" fill="${me ? '#C97B84' : '#fff'}" stroke="${INK}" stroke-width="2.5"/>${TXT(me ? 150 - w / 2 : -150 + w / 2, 10, txt, 28, me ? '#fff' : '#1B2433')}</g>`; };
+  const beatHeart = (x, y, t, rate, s = 1, col = '#E0465E') => { const b = 1 + .14 * Math.pow(Math.max(0, Math.sin(t * rate)), 6); return `<g transform="translate(${x} ${y}) scale(${s * b})"><path d="M0 40s-60-38-60-80a32 32 0 0 1 60-16 32 32 0 0 1 60 16c0 42-60 80-60 80z" fill="${col}" stroke="${INK}" stroke-width="4"/><path d="M-30 -40 q-10 6 -12 20" stroke="#fff" stroke-width="6" fill="none" opacity=".6" stroke-linecap="round"/></g>`; };
+  const ecg = (x, y, w, t, rate, col) => { let d = `M${x} ${y}`; for (let i = 0; i <= w; i += 6) { const ph = ((i / w) * 4 + t * rate / 6) % 1; const v = ph > .45 && ph < .5 ? -60 : ph >= .5 && ph < .55 ? 40 : 0; d += ` L${x + i} ${y + v}`; } return `<path d="${d}" stroke="${col}" stroke-width="5" fill="none" stroke-linejoin="round"/>`; };
+  const W2 = (x, y, o = {}) => woman(x, y, Object.assign({ abaya: false, dress: '#C97B84', dress2: '#B9636E' }, o));
+
+  // =================== v4: who says "I love you" first ===================
+  S.confess = (p, t) => `${livingRoom(t)}${W2(330, 1180, { look: 1, mood: 'think' })}${man(750, 1180, { look: -1, mood: 'neutral' })}
+    <g transform="translate(540 620) scale(${popS(t, .2)})">${bigQ(0, 70, .9)}</g>${speech(330, 560, 'أحبك؟', { op: ease((t - .6) / .3), tx: -30 })}${speech(750, 520, 'أحبك؟', { op: ease((t - 1.1) / .3), tx: 10 })}`;
+  S.girlPhone = (p, t) => `${livingRoom(t)}${sofa(540, 1130)}${woman(500, 1110, { sit: true, dress: '#C97B84', dress2: '#B9636E', mood: 'love', armR: 'front', armL: 'front', item: phoneItem(1) })}
+    ${floatHearts(520, 640, t, 4, 1.3)}${thought(760, 420, `<g transform="scale(${popS(t, .3)})">${heart(0, 10, 2.4)}</g>`)}`;
+  S.survey = (p, t) => `${studyRoom()}${pollBoard(540, 420, .8 * ease(t / 1.2), .3 * ease(t / 1.2), 'هي', 'هو', 'توقّعات الناس')}
+    ${man(170, 1180, { s: .82, mood: 'happy', armR: 'point' })}${W2(340, 1180, { s: .82, mood: 'happy' })}${man(740, 1180, { s: .82, mood: 'think', flip: true })}${W2(910, 1180, { s: .82, mood: 'happy', flip: true, armR: 'point' })}
+    ${speech(250, 700, 'البنت!', { op: ease((t - .8) / .3), fs: 30 })}${speech(830, 690, 'أكيد هي', { op: ease((t - 1.3) / .3), fs: 30, tx: 20 })}`;
+  S.couples = (p, t) => { let g = studyRoom(); [[180, 0], [540, 1], [900, 2]].forEach(([x, i]) => { g += W2(x - 70, 1180, { s: .78, look: 1, mood: i === 1 ? 'happy' : 'neutral', dress: ['#7FB59A', '#C97B84', '#E3B04B'][i], dress2: ['#6AA085', '#B9636E', '#CF9A35'][i] }) + man(x + 70, 1180, { s: .78, look: -1, mood: 'neutral' }); });
+    return g + `<g transform="translate(540 330)">${label(0, 0, 'مين قال «أحبك» أول؟', { fs: 40, w: 520 })}</g>`; };
+  S.reveal = (p, t) => { let g = `${studyRoom()}${pollBoard(540, 420, .3, .3 + .5 * ease((t - .3) / 1), 'هي', 'هو', 'الواقع', true)}`;
+    [[180, 0], [540, 1], [900, 2]].forEach(([x, i]) => { g += W2(x - 70, 1180, { s: .78, look: 1, mood: 'shock', dress: ['#7FB59A', '#C97B84', '#E3B04B'][i], dress2: ['#6AA085', '#B9636E', '#CF9A35'][i] }) + man(x + 70, 1180, { s: .78, mood: 'happy', armR: t > .5 + i * .2 ? 'wave' : 'down' }); });
+    return g + sparkle(670, 300, t, 1.3); };
+  S.fastHeart = (p, t) => `<rect width="1080" height="1300" fill="#F3DCD9"/><rect y="1120" width="1080" height="180" fill="#E2BDB8"/>
+    ${man(300, 1180, { mood: 'love' })}${W2(780, 1180, { mood: 'neutral', look: -1 })}${beatHeart(300, 420, t, 14, 1.2)}${beatHeart(780, 440, t, 5, .8, '#F08EA0')}
+    ${ecg(150, 620, 300, t, 14, '#E0465E')}${ecg(630, 620, 300, t, 5, '#C97B84')}${label(300, 230, 'أسرع', { fs: 34, w: 160 })}`;
+  S.whyQ = (p, t) => `${livingRoom(t)}${W2(540, 1180, { mood: 'think', armR: 'hair' })}${bigQ(300, 560, .55)}${bigQ(800, 500, .7)}${bigQ(760, 760, .4, '#C97B84')}`;
+  S.sureGirl = (p, t) => `${livingRoom(t)}${W2(330, 1180, { mood: 'think', look: 1, armR: 'point' })}${man(760, 1180, { mood: 'neutral', look: -1 })}
+    ${thought(370, 420, `${TXT(-40, -10, 'جاد؟', 40)}<text x="40" y="0" font-size="56" fill="#5FB27A">✓</text>${TXT(0, 50, 'ثابت؟', 34)}`)}`;
+  S.stepMan = (p, t) => { const k = ease(p * 1.6); return `${livingRoom(t)}${W2(820, 1180, { mood: k > .9 ? 'love' : 'neutral', look: -1, blush: true })}
+    ${man(260 + 360 * k, 1180, { walk: k < .95, mood: 'happy', armR: 'hold', item: rose(1.2) })}${k > .9 ? speech(640, 560, 'أحبك', { fs: 44, tx: -20 }) + floatHearts(720, 640, t, 3, 1.2) : ''}`; };
+  S.waitGirl = (p, t) => `${livingRoom(t)}${W2(760, 1180, { mood: 'happy', look: -1, armR: 'front', armL: 'front', item: phoneItem(.6) })}
+    ${man(300, 1180, { mood: 'love', armR: 'hold', item: rose(1.2) })}${speech(320, 560, 'أحبك', { op: ease((t - .5) / .3), fs: 44 })}${floatHearts(540, 700, t, 4, 1.2)}`;
+
+  // =================== v5: Ben Franklin effect ===================
+  const homeRoom = (t) => `${room({ wall: '#E4D3BE', floorY: 1120 })}<rect x="0" y="1120" width="1080" height="16" fill="${C.wood2}"/>${windowNight(820, 400, 240, 280)}${lamp(1000, 1000)}`;
+  S.giveAll = (p, t) => { const n = Math.min(4, Math.floor(t * 2.2)); let st = ''; for (let i = 0; i < n; i++) st += gift(560, 1120 - i * 66, .8, ['#E0465E', '#5E8FD1', '#E3B04B', '#7FB59A'][i]);
+    return `${homeRoom(t)}${sofa(330, 1130)}${man(330, 1110, { sit: true, phone: true, mood: 'neutral' })}${st}${W2(760, 1180, { mood: 'happy', look: -1, armR: 'front', armL: 'front', item: plate(0, 0, .9) })}`; };
+  S.giveAll2 = (p, t) => { let st = ''; for (let i = 0; i < 6; i++) st += gift(170 + (i % 3) * 90, 1110 - Math.floor(i / 3) * 70, .7, ['#E0465E', '#5E8FD1', '#E3B04B', '#7FB59A', '#C97B84', '#9F86C0'][i]);
+    return `${homeRoom(t)}${sofa(540, 1130)}${man(540, 1110, { sit: true, phone: true, mood: 'neutral' })}${st}${W2(860, 1180, { mood: 'worry', look: -1 })}${meter(540, 420, .5 - .3 * ease(p * 1.5), 'تعلّقه')}`; };
+  S.oldBook = (p, t) => `${oldRoom(t)}<rect x="300" y="900" width="480" height="40" fill="#6B4A32" stroke="${INK}" stroke-width="3"/><path d="M340 940 V1120 M740 940 V1120" stroke="#4A3222" stroke-width="18"/>
+    ${candle(700, 900, t)}${oldBook(480, 900, 1.2, .9, 1)}<g transform="translate(540 640) scale(${popS(t, .3)})">${label(0, 0, '٣٠٠ سنة', { fs: 46, w: 280 })}</g>`;
+  S.rivals = (p, t) => `${oldRoom(t)}${man(330, 1180, { coat: '#3D5A80', mood: 'neutral', look: 1 })}${man(760, 1180, { coat: '#7A3B3B', hair: '#8A8580', mood: 'angry', look: -1, flip: true })}
+    <path d="M520 560 l40 -60 l-10 50 l40 -10 l-50 70 l10 -50z" fill="#F6DE9C" stroke="${INK}" stroke-width="3" opacity="${.5 + .5 * Math.abs(Math.sin(t * 8))}"/>${label(330, 330, 'فرانكلين', { fs: 32, w: 190 })}${label(760, 330, 'الخصم', { fs: 32, w: 150 })}`;
+  S.borrow = (p, t) => { const k = ease((t - .4) / 1.2); return `${oldRoom(t)}${man(330, 1180, { coat: '#3D5A80', mood: 'happy', look: 1, armR: 'point' })}${man(760, 1180, { coat: '#7A3B3B', hair: '#8A8580', mood: k > .5 ? 'think' : 'angry', look: -1, flip: true, armR: 'hold' })}
+    ${oldBook(720 - 240 * k, 840 - 60 * Math.sin(k * Math.PI), .7, .8)}${speech(330, 560, 'تسلّفني كتابك؟', { op: ease(t / .3), fs: 30 })}`; };
+  S.friends = (p, t) => `${oldRoom(t)}${candle(940, 1120, t)}${man(420, 1180, { coat: '#3D5A80', mood: 'laugh', armR: 'hold' })}${man(660, 1180, { coat: '#7A3B3B', hair: '#8A8580', mood: 'laugh', flip: true, armR: 'hold' })}
+    ${sparkle(540, 520, t, 1.3)}${sparkle(380, 600, t + .5, .9)}${sparkle(700, 580, t + .9, 1)}${label(540, 330, 'صاروا أصحاب', { fs: 38, w: 280 })}`;
+  S.lab69 = (p, t) => { const k = ease((t - .5) / 1); return `${labRoom()}<rect x="200" y="960" width="680" height="30" fill="#9FB4C2" stroke="${INK}" stroke-width="3"/><path d="M240 990 V1100 M840 990 V1100" stroke="#6B7C88" stroke-width="14"/>
+    ${man(330, 1180, { mood: 'talk', look: 1, glasses: true, armR: 'front' })}${W2(760, 1180, { mood: k > .7 ? 'happy' : 'neutral', look: -1, flip: true, armR: 'hold' })}
+    <g transform="translate(${700 - 280 * k} 900)"><rect x="-40" y="-24" width="80" height="48" rx="4" fill="#9CCB8A" stroke="${INK}" stroke-width="3"/>${TXT(0, 12, '$', 32, '#2E5E2A')}</g>
+    ${label(540, 300, '١٩٦٩', { fs: 48, w: 220 })}${k > .8 ? floatHearts(760, 640, t, 3, 1) : ''}`; };
+  S.brain = (p, t) => `<rect width="1080" height="1300" fill="#2E2440"/>${spotlight(540, 0, 460)}${brainArt(540, 640, t, 1.6)}
+    ${speech(540, 280, 'تعبت عشانه = يستاهل', { fs: 38, op: ease((t - .4) / .3), tx: 0, ty: 90 })}`;
+  S.askHim = (p, t) => { const k = ease(p * 1.5); return `${homeRoom(t)}${sofa(760, 1130)}${W2(760, 1110, { sit: true, mood: 'happy', look: -1, flip: true })}
+    ${man(380, 1180, { walk: true, mood: 'happy', look: 1, armR: 'front', armL: 'front', item: gift(0, 0, .9, '#5E8FD1') })}${meter(540, 380, .3 + .6 * k, 'تعلّقه')}${k > .7 ? floatHearts(380, 600, t, 3, 1) : ''}`; };
+
+  // =================== v6: the 36 questions ===================
+  S.q36 = (p, t) => { let g = `<rect width="1080" height="1300" fill="#2A2234"/>${spotlight(540, 0, 480)}`; for (let i = 0; i < 6; i++) g += qCard(240 + i * 120, 760 + Math.abs(i - 2.5) * 30, '؟', .8, (i - 2.5) * 9);
+    return g + `<g transform="translate(540 700) scale(${popS(t, .2) * 1.4})">${qCard(0, 0, '٣٦', 1)}</g>${floatHearts(540, 420, t, 3, 1.3)}`; };
+  const twoChairs = (t, o = {}) => `${darkStudio()}${chair(330, 1180, false)}${chair(750, 1180, true)}${man(330, 1170, Object.assign({ sit: true, look: 1 }, o.m || {}))}${W2(750, 1170, Object.assign({ sit: true, flip: true, look: 1 }, o.w || {}))}`;
+  S.strangers = (p, t) => `${darkStudio()}${man(260, 1180, { mood: 'neutral', look: 1 })}${W2(820, 1180, { mood: 'worry', look: -1 })}${label(540, 330, 'آرثر آرون', { fs: 40, w: 260 })}
+    ${speech(540, 560, '؟', { fs: 60, w: 110, h: 110, op: ease((t - .5) / .3), tx: 0 })}`;
+  S.faceToFace = (p, t) => { let cards = ''; for (let i = 0; i < 4; i++) cards += qCard(450 + i * 60, 980 - i * 6, AR(i + 1), .45, (i - 1.5) * 6); return `${twoChairs(t, { m: { mood: 'neutral' }, w: { mood: 'neutral' } })}<rect x="420" y="1020" width="240" height="20" fill="#6B4A32"/><path d="M450 1040 V1180 M630 1040 V1180" stroke="#4A3222" stroke-width="12"/>${cards}`; };
+  S.qEasy = (p, t) => `${twoChairs(t, { m: { mood: 'happy', talk: true }, w: { mood: 'happy' } })}${speech(540, 400, 'لو تقدر تعزم أي أحد على العشا… مين؟', { fs: 30, w: 620, h: 100, tx: -180 })}${qCard(540, 760, '١', .55)}`;
+  S.qDeep = (p, t) => `${twoChairs(t, { m: { mood: 'sad' }, w: { mood: 'worry', talk: true } })}${speech(560, 400, 'وش الشي اللي ندمان إنك ما قلته لأحد؟', { fs: 30, w: 640, h: 100, tx: 180 })}${qCard(540, 760, '٣٦', .55)}`;
+  S.closer = (p, t) => { const k = ease(p * 1.3); return `${darkStudio()}<circle cx="540" cy="760" r="${300 * k}" fill="url(#warm)"/>${chair(330 + 80 * k, 1180, false)}${chair(750 - 80 * k, 1180, true)}
+    ${man(330 + 80 * k, 1170, { sit: true, mood: 'happy', look: 1 })}${W2(750 - 80 * k, 1170, { sit: true, flip: true, look: 1, mood: 'happy' })}${label(540, 300, `${AR(Math.round(45 * clamp(p * 1.4)))} دقيقة`, { fs: 40, w: 240 })}`; };
+  S.closer2 = (p, t) => `${darkStudio()}<circle cx="540" cy="760" r="320" fill="url(#warm)"/>${chair(410, 1180, false)}${chair(670, 1180, true)}${man(410, 1170, { sit: true, mood: 'love', look: 1 })}${W2(670, 1170, { sit: true, flip: true, look: 1, mood: 'love' })}${floatHearts(540, 640, t, 4, 1.3)}`;
+  S.openHeart = (p, t) => { const k = ease(p * 1.4); return `<rect width="1080" height="1300" fill="#F3DCD9"/><rect y="1120" width="1080" height="180" fill="#E2BDB8"/>${man(300, 1180, { mood: 'happy', look: 1 })}${W2(780, 1180, { mood: 'happy', look: -1 })}
+    ${beatHeart(380, 520, t, 6, .9)}${beatHeart(700, 520, t, 6, .9, '#F08EA0')}<path d="M440 520 Q540 ${520 - 120 * k} 640 520" stroke="#E0465E" stroke-width="8" fill="none" stroke-dasharray="${400 * k} 400"/>${k > .9 ? sparkle(540, 400, t, 1.4) : ''}`; };
+  S.smallTalk = (p, t) => `<rect width="1080" height="1300" fill="#E9DCCF"/>${bigPhone(540, 720, `${chatB(0, -220, 'شلونك؟', false, ease(t / .3))}${chatB(0, -130, 'تمام، وانت؟', true, ease((t - .5) / .3))}${chatB(0, -40, 'وش سويت اليوم؟', false, ease((t - 1) / .3))}${chatB(0, 50, 'ولا شي', true, ease((t - 1.5) / .3))}${chatB(0, 140, 'تمام 👍', false, ease((t - 2) / .3))}`, 1.05)}
+    ${TXT(880, 340, 'Zz', 60, '#7a8394')}`;
+  S.comment = (p, t) => `<rect width="1080" height="1300" fill="#E9DCCF"/>${bigPhone(540, 720, `${TXT(0, -260, 'التعليقات', 34)}${[0, 1, 2, 3].map(i => `<g opacity="${ease((t - .3 * i) / .3)}" transform="translate(0 ${-170 + i * 110})"><circle cx="110" cy="0" r="30" fill="${['#C97B84', '#7FB59A', '#E3B04B', '#9F86C0'][i]}" stroke="${INK}" stroke-width="2.5"/>${TXT(-10, 12, '٣٦ ❤️', 40)}</g>`).join('')}`, 1.05)}${floatHearts(860, 600, t, 4, 1.2)}`;
 
 
   // ---------- unified lecture hall (one room, camera moves inside it) ----------

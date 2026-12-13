@@ -44,13 +44,16 @@ if (vdir && vdir !== true) {
     const L = video.segments.map(x => (x.tts || x.text).replace(/[\s…،.؟?!]/g, '').length), sum = L.reduce((a, b) => a + b, 0);
     const V = t => t - sil.reduce((acc, x) => acc + Math.max(0, Math.min(t, x.e) - x.s), 0), VT = V(total);
     let cum = 0; const B = L.slice(0, -1).map(l => (cum += l, VT * cum / sum));
-    const mid = j => (c[j].s + c[j].e) / 2, cost = (k, j) => (V(mid(j)) - B[k]) ** 2 - 2 * c[j].d;
+    const mid = j => (c[j].s + c[j].e) / 2, E = L.map(l => VT * l / sum), Vm = c.map((_, j) => V(mid(j)));
+    // each line's voiced length should match its text length; long pauses are preferred as cut points
+    const seg = (k, a, b) => ((b - a) - E[k]) ** 2 / Math.max(E[k], 1);
     const dp = [], bk = [];
     for (let k = 0; k < N - 1; k++) { dp.push([]); bk.push([]); for (let j = 0; j < M; j++) {
-      if (k === 0) { dp[k][j] = cost(0, j); continue; }
-      let best = Infinity, bi = -1; for (let i = 0; i < j; i++) if (dp[k - 1][i] < best) { best = dp[k - 1][i]; bi = i; }
-      dp[k][j] = best + cost(k, j); bk[k][j] = bi; } }
-    let j = 0; for (let x = 1; x < M; x++) if (dp[N - 2][x] < dp[N - 2][j]) j = x;
+      const own = 0.15 * (Vm[j] - B[k]) ** 2 - 1.5 * c[j].d;
+      if (k === 0) { dp[k][j] = seg(0, 0, Vm[j]) + own; continue; }
+      let best = Infinity, bi = -1; for (let i = 0; i < j; i++) { const v = dp[k - 1][i] + seg(k, Vm[i], Vm[j]); if (v < best) { best = v; bi = i; } }
+      dp[k][j] = best + own; bk[k][j] = bi; } }
+    let j = 0, bestEnd = Infinity; for (let x = 0; x < M; x++) { const v = dp[N - 2][x] + seg(N - 1, Vm[x], VT); if (v < bestEnd) { bestEnd = v; j = x; } }
     const pick = []; for (let k = N - 2; k >= 0; k--) { pick.unshift(j); j = bk[k][j]; }
     const cuts = pick.map(i => c[i]);
     console.log('line cuts at', cuts.map(x => ((x.s + x.e) / 2).toFixed(2)).join(' '));

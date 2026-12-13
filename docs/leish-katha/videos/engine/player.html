@@ -58,6 +58,15 @@ const SC={
  couple:{room:'couple'}, couple2:{room:'couple2'},
  dinner:{room:'dinner'}, dinner2:{room:'dinner',fn:(p,t)=>unwrap(S.dinner2(p,t)),cam:[[640,700,1.3],[662,697,1.45]]},
  lineup:{room:'lineup'}, lineup2:{room:'lineup',cam:[[700,780,1.2],[760,760,1.3]]}, lineup3:{room:'lineup',cam:[[800,820,1.3],[860,800,1.45]]},
+ confess:{room:'living',cam:[[540,640,1.0],[540,700,1.12]]}, girlPhone:{room:'living',cam:[[520,820,1.15],[520,790,1.3]]}, whyQ:{room:'living',cam:[[540,700,1.05],[540,660,1.2]]},
+ sureGirl:{room:'living',cam:[[450,700,1.1],[480,680,1.2]]}, stepMan:{room:'living',cam:[[380,720,1.12],[640,700,1.12]]}, waitGirl:{room:'living',cam:[[540,700,1.0],[540,650,1.12]]},
+ survey:{room:'study',cam:[[540,560,1.0],[540,620,1.08]]}, couples:{room:'study',cam:[[540,700,1.0],[540,780,1.12]]}, reveal:{room:'study',cam:[[540,520,1.1],[540,620,1.0]]}, fastHeart:{room:'fastHeart'},
+ giveAll:{room:'home',cam:[[540,700,1.0],[420,780,1.15]]}, giveAll2:{room:'home',cam:[[540,640,1.08],[540,660,1.0]]}, askHim:{room:'home',cam:[[540,720,1.05],[540,680,1.15]]},
+ oldBook:{room:'old',cam:[[560,780,1.2],[520,820,1.45]]}, rivals:{room:'old',cam:[[540,700,1.1],[540,680,1.0]]}, borrow:{room:'old',cam:[[540,780,1.15],[540,720,1.05]]}, friends:{room:'old',cam:[[540,700,1.0],[540,720,1.15]]},
+ lab69:{room:'lab69'}, brain:{room:'brain',cam:[[540,600,1.0],[540,620,1.12]]},
+ strangers:{room:'studio',cam:[[540,700,1.0],[540,680,1.06]]}, faceToFace:{room:'studio',cam:[[540,860,1.2],[540,900,1.38]]}, qEasy:{room:'studio',cam:[[540,640,1.05],[460,700,1.15]]},
+ qDeep:{room:'studio',cam:[[540,640,1.05],[620,700,1.15]]}, closer:{room:'studio',cam:[[540,760,1.1],[540,760,1.25]]}, closer2:{room:'studio',cam:[[540,820,1.3],[540,800,1.48]]},
+ q36:{room:'q36',cam:[[540,700,0.95],[540,700,1.1]]}, openHeart:{room:'openHeart'}, smallTalk:{room:'smallTalk',cam:[[540,620,1.0],[540,700,1.1]]}, comment:{room:'comment',cam:[[540,700,1.1],[540,640,1.0]]},
  cafe:{room:'cafe'}, cafe2:{room:'cafe',cam:[[540,800,1.12],[540,780,1.2]]}, cafe3:{room:'cafe',fn:(p,t)=>unwrap(S.cafe3(p,t)),cam:[[550,680,1.35],[560,653,1.5]]}
 };
 const DEFCAMS=[[[540,650,1.0],[540,620,1.08]],[[560,640,1.08],[520,660,1.0]],[[520,660,1.02],[560,620,1.1]]];
@@ -109,6 +118,7 @@ function frameSVG(T,cx,cy,z,blur,i){
 function words(seg){return seg.text.split(/\s+/).filter(Boolean);}
 function setCap(k){if(capKey===k)return;capKey=k;const s=TL.segments[k];document.getElementById('txt').innerHTML=words(s).map(w=>`<span class="${w===s.hl?'hl':''}">${w}</span>`).join('');}
 window.seek=function(T){
+  window.LK.now=T;
   const segs=TL.segments;let i=segs.findIndex(s=>T>=s.start&&T<s.end);if(i<0)i=segs.length-1;
   const s=segs[i],p=clamp((T-s.start)/(s.end-s.start)),t=T-s.start,prev=i>0?segs[i-1]:null;
   const [cx,cy,z]=camAt(T),[nx,,nz]=camAt(T+1/30);
