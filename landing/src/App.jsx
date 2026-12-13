@@ -45,6 +45,7 @@ function Cta({ big, label = BUY_LABEL }) {
 export default function App() {
   const scroll = useRef(0);
   const [showBar, setShowBar] = useState(false);
+  const [allMsgs, setAllMsgs] = useState(false);
 
   useEffect(() => {
     const lenis = new Lenis({ lerp: 0.1 });
@@ -133,12 +134,21 @@ export default function App() {
       {/* 4. TESTIMONIALS (real only) */}
       {TESTIMONIALS.length > 0 && (
         <section className="sec">
-          <motion.h2 {...up}>وش قالوا <em>البنات</em></motion.h2>
-          <div className="quotes">
-            {TESTIMONIALS.map((q, i) => (
-              <motion.blockquote key={i} {...up}><p>«{q.text}»</p><cite>{q.name}</cite></motion.blockquote>
+          <motion.h2 {...up}>رسائل البنات <em>بعد الباقة</em></motion.h2>
+          <motion.p className="msgs__note" {...up}>من تقييمات المشتريات الحقيقية • بدون أسماء احتراماً لخصوصيتهن</motion.p>
+          <div className={"msgs" + (allMsgs ? " msgs--all" : "")}>
+            {TESTIMONIALS.map((t, i) => (
+              <motion.div className="msg" key={i} {...up} transition={{ ...up.transition, delay: (i % 3) * 0.06 }}>
+                <span className="msg__av" style={{ "--h": (i * 37) % 360 }} aria-hidden="true" />
+                <div className="msg__body">
+                  <span className="msg__who">عميلة الباقة</span>
+                  <p className="msg__bubble">{t}<span className="msg__react">❤️</span></p>
+                </div>
+              </motion.div>
             ))}
           </div>
+          <button className="more" onClick={() => setAllMsgs(true)}>شوفي رسائل أكثر ({TESTIMONIALS.length})</button>
+          <motion.div className="center" {...up}><Cta big /></motion.div>
         </section>
       )}
 
