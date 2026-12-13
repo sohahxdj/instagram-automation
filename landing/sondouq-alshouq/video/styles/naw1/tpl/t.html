@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Inter:wght@500&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:540px;height:960px;overflow:hidden;background:#24101C}
+#bg{position:absolute;inset:0;background:linear-gradient(180deg,#24101C 0%,#2A1322 55%,#3A1D2E 75%,#5A2B45 100%)}
+#st{position:absolute;inset:0}
+#tx{position:absolute;left:0;right:0;top:74px;text-align:center;color:#fff;font-family:'Readex Pro';padding:0 22px}
+.hd{font-family:Inter;font-weight:500;font-size:15.5px;color:#9C8794;direction:ltr;margin-bottom:22px}
+.ti{font-weight:600;font-size:29px;line-height:37px;margin-bottom:14px}
+.ph{font-weight:600;font-size:21.5px;line-height:30px;margin-top:2px}
+.pb{font-weight:400;font-size:19.5px;line-height:27px;margin-bottom:4px}
+.cl{font-weight:600;font-size:19.5px;line-height:27px;margin-top:4px}
+.bx{margin:10px 6px 0;background:rgba(242,184,201,.12);border-radius:18px;padding:10px 8px;font-weight:600;font-size:18.5px;line-height:27px}
+.bx b{color:#F2B8C9;font-weight:700}
+#fig{position:absolute;left:0;top:0;width:540px;height:960px}
+.em{position:absolute;font-size:22px;transform:translate(-50%,-50%)}
+</style></head><body><div id="bg"></div><svg id="st" width="540" height="960"></svg><div id="tx"></div><svg id="fig" width="540" height="960"></svg><div id="emo"></div>
+<script>
+const V={
+1:{ti:'٤ حركات أنثوية قبل النوم تخلي<br>الرجل يصحى مشتاق لك',
+ p:[['١ آخر كلمة','قبل لا تنامين قولي له ( الحمد لله إنك نصيبي ) وبس وبينام وهو مبتسم'],
+    ['٢ ريحتك','رشة عطر خفيفة قبل النوم بدون ما تقولين شي وبيصحى وريحتك في باله'],
+    ['٣ لا تفتحين مشكلة','أي زعل خليه للصبح وقولي ( تصبح على خير يا عمري ) لأن آخر شي يسمعه ينام عليه'],
+    ['٤ رسالة الصبح','اكتبي له ورقة صغيرة جنب جواله ( يومك حلو مثلك ) وبيحس إنك معه من أول لحظة']],
+ cl:'والرجل يتعلق بالأنثى اللي آخر الليل معها راحة',
+ e1:['🌙','💤','😌','✨'],e2:['🎀','💌','🤍','🌸']},
+2:{ti:'٤ حركات أنثوية لما يرجع من الدوام<br>تخلي الرجل يحب يرجع البيت بدري',
+ p:[['١ استقبال بدون أسئلة','لا تبدين بـ ( ليش تأخرت ؟ ) قولي ( نورت البيت ) وبيحس إن البيت يستناه'],
+    ['٢ عشر دقايق له','خليه يرتاح أول عشر دقايق بدون طلبات ولا مشاكل وبيرجع لك هو بنفسه'],
+    ['٣ اسأليه عنه','بدل ( وش جبت ؟ ) قولي ( شكلك تعبت اليوم احكي لي ) وبيحس إن فيه أحد شايل همه'],
+    ['٤ لمسة صغيرة','حطي يدك على كتفه وقولي ( الله يعطيك العافية ) وبيحس إن تعبه ما راح عليه']],
+ cl:'والرجل يرجع بدري للبيت اللي يحس فيه إنه ملك',
+ e1:['💼','😮‍💨','☕','😊'],e2:['🎀','🏠','💕','✨']},
+3:{ti:'٤ حركات أنثوية وهو زعلان<br>تخلي الرجل يرضى بسرعة',
+ p:[['١ لا تلاحقينه','عطيه مساحة شوي ولا تكثرين ( وش فيك ؟ ) وبيهدى أسرع لأنه حس إنك فاهمته'],
+    ['٢ كوب شاي','حطي له كوب شاي جنبه بدون ولا كلمة وابتسمي وبيحس إن زعله مقدّر'],
+    ['٣ جملة وحدة','قولي بهدوء ( أنا معك حتى لو زعلان ) وبس وبيذوب لأنك ما عاندتيه'],
+    ['٤ لما يهدى','قولي له بنعومة ( وحشتني وانت زعلان ) وبيضحك ويرضى غصب عنه']],
+ cl:'والرجل يرضى أسرع مع اللي ما تحوّل الزعل لحرب',
+ e1:['😤','☁️','🍵','😊'],e2:['🎀','🤍','💌','💞']}
+};
+const q=new URLSearchParams(location.search);const d=V[q.get('v')||1];
+document.getElementById('tx').innerHTML=`<div class="hd">@sandouq.alshouq</div><div class="ti">${d.ti}</div>`+d.p.map(([h,b])=>`<div class="ph">${h}</div><div class="pb">${b}</div>`).join('')+`<div class="cl">${d.cl}</div><div class="bx">الرجال ما يطيحون بالكبيرة يطيحون بالتفاصيل الصغيرة<br>وهذي أربع بس.. والباقي في <b>( صندوق الشوق )</b><br>١٠٠ رسالة و٦٠ تحدّي جاهزة لكم.. الرابط بالبايو</div>`;
+window.TOTAL=7.0;
+// stars
+const SR=[...Array(26)].map((_,i)=>({x:(i*137)%520+10,y:620+((i*89)%330),p:i*.7,s:3+(i%3)}));
+const ec=x=>x<0?0:x>1?1:x;
+function person(x,y,t,woman){ // y = feet
+ const s=1;let g='';const W='#fff';
+ const bob=woman?-Math.abs(Math.sin(t*2.2))*4:0;y+=bob;
+ g+=`<circle cx="${x}" cy="${y-118}" r="16" fill="${W}"/>`;
+ g+=`<rect x="${x-17}" y="${y-98}" width="34" height="56" rx="8" fill="${W}"/>`;
+ g+=`<rect x="${x-17}" y="${y-48}" width="15" height="48" rx="6" fill="${W}"/><rect x="${x+2}" y="${y-48}" width="15" height="48" rx="6" fill="${W}"/>`;
+ // arms
+ let wave=0;if(!woman){const c=t%2.4;wave=c<1.1?Math.sin(c/1.1*Math.PI):0;}
+ const ang=-wave*(120+Math.sin(t*14)*14);
+ g+=`<rect x="${x+20}" y="${y-96}" width="9" height="46" rx="4.5" fill="${W}"/>`;
+ g+=`<rect x="${x-29}" y="${y-96}" width="9" height="46" rx="4.5" fill="${W}" transform="rotate(${-ang} ${x-24} ${y-93})"/>`;
+ if(woman){g+=`<path d="M${x+6},${y-134} l12,-9 v16 z M${x+6},${y-134} l-10,-8 v15 z" fill="${W}"/><circle cx="${x+6}" cy="${y-134}" r="3" fill="#24101C"/>`;}
+ return g;}
+function emo(list,x,y,t,off){let h='';for(let k=0;k<2;k++){const T=t+off+k*1.2;const i=Math.floor(T/2.4);const u=(T%2.4)/2.4;const e=list[(i*3+k)%list.length];
+ const op=u<.15?u/.15:u>.75?(1-u)/.25:1;h+=`<div class="em" style="left:${x+(k-1)*10}px;top:${y-u*70-k*4}px;opacity:${op*.95}">${e}</div>`;}return h;}
+window.render=t=>{
+ document.getElementById('st').innerHTML=SR.map(s=>{const o=.25+.6*Math.abs(Math.sin(t*1.6+s.p));return `<path d="M${s.x-s.s},${s.y}H${s.x+s.s}M${s.x},${s.y-s.s}V${s.y+s.s}" stroke="#fff" stroke-width="1.3" opacity="${o}"/>`}).join('');
+ document.getElementById('fig').innerHTML=person(230,935,t,0)+person(315,935,t,1);
+ document.getElementById('emo').innerHTML=emo(d.e1,230,770,t,0)+emo(d.e2,315,775,t,1.2);
+};
+document.fonts.ready.then(()=>render(0));render(0);
+</script></body></html>
