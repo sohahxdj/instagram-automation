@@ -213,7 +213,7 @@ def pill(s):
     im = Image.new("RGBA", (w + 14, h + 14)); d = ImageDraw.Draw(im); d.rounded_rectangle((10, 12, w + 10, h + 12), 52, fill=(150, 120, 60, 255))
     d.rounded_rectangle((2, 2, w, h), 52, fill=YEL + (255,), outline=INKC + (255,), width=5); d.text((w / 2, h / 2 + 4), s, font=f, fill=INKC + (255,), anchor="mm", direction="rtl"); return im
 def fit(im, h): return im.resize((int(im.width * h / im.height), h), Image.LANCZOS)
-BOOK = fit(Image.open("assets/book.png").convert("RGBA"), 380); APP = fit(Image.open("assets/app.png").convert("RGBA"), 360)
+BOOK = fit(Image.open("assets/book.png").convert("RGBA"), 380); APP = fit(Image.open("assets/app.png").convert("RGBA"), 340)
 LOGO = fit(Image.open("assets/logo.png").convert("RGBA"), 190); LOGO_S = fit(LOGO, 58)
 
 def paste(img, im, cx, cy, a=1.0, s=1.0, rot=0.0):
@@ -285,7 +285,7 @@ def render(t):
         if u > 1.2: v = u - 1.2; paste(img, txt(c["l2"], 62, BURG), 690, 420 + 14 * (1 - eo(v / 0.3)), eo(v / 0.3))
         if u > 2.0:
             v = u - 2.0; k = eo(v / 0.45)
-            paste(img, BOOK, 245 - 420 * (1 - k), 560 + 6 * math.sin(t * 2), 1); paste(img, APP, 375 - 420 * (1 - k), 600 - 6 * math.sin(t * 2), 1)
+            paste(img, BOOK, 185 - 420 * (1 - k), 560 + 6 * math.sin(t * 2), 1); paste(img, APP, 390 - 420 * (1 - k), 600 - 6 * math.sin(t * 2), 1)
             paste(img, txt(c["l3"], 66, ruq=True), 690, 515 + 14 * (1 - k), k)
         if u > 3.2:
             v = u - 3.2; paste(img, pill(c.get("link", "الرابط أعلى صفحتي")), 690, 640, eo(v / 0.12), back(v / 0.35) * (1 + 0.025 * math.sin(t * 6)))
