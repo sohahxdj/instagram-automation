@@ -42,3 +42,4 @@ reels/*/mix.wav
 reels/*/build.log
 reels/*/parts.txt
 reels/*/video_only.mp4
+__pycache__/
