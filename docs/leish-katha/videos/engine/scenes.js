@@ -97,7 +97,7 @@
     // shmagh drape + face + top fold + agal
     const hd = `<path d="M${-r - 10} ${hy - 8} Q${-r - 16} ${hy + 60} ${-r - 26} ${hy + 92} L${r + 26} ${hy + 92} Q${r + 16} ${hy + 60} ${r + 10} ${hy - 8} Z" fill="${C.shmagh}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>
       ${red ? `<path d="M${-r - 10} ${hy - 8} Q${-r - 16} ${hy + 60} ${-r - 26} ${hy + 92} L${r + 26} ${hy + 92} Q${r + 16} ${hy + 60} ${r + 10} ${hy - 8} Z" fill="url(#chk)" opacity=".8"/>` : ''}
-      ${face(0, hy + 6, r, o)}${headOutline(0, hy + 6, r)}
+      ${face(0, hy + 6, r, o)}${headOutline(0, hy + 6, r)}${o.beard ? `<path d="M${-r + 4} ${hy + 14} Q${-r + 6} ${hy + r + 26} 0 ${hy + r + 30} Q${r - 6} ${hy + r + 26} ${r - 4} ${hy + 14} Q${r - 10} ${hy + r} 0 ${hy + r + 4} Q${-r + 10} ${hy + r} ${-r + 4} ${hy + 14}Z" fill="${o.beard}" stroke="${INK}" stroke-width="2.4"/>` : ''}
       <path d="M${-r - 8} ${hy + 2} Q0 ${hy - r - 40} ${r + 8} ${hy + 2} Q0 ${hy - 14} ${-r - 8} ${hy + 2} Z" fill="${C.shmagh}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>
       ${red ? `<path d="M${-r - 8} ${hy + 2} Q0 ${hy - r - 40} ${r + 8} ${hy + 2} Q0 ${hy - 14} ${-r - 8} ${hy + 2} Z" fill="url(#chk)" opacity=".8"/>` : ''}
       <ellipse cx="0" cy="${hy - 22}" rx="${r + 2}" ry="8" fill="none" stroke="${C.agal}" stroke-width="6.5"/>
@@ -140,9 +140,9 @@
     if (out) hd = `<path d="M${-r - 12} ${hy + 4} A${r + 12} ${r + 14} 0 1 1 ${r + 12} ${hy + 4} L${r + 22} ${hy + 76} Q0 ${hy + 90} ${-r - 22} ${hy + 76} Z" fill="${C.abaya}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>
         ${face(0, hy + 8, r - 3, o)}${headOutline(0, hy + 8, r - 3)}
         <path d="M${-r + 1} ${hy - 2} Q0 ${hy - r - 10} ${r - 1} ${hy - 2} Q0 ${hy - 18} ${-r + 1} ${hy - 2} Z" fill="${C.abaya}"/>`;
-    else hd = `<path d="M${-r - 6} ${hy - 6} Q${-r - 14} ${hy + 90} ${-r - 6} ${hy + 125} L${r + 6} ${hy + 125} Q${r + 14} ${hy + 90} ${r + 6} ${hy - 6} Z" fill="${C.hair}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>
+    else hd = `<path d="M${-r - 6} ${hy - 6} Q${-r - 14} ${hy + 90} ${-r - 6} ${hy + 125} L${r + 6} ${hy + 125} Q${r + 14} ${hy + 90} ${r + 6} ${hy - 6} Z" fill="${o.hairCol || C.hair}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>
         ${face(0, hy + 6, r, o)}${headOutline(0, hy + 6, r)}
-        <path d="M${-r - 6} ${hy + 6} Q${-r + 2} ${hy - r - 18} 0 ${hy - r - 12} Q${r - 2} ${hy - r - 18} ${r + 6} ${hy + 6} Q${r - 6} ${hy - 18} 4 ${hy - 20} Q${-r + 4} ${hy - 16} ${-r - 6} ${hy + 6} Z" fill="${C.hair}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>`;
+        <path d="M${-r - 6} ${hy + 6} Q${-r + 2} ${hy - r - 18} 0 ${hy - r - 12} Q${r - 2} ${hy - r - 18} ${r + 6} ${hy + 6} Q${r - 6} ${hy - 18} 4 ${hy - 20} Q${-r + 4} ${hy - 16} ${-r - 6} ${hy + 6} Z" fill="${o.hairCol || C.hair}" stroke="${INK}" stroke-width="${IW}" stroke-linejoin="round"/>`;
     const now = (window.LK && window.LK.now) || 0, sway = sit ? 0 : Math.sin(now * 1.4 + x * .013) * 1.4, bob = o.walk ? -Math.abs(Math.sin(now * 7)) * 10 : 0;
     return `<g transform="translate(${x} ${y + bob}) scale(${(o.flip ? -1 : 1) * s} ${s}) rotate(${sway})">${out ? '' : ''}${body}${A}${extra}${hd}</g>`;
   }
@@ -198,8 +198,9 @@
   const head = (x, y, o = {}) => o.girl
     ? `<g transform="translate(${x} ${y})"><path d="M-30 30 Q0 18 30 30 L40 80 H-40 Z" fill="${C.abaya}" stroke="${INK}" stroke-width="2.6"/><path d="M-36 0 A36 38 0 1 1 36 0 L42 44 Q0 52 -42 44 Z" fill="${C.abaya}" stroke="${INK}" stroke-width="2.6"/>${face(0, 2, 26, { mood: o.mood })}${headOutline(0, 2, 26)}</g>`
     : `<g transform="translate(${x} ${y})"><path d="M-30 30 Q0 18 30 30 L40 80 H-40 Z" fill="${C.thobe}" stroke="${INK}" stroke-width="2.6"/><path d="M-34 -10 Q-38 30 -46 50 H46 Q38 30 34 -10 Z" fill="#fff" stroke="${INK}" stroke-width="2.6"/><path d="M-34 -10 Q-38 30 -46 50 H46 Q38 30 34 -10 Z" fill="url(#chk)" opacity=".7"/>${face(0, 2, 26, { mood: o.mood })}${headOutline(0, 2, 26)}<path d="M-30 -4 Q0 -46 30 -4 Q0 -14 -30 -4Z" fill="#fff" stroke="${INK}" stroke-width="2.4"/><ellipse cx="0" cy="-22" rx="28" ry="6" fill="none" stroke="${C.agal}" stroke-width="5"/></g>`;
-  const doorLit = (x, y, op = 1) => `<g transform="translate(${x} ${y})"><rect x="-120" y="-420" width="240" height="420" fill="#3a2a20"/><rect x="-104" y="-404" width="208" height="404" fill="url(#doorGlow)"/>
-     <g fill="#6B3A26" opacity="${0.55 * op}"><circle cx="10" cy="-300" r="34"/><path d="M-30 -300 q40 -40 80 0 l30 300 h-140z"/></g></g>`;
+  const silhouette = (o = {}) => `<g fill="${o.col || '#6B3A26'}" opacity="${o.op ?? .55}"><circle cx="0" cy="-330" r="30"/><path d="M-18 -300 Q0 -308 18 -300 Q30 -200 ${o.hip ? 52 : 46} 0 H${o.hip ? -40 : -46} Q-30 -200 -18 -300Z"/>${o.hip ? '<path d="M18 -290 q40 40 4 80" stroke-width="14" fill="none" stroke="' + (o.col || '#6B3A26') + '"/>' : ''}<path d="M-26 -334 q26 -40 52 0 q4 70 -4 90 h-44 q-8 -20 -4 -90z"/></g>`;
+  const doorLit = (x, y, op = 1) => `<g transform="translate(${x} ${y})"><path d="M-128 0 V-300 A128 128 0 0 1 128 -300 V0Z" fill="#3a2a20"/><path d="M-110 0 V-300 A110 110 0 0 1 110 -300 V0Z" fill="url(#doorGlow)"/>
+     <g transform="translate(6 0) scale(1.1)">${silhouette({ op: .55 * op, hip: true })}</g><path d="M-110 0 L-220 180 H220 L110 0Z" fill="#FFE7B0" opacity=".28"/></g>`;
   const blackboard = (x, y, w = 560, h = 300) => `<g transform="translate(${x} ${y})"><rect x="${-w / 2 - 14}" y="${-h / 2 - 14}" width="${w + 28}" height="${h + 28}" fill="${C.wood}"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" fill="#2F5243"/></g>`;
   const portrait = (x, y, mood = 'neutral') => `<g transform="translate(${x} ${y})"><rect x="-56" y="-70" width="112" height="140" fill="#FFF8EC" stroke="#3a2a20" stroke-width="3"/><circle cx="0" cy="-60" r="7" fill="#D85A6A"/>${head(0, 4, { girl: true, mood })}</g>`;
   const tagPill = (x, y, txt) => `<g transform="translate(${x} ${y})"><rect x="-70" y="-24" width="140" height="48" rx="8" fill="#FFF8EC" stroke="#3a2a20" stroke-width="2.5"/><text x="0" y="10" text-anchor="middle" font-family="Tajawal" font-weight="700" font-size="28" fill="#1B2433">${txt}</text></g>`;
@@ -283,7 +284,7 @@
     return g;
   };
   // V2
-  const corridor = (op = 1) => `${room({ wall: '#E3CDB4', floorY: 1120 })}<rect x="0" y="0" width="1080" height="1300" fill="#2b1f2e" opacity=".25"/>
+  const corridor = (op = 1) => `${room({ wall: '#E3CDB4', floorY: 1120 })}${[260, 470, 680, 890].map(y => `<path d="M0 ${y} H1080" stroke="#C9B094" stroke-width="3" opacity=".7"/>`).join('')}<rect x="0" y="0" width="1080" height="1300" fill="#2b1f2e" opacity=".25"/>
     ${doorLit(820, 1120, op)}<circle cx="300" cy="380" r="200" fill="url(#warm)"/><path d="M300 200 v100" stroke="#5a3a24" stroke-width="5"/><path d="M270 300 h60 l-12 40 h-36z" fill="#F6E1B6"/>`;
   S.doorway = (p, t) => `${corridor()}${woman(260, 1150, { mood: 'sad', look: 1 })}${man(500, 1150, { mood: 'neutral', look: 1 })}
     <path d="M560 ${640} q120 -60 200 0" stroke="#E53935" stroke-width="10" fill="none" stroke-linecap="round" opacity="${ease(p * 2)}"/><path d="M748 628 l28 18 -32 10z" fill="#E53935" opacity="${ease(p * 2)}"/>`;
@@ -323,9 +324,17 @@
     return `${labRoom()}${mouse(460, 1030, { lying: p < .35 })}${mouse(760 - 60 * k, 1030 - 0, { col: '#F7C9D3', flip: true })}
       ${p > .4 ? floatHearts(560, 900, t, 3, 1) : ''}${p > .45 ? label(540, 640, 'تأثير كوليدج', { fs: 36 }) : ''}`;
   };
-  S.couple = (p, t) => `${corridor(.6)}${woman(380, 1150, { mood: 'happy', look: 1 })}${man(600, 1150, { mood: 'happy', look: -1, hand: true })}${floatHearts(490, 640, t, 3, 1.2)}`;
-  S.couple2 = (p, t) => `${corridor(.6)}${man(540, 1180, { mood: 'neutral', s: 1.1 })}
-    ${thought(300, 330, heart(0, 0, 2.2))}${thought(800, 330, `<path transform="translate(0 10) scale(1.6)" d="M0 -40 q24 26 16 46 q14 -6 14 -22 q14 24 0 44 q-14 18 -30 18 q-16 0 -30 -18 q-14 -20 0 -44 q0 16 14 22 q-8 -20 16 -46z" fill="#F07A2E"/>`)}`;
+  S.couple = (p, t) => `${corridor(.8)}<g transform="translate(160 1150) scale(1.15)" opacity=".5">${silhouette({ col: '#2b1f2e', op: .35 })}</g><g transform="translate(700 1150) scale(1.2)">${silhouette({ col: '#2b1f2e', op: .3, hip: true })}</g>
+    ${woman(330, 1150, { mood: 'happy', look: 1, armR: ease(p * 2) > .5 ? 'point' : 'down' })}${man(560, 1150, { mood: 'happy', look: -1, armL: 'point' })}`;
+  const archWin = (x, y, w, h, glow, inner, op = 1) => `<g transform="translate(${x} ${y})"><path d="M${-w / 2 - 18} 0 V${-h + w / 2} A${w / 2 + 18} ${w / 2 + 18} 0 0 1 ${w / 2 + 18} ${-h + w / 2} V0Z" fill="#3a2a20"/><path d="M${-w / 2} 0 V${-h + w / 2} A${w / 2} ${w / 2} 0 0 1 ${w / 2} ${-h + w / 2} V0Z" fill="${glow}" opacity="${op}"/>${inner}<rect x="${-w / 2 - 30}" y="0" width="${w + 60}" height="22" fill="#4a3628"/></g>`;
+  const facadeWall = () => `<rect width="1080" height="1300" fill="#4A3A52"/>${[200, 520, 840, 1160].map(y => `<path d="M0 ${y} H1080" stroke="#3E3046" stroke-width="4"/>`).join('')}`;
+  S.couple2 = (p, t) => `${facadeWall()}<circle cx="300" cy="640" r="300" fill="#F5A3B5" opacity=".25"/><circle cx="780" cy="640" r="300" fill="url(#warm)"/>
+    ${archWin(300, 900, 340, 640, '#F7B8C6', `<g transform="translate(0 0) scale(1.3)">${silhouette({ col: '#8A3A55', op: .6 })}</g>`)}${archWin(780, 900, 340, 640, 'url(#doorGlow)', `<g transform="translate(0 0) scale(1.3)">${silhouette({ op: .6, hip: true })}</g>`)}
+    ${label(300, 1040, 'الحب', { fs: 36, w: 150 })}${label(780, 1040, 'الرغبة', { fs: 36, w: 170 })}`;
+  S.oldCouple = (p, t) => `${facadeWall()}<circle cx="540" cy="620" r="380" fill="url(#warm)"/>${archWin(170, 800, 200, 420, '#2B2236', '')}${archWin(910, 800, 200, 420, '#F2C879', '<path d="M-100 -150 H100 M0 -420 V0" stroke="#3a2a20" stroke-width="10"/>', .9)}
+    <g><rect x="300" y="300" width="480" height="560" fill="#3a2a20"/><rect x="318" y="318" width="444" height="524" fill="#F6D9B0"/><rect x="650" y="370" width="80" height="60" fill="#C9A24B" stroke="${INK}" stroke-width="3"/>
+    <svg x="318" y="318" width="444" height="524" viewBox="318 318 444 524" overflow="hidden">${woman(470, 1440, { s: 1.5, mood: 'love', hairCol: '#CFCAC4', armR: 'hold', look: 1 })}${man(630, 1440, { s: 1.5, mood: 'happy', beard: '#D9D6D0', armL: 'hold', look: -1 })}</svg>
+    <rect x="290" y="860" width="500" height="24" fill="#4a3628"/></g>${floatHearts(540, 380, t, 3, 1.1)}`;
   // V3
   const diningRoom = () => `${room({ wall: '#E9D3BC', floorY: 1110 })}<circle cx="300" cy="300" r="180" fill="url(#warm)"/><circle cx="780" cy="300" r="180" fill="url(#warm)"/>
     <path d="M300 150 v80 M780 150 v80" stroke="#5a3a24" stroke-width="5"/><path d="M270 230 h60 l-10 34 h-40z M750 230 h60 l-10 34 h-40z" fill="#F6E1B6"/>`;

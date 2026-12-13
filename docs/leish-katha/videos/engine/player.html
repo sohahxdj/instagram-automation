@@ -3,20 +3,21 @@
 <style>
 @font-face{font-family:Marhey;src:url(../../reel-cover/fonts/marhey-700.woff2)}
 @font-face{font-family:Tajawal;font-weight:700;src:url(../../reel-cover/fonts/tajawal-700.woff2)}
+@font-face{font-family:Tajawal;font-weight:500;src:url(fonts/tajawal-500.woff2)}
 html,body{margin:0;background:#000}
 #stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0F1B2D;font-family:Tajawal,sans-serif}
 #bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 62%,#1E3150 0%,#14243C 45%,#0B1424 100%)}
-.layer{position:absolute;left:0;top:300px;width:1080px;height:1620px}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1920px}
 .layer svg{width:100%;height:100%;display:block}
 .room rect:not([stroke]):not([fill^="url"]):not([opacity]),.room path:not([stroke]):not([fill^="url"]):not([opacity]){stroke:#3A2630;stroke-width:2.6;stroke-linejoin:round}
 #vig{position:absolute;inset:0;pointer-events:none;z-index:5}
 #vig svg{width:100%;height:100%;display:block}
-#card{position:absolute;z-index:6;left:70px;right:70px;top:150px;height:215px;background:#F4ECDD;border:2px solid #d8ccb4;box-shadow:0 10px 30px rgba(0,0,0,.35), inset 0 0 0 10px #F4ECDD, inset 0 0 0 12px #e2d6bf;
- display:flex;align-items:center;justify-content:center;padding:28px 46px;box-sizing:border-box}
-#txt{direction:rtl;text-align:center;font-weight:700;font-size:45px;line-height:1.5;color:#1B2433;display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px}
-#txt span{opacity:0;transition:none;display:inline-block}
-#txt span.hl{background:linear-gradient(180deg,transparent 18%,rgba(201,162,75,.55) 18%,rgba(201,162,75,.55) 88%,transparent 88%);padding:0 6px;border-radius:4px}
-#wm{position:absolute;z-index:6;left:84px;top:378px;font-size:24px;color:#EFE4D2;opacity:.65;direction:ltr;font-family:Georgia,serif;font-style:italic}
+#card{position:absolute;z-index:6;left:73px;right:73px;top:321px;height:311px;background:#F5EEE2;border:2px solid #dcd0bb;box-shadow:0 10px 30px rgba(0,0,0,.35), inset 0 0 0 9px #F5EEE2, inset 0 0 0 11px #e4d9c4;
+ padding:78px 92px 30px 92px;box-sizing:border-box}
+#txt{direction:rtl;text-align:right;font-weight:500;font-size:41px;line-height:1.78;color:#1F2230;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:0 11px}
+#txt span{opacity:0;transition:none;display:inline-block;padding:0 5px;border-radius:3px}
+#txt span.hl{background:linear-gradient(180deg,transparent 12%,rgba(224,130,150,.42) 12%,rgba(224,130,150,.42) 92%,transparent 92%)}
+#wm{position:absolute;z-index:6;left:82px;top:648px;font-size:24px;color:#EFE4D2;opacity:.6;direction:ltr;font-family:Georgia,serif;font-style:italic}
 #banner{position:absolute;z-index:7;left:90px;right:90px;top:-160px;height:118px;background:#FFFDF8;border-radius:26px;box-shadow:0 12px 40px rgba(0,0,0,.45);display:flex;align-items:center;gap:20px;padding:0 26px;box-sizing:border-box;direction:rtl}
 #banner img{width:78px;height:78px;border-radius:50%}
 #banner .t{flex:1;line-height:1.25}
@@ -29,11 +30,11 @@ html,body{margin:0;background:#000}
   <div class="layer" id="A"></div>
   <div id="vig"><svg viewBox="0 0 1080 1920"><defs>
   <filter id="blob" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="110"/><feGaussianBlur stdDeviation="75"/></filter>
-  <mask id="hole"><rect width="1080" height="1920" fill="#fff"/><ellipse cx="540" cy="1130" rx="560" ry="800" fill="#000" filter="url(#blob)"/></mask>
+  <mask id="hole"><rect width="1080" height="1920" fill="#fff"/><ellipse cx="540" cy="1200" rx="520" ry="560" fill="#000" filter="url(#blob)"/></mask>
   <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .15  0 0 0 0 .2  0 0 0 .55 0"/></filter>
   <linearGradient id="topband" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F1B2D"/><stop offset=".72" stop-color="#0F1B2D"/><stop offset="1" stop-color="#0F1B2D" stop-opacity="0"/></linearGradient></defs>
-  <rect width="1080" height="1920" fill="#0F1B2D" opacity=".9" mask="url(#hole)"/>
-  <rect width="1080" height="440" fill="url(#topband)"/>
+  <ellipse cx="540" cy="1200" rx="560" ry="600" fill="none" stroke="#E8A98A" stroke-width="150" opacity=".22" filter="url(#blob)"/>
+  <rect width="1080" height="1920" fill="#141B30" opacity=".86" mask="url(#hole)"/>
   <rect width="1080" height="1920" filter="url(#grain)" opacity=".35"/></svg></div>
   <div id="card"><div id="txt"></div></div>
   <div id="wm"></div>
@@ -55,7 +56,8 @@ const SC={
  oldtown:{room:'oldtown',out:1}, oldtown2:{room:'oldtown',out:1,cam:[[540,900,1.15],[540,880,1.3]]},
  tent:{room:'tent',out:1}, kids:{room:'kids',out:1}, mother:{room:'mother',out:1}, kids2:{room:'kids2'},
  lab:{room:'lab'}, lab2:{room:'lab',cam:[[600,900,1.2],[580,860,1.32]]},
- couple:{room:'couple'}, couple2:{room:'couple2'},
+ couple:{room:'doorway',cam:[[540,700,1.1],[520,680,1.2]]}, couple2:{room:'couple2',cam:[[540,640,1.0],[540,640,1.08]]}, oldCouple:{room:'oldCouple',cam:[[540,560,.9],[540,600,1.25]]},
+ doorwayWide:{room:'doorway',fn:(p,t)=>S.doorway(1,t),cam:[[540,650,.95],[540,620,.8]]},
  dinner:{room:'dinner'}, dinner2:{room:'dinner',fn:(p,t)=>unwrap(S.dinner2(p,t)),cam:[[640,700,1.3],[662,697,1.45]]},
  lineup:{room:'lineup'}, lineup2:{room:'lineup',cam:[[700,780,1.2],[760,760,1.3]]}, lineup3:{room:'lineup',cam:[[800,820,1.3],[860,800,1.45]]},
  confess:{room:'living',cam:[[540,640,1.0],[540,700,1.12]]}, girlPhone:{room:'living',cam:[[520,820,1.15],[520,790,1.3]]}, whyQ:{room:'living',cam:[[540,700,1.05],[540,660,1.2]]},
@@ -69,8 +71,8 @@ const SC={
  q36:{room:'q36',cam:[[540,700,0.95],[540,700,1.1]]}, openHeart:{room:'openHeart'}, smallTalk:{room:'smallTalk',cam:[[540,620,1.0],[540,700,1.1]]}, comment:{room:'comment',cam:[[540,700,1.1],[540,640,1.0]]},
  cafe:{room:'cafe'}, cafe2:{room:'cafe',cam:[[540,800,1.12],[540,780,1.2]]}, cafe3:{room:'cafe',fn:(p,t)=>unwrap(S.cafe3(p,t)),cam:[[550,680,1.35],[560,653,1.5]]}
 };
-const DEFCAMS=[[[540,650,1.0],[540,620,1.08]],[[560,640,1.08],[520,660,1.0]],[[520,660,1.02],[560,620,1.1]]];
-const PITCH=1500, TR=0.9, ZB=1.18, VH=810;
+const DEFCAMS=[[[540,640,1.08],[540,620,1.18]],[[560,640,1.16],[520,660,1.08]],[[520,660,1.1],[560,620,1.2]]];
+const PITCH=1380, TR=0.9, ZB=1.0, VH=1200, VB=720;
 const lerp=(a,b,k)=>a+(b-a)*k, io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 async function bakeVignette(){ // rasterise the filtered vignette once: much faster frames
   const v=document.getElementById('vig'),svg=v.querySelector('svg');if(!svg)return;
@@ -83,10 +85,11 @@ window.setup=async function(tl){await bakeVignette();TL=tl;document.querySelecto
   const idx={};ROOMS=[];SEGR=tl.segments.map((s,i)=>{const d=SC[s.scene]||{room:s.scene};
     if(!(d.room in idx)){idx[d.room]=ROOMS.length;ROOMS.push({x:ROOMS.length*PITCH,out:!!d.out});}
     return {r:idx[d.room],fn:d.fn||S[s.scene]||S.office,cam:d.cam||DEFCAMS[i%DEFCAMS.length]};});
-  SEGR[0].cam=[[540,700,0.86],SEGR[0].cam[1]]; // opening push-in
+  SEGR[0].cam=[[540,600,0.85],SEGR[0].cam[1]]; // opening push-in
+  buildCards(tl.segments);
 };
 function inRoom(i,p){const c=SEGR[i].cam,k=ease(p),R=ROOMS[SEGR[i].r],z=lerp(c[0][2],c[1][2],k);let x=lerp(c[0][0],c[1][0],k),y=lerp(c[0][1],c[1][1],k);
-  const zz=z*ZB,hx=540/zz,hy=VH/zz;if(hx<=540)x=clamp(x,hx,1080-hx);if(hy<=650)y=clamp(y,hy,1300-hy); // stay inside the room
+  const zz=z*ZB,hx=540/zz;if(hx<=540)x=clamp(x,hx,1080-hx);y=Math.min(y,1360-VB/zz); // stay inside the room sideways, never show far below the floor
   return [R.x+x,y,z];}
 function camAt(T){const segs=TL.segments;let i=segs.findIndex(s=>T>=s.start&&T<s.end);if(i<0)i=segs.length-1;
   const s=segs[i],t=T-s.start,p=clamp(t/(s.end-s.start));const end=inRoom(i,p);
@@ -101,20 +104,36 @@ function roomContent(r,i,T){const segs=TL.segments;
   else{for(let k=i;k>=0;k--)if(SEGR[k].r===r){j=k;break;} if(j<0)j=SEGR.findIndex(x=>x.r===r);}
   const s=segs[j],tt=j===i?T-s.start:(j<i?s.end-s.start:0),pp=clamp(tt/(s.end-s.start));
   return SEGR[j].fn(pp,tt);}
-function gapDeco(x){ // street between rooms: facade + lamp
-  const w=PITCH-1080, gx=x+1080;let win='';
-  for(let r=0;r<4;r++)for(let c=0;c<2;c++){const lit=((r*7+c*3+x/PITCH)%3)<1.6;win+=`<rect x="${gx+90+c*130}" y="${380+r*190}" width="70" height="110" rx="6" fill="${lit?'#F2C879':'#2B2236'}" opacity="${lit?.85:1}"/>`;}
-  return `<rect x="${gx+50}" y="220" width="${w-100}" height="1080" fill="#241A2C"/><path d="M${gx+40} 220 h${w-80} l-30 -60 h${-(w-140)}z" fill="#1A1220"/>${win}${W.lamp(gx+w/2-160,1300)}${W.lamp(gx+w/2+160,1300)}`;}
+const hsh=n=>{n=Math.sin(n*127.1)*43758.5;return n-Math.floor(n);};
+const FAC='#2E2A44',FAC2='#262238';
+function arch(x,y,w,h,lit){return `<path d="M${x-w/2} ${y} V${y-h+w/2} A${w/2} ${w/2} 0 0 1 ${x+w/2} ${y-h+w/2} V${y}Z" fill="${lit?'#F2C879':'#1C1A2C'}" stroke="#1A1626" stroke-width="10" opacity="${lit?.9:1}"/>${lit?`<circle cx="${x}" cy="${y-h/2}" r="${w}" fill="url(#warm)" opacity=".5"/>`:''}`;}
+function facadeBlock(R,r){ // building around an indoor room, with upper floors
+  const x0=R.x-(PITCH-1080)/2,x1=R.x+1080+(PITCH-1080)/2;let g=`<rect x="${x0}" y="-1500" width="${x1-x0}" height="2830" fill="${FAC}"/>`;
+  for(let k=0;k<12;k++)g+=`<path d="M${x0} ${-1400+k*120} H${x1}" stroke="${FAC2}" stroke-width="4"/>`;
+  [-1050,-560].forEach((yy,ri)=>{for(let c=0;c<5;c++){const cx=R.x-150+c*345;g+=arch(cx,yy,150,300,hsh(r*13+ri*5+c)>.55);}});
+  g+=arch(R.x-150,1000,150,300,hsh(r*7+1)>.5)+arch(R.x+1230,1000,150,300,hsh(r*7+2)>.5);
+  g+=`<rect x="${R.x-26}" y="-26" width="1132" height="1352" fill="none" stroke="#1A1626" stroke-width="40"/>`;
+  [[R.x-150,330],[R.x+1230,330]].forEach(([lx,ly])=>g+=`<circle cx="${lx}" cy="${ly}" r="120" fill="url(#warm)" opacity=".7"/><rect x="${lx-18}" y="${ly-30}" width="36" height="48" rx="6" fill="#FFE3A6" stroke="#1A1626" stroke-width="5"/>`);
+  return g;}
+function desertBlock(R,r){const x0=R.x-(PITCH-1080)/2,x1=R.x+1080+(PITCH-1080)/2;
+  return `<rect x="${x0}" y="1000" width="${x1-x0}" height="330" fill="url(#sand)"/>`+[0,1].map(k=>{const px=k?x1-60:x0+60;return `<g transform="translate(${px} 1005) scale(.9)"><path d="M0 0 q10 -140 -6 -260" stroke="#3B2A22" stroke-width="16" fill="none"/>${[-60,-20,20,60,100,140].map(a=>`<path d="M-6 -260 q${Math.cos(a*Math.PI/180)*90} ${-30+Math.sin(a*Math.PI/180)*40} ${Math.cos(a*Math.PI/180)*150} ${40}" stroke="#2F4A36" stroke-width="12" fill="none"/>`).join('')}</g>`;}).join('');}
 function frameSVG(T,cx,cy,z,blur,i){
-  const hw=540/(z*ZB)+60,x0=cx-hw,x1=cx+hw;let g=W.sky(x0-2000,x1+2000)+W.ground(x0-2000,x1+2000,1300);
-  // stars
-  for(let k=Math.floor((x0-400)/300);k<=Math.ceil((x1+400)/300);k++){const sx=k*300+((k*137)%200),sy=-300+((k*89)%500);g+=`<circle cx="${sx}" cy="${sy}" r="${2+(k%3)}" fill="#F6E9C6" opacity=".55"/>`;}
-  ROOMS.forEach((R,r)=>{
-    if(R.x+PITCH>x0-200&&R.x-PITCH<x1+200)g+=gapDeco(R.x);
-    if(R.x+1080+60<x0||R.x-60>x1)return;
-    g+=`<g transform="translate(${R.x} 0)">${R.out?'':W.shell()}<svg x="0" y="0" width="1080" height="1300" viewBox="0 0 1080 1300" overflow="hidden" class="room">${roomContent(r,i,T)}</svg></g>`;});
+  const zz=z*ZB,hw=540/zz+80,x0=cx-hw,x1=cx+hw;
+  let g=`<rect x="${x0-500}" y="-3000" width="${x1-x0+1000}" height="3000" fill="#1B2A4A"/><rect x="${x0-500}" y="0" width="${x1-x0+1000}" height="1300" fill="url(#sky)"/>`;
+  for(let k=Math.floor((x0-400)/260);k<=Math.ceil((x1+400)/260);k++){const sx=k*260+hsh(k)*200,sy=-900+hsh(k+.5)*1500;g+=`<circle cx="${sx}" cy="${sy}" r="${2+hsh(k+.3)*3}" fill="#F6E9C6" opacity=".6"/>`;}
+  g+=`<rect x="${x0-500}" y="1330" width="${x1-x0+1000}" height="1400" fill="#1A1522"/><path d="M${x0-500} 1330 H${x1+500}" stroke="#2C2433" stroke-width="10"/>`;
+  ROOMS.forEach((R,r)=>{if(R.x+PITCH<x0-300||R.x-PITCH>x1+300)return;g+=R.out?desertBlock(R,r):facadeBlock(R,r);});
+  ROOMS.forEach((R,r)=>{if(R.x+1080+60<x0||R.x-60>x1)return;
+    g+=`<svg x="${R.x}" y="0" width="1080" height="1300" viewBox="0 0 1080 1300" overflow="hidden" class="room">${roomContent(r,i,T)}</svg>`;});
   const f=blur>0.3?`<filter id="mb" x="-5%" y="0" width="110%" height="100%" filterUnits="objectBoundingBox"><feGaussianBlur stdDeviation="${blur.toFixed(1)} ${(blur*.12).toFixed(1)}"/></filter>`:'';
-  return `<svg viewBox="0 0 1080 1620">${DEFS}<defs>${f}</defs><rect x="0" y="0" width="1080" height="1620" fill="#140F1C"/><g ${f?'filter="url(#mb)"':''}><g transform="translate(540 ${VH}) scale(${z*ZB}) translate(${-cx} ${-cy})">${g}</g></g></svg>`;}
+  return `<svg viewBox="0 0 1080 1920">${DEFS}<defs>${f}</defs><rect width="1080" height="1920" fill="#141B30"/><g ${f?'filter="url(#mb)"':''}><g transform="translate(540 ${VH}) scale(${zz}) translate(${-cx} ${-cy})">${g}</g></g></svg>`;}
+// captions: sentences stack in one card (like the reference) until it would get too long
+let CARDS=[];
+function buildCards(segs){CARDS=[];let cur=null;segs.forEach((s,i)=>{const n=s.text.length;
+  if(!cur||cur.len+n>74||s.cta){cur={segs:[],len:0};CARDS.push(cur);}cur.segs.push(i);cur.len+=n+1;s.card=CARDS.length-1;});}
+let shownCard=-1;
+function setCard(c){if(shownCard===c)return;shownCard=c;const tx=document.getElementById('txt');
+  tx.innerHTML=CARDS[c].segs.map(si=>words(TL.segments[si]).map((w,k)=>`<span data-s="${si}" data-k="${k}">${w}</span>`).join('')).join('');}
 function words(seg){return seg.text.split(/\s+/).filter(Boolean);}
 function setCap(k){if(capKey===k)return;capKey=k;const s=TL.segments[k];document.getElementById('txt').innerHTML=words(s).map(w=>`<span class="${w===s.hl?'hl':''}">${w}</span>`).join('');}
 window.seek=function(T){
@@ -125,11 +144,15 @@ window.seek=function(T){
   const speed=Math.abs(nx-cx)*((z+nz)/2); // screen px per frame
   const blur=Math.min(14,speed*0.11);
   document.getElementById('A').innerHTML=frameSVG(T,cx,cy,z,blur,i);
-  // captions: old text fades out, then new words fade in one by one
-  const FO=0.28,tx=document.getElementById('txt');
-  if(prev&&t<FO){setCap(i-1);tx.style.opacity=1-ease(t/FO);tx.querySelectorAll('span').forEach(e=>{e.style.opacity=1;e.style.transform='none';});}
-  else{setCap(i);tx.style.opacity=1;const sp=tx.querySelectorAll('span'),n=sp.length,st=prev?FO:0,talk=(s.speech||(s.end-s.start)*0.85)*0.92-st;
-    sp.forEach((e,k)=>{const o=ease((t-st-k/n*Math.max(talk,.5))/0.18);e.style.opacity=o;e.style.transform=`translateY(${(1-o)*10}px)`;});}
+  // captions: karaoke — each word fades in as it is spoken and the current word is highlighted
+  const FO=0.3,tx=document.getElementById('txt'),newCard=prev&&prev.card!==s.card;
+  if(newCard&&t<FO){setCard(prev.card);tx.style.opacity=1;tx.querySelectorAll('span').forEach(e=>{e.style.opacity=.35*(1-ease(t/FO))+.0;e.classList.remove('hl');});}
+  else{setCard(s.card);tx.style.opacity=1;const st=newCard?FO:0.05,n=words(s).length,talk=Math.max(.5,(s.speech||(s.end-s.start)*0.85)*0.94-st);
+    let cur=-1;for(let k=0;k<n;k++)if(t>=st+k/n*talk)cur=k;
+    tx.querySelectorAll('span').forEach(e=>{const si=+e.dataset.s,k=+e.dataset.k;
+      if(si<i){e.style.opacity=1;e.classList.remove('hl');}
+      else if(si>i){e.style.opacity=0;e.classList.remove('hl');}
+      else{const o=ease((t-st-k/n*talk)/0.2);e.style.opacity=o<=0?0:.25+.75*o;e.classList.toggle('hl',k===cur);}});}
   // banner
   const show=(s.banner||s.midBanner);let y=-160;
   if(show){const inT=ease(t/0.5);y=-160+(40+160)*inT; if(s.midBanner&&p>0.8)y=40-(200)*ease((p-0.8)/0.2);}
