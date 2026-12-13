@@ -16,7 +16,7 @@
   function face(cx, cy, r, o = {}) {
     const m = o.mood || 'neutral', look = o.look || 0, now = (window.LK && window.LK.now) || 0;
     const ex = r * 0.36, ey = cy - r * 0.05, lx = look * r * 0.12, ly = m === 'think' ? -r * .1 : 0;
-    const blink = ((now + cx * .013 + cy * .007) % 3.7) < 0.13;
+    const blink = !(window.LK && window.LK.noBlink) && ((now + cx * .013 + cy * .007) % 3.7) < 0.13;
     let eyes;
     if (o.heartEyes || m === 'love') {
       const h = (x) => `<path transform="translate(${x} ${ey}) scale(${r / 60})" d="M0 9s-11-7-11-15a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 8-11 15-11 15z" fill="#E0465E"/>`;

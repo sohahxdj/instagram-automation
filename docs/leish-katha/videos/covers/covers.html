@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Marhey;src:url(../../reel-cover/fonts/marhey-700.woff2)}
+@font-face{font-family:Tajawal;font-weight:700;src:url(../../reel-cover/fonts/tajawal-700.woff2)}
+html,body{margin:0;background:#000}#c{width:1080px;height:1920px;position:relative;overflow:hidden}
+#c svg{display:block}
+</style></head><body><div id="c"></div>
+<script src="../engine/scenes.js"></script>
+<script>
+const L=window.LK;L.now=1.0;L.noBlink=true;const {S,DEFS,INK}=L;
+const arrow=(x1,y1,x2,y2)=>{const mx=(x1+x2)/2+(y2-y1)*.25,my=(y1+y2)/2-(x2-x1)*.25,a=Math.atan2(y2-my,x2-mx);
+  return `<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" stroke="#fff" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" stroke="#E53935" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <path transform="translate(${x2} ${y2}) rotate(${a*180/Math.PI})" d="M8 0 L-40 -26 L-30 0 L-40 26Z" fill="#E53935" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>`;};
+const ring=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="22"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#E53935" stroke-width="13"/>`;
+window.cover=function(o){ // o: {scene, p, t, cam:[cx,cy,z], mark:svg in scene coords, lines:[a,b]}
+  const [cx,cy,z]=o.cam,w=1080/z,h=1920/z,f=S[o.scene](o.p??1,o.t??2);
+  const tl=(t,y,fs,col)=>`<text x="540" y="${y}" text-anchor="middle" direction="rtl" font-family="Marhey" font-size="${fs}" fill="${col}" stroke="#1A1220" stroke-width="16" stroke-linejoin="round" paint-order="stroke" filter="url(#ds)">${t}</text>`;
+  document.getElementById('c').innerHTML=`<svg width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}<defs>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140F1C" stop-opacity="0"/><stop offset=".55" stop-color="#140F1C" stop-opacity=".55"/><stop offset="1" stop-color="#140F1C" stop-opacity=".92"/></linearGradient>
+    <radialGradient id="vg" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#140F1C" stop-opacity=".55"/></radialGradient>
+    <filter id="ds" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity=".55"/></filter></defs>
+    <rect width="1080" height="1920" fill="#2E2A44"/>
+    <svg x="0" y="0" width="1080" height="1920" viewBox="${cx-w/2} ${cy-h*.45} ${w} ${h}" preserveAspectRatio="xMidYMid slice" class="room">${f}${o.mark||''}</svg>
+    <rect width="1080" height="1920" fill="url(#vg)"/><rect y="1000" width="1080" height="920" fill="url(#fade)"/>
+    ${tl(o.lines[0],1395,o.fs||112,'#FFFFFF')}${tl(o.lines[1],1545,o.fs2||o.fs||104,'#F6DE9C')}</svg>`;};
+</script></body></html>
