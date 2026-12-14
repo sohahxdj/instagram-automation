@@ -5,3 +5,13 @@ function ENDING(o){return [
  {k:'words',d:4.6,T2:o.wt,words:o.words.map((t,j)=>({at:.8+j*.55,t})),st:{m:{x:200},w:{x:340},flow:1}},
  {k:'cta',d:6.5,cta:'الرابط بالبايو<br>مثبت في أعلى الصفحة',line2:o.go,line3:'احفظي المقطع وتابعينا'}
 ]}
+// voice-synced scenes: every time is absolute (seconds in the voice); scene i lasts until scene i+1's `a`
+function ABSV(S){S.forEach((s,i)=>{const a=s.a;if(a==null)return;if(S[i+1]&&S[i+1].a!=null)s.d=S[i+1].a-a;const r=x=>x-a;
+ (s.sub||[]).forEach(o=>o.at=r(o.at));(s.pills||[]).forEach(o=>o.at=r(o.at));if(s.tAt!=null)s.tAt=r(s.tAt);
+ if(s.line){s.line.at=r(s.line.at);s.line.out=r(s.line.out)}if(s.tail)s.tail.at=r(s.tail.at);
+ const st=s.st;if(!st)return;if(st.chat)st.chat=st.chat.map(r);if(st.q)st.q.at=r(st.q.at);
+ if(st.think){st.think.at=r(st.think.at);st.think.rv=r(st.think.rv)}if(st.mw){st.mw[1]=r(st.mw[1]);st.mw[2]=r(st.mw[2])}
+ if(st.mface)st.mface[0]=r(st.mface[0]);if(st.wface)st.wface[0]=r(st.wface[0]);if(st.wg!=null)st.wg=r(st.wg);
+ if(st.door)st.door.at=r(st.door.at);if(st.wall)st.wall.at=r(st.wall.at);});}
+function PRODV(o){return {k:'prod',a:o.a,line:{at:o.a+.2,out:o.tAt-.1,t:o.line},tAt:o.tAt,title:'في صندوق الشوق',pills:[{at:o.p[0],t:'<b>100</b> رسالة جاهزة'},{at:o.p[1],t:'<b>60</b> تحدّي'},{at:o.p[2],t:'<b>60</b> سؤال'},{at:o.p[3],t:'خطة <b>30</b> يوم'}],tail:{at:o.tail[0],t:o.tail[1]}}}
+function CTAV(a,d,go){return {k:'cta',a,d,cta:'الرابط بالبايو<br>مثبت في أعلى الصفحة',line2:go,line3:'احفظي المقطع وتابعينا'}}
