@@ -242,7 +242,7 @@ def render(t):
     img = BG.copy(); d = ImageDraw.Draw(img)
     d.text((W / 2, 110), "د. مها أحمد", font=TAJB(34), fill=GREY, anchor="mm", direction="rtl")
     if t < T_HOOK + 0.4:
-        hk = BG.copy(); hook(t, hk)
+        hk = BG.copy(); hook(t + 2.0, hk)   # hook fully visible from frame 0 (it is the cover)
         if t < T_HOOK: img = hk
         else:
             ch = img.copy(); chat(t, ch); img = Image.blend(hk, ch, eo((t - T_HOOK) / 0.4))
