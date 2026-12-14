@@ -1,0 +1,69 @@
+# بناء صوت تصميم نوع 4: موسيقى خفيفة بإيقاع + مؤثرات على كل قطع (whoosh/pop/ding/send) + الصوت (اختياري)
+# python3 sfx.py out.wav seconds events.json [voice.wav]
+# كل الأصوات مولدة بالكامل (بدون حقوق)
+import numpy as np, wave, sys, json, subprocess
+sr = 44100
+out, dur, evf = sys.argv[1], float(sys.argv[2]), sys.argv[3]
+voice = sys.argv[4] if len(sys.argv) > 4 else None
+N = int(sr * dur); t = np.arange(N) / sr
+rng = np.random.default_rng(7)
+f = lambda n: 440 * 2 ** ((n - 69) / 12)
+
+# ---------- music bed (95 bpm, soft pluck + sub + light beat)
+bpm = 95; beat = 60 / bpm
+mus = np.zeros(N)
+prog = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]
+def add(arr, start, sig):
+    i = int(start * sr)
+    if i >= len(arr): return
+    j = min(len(arr), i + len(sig)); arr[i:j] += sig[:j - i]
+for b in range(int(dur / (4 * beat)) + 2):
+    ch = prog[b % 4]; t0 = b * 4 * beat
+    for k in range(8):  # eighth-note pluck arpeggio
+        n = [ch[0], ch[1], ch[2], ch[1] + 12, ch[2], ch[0] + 12, ch[1], ch[2] + 12][k] + 12
+        L = int(sr * .9); tt = np.arange(L) / sr; env = np.exp(-tt * 6) * np.minimum(tt / .004, 1)
+        add(mus, t0 + k * beat / 2, .06 * env * (np.sin(2 * np.pi * f(n) * tt) + .35 * np.sin(4 * np.pi * f(n) * tt)))
+    L = int(sr * 4 * beat); tt = np.arange(L) / sr
+    add(mus, t0, .05 * np.minimum(tt / .05, 1) * np.exp(-tt * .6) * np.sin(2 * np.pi * f(ch[0] - 24) * tt))
+    for k in range(4):  # soft kick on beats, shaker on off-beats
+        L = int(sr * .25); tt = np.arange(L) / sr
+        add(mus, t0 + k * beat, .22 * np.exp(-tt * 18) * np.sin(2 * np.pi * (55 + 90 * np.exp(-tt * 40)) * tt))
+        L = int(sr * .06); tt = np.arange(L) / sr
+        add(mus, t0 + k * beat + beat / 2, .03 * np.exp(-tt * 60) * rng.standard_normal(L))
+mus *= np.minimum(t / 1.0, 1) * np.minimum((dur - t) / 2.0, 1)
+
+# ---------- sfx
+def whoosh():
+    L = int(sr * .38); tt = np.arange(L) / sr; n = rng.standard_normal(L)
+    y = np.zeros(L); a = 0.0
+    for i in range(L):  # sweeping one-pole lowpass
+        c = .02 + .5 * np.sin(np.pi * tt[i] / tt[-1]) ** 2; a += c * (n[i] - a); y[i] = a
+    return .55 * y * np.sin(np.pi * tt / tt[-1]) ** 1.5
+def pop():
+    L = int(sr * .09); tt = np.arange(L) / sr
+    return .45 * np.exp(-tt * 45) * np.sin(2 * np.pi * np.cumsum(300 + 700 * np.exp(-tt * 60)) / sr)
+def ding():
+    L = int(sr * .9); tt = np.arange(L) / sr; e = np.exp(-tt * 5)
+    return .22 * e * (np.sin(2 * np.pi * 1318.5 * tt) + .6 * np.sin(2 * np.pi * 1975.5 * tt) + .3 * np.sin(2 * np.pi * 2637 * tt))
+def send():
+    L = int(sr * .14); tt = np.arange(L) / sr
+    return .3 * np.exp(-tt * 20) * np.sin(2 * np.pi * np.cumsum(500 + 1400 * tt / tt[-1]) / sr)
+S = {'whoosh': whoosh(), 'pop': pop(), 'ding': ding(), 'send': send()}
+fx = np.zeros(N)
+for at, kind in json.load(open(evf)):
+    sig = S.get(kind, S['pop'])
+    add(fx, max(0, at - (.12 if kind == 'whoosh' else 0)), sig)
+
+mix = fx * .8
+if voice:
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', voice, '-af', 'loudnorm=I=-14:TP=-1.5', '-ac', '1', '-ar', str(sr), '-f', 's16le', '-'], capture_output=True).stdout
+    v = np.frombuffer(raw, np.int16).astype(float) / 32768
+    vv = np.zeros(N); vv[:min(N, len(v))] = v[:N]
+    # duck music under voice
+    env = np.convolve(np.abs(vv), np.ones(2205) / 2205, 'same'); duck = 1 - .55 * np.clip(env * 12, 0, 1)
+    mix += vv + mus * .55 * duck
+else:
+    mix += mus * 1.0
+mix = mix / max(1e-6, np.max(np.abs(mix))) * .92
+w = wave.open(out, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((mix * 32767).astype(np.int16).tobytes()); w.close()
+print('ok', out, dur)
