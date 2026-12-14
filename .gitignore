@@ -44,3 +44,5 @@ reels/*/parts.txt
 reels/*/video_only.mp4
 __pycache__/
 stories/promo/*/m_*.png
+reels/drama-*/voice_f.wav
+reels/chat-*/tts/
