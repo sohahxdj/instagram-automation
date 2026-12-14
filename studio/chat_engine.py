@@ -297,7 +297,7 @@ def audio():
     n = int((DUR + 1) * SR); tt = np.arange(n) / SR; rng = np.random.default_rng(3); mu = np.zeros(n)
     bpm = 88; beat = 60 / bpm; M = lambda d: np.arange(int(d * SR)) / SR
     def add(buf, t0, x):
-        i = int(t0 * SR); x = x[:max(0, n - i)]; buf[i:i + len(x)] += x
+        i = max(0, int(t0 * SR)); x = x[:max(0, n - i)]; buf[i:i + len(x)] += x
     chords = [(57, 60, 64), (53, 57, 60), (48, 52, 55), (55, 59, 62)]
     for bar in range(int(DUR / (4 * beat)) + 2):
         t0 = bar * 4 * beat; ch = chords[bar % 4]
