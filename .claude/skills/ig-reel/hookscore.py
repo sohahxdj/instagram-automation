@@ -95,7 +95,7 @@ def ar_norm(w):
 def ar_addresses_her(words_):
     """2nd person feminine: تـ...ين verbs, ـك / ـكِ suffix, أنتِ / انتي, feminine imperatives."""
     for w in map(ar_norm, words_):
-        if w in ("أنتِ", "انتي", "أنت", "انتِ") or w.endswith(("ك", "كِ")) and len(w) >= 2:
+        if w.strip("«».,،؟?!:") in ("أنتِ", "انتي", "أنت", "انتِ", "إنتِ", "إنتي", "إنت") or w.endswith(("ك", "كِ")) and len(w) >= 2:
             return True
         if w.startswith("ت") and w.endswith("ين") and len(w) > 4:
             return True
