@@ -136,7 +136,7 @@ def wr(path, x):
     pcm = (np.clip(x, -1, 1) * 32767).astype(np.int16); w = wave.open(path, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes()); w.close()
 def piano_dm(n, tt):
     """soft sad piano in D minor (Bb - F - A7 - Dm), 72 bpm eighth-note arpeggios over a low D/A pad.
-    Output RMS fixed at -46 dBFS so after mixing with a -16 LUFS voice it sits ~23 dB under (measured) the voice like the reference."""
+    Output RMS fixed at -44.5 dBFS so after mixing with a -16 LUFS voice it sits ~23 dB under (measured) the voice like the reference."""
     r = random.Random(9); eighth = 60 / 72 / 2; bar = eighth * 8
     prog = [([46, 53, 58, 62, 65], 34), ([41, 48, 53, 57, 60], 29), ([45, 52, 57, 61, 64], 33), ([50, 57, 62, 65, 69], 38)]
     mu = np.zeros(n); tq = 0.2; bi = 0
@@ -159,7 +159,7 @@ def piano_dm(n, tt):
     D = int(0.3 * SR); rv = mu.copy()
     for k in range(1, 5): rv[D * k:] += mu[:-D * k] * (0.35 ** k)
     mu = rv * np.minimum(1, tt / 1.0) * np.minimum(1, np.maximum(0, DUR + 0.6 - tt) / 1.5)
-    act = mu[int(SR):int(DUR * SR)]; return mu * (10 ** (-46 / 20) / np.sqrt((act ** 2).mean()))
+    act = mu[int(SR):int(DUR * SR)]; return mu * (10 ** (-44.5 / 20) / np.sqrt((act ** 2).mean()))
 def audio():
     n = int((DUR + 1) * SR); tt = np.arange(n) / SR; rng = np.random.default_rng(3)
     # music: A-minor drone + wind + heartbeat pulse + sparse echoing piano (harmonic minor)
