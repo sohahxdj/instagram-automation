@@ -19,7 +19,7 @@ body{width:1080px;height:1350px;overflow:hidden;background:#260003;font-family:'
 <div id="pg" class="pg"></div>
 <div id="c"></div>
 <div class="ft">@sandouq.alshouq</div>
-<script src="d1.js"></script>
+<script>document.write('<script src="d'+(new URLSearchParams(location.search).get('d')||1)+'.js"><\/script>')</script>
 <script>
 const n=+(new URLSearchParams(location.search).get('n')||1),s=SL[n-1];
 if(n>1)document.getElementById('pg').textContent=n+'/'+SL.length;
