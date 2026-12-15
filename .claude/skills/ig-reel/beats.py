@@ -27,7 +27,7 @@ import re
 import sys
 
 WORD_RE = re.compile(r"[A-Za-z0-9$%'’\u0600-\u06FF\u0750-\u077F-]+")   # + Arabic (local patch)
-SENT_RE = re.compile(r"[^.!?]+[.!?]*")
+SENT_RE = re.compile(r"[^.!?؟،]+[.!?؟،]*")   # + Arabic ؟ and ، (local patch)
 CONCRETE_RE = re.compile(r"\$\s?\d|\b\d[\d,.]*\b|(?<!^)\b[A-Z][a-z]{2,}\b", re.MULTILINE)
 STOPWORDS = {
     "the", "a", "an", "and", "or", "but", "if", "of", "to", "in", "on", "for",
