@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500&family=Cormorant+Garamond:wght@600&family=Inter:wght@500&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;background:#260003;font-family:'Noto Sans Arabic';color:#fff}
+.hd{position:absolute;top:84px;left:0;right:0;text-align:center;font-family:'Noto Naskh Arabic';font-weight:500;font-size:30px;letter-spacing:1px;color:#F3E9E9}
+.hd:after{content:'';display:block;width:74px;height:2px;background:#F3E9E9;margin:22px auto 0;opacity:.85}
+.pg{position:absolute;top:92px;left:66px;font-family:Inter;font-weight:500;font-size:27px;color:#9A8A8B;direction:ltr}
+.ft{position:absolute;bottom:92px;left:0;right:0;text-align:center;font-family:'Cormorant Garamond';font-weight:600;font-size:34px;color:#F3E9E9;direction:ltr}
+.wm{position:absolute;font-family:Inter;font-size:27px;color:rgba(255,255,255,.17);direction:ltr}
+.bd{position:absolute;left:150px;right:150px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.p{font-weight:600;font-size:57px;line-height:84px;margin:16px 0}
+.cv{font-weight:700;font-size:72px;line-height:100px}
+.rd{display:inline;background:#E5413F;border-radius:22px;padding:4px 30px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:112px}
+.btn{display:inline-block;background:#E5413F;border-radius:28px;padding:16px 56px;font-weight:700;font-size:56px;margin-top:40px}
+.prod{width:300px;border-radius:12px;box-shadow:0 26px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);transform:perspective(900px) rotateY(-12deg);margin-top:46px}
+</style></head><body>
+<div class="hd">صندوق الشوق</div>
+<div id="pg" class="pg"></div>
+<div id="c"></div>
+<div class="ft">@sandouq.alshouq</div>
+<script src="d1.js"></script>
+<script>
+const n=+(new URLSearchParams(location.search).get('n')||1),s=SL[n-1];
+if(n>1)document.getElementById('pg').textContent=n+'/'+SL.length;
+let h='<div class="bd">';
+if(s.cover)h+=`<div class="cv">${s.cover[0]}</div><div class="cv" style="margin-top:14px"><span class="rd">${s.cover[1]}</span></div>`;
+(s.p||[]).forEach(t=>h+=`<div class="p">${t}</div>`);
+if(s.cta){h+=`<img class="prod" src="product.png"><div class="btn">${s.cta}</div>`}
+h+='</div>';
+if(n>1&&!s.cta)h+=`<div class="wm" style="left:285px;top:${s.wm?s.wm[0]:450}px">@sandouq.alshouq</div><div class="wm" style="left:700px;top:${s.wm?s.wm[1]:940}px">@sandouq.alshouq</div>`;
+document.getElementById('c').innerHTML=h;
+</script></body></html>
