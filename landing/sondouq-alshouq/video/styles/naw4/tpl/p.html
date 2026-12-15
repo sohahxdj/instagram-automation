@@ -37,6 +37,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:#24101C;font-famil
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=x=>{x=cl(x);return 1-Math.pow(1-x,3)},eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
 const bo=x=>{x=cl(x);const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};const lerp=(a,b,k)=>a+(b-a)*k;
 const rich=s=>s.replace(/\*([^*]+)\*/g,'<b>$1</b>');
+if(typeof SH!=='undefined'&&SH[0].a!=null){SH.forEach((s,i)=>{const a=s.a;if(SH[i+1])s.d=SH[i+1].a-a;const r=x=>x-a;
+ (s.cap||[]).forEach(o=>o.at=r(o.at));(s.say||[]).forEach(o=>o.at=r(o.at));(s.emo||[]).forEach(o=>o.at=r(o.at));(s.items||[]).forEach(o=>o.at=r(o.at));
+ (s.pills||[]).forEach(o=>o.at=r(o.at));(s.msgs||[]).forEach(o=>o.at=r(o.at));if(s.typing)s.typing=s.typing.map(x=>[r(x[0]),r(x[1])]);
+ (s.ch||[]).forEach(c=>{if(c.mv){c.mv[1]=r(c.mv[1]);c.mv[2]=r(c.mv[2])}if(c.e2)c.e2[0]=r(c.e2[0]);if(c.p2)c.p2[0]=r(c.p2[0])});});}
 let T0=0;SH.forEach(s=>{s.t0=T0;T0+=s.d});const TOTAL=T0;
 // ---------- sound events (read by the audio builder)
 window.SFX=[];SH.forEach((s,i)=>{if(i>0)SFX.push([s.t0,s.sfx||'whoosh']);
