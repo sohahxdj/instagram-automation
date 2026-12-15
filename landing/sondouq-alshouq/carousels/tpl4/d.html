@@ -1,19 +1,19 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500&family=Cormorant+Garamond:wght@600&family=Inter:wght@500&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=Aref+Ruqaa:wght@700&family=Cormorant+Garamond:wght@600&family=Inter:wght@500&display=block" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1080px;height:1350px;overflow:hidden;background:#260003;font-family:'Noto Sans Arabic';color:#fff}
-.hd{position:absolute;top:84px;left:0;right:0;text-align:center;font-family:'Noto Naskh Arabic';font-weight:500;font-size:30px;letter-spacing:1px;color:#F3E9E9}
+body{width:1080px;height:1350px;overflow:hidden;background:#260003;font-family:'Alexandria';color:#fff}
+.hd{position:absolute;top:84px;left:0;right:0;text-align:center;font-family:'Aref Ruqaa';font-weight:700;font-size:40px;letter-spacing:1px;color:#F3E9E9}
 .hd:after{content:'';display:block;width:74px;height:2px;background:#F3E9E9;margin:22px auto 0;opacity:.85}
 .pg{position:absolute;top:92px;left:66px;font-family:Inter;font-weight:500;font-size:27px;color:#9A8A8B;direction:ltr}
 .ft{position:absolute;bottom:92px;left:0;right:0;text-align:center;font-family:'Cormorant Garamond';font-weight:600;font-size:34px;color:#F3E9E9;direction:ltr}
 .wm{position:absolute;font-family:Inter;font-size:27px;color:rgba(255,255,255,.17);direction:ltr}
 .bd{position:absolute;left:150px;right:150px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-.p{font-weight:600;font-size:57px;line-height:84px;margin:16px 0}
-.cv{font-weight:700;font-size:72px;line-height:100px}
-.rd{display:inline;background:#E5413F;border-radius:22px;padding:4px 30px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:112px}
-.btn{display:inline-block;background:#E5413F;border-radius:28px;padding:16px 56px;font-weight:700;font-size:56px;margin-top:40px}
-.prod{width:300px;border-radius:12px;box-shadow:0 26px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);transform:perspective(900px) rotateY(-12deg);margin-top:46px}
+.p{font-weight:600;font-size:50px;line-height:84px;margin:16px 0}
+.cv{font-weight:800;font-size:68px;line-height:100px}
+.rd{display:block;width:max-content;margin:18px auto 0;background:#E5413F;border-radius:22px;padding:6px 34px 16px;line-height:100px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.btn{display:inline-block;background:#E5413F;border-radius:28px;padding:16px 56px;font-weight:800;font-size:50px;margin-top:40px}
+.prod{width:270px;border-radius:12px;box-shadow:0 26px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);transform:perspective(900px) rotateY(-12deg);margin-top:46px}
 </style></head><body>
 <div class="hd">صندوق الشوق</div>
 <div id="pg" class="pg"></div>
@@ -23,8 +23,8 @@ body{width:1080px;height:1350px;overflow:hidden;background:#260003;font-family:'
 <script>
 const n=+(new URLSearchParams(location.search).get('n')||1),s=SL[n-1];
 if(n>1)document.getElementById('pg').textContent=n+'/'+SL.length;
-let h='<div class="bd">';
-if(s.cover)h+=`<div class="cv">${s.cover[0]}</div><div class="cv" style="margin-top:14px"><span class="rd">${s.cover[1]}</span></div>`;
+let h=s.cta?'<div class="bd" style="padding-top:150px;padding-bottom:110px">':'<div class="bd">';
+if(s.cover)h+=`<div class="cv">${s.cover[0]}</div><div class="cv" style="margin-top:20px">${s.cover[1].split('<br>').map(x=>`<span class="rd">${x}</span>`).join('')}</div>`;
 (s.p||[]).forEach(t=>h+=`<div class="p">${t}</div>`);
 if(s.cta){h+=`<img class="prod" src="product.png"><div class="btn">${s.cta}</div>`}
 h+='</div>';
