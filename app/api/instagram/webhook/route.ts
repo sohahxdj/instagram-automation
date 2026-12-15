@@ -1,6 +1,7 @@
 /* @ts-nocheck */
 
 import { type NextRequest, NextResponse } from "next/server"
+import { matchesAnyKeyword, matchesKeyword } from "@/lib/keyword-match"
 import { getSupabaseServerClient } from "@/lib/supabase-server"
 
 const WEBHOOK_VERIFY_TOKEN = process.env.INSTAGRAM_WEBHOOK_VERIFY_TOKEN || "your_verify_token"
@@ -310,9 +311,7 @@ export async function POST(request: NextRequest) {
                 (a) =>
                   a.specific_media_id === mediaId &&
                   a.trigger_type === "keyword" &&
-                  a.trigger_value
-                    .split(",")
-                    .some((k: string) => new RegExp(`\\b${k.trim()}\\b`, "i").test(commentText)),
+                  matchesAnyKeyword(commentText, a.trigger_value),
               )
             }
 
@@ -322,9 +321,7 @@ export async function POST(request: NextRequest) {
                 (a) =>
                   !a.specific_media_id && // Must be global
                   a.trigger_type === "keyword" &&
-                  a.trigger_value
-                    .split(",")
-                    .some((k: string) => new RegExp(`\\b${k.trim()}\\b`, "i").test(commentText)),
+                  matchesAnyKeyword(commentText, a.trigger_value),
               )
             }
 
@@ -558,7 +555,7 @@ export async function POST(request: NextRequest) {
               const triggers = a.trigger_value?.split(',').map((t: string) => t.trim()) || []
               if (triggers.length > 0 && triggers[0] !== 'ALL' && triggers[0] !== 'ALL_MENTIONS' && triggers[0] !== '') {
                 return triggers.some((keyword: string) =>
-                  new RegExp(`\\b${keyword}\\b`, 'i').test(messageText)
+                  matchesKeyword(messageText, keyword)
                 )
               }
               return true
@@ -681,7 +678,7 @@ export async function POST(request: NextRequest) {
             match = dmAutomations.find(
               (a) =>
                 a.trigger_type === "keyword" &&
-                a.trigger_value.split(",").some((k: string) => new RegExp(`\\b${k.trim()}\\b`, "i").test(triggerValue)),
+                matchesAnyKeyword(triggerValue, a.trigger_value),
             )
           }
 
