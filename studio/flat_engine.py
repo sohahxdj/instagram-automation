@@ -21,7 +21,14 @@ def back(t):  # overshoot pop 0->1.15->1
 @functools.lru_cache(None)
 def font(n, s): return ImageFont.truetype(FD + n, s, layout_engine=ImageFont.Layout.RAQM)
 
-BG = Image.fromarray(flat_bg.make_bg()).convert("RGBA")
+THEME = SPEC.get("THEME")   # "book": the book-cover identity (white studio bg, blood red, black)
+if THEME == "book":
+    flat.C.update(hijab=(22, 20, 20), abaya=(30, 28, 28), inner=(150, 14, 22), cream=(232, 226, 222), top=(205, 200, 196),
+                  collar=(150, 14, 22), pants=(34, 32, 34), screen=(170, 20, 28), phone_w=(60, 56, 56))
+    BG = Image.fromarray(flat_bg.make_bg_book()).convert("RGBA")
+else:
+    BG = Image.fromarray(flat_bg.make_bg()).convert("RGBA")
+GLOW = (168, 16, 24) if THEME == "book" else (200, 40, 30)
 
 # ---------------------------------------------------------------- sprites
 def cairo_img(w, h, draw):
@@ -155,10 +162,10 @@ def draw_el(img, t, t0, kind, p, st):
             x = x0 + (x1 - x0) * eo(v); y = y0 + (y1 - y0) * eo(v) - math.sin(v * math.pi) * 110
             paste(img, emoji("❤️", 58), x, y + math.sin(t * 3 + i) * 6, 1, back(v / 0.4))
     elif kind == "halo":
-        g = Image.new("RGBA", (520, 520)); ImageDraw.Draw(g).ellipse((60, 60, 460, 460), fill=(200, 40, 30, int(120 * eo(u / 0.4))))
+        g = Image.new("RGBA", (520, 520)); ImageDraw.Draw(g).ellipse((60, 60, 460, 460), fill=GLOW + (int((70 if THEME == "book" else 120) * eo(u / 0.4)),))
         paste(img, g.filter(ImageFilter.GaussianBlur(40)), p["x"], p["y"])
     elif kind == "product":
-        k = eo(u / 0.5); gl = Image.new("RGBA", (900, 900)); ImageDraw.Draw(gl).ellipse((120, 120, 780, 780), fill=(200, 60, 50, int(110 * k)))
+        k = eo(u / 0.5); gl = Image.new("RGBA", (900, 900)); ImageDraw.Draw(gl).ellipse((120, 120, 780, 780), fill=((120, 110, 110) if THEME == "book" else (200, 60, 50)) + (int((60 if THEME == "book" else 110) * k),))
         paste(img, gl.filter(ImageFilter.GaussianBlur(90)), 540, 1150)
         paste(img, BOOK, 400, 1170 + 40 * (1 - k), k, 0.8 + 0.2 * k); paste(img, APP, 720, 1170 + 40 * (1 - k), k, 0.8 + 0.2 * k)
         if p.get("tag"): paste(img, pill(p["tag"], 38, bg=(120, 24, 26), fg=(240, 214, 180)), 540, 1560, eo((u - 0.6) / 0.3), back((u - 0.6) / 0.35))

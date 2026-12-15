@@ -3,6 +3,7 @@ VDUR, TP, GAP = 61.17, 4.60, 0.6
 DUR = VDUR + GAP
 OFF = (TP, GAP)                 # الوقفة: انطفاء الكاميرا + صوت الانطفاء بعد «٣ علامات تكشفه» (داخل السكتة الطبيعية، بدون قطع كلمة)
 OFF_MUTE = False                # الموسيقى تكمل تحت الانطفاء (بدون قطع الصوت)
+THEME = "book"                  # ألوان غلاف الكتاب: خلفية بيضاء، أحمر دموي، أسود
 Y = 1480
 def T(t): return round(t + GAP, 2) if t >= TP else t
 def W(x=540, t=0, **k): return (T(t), "person", dict(dict(k="w", x=x, y=Y), **k))

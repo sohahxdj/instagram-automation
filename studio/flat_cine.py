@@ -12,6 +12,10 @@ import flat_engine as FE
 VID, W, H, FPS = FE.VID, FE.W, FE.H, FE.FPS
 SC, DUR = FE.SC, FE.DUR
 CREAM, SALMON, RED, GOLD = (240, 220, 196), (240, 140, 108), (210, 40, 36), (226, 182, 98)
+BOOK = FE.THEME == "book"
+if BOOK: CREAM, SALMON, RED = (18, 16, 16), (160, 14, 22), (160, 14, 22)   # main text black, sub text + pill blood red
+HTXT = (255, 255, 255) if BOOK else (44, 10, 8)
+SHC, SHK = ((150, 140, 140), 0.45) if BOOK else ((8, 0, 0), 0.8)
 clamp, eo, back, paste, font = FE.clamp, FE.eo, FE.back, FE.paste, FE.font
 
 # ---------------------------------------------------------------- text (bigger, clearer)
@@ -29,7 +33,7 @@ def text_img(txt, kind):
     while len(lines) > 1 and size > 112: size -= 4; f = font(TF, size); lines = wrap(txt, f)
     while len(lines) > 2 and size > 90: size -= 6; f = font(TF, size); lines = wrap(txt, f)
     lh = int(size * 0.98); tw = int(max(f.getlength(l, direction="rtl") for l in lines)); w, h = tw + 90, lh * len(lines) + 70
-    col = SALMON if kind == "s" else (CREAM if kind == "c" else (44, 10, 8))
+    col = SALMON if kind == "s" else (CREAM if kind == "c" else HTXT)
     t = Image.new("RGBA", (w, h)); d = ImageDraw.Draw(t)
     if kind == "h":
         for j, l in enumerate(lines):
@@ -37,31 +41,33 @@ def text_img(txt, kind):
             d.rounded_rectangle((w / 2 - lw_ / 2, y0 + 8, w / 2 + lw_ / 2, y0 + lh + 4), 14, fill=SALMON + (255,))
     for j, l in enumerate(lines):
         d.text((w / 2, 35 + j * lh + lh / 2), l, font=f, fill=col + (255,), anchor="mm", direction="rtl", stroke_width=2, stroke_fill=col + (255,))
-    sh = Image.new("RGBA", (w, h), (8, 0, 0, 0)); a = t.getchannel("A").filter(ImageFilter.GaussianBlur(12)).point(lambda v: int(v * 0.8))
+    sh = Image.new("RGBA", (w, h), SHC + (0,)); a = t.getchannel("A").filter(ImageFilter.GaussianBlur(12)).point(lambda v: int(v * SHK))
     sh.putalpha(a); sh.alpha_composite(t); return sh
 @functools.lru_cache(None)
 @functools.lru_cache(None)
 def big_bubble(txt):
     f = font("Tajawal-Bold.ttf", 46); w = int(f.getlength(txt, direction="rtl")) + 70; h = 92
-    im = Image.new("RGBA", (w, h)); d = ImageDraw.Draw(im); d.rounded_rectangle((0, 0, w - 1, h - 1), 28, fill=(236, 212, 182, 255))
-    d.text((w / 2, h / 2 + 2), txt, font=f, fill=(70, 32, 22, 255), anchor="mm", direction="rtl"); return im
+    im = Image.new("RGBA", (w, h)); d = ImageDraw.Draw(im)
+    if BOOK: d.rounded_rectangle((0, 0, w - 1, h - 1), 28, fill=(255, 255, 255, 255), outline=RED + (255,), width=4)
+    else: d.rounded_rectangle((0, 0, w - 1, h - 1), 28, fill=(236, 212, 182, 255))
+    d.text((w / 2, h / 2 + 2), txt, font=f, fill=(18, 16, 16, 255) if BOOK else (70, 32, 22, 255), anchor="mm", direction="rtl"); return im
 FE.bubble = big_bubble
 @functools.lru_cache(None)
 def numeral(n):
     S = 420; c = S // 2; im = Image.new("RGBA", (S, S)); d = ImageDraw.Draw(im)
     d.ellipse((c - 120, c - 120, c + 120, c + 120), outline=RED + (255,), width=14); g = im.filter(ImageFilter.GaussianBlur(22))
     out = Image.new("RGBA", (S, S)); out.alpha_composite(g); out.alpha_composite(g); d = ImageDraw.Draw(out)
-    d.ellipse((c - 112, c - 112, c + 112, c + 112), fill=(40, 6, 6, 200), outline=(255, 120, 100, 255), width=5)
-    d.text((c, c + 10), n, font=font("Tajawal-ExtraBold.ttf", 170), fill=CREAM + (255,), anchor="mm"); return out
+    d.ellipse((c - 112, c - 112, c + 112, c + 112), fill=(160, 14, 22, 255) if BOOK else (40, 6, 6, 200), outline=(110, 8, 14, 255) if BOOK else (255, 120, 100, 255), width=5)
+    d.text((c, c + 10), n, font=font("Tajawal-ExtraBold.ttf", 170), fill=(255, 255, 255, 255) if BOOK else CREAM + (255,), anchor="mm"); return out
 
 # ---------------------------------------------------------------- cinematic post
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-VIG = (1 - 0.62 * np.clip(np.sqrt(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H * 0.47) / (H * 0.6)) ** 2) - 0.35, 0, 1) ** 1.6)[..., None]
+VIG = (1 - (0.18 if BOOK else 0.62) * np.clip(np.sqrt(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H * 0.47) / (H * 0.6)) ** 2) - 0.35, 0, 1) ** 1.6)[..., None]
 GR = np.random.default_rng(5).normal(0, 1, (8, H // 2, W // 2)).astype(np.float32)
 DUST = [(random.Random(i).uniform(0, W), random.Random(i + 99).uniform(0, H), random.Random(i + 7).uniform(1.5, 4.5), random.Random(i + 3).uniform(8, 30)) for i in range(38)]
 @functools.lru_cache(None)
 def dot(r):
-    s = int(r * 6); im = Image.new("RGBA", (s, s)); ImageDraw.Draw(im).ellipse((s / 2 - r, s / 2 - r, s / 2 + r, s / 2 + r), fill=(255, 210, 170, 200))
+    s = int(r * 6); im = Image.new("RGBA", (s, s)); ImageDraw.Draw(im).ellipse((s / 2 - r, s / 2 - r, s / 2 + r, s / 2 + r), fill=(160, 14, 22, 70) if BOOK else (255, 210, 170, 200))
     return im.filter(ImageFilter.GaussianBlur(r * 0.8))
 
 def scene_idx(t): return max([j for j, s in enumerate(SC) if s["t"] <= t] or [0])
@@ -79,7 +85,7 @@ def draw_scene(i, t):
             k = eo(uu / 0.35); im2 = im if k > 0.98 else im.filter(ImageFilter.GaussianBlur(6 * (1 - k)))
             paste(img, im2, W / 2, y + im.height / 2 + 14 * (1 - k), k, 1.06 - 0.06 * k)
         y += im.height - 22
-    ImageDraw.Draw(img).text((W // 2, 1600), "د. مها أحمد", font=font("Tajawal-Bold.ttf", 32), fill=(170, 128, 104, 255), anchor="mm", direction="rtl")
+    ImageDraw.Draw(img).text((W // 2, 1600), "د. مها أحمد", font=font("Tajawal-Bold.ttf", 32), fill=(160, 14, 22, 255) if BOOK else (170, 128, 104, 255), anchor="mm", direction="rtl")
     out = img.convert("RGB")
     z = 1 + s.get("zoom", 0.045) * eo(u / max(0.1, s["e"] - s["t"])); dx = dy = 0
     if s.get("shake") and u < 0.5:
@@ -123,7 +129,7 @@ def render_core(t):
     if (s.get("chap") or s.get("leak")) and u < 0.9:   # warm light leak sweep
         v = u / 0.9; k = math.sin(v * math.pi); cx = W * (1.2 - 1.4 * v)
         d = np.sqrt(((xx - cx) / 650.0) ** 2 + ((yy - H * 0.38) / 1000.0) ** 2); g = np.clip(1 - d, 0, 1)[..., None] ** 1.6 * k
-        a = a + g * np.array([255, 150, 100]) * 0.9
+        a = a * (1 - 0.18 * g) + g * np.array([160, 14, 22]) * 0.18 if BOOK else a + g * np.array([255, 150, 100]) * 0.9
     if s.get("flash") and u < 0.25: a = a + (1 - u / 0.25) ** 2 * 140
     a = a * VIG
     g = np.repeat(np.repeat(GR[int(t * 24) % 8], 2, 0), 2, 1)[:H, :W, None]; a = a + g * 7
