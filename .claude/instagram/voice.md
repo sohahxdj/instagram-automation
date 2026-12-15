@@ -61,3 +61,9 @@ Only real, verified numbers and testimonials. Leave `{{شهادة حقيقية}}
 - **Where my link goes:** https://drmaha-saytara.vercel.app/
 - **Hashtags (fixed set):** #اكسبلور #explore #ريلز #reels #viral #ترند #fyp #بنات_السعودية #بنات_الخليج #بنات_الامارات #السعودية #الامارات #الرياض #جدة #دبي #الكويت #قطر #سيكولوجية_الرجل #علاقات_زوجية #الهالة_المسيطرة #د_مها_أحمد
 - **Brand look:** أبيض / أحمر دموي / أسود.
+
+## Reel production defaults (approved 2026-12-15)
+- Type-12 reels use the book-cover colours: spec `THEME = "book"` (white studio bg, blood red, black).
+- Voice is tightened before building: `python3 tighten.py <dir> 1.06 0.18` (pauses capped at 0.18s, tempo 1.06), spec times stay on the raw voice and go through `MP()`.
+- Quick camera switch-off right after the hook, in a natural silence (never mid-word), with the switch-off sound; music keeps playing: `OFF = (TP, 0.6)`, `OFF_MUTE = False`.
+- On-screen text follows the recorded voice exactly, including a "الرابط بالبايو" CTA when the voice says it.

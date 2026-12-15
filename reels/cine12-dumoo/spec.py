@@ -1,11 +1,16 @@
 # نوع ١٢ سينمائي — دموعه بعد الخيانة (صوت العميلة، نفس وقفة الخطاف)
-VDUR, TP, GAP = 61.17, 4.60, 0.6
+import json, os
+from tighten import remap
+_B = json.load(open(os.environ["VID"] + "/bps.json"))      # نسخة مسرّعة: سكتات أقصر + سرعة ١.٠٦ (التوقيتات تحت مكتوبة على الصوت الخام)
+def MP(t): return remap(_B, t)
+GAP = 0.6
+TP, VDUR = round(MP(4.85), 3), MP(61.17)                       # الوقفة بنص السكتة الطبيعية بعد «تكشفه»
 DUR = VDUR + GAP
 OFF = (TP, GAP)                 # الوقفة: انطفاء الكاميرا + صوت الانطفاء بعد «٣ علامات تكشفه» (داخل السكتة الطبيعية، بدون قطع كلمة)
 OFF_MUTE = False                # الموسيقى تكمل تحت الانطفاء (بدون قطع الصوت)
 THEME = "book"                  # ألوان غلاف الكتاب: خلفية بيضاء، أحمر دموي، أسود
 Y = 1480
-def T(t): return round(t + GAP, 2) if t >= TP else t
+def T(t): r = MP(t); return round(r + GAP, 2) if r >= TP else round(r, 2)
 def W(x=540, t=0, **k): return (T(t), "person", dict(dict(k="w", x=x, y=Y), **k))
 def M(x=540, t=0, **k): return (T(t), "person", dict(dict(k="m", x=x, y=Y), **k))
 def E(ch, x, y, t, size=95, **k): return (T(t), "emoji", dict(dict(ch=ch, x=x, y=y, size=size), **k))
