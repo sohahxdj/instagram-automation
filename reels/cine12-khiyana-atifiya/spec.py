@@ -1,7 +1,8 @@
 # نوع ١٢ سينمائي — الخيانة العاطفية (إعادة تصميم من المشاهد الدرامية، نفس الوقفة)
-VDUR, TP, GAP = 60.45, 1.08, 0.8
+VDUR, TP, GAP = 60.45, 1.08, 0.5
 DUR = VDUR + GAP
-FLARE = (TP, TP + GAP)          # الوقفة: جلتش + وميض فوق صمت حقيقي في voice.wav
+OFF = (TP, GAP)            # الوقفة: انطفاء شاشة تلفزيون + سواد + سكوت كامل (مثل الفيديو المرجعي)
+MUSIC = "piano"
 Y = 1480
 def T(t): return round(t + GAP, 2) if t >= TP else t
 def W(x=540, t=0, **k): return (T(t), "person", dict(dict(k="w", x=x, y=Y), **k))

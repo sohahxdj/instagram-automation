@@ -89,9 +89,35 @@ def draw_scene(i, t):
         out = out.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
     return out
 
+OFF = FE.SPEC.get("OFF")   # (tp, gap): CRT "TV switch-off" hook pause -> black + full silence, next scene washes in
+OFF_K = [(.9, .85, .35), (.55, .3, .6), (1.0, .03, .85), (1.0, .004, .9), (.45, .004, .9), (.05, .004, .9)]   # (sx, sy, white) per frame
+def tv_off(out, k):
+    sx, sy, wh = OFF_K[min(k, 5)]; a = np.asarray(out).astype(np.float32); a = a * (1 - wh) + 235 * wh
+    w_, h_ = max(2, int(W * sx)), max(3, int(H * sy)); im = Image.fromarray(a.clip(0, 255).astype(np.uint8)).resize((w_, h_), Image.BILINEAR)
+    bg = Image.new("RGB", (W, H), (4, 2, 2)); bg.paste(im, ((W - w_) // 2, (H - h_) // 2))
+    if sy < 0.05: bg = Image.fromarray(np.maximum(np.asarray(bg), 0).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))
+    return bg
+if OFF:   # next scene appears (with a bright wash) 0.25s before speech resumes; black before that
+    _j = min(j for j, s_ in enumerate(SC) if s_["t"] >= OFF[0]); _ns = SC[_j]["t"]; WS = max(OFF[0] + 0.25, _ns - 0.25)
+    SC[_j]["t"] = WS; SC[_j - 1]["e"] = WS
+    SC[_j]["lines"] = [(WS if abs(t0 - _ns) < 0.02 else t0, x, k) for t0, x, k in SC[_j].get("lines", [])]
+    SC[_j]["els"] = [(WS if abs(e[0] - _ns) < 0.02 else e[0],) + tuple(e[1:]) for e in SC[_j].get("els", [])]
 def render(t):
+    wash = None
+    if OFF:
+        c0 = OFF[0] - 0.1
+        if c0 <= t < WS:
+            fk = int(round(t * FPS)) - math.ceil(c0 * FPS - 1e-6)
+            return tv_off(render_core(c0 - 0.001), fk) if fk < 6 else Image.new("RGB", (W, H), (0, 0, 0))
+        if 0 <= t - WS < 0.16: wash = t - WS
+    out = render_core(t)
+    if wash is not None:
+        a = np.asarray(out).astype(np.float32); k = 0.62 * (1 - wash / 0.16) ** 1.4
+        out = Image.fromarray((a * (1 - k) + np.array([205, 190, 190]) * k * VIG).clip(0, 255).astype(np.uint8))
+    return out
+def render_core(t):
     i = scene_idx(t); s = SC[i]; u = t - s["t"]; out = draw_scene(i, t)
-    XF = 0.32
+    XF = 0 if (OFF and abs(s["t"] - WS) < 1e-6) else 0.32
     if i and u < XF: out = Image.blend(draw_scene(i - 1, t), out, eo(u / XF))
     a = np.asarray(out).astype(np.float32)
     if (s.get("chap") or s.get("leak")) and u < 0.9:   # warm light leak sweep
@@ -108,6 +134,32 @@ def render(t):
 SR = 48000
 def wr(path, x):
     pcm = (np.clip(x, -1, 1) * 32767).astype(np.int16); w = wave.open(path, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes()); w.close()
+def piano_dm(n, tt):
+    """soft sad piano in D minor (Bb - F - A7 - Dm), 72 bpm eighth-note arpeggios over a low D/A pad.
+    Output RMS fixed at -39 dBFS so after mixing with a -16 LUFS voice it sits ~23 dB under the voice like the reference."""
+    r = random.Random(9); eighth = 60 / 72 / 2; bar = eighth * 8
+    prog = [([46, 53, 58, 62, 65], 34), ([41, 48, 53, 57, 60], 29), ([45, 52, 57, 61, 64], 33), ([50, 57, 62, 65, 69], 38)]
+    mu = np.zeros(n); tq = 0.2; bi = 0
+    def note(t0, m, amp, dec=2.2, ln=3.0):
+        f = 440 * 2 ** ((m - 69) / 12); i0 = int(t0 * SR); L = min(int(ln * SR), n - i0)
+        if L <= 0: return
+        x = np.arange(L) / SR
+        y = (np.sin(2 * np.pi * f * x) + 0.45 * np.sin(4 * np.pi * f * x) * np.exp(-x * 3) + 0.18 * np.sin(6 * np.pi * f * x) * np.exp(-x * 5))
+        mu[i0:i0 + L] += amp * y * np.exp(-x * dec) * np.minimum(1, x / 0.006)
+    pat = [0, 2, 3, 4, 3, 2, 1, 2]
+    while tq < DUR + 1:
+        ch, bass = prog[bi % 4]
+        note(tq, bass, 0.55, 0.9, bar + 1.5); note(tq, bass + 12, 0.25, 1.2, bar + 1)
+        for j, pi in enumerate(pat):
+            note(tq + j * eighth + r.uniform(-0.01, 0.01), ch[pi] + 12, (0.32 if j == 0 else 0.22) * r.uniform(0.85, 1.05), 2.4, 2.2)
+        tq += bar; bi += 1
+    pad = np.zeros(n)
+    for f, a in ((73.42, .5), (110.0, .25), (146.83, .2)): pad += a * np.sin(2 * np.pi * f * tt) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.05 * tt))
+    mu += 0.25 * pad
+    D = int(0.3 * SR); rv = mu.copy()
+    for k in range(1, 5): rv[D * k:] += mu[:-D * k] * (0.35 ** k)
+    mu = rv * np.minimum(1, tt / 1.0) * np.minimum(1, np.maximum(0, DUR + 0.6 - tt) / 1.5)
+    act = mu[int(SR):int(DUR * SR)]; return mu * (10 ** (-39 / 20) / np.sqrt((act ** 2).mean()))
 def audio():
     n = int((DUR + 1) * SR); tt = np.arange(n) / SR; rng = np.random.default_rng(3)
     # music: A-minor drone + wind + heartbeat pulse + sparse echoing piano (harmonic minor)
@@ -131,6 +183,12 @@ def audio():
     for k_ in range(1, 4): ech[D * k_:] += pn[:-D * k_] * (0.4 ** k_)
     mu += ech
     mu *= np.minimum(1, tt / 2.0) * np.minimum(1, np.maximum(0, DUR + 0.8 - tt) / 2.0); mu *= 0.8 / np.abs(mu).max()
+    if FE.SPEC.get("MUSIC") == "piano": mu = piano_dm(n, tt)
+    gate = np.ones(n)
+    if OFF:   # full silence (music + sfx) through the switch-off pause
+        a_, b_ = int(OFF[0] * SR), int((OFF[0] + OFF[1]) * SR); f_ = int(0.03 * SR)
+        gate[a_:b_] = 0; gate[a_ - f_:a_] = np.linspace(1, 0, f_); gate[b_:b_ + f_] = np.linspace(0, 1, f_)
+    mu *= gate
     wr(f"{VID}/music.wav", mu)
     # sfx
     sx = np.zeros(n)
@@ -151,7 +209,7 @@ def audio():
         elif kd == "thud": m = M(.35); add(t0, 0.35 * np.sin(2 * np.pi * (90 - 40 * m) * m) * np.exp(-m * 12))
         elif kd == "glitch":
             m = M(.45); g = rng.normal(0, 1, len(m)); g = np.repeat(g[::40], 40)[:len(m)]; add(t0, 0.14 * g * (np.sin(m * 70) > 0))
-    sx *= 0.85 / max(1e-6, np.abs(sx).max()); wr(f"{VID}/sfx.wav", sx)
+    sx *= 0.85 / max(1e-6, np.abs(sx).max()); sx *= gate; wr(f"{VID}/sfx.wav", sx)
 
 if __name__ == "__main__":
     a = sys.argv[1]
