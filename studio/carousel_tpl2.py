@@ -1,16 +1,30 @@
-"""Text-carousel template (dark maroon, white bold Arabic, red highlight box, faint watermark handle,
+"""Text-carousel template (black + blood-red glow, El Messiri body / Lalezar display, blood-red highlight box, faint watermark handle,
 page counter, name header) — cloned layout of the user's high-reach carousel.
 usage (from studio/): python3 carousel_tpl2.py ../reels/carousel-rajul-barid"""
 import sys, os
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1080, 1350
-BG, WHITE, RED, GREY = (39, 1, 1), (255, 255, 255), (232, 64, 64), (150, 136, 134)
+WHITE, RED, PUNCH, GREY = (255, 255, 255), (168, 6, 18), (232, 36, 46), (150, 130, 130)   # brand: black / blood-red / white
+import numpy as np
+from PIL import ImageFilter
+def _bg():
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    d = np.sqrt(((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H * 0.5) / (H * 0.62)) ** 2)
+    glow = np.clip(1 - d, 0, 1) ** 1.8; a = np.zeros((H, W, 3), np.float32) + np.array([7, 4, 5])
+    a += glow[..., None] * np.array([92, 2, 10]); a *= (1 - 0.55 * np.clip(d - 0.55, 0, 1))[..., None]
+    a += np.random.default_rng(3).normal(0, 3.2, (H, W, 1)); return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+BGIM = _bg()
 NAME, HANDLE = "د. مـهـا أحـمـد", "@dr.maha_psychology"
 EMO = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
 
 def F(size, w="Bold"):
-    f = ImageFont.truetype("fonts/NotoSansArabic.ttf", size); f.set_variation_by_name(w); return f
+    f = ImageFont.truetype("fonts/ElMessiri.ttf", size); f.set_variation_by_name(w); return f
+D = lambda size: ImageFont.truetype("fonts/Lalezar-Regular.ttf", size)   # display font for cover / punch lines / button
+def glow_text(im, xy, txt, f, fill, glow=(200, 10, 25), r=14, k=1.0):
+    lay = Image.new("RGBA", (W, H)); ImageDraw.Draw(lay).text(xy, txt, font=f, fill=glow + (int(230 * k),), anchor="mm", direction="rtl")
+    lay = lay.filter(ImageFilter.GaussianBlur(r)); im.paste(Image.alpha_composite(im.convert("RGBA"), lay).convert("RGB"))
+    ImageDraw.Draw(im).text(xy, txt, font=f, fill=fill, anchor="mm", direction="rtl")
 LAT = lambda s: ImageFont.truetype("fonts/Amiri-Bold.ttf", s)
 
 def wrap(txt, f, maxw):
@@ -26,46 +40,53 @@ def emoji(ch, size):
     im = im.crop(im.getbbox()); r = size / max(im.size); return im.resize((int(im.width * r), int(im.height * r)), Image.LANCZOS)
 
 def base(n, total):
-    im = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(im)
-    d.text((W / 2, 105), NAME, font=F(31, "Medium"), fill=WHITE, anchor="mm", direction="rtl")
-    d.line((504, 147, 576, 147), fill=WHITE, width=2)
+    im = BGIM.copy(); d = ImageDraw.Draw(im)
+    d.text((W / 2, 102), NAME, font=F(34, "SemiBold"), fill=WHITE, anchor="mm", direction="rtl")
+    d.line((500, 147, 580, 147), fill=PUNCH, width=3)
     if n > 1: d.text((993, 105), f"{n}/{total}", font=F(30, "Regular"), fill=GREY, anchor="mm")
     d.text((W / 2, 1240), HANDLE, font=LAT(32), fill=WHITE, anchor="mm")
     return im
 
 def watermark(im, spots=((370, 480), (782, 958))):
     lay = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(lay)
-    for x, y in spots: d.text((x, y), HANDLE, font=F(26, "Regular"), fill=(120, 90, 90, 120), anchor="mm")
+    for x, y in spots: d.text((x, y), HANDLE, font=F(26, "Regular"), fill=(140, 100, 100, 95), anchor="mm")
     im.paste(Image.alpha_composite(im.convert("RGBA"), lay).convert("RGB"))
 
 def body(im, paras, size=56, maxw=780, cy=640, gap=44):
-    d = ImageDraw.Draw(im); f = F(size); lh = int(size * 1.28)
-    blocks = [wrap(p, f, maxw) for p in paras]; tot = sum(len(b) * lh for b in blocks) + gap * (len(blocks) - 1)
-    y = cy - tot / 2
-    for b in blocks:
-        for l in b: d.text((W / 2, y + lh / 2), l, font=f, fill=WHITE, anchor="mm", direction="rtl"); y += lh
+    d = ImageDraw.Draw(im); f = F(size); fp = D(int(size * 1.3)); lh = int(size * 1.42); lhp = int(size * 1.5)
+    blocks = [(True, wrap(p[1:], fp, maxw)) if p.startswith("!") else (False, wrap(p, f, maxw)) for p in paras]
+    tot = sum(len(b) * (lhp if pu else lh) for pu, b in blocks) + gap * (len(blocks) - 1); y = cy - tot / 2
+    for pu, b in blocks:
+        for l in b:
+            if pu: glow_text(im, (W / 2, y + lhp / 2), l, fp, PUNCH, r=16, k=0.8); y += lhp
+            else: ImageDraw.Draw(im).text((W / 2, y + lh / 2), l, font=f, fill=WHITE, anchor="mm", direction="rtl"); y += lh
         y += gap
     return y
 
 def cover(white, red):
-    im = base(1, 6); d = ImageDraw.Draw(im); f = F(80); lh = 102
+    im = base(1, 6); d = ImageDraw.Draw(im); f = D(108); lh = 132
     wl = white.split("\n"); rl = red.split("\n"); tot = (len(wl) + len(rl)) * lh; y = 690 - tot / 2
     for l in wl: d.text((W / 2, y + lh / 2), l, font=f, fill=WHITE, anchor="mm", direction="rtl"); y += lh
     boxes = []
     for l in rl:
         w_ = f.getlength(l, direction="rtl") + 48; boxes.append((W / 2 - w_ / 2, y + 4, W / 2 + w_ / 2, y + lh + 2)); y += lh
-    for b in boxes: d.rounded_rectangle(b, 16, fill=RED)
+    lay = Image.new("RGBA", (W, H)); dl = ImageDraw.Draw(lay)
+    for b in boxes: dl.rounded_rectangle(b, 18, fill=(200, 0, 20, 200))
+    im.paste(Image.alpha_composite(im.convert("RGBA"), lay.filter(ImageFilter.GaussianBlur(26))).convert("RGB")); d = ImageDraw.Draw(im)
+    for b in boxes: d.rounded_rectangle(b, 18, fill=RED)
     for b, l in zip(boxes, rl): d.text((W / 2, (b[1] + b[3]) / 2 - 4), l, font=f, fill=WHITE, anchor="mm", direction="rtl")
     return im
 
 def product(n, total, paras, btn, ch="💬"):
-    im = base(n, total); d = ImageDraw.Draw(im); f = F(52); lh = 68; y = 215
+    im = base(n, total); d = ImageDraw.Draw(im); f = F(50); lh = 72; y = 205
     for p in paras:
         for l in wrap(p, f, 820): d.text((W / 2, y + lh / 2), l, font=f, fill=WHITE, anchor="mm", direction="rtl"); y += lh
     book = Image.open("assets/book.png").convert("RGBA"); app = Image.open("assets/app.png").convert("RGBA")
     ph = int(1035 - y - 40); book = book.resize((int(book.width * ph * 0.95 / book.height), int(ph * 0.95)), Image.LANCZOS); app = app.resize((int(app.width * ph / app.height), ph), Image.LANCZOS)
     top = int(y + 30); im.paste(book, (W // 2 - book.width + 10, top + 10), book); im.paste(app, (W // 2 + 20, top), app)
-    fb = F(50); tw = fb.getlength(btn, direction="rtl"); e = emoji(ch, 52); bw = tw + e.width + 110
+    fb = D(60); tw = fb.getlength(btn, direction="rtl"); e = emoji(ch, 52); bw = tw + e.width + 110
+    lay = Image.new("RGBA", (W, H)); ImageDraw.Draw(lay).rounded_rectangle((W / 2 - bw / 2, 1065, W / 2 + bw / 2, 1165), 26, fill=(210, 0, 22, 210))
+    im.paste(Image.alpha_composite(im.convert("RGBA"), lay.filter(ImageFilter.GaussianBlur(28))).convert("RGB")); d = ImageDraw.Draw(im)
     d.rounded_rectangle((W / 2 - bw / 2, 1065, W / 2 + bw / 2, 1165), 26, fill=RED)
     d.text((W / 2 - (e.width + 16) / 2, 1112), btn, font=fb, fill=WHITE, anchor="mm", direction="rtl")
     im.paste(e, (int(W / 2 + tw / 2 - (e.width + 16) / 2 + 16), 1115 - e.height // 2), e)
@@ -77,18 +98,18 @@ if __name__ == "__main__":
     im = base(2, T); watermark(im); body(im, [
         "كمدربة علاقات، شفت بنات كثير يفقدون قوتهم أول ما يبدأون يلاحقون الرجل!",
         "الحقيقة إن الرجال ما ينفع معهم الضغط ولا العتاب.. يتجاوبون أكثر مع الفضول والتوتر الداخلي الي تخلقينه فيهم",
-        "كيف يا مها؟"]); S.append(im)
+        "!كيف يا مها؟"]); S.append(im)
     im = base(3, T); watermark(im); body(im, [
         "وحدة من عميلاتي \"ريم\" حست إنه جالس يبعد عنها وما عاد يرد.. تغير وصار بارد وبعيد وكانت تبي ترسله وتصلح الوضع..",
-        "قلت لها لازم تتوقفين !!",
+        "!قلت لها لازم تتوقفين !!",
         "و تسوي شيء واحد بس: تزرع أثر نفسي.. رسالة ما تطلب فيها شيء، بس تعلق في باله"], cy=690); S.append(im)
     im = base(4, T); watermark(im); body(im, [
         "رسالة تحرك فضوله ومشاعره وتلمس كبرياءه، وتخليه يخاف يخسرها بنفس الوقت...",
-        "وهالشيء قلب الطاولة!",
+        "!وهالشيء قلب الطاولة!",
         "رجع راسلها اليوم الثاني.. وبعدها مرة ثانية.. وبعدين صار متعلق فيها"]); S.append(im)
     im = base(5, T); watermark(im); body(im, [
         "بس هالشي مايصير بحركات عشوائيه او دراما مراهقه...",
-        "علمته لآلاف البنات وكلهم لقوا نفس النتيجة",
+        "!علمته لآلاف البنات وكلهم لقوا نفس النتيجة",
         "رجالهم تغيّروا صاروا يسألون، يبادرون ويتعلقون فيهم من غير ما يلاحقونهم ولا مرة..."]); S.append(im)
     S.append(product(6, T, ["تبين تعرفين كيف تتعاملين مع الرجل البارد والمهمل خطوة بخطوة؟ كل الاساليب والتكتيكات النفسية وكيف تتعاملين بذكاء مع الرجل في كتاب «سيكولوجية السيطرة» وتطبيق «طوارئ العلاقة» !"],
                      "اكتبي «سيطرة» بالتعليقات!"))
