@@ -82,6 +82,12 @@ seconds and edit before anything is rendered. Then the **caption**, which for a
 carousel is Job B in `/ig-caption`: the caption is doing work here, because the
 cover has already used its six words.
 
+Score the copy with the brain-reaction check (local patch): slides in a text
+file separated by blank lines, then
+`python3 ../ig-reel/brainscore.py slides.txt --carousel --png <folder>/brain.jpg`.
+Show the VIRAL SCORE, the six channels and the swipe-through per slide; fix the
+two weakest channels until 85+. It is a text estimate, not a brain measurement.
+
 Run both through `/ig-human`. Build the files only after the user approves the
 copy.
 

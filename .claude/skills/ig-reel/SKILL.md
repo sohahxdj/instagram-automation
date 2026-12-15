@@ -75,6 +75,13 @@ rehearse.
 a hook past 3 seconds, any beat over 4 seconds, a run of beats with nothing
 concrete in them, no loop. Re-run until it is clean.
 
+**4b. Brain-reaction score (always, local patch).** Run
+`python3 brainscore.py script.txt --png <folder>/brain.jpg` and show the user
+the six channels (attention, emotion, memory, language, vision, hearing), the
+retention curve and the VIRAL SCORE (85+ spreads, 70-84 needs work, under 70
+gets swiped). Fix the two weakest channels and re-run until 85+ or explain why
+not. Say plainly it is a text-based estimate, not a real brain measurement.
+
 **5. Humanize it.** Run the script through `/ig-human` before showing it. A
 written-sounding line is obvious the moment someone says it out loud.
 
@@ -84,6 +91,7 @@ separate list with timings, and then:
 ```
 REEL READY
 hook:       #3 Nobody Tells You, scored 86 STRONG
+brain:      VIRAL SCORE 87/100 spreads (weakest: memory 71)
 length:     28.4s across 9 beats at 165 wpm
 on-screen:  6 cards
 humanizer:  4 artefacts stripped, human score 81 PASS

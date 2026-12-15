@@ -9,3 +9,9 @@ address and «لا…» / feminine-imperative openers, slower spoken rate for Ar
 
 Voice file: .claude/instagram/voice.md (copy it to ~/.claude/instagram/voice.md in a fresh container:
   mkdir -p ~/.claude/instagram && cp .claude/instagram/voice.md ~/.claude/instagram/)
+
+## brainscore.py (local addition)
+`ig-reel/brainscore.py` scores a reel script or a carousel on six "brain" channels
+(attention, emotion, memory, language, vision, hearing), draws a retention/swipe
+curve and a predicted VIRAL SCORE card in brand colours. Text heuristics only;
+recalibrate against real Instagram retention graphs once insights are available.
