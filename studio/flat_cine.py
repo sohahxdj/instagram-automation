@@ -185,7 +185,7 @@ def audio():
     mu *= np.minimum(1, tt / 2.0) * np.minimum(1, np.maximum(0, DUR + 0.8 - tt) / 2.0); mu *= 0.8 / np.abs(mu).max()
     if FE.SPEC.get("MUSIC") == "piano": mu = piano_dm(n, tt)
     gate = np.ones(n)
-    if OFF:   # full silence (music + sfx) through the switch-off pause
+    if OFF and FE.SPEC.get("OFF_MUTE", True):   # full silence (music + sfx) through the switch-off pause (OFF_MUTE=False keeps the bed)
         a_, b_ = int(OFF[0] * SR), int((OFF[0] + OFF[1]) * SR); f_ = int(0.03 * SR)
         gate[a_:b_] = 0; gate[a_ - f_:a_] = np.linspace(1, 0, f_); gate[b_:b_ + f_] = np.linspace(0, 1, f_)
     mu *= gate
@@ -209,7 +209,14 @@ def audio():
         elif kd == "thud": m = M(.35); add(t0, 0.35 * np.sin(2 * np.pi * (90 - 40 * m) * m) * np.exp(-m * 12))
         elif kd == "glitch":
             m = M(.45); g = rng.normal(0, 1, len(m)); g = np.repeat(g[::40], 40)[:len(m)]; add(t0, 0.14 * g * (np.sin(m * 70) > 0))
-    sx *= 0.85 / max(1e-6, np.abs(sx).max()); sx *= gate; wr(f"{VID}/sfx.wav", sx)
+    sx *= 0.85 / max(1e-6, np.abs(sx).max()); sx *= gate
+    if OFF:   # CRT switch-off sound: falling whine + static zap + low thump, synced to the collapse
+        t0 = OFF[0] - 0.1; m = M(0.45); f = 200 + 2600 * np.exp(-m * 14)
+        z = 0.5 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-m * 9)
+        z += 0.45 * np.convolve(rng.normal(0, 1, len(m)), np.ones(6) / 6, "same") * np.exp(-m * 30)
+        z += 0.6 * np.sin(2 * np.pi * (70 - 30 * m) * m) * np.exp(-m * 14)
+        add(t0, 0.75 * z / np.abs(z).max())
+    wr(f"{VID}/sfx.wav", sx)
 
 if __name__ == "__main__":
     a = sys.argv[1]
