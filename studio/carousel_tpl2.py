@@ -1,4 +1,4 @@
-"""Text-carousel template (black + blood-red glow, El Messiri body / Lalezar display, blood-red highlight box, faint watermark handle,
+"""Text-carousel template (black + blood-red glow, Noto Sans Arabic body (as reference) / Lalezar cover, blood-red highlight box, faint watermark handle,
 page counter, name header) — cloned layout of the user's high-reach carousel.
 usage (from studio/): python3 carousel_tpl2.py ../reels/carousel-rajul-barid"""
 import sys, os
@@ -19,7 +19,7 @@ NAME, HANDLE = "د. مـهـا أحـمـد", "@dr.maha_psychology"
 EMO = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
 
 def F(size, w="Bold"):
-    f = ImageFont.truetype("fonts/ElMessiri.ttf", size); f.set_variation_by_name(w); return f
+    f = ImageFont.truetype("fonts/NotoSansArabic.ttf", size); f.set_variation_by_name(w); return f   # same font as the reference carousel
 D = lambda size: ImageFont.truetype("fonts/Lalezar-Regular.ttf", size)   # display font for cover / punch lines / button
 def glow_text(im, xy, txt, f, fill, glow=(200, 10, 25), r=14, k=1.0):
     lay = Image.new("RGBA", (W, H)); ImageDraw.Draw(lay).text(xy, txt, font=f, fill=glow + (int(230 * k),), anchor="mm", direction="rtl")
@@ -53,7 +53,7 @@ def watermark(im, spots=((370, 480), (782, 958))):
     im.paste(Image.alpha_composite(im.convert("RGBA"), lay).convert("RGB"))
 
 def body(im, paras, size=56, maxw=780, cy=640, gap=44):
-    d = ImageDraw.Draw(im); f = F(size); fp = D(int(size * 1.3)); lh = int(size * 1.42); lhp = int(size * 1.5)
+    d = ImageDraw.Draw(im); f = F(size); fp = F(int(size * 1.08), "ExtraBold"); lh = int(size * 1.32); lhp = int(size * 1.42)
     blocks = [(True, wrap(p[1:], fp, maxw)) if p.startswith("!") else (False, wrap(p, f, maxw)) for p in paras]
     tot = sum(len(b) * (lhp if pu else lh) for pu, b in blocks) + gap * (len(blocks) - 1); y = cy - tot / 2
     for pu, b in blocks:
@@ -84,7 +84,7 @@ def product(n, total, paras, btn, ch="💬"):
     book = Image.open("assets/book.png").convert("RGBA"); app = Image.open("assets/app.png").convert("RGBA")
     ph = int(1035 - y - 40); book = book.resize((int(book.width * ph * 0.95 / book.height), int(ph * 0.95)), Image.LANCZOS); app = app.resize((int(app.width * ph / app.height), ph), Image.LANCZOS)
     top = int(y + 30); im.paste(book, (W // 2 - book.width + 10, top + 10), book); im.paste(app, (W // 2 + 20, top), app)
-    fb = D(60); tw = fb.getlength(btn, direction="rtl"); e = emoji(ch, 52); bw = tw + e.width + 110
+    fb = F(50, "ExtraBold"); tw = fb.getlength(btn, direction="rtl"); e = emoji(ch, 52); bw = tw + e.width + 110
     lay = Image.new("RGBA", (W, H)); ImageDraw.Draw(lay).rounded_rectangle((W / 2 - bw / 2, 1065, W / 2 + bw / 2, 1165), 26, fill=(210, 0, 22, 210))
     im.paste(Image.alpha_composite(im.convert("RGBA"), lay.filter(ImageFilter.GaussianBlur(28))).convert("RGB")); d = ImageDraw.Draw(im)
     d.rounded_rectangle((W / 2 - bw / 2, 1065, W / 2 + bw / 2, 1165), 26, fill=RED)
@@ -92,26 +92,42 @@ def product(n, total, paras, btn, ch="💬"):
     im.paste(e, (int(W / 2 + tw / 2 - (e.width + 16) / 2 + 16), 1115 - e.height // 2), e)
     return im
 
+SETS = {
+ "rajul-barid": dict(cover=("لا تلاحقين الرجل\nالبارد..", "بس ازرعي فكرة\nواحدة في راسه :"), cy3=690, slides=[
+   ["كمدربة علاقات، شفت بنات كثير يفقدون قوتهم أول ما يبدأون يلاحقون الرجل!",
+    "الحقيقة إن الرجال ما ينفع معهم الضغط ولا العتاب.. يتجاوبون أكثر مع الفضول والتوتر الداخلي الي تخلقينه فيهم",
+    "!كيف يا مها؟"],
+   ["وحدة من عميلاتي \"ريم\" حست إنه جالس يبعد عنها وما عاد يرد.. تغير وصار بارد وبعيد وكانت تبي ترسله وتصلح الوضع..",
+    "!قلت لها لازم تتوقفين !!",
+    "و تسوي شيء واحد بس: تزرع أثر نفسي.. رسالة ما تطلب فيها شيء، بس تعلق في باله"],
+   ["رسالة تحرك فضوله ومشاعره وتلمس كبرياءه، وتخليه يخاف يخسرها بنفس الوقت...",
+    "!وهالشيء قلب الطاولة!",
+    "رجع راسلها اليوم الثاني.. وبعدها مرة ثانية.. وبعدين صار متعلق فيها"],
+   ["بس هالشي مايصير بحركات عشوائيه او دراما مراهقه...",
+    "!علمته لآلاف البنات وكلهم لقوا نفس النتيجة",
+    "رجالهم تغيّروا صاروا يسألون، يبادرون ويتعلقون فيهم من غير ما يلاحقونهم ولا مرة..."]],
+   prod="تبين تعرفين كيف تتعاملين مع الرجل البارد والمهمل خطوة بخطوة؟ كل الاساليب والتكتيكات النفسية وكيف تتعاملين بذكاء مع الرجل في كتاب «سيكولوجية السيطرة» وتطبيق «طوارئ العلاقة» !"),
+ "tihibni": dict(cover=("لا تسألينه\n«تحبني؟»..", "هالسؤال بالذات\nيطيّح قيمتك عنده :"), cy3=680, slides=[
+   ["كمختصة نفسية، شفت بنات كثير يسألون هالسؤال عشان يطمنون.. ويطلعون منه أكثر قلق!",
+    "الحقيقة إن الرجل ما يحس بقيمتك من أسئلتك.. يحس فيها من هدوءك وثقتك والغموض اللي فيك",
+    "!طيب وش أسوي يا مها؟"],
+   ["تخيلي بنت كل ما حست إنه بعيد ترسله: \"تحبني؟\" \"ليش تغيرت؟\".. وهو كل مرة يرد أقصر وأبرد من اللي قبلها..",
+    "!السؤال نفسه هو المشكلة!",
+    "لأنه يوصله رسالة وحدة بس: إنك خايفة تخسرينه.. وإن قلبك مضمون عنده"],
+   ["والرجل إذا حس إنه مضمون.. يرتاح، ويبطّل يحاول، ويبرد أكثر...",
+    "!بدال السؤال.. سوي العكس!",
+    "اهدي، اشغلي نفسك بحياتك، وخلي حضورك أقل وأثمن.. وشوفي كيف يبدأ هو اللي يسأل"],
+   ["بس هالشي ما يصير بتجاهل عشوائي ولا بألعاب نكد...",
+    "!له خطوات نفسية محسوبة",
+    "توازن بين الدفا والغموض.. يخليه يتعلق فيك ويسأل عنك من غير ما تطلبين ولا مرة..."]],
+   prod="تبين تعرفين وش تقولين ووش تسوين بدال «تحبني؟» خطوة بخطوة؟ كل الأساليب والتكتيكات النفسية اللي تخلي الرجل هو اللي يلاحقك في كتاب «سيكولوجية السيطرة» وتطبيق «طوارئ العلاقة» !"),
+}
+
 if __name__ == "__main__":
-    out = sys.argv[1]; os.makedirs(out, exist_ok=True); T = 6; S = []
-    S.append(cover("لا تلاحقين الرجل\nالبارد..", "بس ازرعي فكرة\nواحدة في راسه :"))
-    im = base(2, T); watermark(im); body(im, [
-        "كمدربة علاقات، شفت بنات كثير يفقدون قوتهم أول ما يبدأون يلاحقون الرجل!",
-        "الحقيقة إن الرجال ما ينفع معهم الضغط ولا العتاب.. يتجاوبون أكثر مع الفضول والتوتر الداخلي الي تخلقينه فيهم",
-        "!كيف يا مها؟"]); S.append(im)
-    im = base(3, T); watermark(im); body(im, [
-        "وحدة من عميلاتي \"ريم\" حست إنه جالس يبعد عنها وما عاد يرد.. تغير وصار بارد وبعيد وكانت تبي ترسله وتصلح الوضع..",
-        "!قلت لها لازم تتوقفين !!",
-        "و تسوي شيء واحد بس: تزرع أثر نفسي.. رسالة ما تطلب فيها شيء، بس تعلق في باله"], cy=690); S.append(im)
-    im = base(4, T); watermark(im); body(im, [
-        "رسالة تحرك فضوله ومشاعره وتلمس كبرياءه، وتخليه يخاف يخسرها بنفس الوقت...",
-        "!وهالشيء قلب الطاولة!",
-        "رجع راسلها اليوم الثاني.. وبعدها مرة ثانية.. وبعدين صار متعلق فيها"]); S.append(im)
-    im = base(5, T); watermark(im); body(im, [
-        "بس هالشي مايصير بحركات عشوائيه او دراما مراهقه...",
-        "!علمته لآلاف البنات وكلهم لقوا نفس النتيجة",
-        "رجالهم تغيّروا صاروا يسألون، يبادرون ويتعلقون فيهم من غير ما يلاحقونهم ولا مرة..."]); S.append(im)
-    S.append(product(6, T, ["تبين تعرفين كيف تتعاملين مع الرجل البارد والمهمل خطوة بخطوة؟ كل الاساليب والتكتيكات النفسية وكيف تتعاملين بذكاء مع الرجل في كتاب «سيكولوجية السيطرة» وتطبيق «طوارئ العلاقة» !"],
-                     "اكتبي «سيطرة» بالتعليقات!"))
+    out = sys.argv[1]; os.makedirs(out, exist_ok=True); T = 6; C = SETS[os.path.basename(out.rstrip("/")).replace("carousel-", "")]
+    S = [cover(*C["cover"])]
+    for i, paras in enumerate(C["slides"]):
+        im = base(i + 2, T); watermark(im); body(im, paras, cy=C["cy3"] if i == 1 else 640); S.append(im)
+    S.append(product(6, T, [C["prod"]], "اكتبي «سيطرة» بالتعليقات!"))
     for i, im in enumerate(S, 1): im.convert("RGB").save(f"{out}/slide_{i}.jpg", quality=95)
     print("ok", out)
