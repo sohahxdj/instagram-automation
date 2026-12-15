@@ -58,13 +58,21 @@ def body(im, paras, size=56, maxw=780, cy=640, gap=44):
     tot = sum(len(b) * (lhp if pu else lh) for pu, b in blocks) + gap * (len(blocks) - 1); y = cy - tot / 2
     for pu, b in blocks:
         for l in b:
+            em = l[0] if l[:1] in ("❌", "✅") else None
+            if em:   # leading status emoji: draw text, then the emoji at the RTL start (right side)
+                l = l[1:].strip(); fo = fp if pu else f; tw = fo.getlength(l, direction="rtl"); e = emoji(em, int(size * 0.9))
+                x0 = W / 2 - (e.width + 18) / 2
+                if pu: glow_text(im, (x0, y + lhp / 2), l, fp, PUNCH, r=16, k=0.8)
+                else: ImageDraw.Draw(im).text((x0, y + lh / 2), l, font=f, fill=WHITE, anchor="mm", direction="rtl")
+                hh = lhp if pu else lh; im.paste(e, (int(x0 + tw / 2 + 18), int(y + hh / 2 - e.height / 2)), e); y += hh; continue
             if pu: glow_text(im, (W / 2, y + lhp / 2), l, fp, PUNCH, r=16, k=0.8); y += lhp
             else: ImageDraw.Draw(im).text((W / 2, y + lh / 2), l, font=f, fill=WHITE, anchor="mm", direction="rtl"); y += lh
         y += gap
     return y
 
+TOTAL = 6
 def cover(white, red):
-    im = base(1, 6); d = ImageDraw.Draw(im); f = D(108); lh = 132
+    im = base(1, TOTAL); d = ImageDraw.Draw(im); f = D(108); lh = 132
     wl = white.split("\n"); rl = red.split("\n"); tot = (len(wl) + len(rl)) * lh; y = 690 - tot / 2
     for l in wl: d.text((W / 2, y + lh / 2), l, font=f, fill=WHITE, anchor="mm", direction="rtl"); y += lh
     boxes = []
@@ -135,13 +143,21 @@ SETS = {
     "!له توازن نفسي دقيق",
     "بين الاهتمام والغموض.. يخليه هو اللي ينتظر ردك ويفكر فيك أكثر..."]],
    prod="تبين تعرفين متى تردين، ووش تقولين، وكيف تخلين رسايلك تشغل باله خطوة بخطوة؟ كل الأساليب والتكتيكات النفسية في كتاب «سيكولوجية السيطرة» وتطبيق «طوارئ العلاقة» !"),
+ "aghlat-zaal": dict(cover=("٣ أغلاط\nبعد الزعل..", "تخليه ما يرجع\nلك أبد :"), cy3=640, slides=[
+   ["الزعل مو اللي يبعده..", "!ردة فعلك بعده هي اللي تقرر إذا بيرجع ولا لا."],
+   ["!١. تلاحقينه بالرسايل والعتاب", "كل رسالة زيادة تقول له: أنا مضمونة.. خذ راحتك."],
+   ["!٢. ستوريات التلميح", "أغنية حزينة، اقتباس عن الخذلان.. يشوفها ويعرف إنك تنتظرينه."],
+   ["!٣. ترجعين من أول «هلا»", "يتعلّم إن زعلك ما له ثمن.. فيكررها."],
+   ["❌ لا تلاحقين", "❌ لا تلمّحين", "❌ لا ترجعين بسرعة", "!✅ الهدوء والغياب المحسوب هو اللي يرجّعه"]],
+   prod="وش تسوين بالضبط بعد الزعل؟ خطوة بخطوة في كتاب «سيكولوجية السيطرة» وتطبيق «طوارئ العلاقة» !"),
 }
 
 if __name__ == "__main__":
-    out = sys.argv[1]; os.makedirs(out, exist_ok=True); T = 6; C = SETS[os.path.basename(out.rstrip("/")).replace("carousel-", "")]
+    out = sys.argv[1]; os.makedirs(out, exist_ok=True); C = SETS[os.path.basename(out.rstrip("/")).replace("carousel-", "")]
+    T = TOTAL = len(C["slides"]) + 2
     S = [cover(*C["cover"])]
     for i, paras in enumerate(C["slides"]):
         im = base(i + 2, T); watermark(im); body(im, paras, cy=C["cy3"] if i == 1 else 640); S.append(im)
-    S.append(product(6, T, [C["prod"]], "اكتبي «سيطرة» بالتعليقات!"))
+    S.append(product(T, T, [C["prod"]], "اكتبي «سيطرة» بالتعليقات!"))
     for i, im in enumerate(S, 1): im.convert("RGB").save(f"{out}/slide_{i}.jpg", quality=95)
     print("ok", out)
