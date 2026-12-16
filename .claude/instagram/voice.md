@@ -76,3 +76,8 @@ Only real, verified numbers and testimonials. Leave `{{شهادة حقيقية}}
 - Hashtags (replaces the 21 fixed ones): #د_مها_أحمد #سيكولوجية_الرجل #العلاقات_العاطفية #علم_النفس #الهالة_المسيطرة + one topic tag.
 - Cadence target: a post roughly every 2 h, KSA 07:00–22:00.
 - brainscore.py under-rates this long format (competitor's 3.5M/1.7M reels score 46–49); judge these scripts by template fit, not the number.
+
+## Voice + sync rules (2026-12-16)
+- Gemini TTS (gemini-3.8-flash-tts, voice Leda): send the script text only. Any style prefix («بسرعة وحماس:») gets spoken aloud. Speed comes from tighten.py.
+- On-screen text timing comes from forced alignment (studio/falign.py, torchaudio MMS_FA + uroman): each phrase appears 0.04 s before its first word. Never estimate timing from pauses again.
+- Pipeline: studio/auto_spec.py <dir> <cfg> → tighten + OFF gap → build_cine.sh.
