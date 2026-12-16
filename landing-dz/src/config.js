@@ -11,8 +11,10 @@ export const ACCOUNT_LABEL = "سيكولوجية السيطرة";
 export const CHARGILY_URL = "";
 
 // وين تبعت الزبونة صورة الوصل (رابط واتساب https://wa.me/213XXXXXXXXX أو رابط حسابك)
-export const RECEIPT_URL = "";
-export const RECEIPT_LABEL = "ابعتي صورة الوصل";
+export const WHATSAPP = "https://wa.me/213780094255";
+export const RECEIPT_URL = WHATSAPP + "?text=" + encodeURIComponent("السلام عليكم، خلّصت الباقة (1500 دج) بـ بريدي موب، وهادي صورة الوصل 👇");
+export const ASK_URL = WHATSAPP + "?text=" + encodeURIComponent("السلام عليكم أ. سهام، عندي سؤال على باقة سيكولوجية السيطرة");
+export const RECEIPT_LABEL = "ابعتي صورة الوصل في واتساب";
 
 // حسابك الجديد (يظهر في أسفل الصفحة إذا عبّيتيه)
 export const SOCIAL_URL = "";

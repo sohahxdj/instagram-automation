@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import Lenis from "lenis";
-import { BUY_LABEL, PRICE, SOCIAL_URL, SOCIAL_LABEL, TESTIMONIALS } from "./config.js";
+import { BUY_LABEL, PRICE, SOCIAL_URL, SOCIAL_LABEL, TESTIMONIALS, ASK_URL } from "./config.js";
 import PayModal from "./PayModal.jsx";
 
 const Scene = lazy(() => import("./Scene.jsx"));
@@ -31,8 +31,8 @@ const APP_FEATURES = [
 const FAQ = [
   ["لمين هاد الباقة؟", "لكل امرأة حابة تفهم كيفاش يخمّم الراجل، وتحبس تكون هي اللي تجري ورا الاهتمام."],
   ["شحال السومة وكيفاش نخلّص؟", "1500 دج برك، الكتاب والتطبيق مع بعض. تخلّصي بـ بريدي موب ولا CCP: تنسخي الـRIP، تبعتي المبلغ، وتبعتيلنا صورة الوصل."],
-  ["كيفاش نستلم الباقة؟", "كي نتأكدو من الوصل، نبعتولك الكتاب والتطبيق في الخاص."],
-  ["نقدر نسقسي قبل ما نشري؟", "أكيد، ابعتيلنا في الخاص ولا علّقي «سيطرة» على أي فيديو ونردو عليك."],
+  ["كيفاش نستلم الباقة؟", "تبعتيلنا صورة الوصل في واتساب، وكي نتأكدو منو نبعتولك الكتاب والتطبيق طول في واتساب."],
+  ["نقدر نسقسي قبل ما نشري؟", "أكيد، اضغطي على زر واتساب اللي تحت وسقسي واش حبيتي، ولا علّقي «سيطرة» على أي فيديو."],
 ];
 
 let openPay = () => {};
@@ -171,6 +171,9 @@ export default function App() {
             <motion.details key={q} {...up}><summary>{q}</summary><p>{a}</p></motion.details>
           ))}
         </div>
+        <motion.div className="center" {...up}>
+          <a className="wa" href={ASK_URL} target="_blank" rel="noopener">💬 سقسي أ. سهام في واتساب</a>
+        </motion.div>
       </section>
 
       {/* 6. FINAL */}
@@ -179,12 +182,13 @@ export default function App() {
           <h2>ما تستنايش <em>حتى يتبدّل هو</em>..<br />بدّلي اللعبة انتي.</h2>
           <Price />
           <Cta big />
-          <p className="micro">ولا علّقي <b>«سيطرة»</b> على أي فيديو ويوصلك كلش في الخاص</p>
+          <p className="micro">عندك سؤال؟ <a href={ASK_URL} target="_blank" rel="noopener">سقسينا في واتساب</a></p>
         </motion.div>
       </section>
 
       <footer className="foot">
         {SOCIAL_URL && <a href={SOCIAL_URL} target="_blank" rel="noopener">{SOCIAL_LABEL}</a>}
+        <a href={ASK_URL} target="_blank" rel="noopener">واتساب</a>
         <span>© أ. سهام مقراني</span>
       </footer>
 
