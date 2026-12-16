@@ -47,3 +47,8 @@ stories/promo/*/m_*.png
 reels/drama-*/voice_f.wav
 reels/chat-*/tts/
 reels/chat-*/tts_old/
+reels/dz/*/tts/
+reels/dz/*/still_*.png
+reels/dz/*/whole.wav
+studio/assets_dz/*.tmp
+reels/dz/*/*.wav
