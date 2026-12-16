@@ -6,6 +6,7 @@ import flat_cine as FC
 FE = FC.FE
 W_, M_ = "w", "m"
 P = lambda k, x, flip=False: ("person", dict(k=k, x=x, y=1590, s=1.22, flip=flip))
+A = lambda k, x, mood, pose, flip=False: ("actor", dict(k=k, x=x, y=1590, s=1.3, flip=flip, fade=False, acts=[(0.0, mood, pose, {})]))
 E = lambda ch, x, y, size=130: ("emoji", dict(ch=ch, x=x, y=y, size=size))
 CFG = {
     "cine12-atab": ([("لا تعاتبينه..", "c"), ("قولي له هالجملة", "h"), ("وهو بنفسه يتغيّر", "s")],
@@ -20,6 +21,16 @@ CFG = {
                              [P(W_, 300), P(M_, 780, True), E("⏰", 120, 960), E("🏠", 960, 960)]),
     "cine12-dumoo": ([("لا تصدقين دموعه", "c"), ("بعد الخيانة", "h"), ("٣ علامات تكشفه", "s")],
                      [P(W_, 300), P(M_, 780, True), E("🔍", 120, 960), E("😭", 960, 960)]),
+    "cine12-yinhbil": ([("٣ حركات", "c"), ("تخليه ينهبل فيك", "h"), ("والثالثة خطيرة", "s")],
+                       [A(W_, 300, "wink", "count"), A(M_, 780, "love", "head", True), E("🤯", 960, 900), E("💅", 120, 900)]),
+    "cine12-takil-aqla": ([("حركة وحدة", "c"), ("تاكل عقله", "h")],
+                          [A(W_, 300, "smug", "shh"), A(M_, 780, "love", "head", True), E("🧠", 960, 900), E("🤫", 120, 900)]),
+    "cine12-la-tqoolinha": ([("لا تقولين له", "c"), ("هالـ٣ جمل", "h"), ("لو تبينه يبقى", "s")],
+                            [A(W_, 300, "shock", "mouth"), A(M_, 780, "bored", "cross", True), E("🤐", 120, 900), E("💔", 960, 900)]),
+    "cine12-mashghoola": ([("لا تختفين ٣ أيام", "c"), ("سوّي هالشي بداله", "h")],
+                          [A(W_, 300, "cool", "text"), A(M_, 780, "worry", "head", True), E("👻", 120, 900), E("📱", 960, 900)]),
+    "cine12-yisrif": ([("كلمة وحدة", "c"), ("تخليه يصرف عليك", "h"), ("وهو مبسوط", "s")],
+                      [A(W_, 300, "love", "heart"), A(M_, 780, "laugh", "money", True), E("💸", 960, 900), E("☕", 120, 900)]),
 }
 name = os.path.basename(os.path.normpath(FE.VID)); lines, els = CFG[name]
 img = FE.BG.copy(); st = {}

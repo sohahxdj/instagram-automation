@@ -75,7 +75,10 @@ def draw_scene(i, t):
     s = SC[i]; u = t - s["t"]; img = FE.BG.copy(); st = {}
     if s.get("chap"):
         n, _ = s["chap"]; k = eo(u / 0.35) * (1 - eo((u - 1.6) / 0.6)); paste(img, numeral(n), 540, 1120, k, back(u / 0.45) * (1 - 0.35 * eo((u - 1.3) / 0.5)))
-    for t0, kind, p in s.get("els", []): FE.draw_el(img, t, t0, kind, p, st)
+    many = sum(text_img(x_, k_).height - 22 for _, x_, k_ in s.get("lines", [])) > 380   # 3 text lines -> shrink actors so heads stay clear of the text
+    for t0, kind, p in s.get("els", []):
+        if many and kind == "actor" and p.get("s", 1) < 2: p = dict(p, s=p.get("s", 1) * 0.84)
+        FE.draw_el(img, t, t0, kind, p, st)
     for x, y, r, sp in DUST:   # floating dust
         yy_ = (y - sp * t) % H; xx_ = x + math.sin(t * 0.7 + r) * 20; paste(img, dot(round(r)), xx_, yy_, 0.35 + 0.3 * math.sin(t * 1.3 + x))
     y = s.get("ty", 420)
