@@ -67,7 +67,8 @@ def cast_of(s):
     for k in "wmxyc":
         if k in who and k not in s_: s_.append(k)
     return s_
-LAYOUT = {1: [540], 2: [320, 760], 3: [230, 540, 850]}
+LAYOUT = {1: [540], 2: [300, 780], 3: [210, 540, 870]}
+FEET = 1700; TXT_TOP, TXT_BOT = 175, 690
 for s in SCN:
     cs = cast_of(s)
     if s["cast"] in ("lock", "product"): cs = [k for k in cs if k != "c"]
@@ -77,7 +78,7 @@ for s in SCN:
     if s["cast"] == "lock": xs = [910, 200, 540][:len(cs)]
     pos = {}
     for k, x in zip(cs, xs):
-        pos[k] = dict(x=x, y=1650 if not big else 1680, s=(92 if big else 80) if s["cast"] not in ("lock",) else 60)
+        pos[k] = dict(x=x, y=FEET, s=(84 if big else 74) if s["cast"] not in ("lock",) else 58)
     s["pos"] = pos
     # expression state timeline per character
     st = {k: [(s["t"], ("smile" if k in "wxc" else ("bored" if k == "m" else "smile"), "down"))] for k in pos}
@@ -188,62 +189,66 @@ def heart_img(sz): return emoji("❤️", sz)
 @functools.lru_cache(None)
 def name_tag(): return pill("أ. سهام", 30, bg=(196, 30, 40))
 
-def paste(img, im, cx, cy, a=1.0, s=1.0, rot=0.0, anchor="c"):
+BOXES = []
+def paste(img, im, cx, cy, a=1.0, s=1.0, rot=0.0, anchor="c", tag=None):
     if a <= 0.01 or s <= 0.01: return
     if abs(s - 1) > 0.01: im = im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.BILINEAR)
     if abs(rot) > 0.3: im = im.rotate(rot, expand=True, resample=Image.BICUBIC)
     if a < 0.999: im = im.copy(); im.putalpha(im.getchannel("A").point(lambda v: int(v * a)))
     x = int(cx - im.width / 2); y = int(cy - im.height / 2) if anchor == "c" else int(cy - im.height)
     l, t_ = max(0, -x), max(0, -y); r, b = min(im.width, W - x), min(im.height, H - y)
+    if tag and a > 0.3:
+        bb = im.getchannel("A").point(lambda v: 255 if v > 60 else 0).getbbox()
+        if bb: BOXES.append((tag, x + bb[0], y + bb[1], x + bb[2], y + bb[3]))
     if r > l and b > t_: img.alpha_composite(im.crop((l, t_, r, b)) if (l or t_ or r < im.width or b < im.height) else im, (x + l, y + t_))
 
 # ------------------------------------------------------------------ text: chunk pairs, word-by-word reveal
-TF = "Lalezar-Regular.ttf"; TSZ = 100; MAXW = 960
-def clean(t): return t.strip().rstrip(".").replace("اللولة:", "").replace("الثانية:", "").replace("الثالثة:", "").replace("القاعدة:", "القاعدة:").strip()
+TF = "Lalezar-Regular.ttf"; TSZ = 100; MAXW = 940
+def clean(t): return t.strip().rstrip(".").replace("اللولة:", "").replace("الثانية:", "").replace("الثالثة:", "").strip()
 @functools.lru_cache(None)
-def text_layout(txt, kind):
-    size = TSZ if kind == 0 else TSZ - 8; words = txt.split()
-    def wrap(f):
-        lines = [[]]
-        for w_ in words:
-            cand = " ".join(lines[-1] + [w_])
-            if f.getlength(cand, direction="rtl") <= MAXW or not lines[-1]: lines[-1].append(w_)
-            else: lines.append([w_])
-        return lines
-    f = font(TF, size); lines = wrap(f)
-    while len(lines) > 2 and size > 66: size -= 6; f = font(TF, size); lines = wrap(f)
-    lh = int(size * 1.12); col = CREAM if kind == 0 else PINK
-    img = Image.new("RGBA", (W, lh * len(lines) + 40)); d = ImageDraw.Draw(img); spans = []
+def wrap(txt, size):
+    f = font(TF, size); lines = [[]]
+    for w_ in txt.split():
+        cand = " ".join(lines[-1] + [w_])
+        if f.getlength(cand, direction="rtl") <= MAXW or not lines[-1]: lines[-1].append(w_)
+        else: lines.append([w_])
+    return lines
+def lh_of(size): return int(size * 1.13)
+@functools.lru_cache(None)
+def pair_size(txts):
+    """largest size so every chunk of the pair has <=2 lines and the pair fits in the text zone"""
+    for size in range(TSZ, 54, -4):
+        hs = [len(wrap(t_, size - (8 if j % 2 else 0))) * lh_of(size - (8 if j % 2 else 0)) for j, t_ in enumerate(txts)]
+        if all(len(wrap(t_, size)) <= 2 for t_ in txts) and sum(hs) + 16 * (len(txts) - 1) <= TXT_BOT - TXT_TOP: return size
+    return 56
+@functools.lru_cache(None)
+def text_img(txt, kind, size, nrev):
+    """the chunk with only its first nrev words drawn (each line right-aligned on the full line's right edge -> words never move)"""
+    size = size - (8 if kind else 0); f = font(TF, size); lines = wrap(txt, size); lh = lh_of(size); col = CREAM if kind == 0 else PINK
+    img = Image.new("RGBA", (W, lh * len(lines) + 30)); d = ImageDraw.Draw(img); left = nrev
     for j, ln in enumerate(lines):
-        s_ = " ".join(ln); lw = f.getlength(s_, direction="rtl"); xr = W / 2 + lw / 2; y = 20 + j * lh + lh / 2
-        d.text((W / 2, y), s_, font=f, fill=col + (255,), anchor="mm", direction="rtl")
-        for k in range(len(ln)):   # right edge -> left edge of prefix k+1 (RTL)
-            spans.append((j, xr - f.getlength(" ".join(ln[:k + 1]), direction="rtl") - 6, xr + 8))
-    sh = Image.new("RGBA", img.size); a = img.getchannel("A").filter(ImageFilter.GaussianBlur(10)).point(lambda v: int(v * 0.85))
-    sh.putalpha(a); sh = Image.composite(Image.new("RGBA", img.size, (12, 0, 2, 255)), sh, a) if False else sh
-    blk = Image.new("RGBA", img.size, (14, 0, 2, 0)); blk.putalpha(a)
-    out = Image.new("RGBA", img.size); out.alpha_composite(blk, (0, 6)); out.alpha_composite(img)
-    return out, spans, lh, len(lines), len(words)
+        if left <= 0: break
+        full = " ".join(ln); xr = W / 2 + f.getlength(full, direction="rtl") / 2; part = " ".join(ln[:left]); left -= len(ln)
+        d.text((xr, 15 + j * lh + lh / 2), part, font=f, fill=col + (255,), anchor="rm", direction="rtl")
+    a = img.getchannel("A"); sh = Image.new("RGBA", img.size, (14, 0, 2, 0)); sh.putalpha(a.filter(ImageFilter.GaussianBlur(9)).point(lambda v: int(v * 0.9)))
+    out = Image.new("RGBA", img.size); out.alpha_composite(sh, (0, 5)); out.alpha_composite(img); return out
 def draw_text(img, t, s):
     acts = s["acts"]; idx = [k for k, a in enumerate(acts) if a["t0"] <= t + 0.02]
     if not idx: return
-    k = idx[-1]; p0 = k - (k % 2); y = 300
+    k = idx[-1]; p0 = k - (k % 2); pr = tuple(clean(acts[j]["txt"]) for j in range(p0, min(p0 + 2, len(acts)))); size = pair_size(pr); y = TXT_TOP
     for kk in range(p0, min(p0 + 2, len(acts))):
         a = acts[kk]; u = t - a["t0"] + 0.02
         if u < 0: break
-        txt = clean(a["txt"]); lay, spans, lh, nl, nw = text_layout(txt, kk % 2)
+        txt = pr[kk - p0]; nw = len(txt.split())
         wt = a.get("wt") or [a["t0"]]; nrev = max(1, sum(1 for w_ in wt if w_ <= t + 0.03))
-        nrev = nrev if len(wt) == nw else max(1, round(nrev * nw / max(1, len(wt))))
-        ka = eo(u / 0.18)
-        mask = Image.new("L", lay.size, 0); md = ImageDraw.Draw(mask)
-        for j in range(nl):   # reveal: per line, rightmost visible prefix
-            ws = [(i_, sp) for i_, sp in enumerate(spans) if sp[0] == j and i_ < nrev]
-            if ws: md.rectangle((ws[-1][1][1], j * lh, W, (j + 1) * lh + 40), fill=255)
-        mask = mask.filter(ImageFilter.GaussianBlur(6))
-        lay2 = lay.copy(); lay2.putalpha(Image.fromarray((np.asarray(lay.getchannel("A")).astype(np.float32) * np.asarray(mask) / 255 * ka).astype(np.uint8)))
-        sc = 1.0 + 0.12 * (1 - eo(u / 0.22)) if kk == p0 else 1.0
-        paste(img, lay2, W / 2, y + lay.height / 2 + 18 * (1 - eo(u / 0.25)), 1, sc)
-        y += lay.height - 26
+        if len(wt) != nw: nrev = max(1, round(nrev * nw / max(1, len(wt))))
+        nrev = min(nrev, nw); tn = wt[min(nrev - 1, len(wt) - 1)] if len(wt) == nw else a["t0"]; kn = eo((t - tn + 0.03) / 0.12)
+        cur = text_img(txt, kk % 2, size, nrev)
+        if kn < 1 and nrev > 1:   # newest word fades in over the previous prefix
+            prv = text_img(txt, kk % 2, size, nrev - 1); cur = Image.blend(prv, cur, kn)
+        sc = 1.0 + 0.1 * (1 - eo(u / 0.22)) if kk == p0 else 1.0
+        paste(img, cur, W / 2, y + cur.height / 2 + 14 * (1 - eo(u / 0.25)), eo(u / 0.15), sc, tag="text")
+        y += cur.height - 14
 
 # ------------------------------------------------------------------ background + post
 BG = Image.fromarray(flat_bg.make_bg(7)).convert("RGBA")
@@ -271,6 +276,35 @@ def prev_pos(s, k):
     i = s["i"]
     if i and k in SCN[i - 1]["pos"]: return SCN[i - 1]["pos"][k]
     return None
+PLAN_MODE = [False]
+@functools.lru_cache(None)
+def plan(i):
+    """free spots for the step numeral and every emoji of scene i (relative to their target head), chosen once per scene"""
+    s = SCN[i]; tt = max(s["t"] + 0.5, s["e"] - 0.3)
+    PLAN_MODE[0] = True; BOXES.clear(); draw_scene(i, tt); PLAN_MODE[0] = False
+    obs = [b[1:] for b in BOXES if b[0] in ("char", "name", "bubble", "thought")] + [(0, 0, W, TXT_BOT + 12), (0, 1760, W, H)]
+    def hit(bx, m=10): return sum(max(0, min(bx[2], o[2]) + m - max(bx[0], o[0])) * max(0, min(bx[3], o[3]) + m - max(bx[1], o[1])) for o in obs)
+    def inside(bx): return bx[0] >= 20 and bx[2] <= W - 20
+    out = {}
+    if s.get("step"):
+        r = 96; cands = [(540, 1180), (880, 1180), (200, 1180), (880, 1420), (200, 1420), (880, 850), (200, 850), (540, 850), (540, 1450)]
+        best = min(cands, key=lambda c: hit((c[0] - r, c[1] - r, c[0] + r, c[1] + r)) + (0 if inside((c[0] - r, 0, c[0] + r, 0)) else 1e9))
+        out["num"] = best; obs.append((best[0] - r, best[1] - r, best[0] + r, best[1] + r))
+    for ai, a in enumerate(s["acts"]):
+        for j, (ch, w_) in enumerate(a["em"]):
+            pp_ = s["pos"].get(w_)
+            if pp_: hx, hy = pp_["x"], pp_["y"] - 9.6 * pp_["s"]
+            else: hx, hy = 540, (1000 if s["cast"] not in ("lock", "product") else 820)
+            r = 80 if (w_ == "c" and not pp_) else 66; side = 1 if hx < 540 else -1
+            offs = [(-190 * side, -40), (190 * side, -40), (-200 * side, 120), (200 * side, 120), (-180 * side, -170), (180 * side, -170),
+                    (-260 * side, 40), (260 * side, 40), (0, -190), (-220 * side, 260), (220 * side, 260), (-300 * side, -120), (300 * side, -120),
+                    (-150 * side, -210), (150 * side, -210), (-320 * side, 200), (320 * side, 200)] if pp_ else \
+                   [(0, 0), (260, 60), (-260, 60), (0, 190), (330, -80), (-330, -80), (260, 250), (-260, 250)]
+            def score(o):
+                bx = (hx + o[0] - r, hy + o[1] - r, hx + o[0] + r, hy + o[1] + r); return hit(bx) + (0 if inside(bx) else 1e9)
+            o = min(offs, key=lambda o: (score(o) > 0, score(o), offs.index(o)))
+            out[(ai, j)] = o; obs.append((hx + o[0] - r, hy + o[1] - r, hx + o[0] + r, hy + o[1] + r))
+    return out
 def draw_scene(i, t):
     s = SCN[i]; u = t - s["t"]; img = BG.copy()
     pulse = 0.5 + 0.5 * math.sin(t * 1.1)
@@ -319,29 +353,33 @@ def draw_scene(i, t):
         draw_char(c, k, x + dx, y - hop + bob, max(sc, 1.0), ex, pose, f, look, t, tilt)
         c.restore()
         p["_x"], p["_y"], p["_s"] = x + dx, y - hop + bob, sc
-    img.alpha_composite(cairo_to_pil(sf))
-    if s.get("step"):
-        k = eo(u / 0.25); big = 1 - eo((u - 0.5) / 0.4)
-        paste(img, numeral(s["step"]), 540 + 330 * (1 - big), 1000 - 300 * (1 - big), k, (0.7 + 0.6 * big) * back(u / 0.35))
+    cl = cairo_to_pil(sf); bb = cl.getchannel("A").point(lambda v: 255 if v > 60 else 0).getbbox()
+    if bb:
+        xs_ = sorted(p_.get("_x", p_["x"]) for p_ in s["pos"].values()); cuts = [0] + [int((xs_[j] + xs_[j + 1]) / 2) for j in range(len(xs_) - 1)] + [W]
+        al = cl.getchannel("A").point(lambda v: 255 if v > 60 else 0)
+        for j in range(len(cuts) - 1):
+            b_ = al.crop((cuts[j], 0, cuts[j + 1], H)).getbbox()
+            if b_: BOXES.append(("char", cuts[j] + b_[0], b_[1], cuts[j] + b_[2], b_[3]))
+    img.alpha_composite(cl)
+    if s.get("step") and not PLAN_MODE[0]:
+        k = eo(u / 0.25); nx, ny = plan(i)["num"]
+        paste(img, numeral(s["step"]), nx, ny + 6 * math.sin(t * 3), k, 0.72 * back(u / 0.35), tag="num")
     if cast == "c" or "c" in keys:
-        p = s["pos"]["c"]; paste(img, name_tag(), p.get("_x", p["x"]), p.get("_y", p["y"]) - 11.2 * p.get("_s", p["s"]), eo(u / 0.3), back(u / 0.4))
+        p = s["pos"]["c"]; paste(img, name_tag(), p.get("_x", p["x"]), p.get("_y", p["y"]) - 11.2 * p.get("_s", p["s"]), eo(u / 0.3), back(u / 0.4), tag="name")
     # per-act overlays
-    cnt = {}
-    for a in s["acts"]:
+    PL = plan(i) if not PLAN_MODE[0] else {}
+    for ai, a in enumerate(s["acts"]):
         ua = t - a["t0"]
         if ua < 0: continue
-        for (ch, w_) in a["em"]:
-            n = cnt.get(w_, 0); cnt[w_] = n + 1
-            hx, hy = head_xy(s, w_, t) if w_ != "c" else (540, 900 if cast not in ("lock", "product") else 760)
-            pp_ = s["pos"].get(w_);
-            if pp_: hx, hy = pp_.get("_x", hx), pp_.get("_y", pp_["y"]) - 9.6 * pp_.get("_s", pp_["s"])
-            side = (1 if hx < 540 else -1) if w_ != "c" else 1
-            ox = [190 * side, -190 * side, 200 * side, -200 * side][n % 4] if w_ != "c" else [0, 260, -260, 0][n % 4]
-            oy = [-60, -60, 110, 110][n % 4] if w_ != "c" else [0, 60, 60, -150][n % 4]
-            if w_ != "c" and len(s["pos"]) > 1: ox *= 0.8
+        for j, (ch, w_) in enumerate(a["em"]):
+            if PLAN_MODE[0]: break
+            pp_ = s["pos"].get(w_)
+            if pp_: hx, hy = pp_.get("_x", pp_["x"]), pp_.get("_y", pp_["y"]) - 9.6 * pp_.get("_s", pp_["s"])
+            else: hx, hy = 540, (1000 if cast not in ("lock", "product") else 820)
+            ox, oy = PL[(ai, j)]
             out = s["e"] - 0.15; fa = 1 - eo((t - out) / 0.15) if t > out else 1
-            paste(img, emoji_badge(ch, 150 if w_ == "c" else 118), hx + ox, hy + oy + math.sin(t * 3.3 + n) * 8, fa,
-                  back(ua / 0.3, 2.8), rot=12 * math.sin(ua * 9) * math.exp(-ua * 3))
+            paste(img, emoji_badge(ch, 150 if (w_ == "c" and not pp_) else 118), hx + ox, hy + oy + math.sin(t * 3.3 + j) * 8, fa,
+                  back(ua / 0.3, 2.8), rot=12 * math.sin(ua * 9) * math.exp(-ua * 3), tag="emoji")
         for (tx, w_) in a["b"]:
             hx, hy = head_xy(s, w_, t)
             pp_ = s["pos"].get(w_)
@@ -349,11 +387,11 @@ def draw_scene(i, t):
             else: hx, hy = 540, 1000
             bb = bubble(tx, 1 if hx < 540 else -1)
             bx = clamp(hx + (110 if hx < 540 else -110), bb.width / 2 + 10, W - bb.width / 2 - 10)
-            paste(img, bb, bx, hy - 135, eo(ua / 0.15), back(ua / 0.3, 2.6))
+            paste(img, bb, bx, hy - 125, eo(ua / 0.15), back(ua / 0.3, 2.6), tag="bubble")
         for (ch, w_) in a["t"]:
             hx, hy = head_xy(s, w_, t); pp_ = s["pos"].get(w_)
             if pp_: hx, hy = pp_.get("_x", hx), pp_.get("_y", pp_["y"]) - 9.6 * pp_.get("_s", pp_["s"])
-            paste(img, thought(ch), hx + 170, hy - 170 + math.sin(t * 2.5) * 6, eo(ua / 0.2), back(ua / 0.35))
+            paste(img, thought(ch), hx + (170 if hx < 540 else -170), hy - 90 + math.sin(t * 2.5) * 6, eo(ua / 0.2), 0.8 * back(ua / 0.35), tag="thought")
         for w_ in a["no"]:
             pp_ = s["pos"].get(w_)
             hx, hy = (pp_.get("_x", pp_["x"]), pp_.get("_y", pp_["y"]) - 6.5 * pp_.get("_s", pp_["s"])) if pp_ else (540, 1000)
@@ -370,7 +408,7 @@ def draw_scene(i, t):
                 paste(img, raindrop(), xx_, yy_, 0.8 * eo(ua / 0.3))
     if s["cast"] != "product": draw_text(img, t, s)
     else: draw_text(img, t, s)
-    ImageDraw.Draw(img).text((W // 2, 1790), "أ. سهام مقراني", font=font("Tajawal-Bold.ttf", 34), fill=(200, 150, 130, 200), anchor="mm", direction="rtl")
+    ImageDraw.Draw(img).text((W // 2, 1815), "أ. سهام مقراني", font=font("Tajawal-Bold.ttf", 34), fill=(200, 150, 130, 200), anchor="mm", direction="rtl")
     return img
 
 # ------------------------------------------------------------------ camera + fx
@@ -540,6 +578,23 @@ if __name__ == "__main__":
     a = sys.argv[1]
     if a == "stills":
         for ts in sys.argv[2:]: render(float(ts)).save(f"{D}/still_{ts}.png")
+    elif a == "check":   # overlap audit: text vs everything, and overlays vs each other, sampled through every phrase
+        bad = 0
+        for s in SCN:
+            for a_ in s["acts"]:
+                for tt in (a_["t0"] + 0.3, (a_["t0"] + a_["t1"]) / 2, a_["t1"] - 0.05):
+                    if tt >= s["e"] or (FZ0 <= tt < FZ1): continue
+                    BOXES.clear(); draw_scene(s["i"], tt); bx = list(BOXES)
+                    def ov(p, q, m=6): return p[1] < q[3] + m and q[1] < p[3] + m and p[2] < q[4] + m and q[2] < p[4] + m
+                    for i_, p_ in enumerate(bx):
+                        for q_ in bx[i_ + 1:]:
+                            pair = {p_[0], q_[0]}
+                            if p_[0] == q_[0] and p_[0] != "emoji": continue
+                            if pair & {"text"} or pair <= {"name", "bubble", "emoji", "num", "thought"} or pair in ({"char", "num"},):
+                                if ov(p_, q_): bad += 1; print(f"{RID} t={tt:.2f} scene{s['i']} {p_[0]}x{q_[0]} {p_[1:]} {q_[1:]} | {a_['txt'][:30]}")
+                    for p_ in bx:
+                        if p_[0] == "text" and p_[4] > TXT_BOT + 20: bad += 1; print(f"{RID} t={tt:.2f} text too low {p_[4]}")
+        print(RID, "overlaps:", bad)
     elif a == "dur": print(DUR)
     elif a == "audio": audio(); print("audio ok")
     else:

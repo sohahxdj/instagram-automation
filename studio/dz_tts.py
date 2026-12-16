@@ -170,3 +170,75 @@ def build_whole(rid):
 if __name__ == "__main__":
     ids = sys.argv[1:] or list(SC.S)
     for rid in ids: (build_whole if os.environ.get("WHOLE", "1") == "1" else build)(rid)
+
+
+# ---------------------------------------------------------------- v2: gentle edit + combined alignment (pauses + text length + Gemini prior)
+def build_aligned(rid):
+    R = SC.S[rid]; D = f"../reels/dz/{rid}"; scenes = R["scenes"]
+    x = load(f"{D}/whole.wav"); fr = int(0.01 * SR); n = len(x) // fr
+    rms = np.sqrt((x[:n * fr].reshape(n, fr) ** 2).mean(1))
+    loud = rms > max(10 ** (-50 / 20), rms.max() * 10 ** (-36 / 20))
+    idx = np.nonzero(loud)[0]; A0, A1 = max(0, idx[0] - 8), min(n, idx[-1] + 20)
+    sil = []; j = A0
+    while j < A1:
+        if not loud[j]:
+            k = j
+            while k < A1 and not loud[k]: k += 1
+            if k - j >= 6: sil.append((j, k))
+            j = k
+        else: j += 1
+    segs_chunks = [[c.strip() for c in sc["say"].split("..") if c.strip()] for sc in scenes]
+    flat = [(c, si, j == len(ch) - 1) for si, ch in enumerate(segs_chunks) for j, c in enumerate(ch)]
+    L = [nchars(f[0]) for f in flat]; cum = np.cumsum(L)[:-1] / sum(L); need = len(flat) - 1; isseg = [f[2] for f in flat[:-1]]
+    gem = json.load(open(f"{D}/align.json")); gst = [g[0] for g in gem[1:]]   # Gemini start of chunk i+1 (s)
+    tot = sum(e - s for s, e in sil); sp = lambda f: (f - A0 - sum(min(e, f) - s for s, e in sil if s < f)) / max(1, A1 - A0 - tot)
+    cand = [((s + e) / 2, e - s, sp((s + e) / 2)) for s, e in sil]; m = len(cand)
+    INF = 1e9; Dp = np.full((need + 1, m + 1), INF); P = {}; Dp[0, :] = 0
+    for i in range(1, need + 1):
+        for jj in range(i, m + 1):
+            c = cand[jj - 1]
+            cost = abs(c[2] - cum[i - 1]) * 3 + min(abs(c[0] / 100 - gst[i - 1]), 1.5) * 0.9 - min(c[1], 50) * (0.012 if isseg[i - 1] else 0.005)
+            q = min(range(i - 1, jj), key=lambda q: Dp[i - 1, q]); Dp[i, jj] = Dp[i - 1, q] + cost; P[i, jj] = q
+    jj = int(np.argmin(Dp[need, need:])) + need; B = []
+    for i in range(need, 0, -1): B.append(cand[jj - 1]); jj = P[i, jj]
+    B = sorted(B)   # boundary silences (mid, len, frac) between flat chunks
+    try:   # exact boundaries from the beep transcription where available
+        import dz_beep; eb = dz_beep.boundaries(rid); nfix = 0
+        for i_, e_ in enumerate(eb):
+            if e_ is not None:
+                c_ = [c for c in cand if c[0] == e_]
+                if c_ and B[i_][0] != e_: B[i_] = c_[0]; nfix += 1
+        B = sorted(B); print(f"  {rid}: beep boundaries {sum(e is not None for e in eb)}/{len(eb)}, changed {nfix}", flush=True)
+    except FileNotFoundError: pass
+    bsil = []
+    for b in B:
+        s_ = [q for q in sil if q[0] <= b[0] <= q[1]][0]; bsil.append(s_)
+    # walk the audio, building output; keep word edges intact (pad inside silences), squeeze long pauses smoothly
+    fade = lambda y, d=0.012: (y * np.minimum(1, np.minimum(np.arange(len(y)), np.arange(len(y))[::-1]) / (d * SR))) if len(y) else y
+    out, tim, t = [], [], 0.0
+    starts = [A0] + [s_[1] - min(9, (s_[1] - s_[0]) // 2) for s_ in bsil]   # chunk speech start (frames, with 120 ms lead-in)
+    ends = [s_[0] + min(15, (s_[1] - s_[0]) // 2) for s_ in bsil] + [A1]      # chunk speech end (180 ms tail kept)
+    ci = 0
+    for si, ch in enumerate(segs_chunks):
+        seg = dict(t0=t, chunks=[])
+        for j, c in enumerate(ch):
+            a, b = starts[ci], ends[ci]; y = x[a * fr:b * fr]
+            # squeeze inner pauses > 0.34 s down to 0.24 s (cut in the middle with fades)
+            parts, p0 = [], a
+            for s_, e_ in sil:
+                if a < s_ and e_ < b and e_ - s_ > 34:
+                    parts.append(fade(x[p0 * fr:(s_ + 12) * fr])); p0 = e_ - 12
+            parts.append(fade(x[p0 * fr:b * fr])); y = np.concatenate(parts)
+            seg["chunks"].append(dict(t0=t, t1=t + len(y) / SR, txt=c)); out.append(y); t += len(y) / SR
+            if j < len(ch) - 1:
+                g = 0.06; out.append(np.zeros(int(g * SR))); t += g
+            ci += 1
+        seg["t1"] = t; tim.append(seg)
+        sc = scenes[si]; nx = scenes[min(si + 1, len(scenes) - 1)]
+        gap = 0.6 if si == 0 else (0.25 if sc.get("cast") in ("lock", "product") or nx.get("cast") in ("lock", "product") else 0.16)
+        out.append(np.zeros(int(gap * SR))); t += gap
+    v = np.concatenate(out); v = v / max(1e-6, np.abs(v).max()) * 0.92
+    w = wave.open(f"{D}/voice.wav", "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((v * 32767).astype(np.int16).tobytes()); w.close()
+    json.dump(dict(dur=t, hook_end=tim[0]["t1"], segs=tim), open(f"{D}/timing.json", "w"), ensure_ascii=False, indent=0)
+    dev = [round(b[0] / 100 - g, 2) for b, g in zip(B, gst)]
+    print(rid, "voice", round(t, 1), "s  | max |pause-gemini| =", max(map(abs, dev)), flush=True)
