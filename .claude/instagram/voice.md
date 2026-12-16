@@ -67,3 +67,12 @@ Only real, verified numbers and testimonials. Leave `{{شهادة حقيقية}}
 - Voice is tightened before building: `python3 tighten.py <dir> 1.06 0.18` (pauses capped at 0.18s, tempo 1.06), spec times stay on the raw voice and go through `MP()`.
 - Quick camera switch-off right after the hook, in a natural silence (never mid-word), with the switch-off sound; music keeps playing: `OFF = (TP, 0.6)`, `OFF_MUTE = False`.
 - On-screen text follows the recorded voice exactly, including a "الرابط بالبايو" CTA when the voice says it.
+
+## Sales defaults (approved 2026-12-16, after the femme.elle1 study)
+- Every reel ends with a bio-link CTA naming the bundle: «كل الأساليب … في باقة «الهالة المسيطرة»: كتاب «سيكولوجية السيطرة» وتطبيق «طوارئ العلاقة».. الرابط بالبايو، مثبت فوق». «سيطرة» in comments is the secondary ask.
+- Script template: forbidden-command hook → mirror the exact mistake (quotes) → «المشكلة مو فيك» + one male-psychology law → 1–2 numbered steps → withhold the last step/timing (open loop the book closes) → CTA. 40–60 s.
+- No invented client stories or «علّمته لآلاف» claims; use real stories only if Dr. Maha supplies them.
+- Caption: hook + «الطريقة كاملة في باقة «الهالة المسيطرة».. الرابط بالبايو 👆» / «💬 أو اكتبي «سيطرة» بالتعليقات ويوصلك الرابط بالخاص 👇».
+- Hashtags (replaces the 21 fixed ones): #د_مها_أحمد #سيكولوجية_الرجل #العلاقات_العاطفية #علم_النفس #الهالة_المسيطرة + one topic tag.
+- Cadence target: a post roughly every 2 h, KSA 07:00–22:00.
+- brainscore.py under-rates this long format (competitor's 3.5M/1.7M reels score 46–49); judge these scripts by template fit, not the number.
