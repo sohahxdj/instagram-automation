@@ -81,3 +81,7 @@ Only real, verified numbers and testimonials. Leave `{{شهادة حقيقية}}
 - Gemini TTS (gemini-3.8-flash-tts, voice Leda): send the script text only. Any style prefix («بسرعة وحماس:») gets spoken aloud. Speed comes from tighten.py.
 - On-screen text timing comes from forced alignment (studio/falign.py, torchaudio MMS_FA + uroman): each phrase appears 0.04 s before its first word. Never estimate timing from pauses again.
 - Pipeline: studio/auto_spec.py <dir> <cfg> → tighten + OFF gap → build_cine.sh.
+
+## Fixed caption (user, 2026-12-16) — replaces every earlier caption/hashtag rule
+Use exactly, for every reel:
+رابط باقة سيكولوجية السيطرة في البايو اعلى صفحتي...#سيكولوجية_السيطرة #علم_النفس #tiktok #foryou #د_مها_أحمد #سيكولوجية_السيطرة #سيكولوجية_السيطرة #علم_النفس #tiktok
