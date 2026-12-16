@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<!-- تصميم نوع 5 — الأيقونات المضيئة على أسود. صفحة 540×960 (×2 = 1080×1920) -->
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Alexandria:wght@600;700;800&family=Aref+Ruqaa:wght@700&family=Inter:wght@600&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:540px;height:960px;overflow:hidden;background:#000;color:#fff;font-family:Alexandria,'Noto Color Emoji'}
+#bg{position:absolute;inset:0}
+#hook{position:absolute;top:196px;left:30px;right:30px;text-align:center;font-weight:700;font-size:23px;line-height:34px;color:#fff;text-shadow:0 0 10px rgba(255,255,255,.15)}
+#st{position:absolute;inset:0}
+.ic{position:absolute;left:170px;top:385px;width:200px;height:200px;overflow:visible}
+.ic *{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.ic .f{fill:currentColor;stroke:none}
+#wd{position:absolute;top:612px;left:0;right:0;text-align:center;font-family:Lalezar;font-size:44px;line-height:1}
+.big{position:absolute;left:0;right:0;top:420px;text-align:center;font-family:Lalezar;font-size:96px;line-height:1.1;white-space:nowrap}
+.pill{position:absolute;left:50%;transform:translateX(-50%);border:2px solid #F5C26B;color:#F5C26B;border-radius:22px;padding:5px 22px 3px;font-weight:700;font-size:17px;white-space:nowrap;box-shadow:0 0 12px rgba(245,194,107,.45)}
+.ft{position:absolute;top:820px;left:0;right:0;text-align:center;font-family:Inter;font-weight:600;font-size:14px;color:#5d5d5d;direction:ltr}
+</style></head><body>
+<div id="bg"></div><div id="hook"></div><div id="st"></div><div id="wd"></div>
+<div class="ft">@sandouq.alshouq</div>
+<script>const Q=new URLSearchParams(location.search);document.write('<script src="'+(Q.get('v')||'s1v')+'.js"><\/script>');</script>
+<script>
+const COL={gold:'#F5C26B',rose:'#FF5C8A',red:'#FF3B4E',blue:'#5EC8FF',purple:'#B07CFF',white:'#FFFFFF',mint:'#5CF2C0',pink:'#F2B8C9'};
+const man=(x=0)=>`<g transform="translate(${x},0)"><circle cx="50" cy="16" r="9"/><rect x="40" y="29" width="20" height="34" rx="7"/><path d="M45 63V92M55 63V92M40 34L35 58M60 34L65 58"/></g>`;
+const woman=(x=0)=>`<g transform="translate(${x},0)"><circle cx="50" cy="15" r="8.5"/><path d="M40 16Q39 3 50 3Q61 3 60 16V31M40 16V31"/><path d="M44 29L36 76H64L56 29Z"/><path d="M45 76V93M55 76V93"/></g>`;
+const RAYS=(n=24,r1=40,r2=48)=>[...Array(n)].map((_,i)=>{const a=i/n*Math.PI*2;return `<path d="M${50+Math.cos(a)*r1} ${50+Math.sin(a)*r1}L${50+Math.cos(a)*r2} ${50+Math.sin(a)*r2}" style="stroke-width:1.6;opacity:.7"/>`}).join('');
+const HEART='M50 84C22 64 12 46 22 32C31 20 45 24 50 36C55 24 69 20 78 32C88 46 78 64 50 84Z';
+const IC={
+ man:man(),woman:woman(),couple:woman(-22)+man(22),
+ heart:`<path d="${HEART}"/>`,
+ broken:`<path d="${HEART}"/><path d="M50 36L44 50L56 58L48 80"/>`,
+ crown:`<g transform="translate(50 52) scale(.62) translate(-50 -52)"><path d="M22 70L16 32L36 50L50 24L64 50L84 32L78 70Z"/><path d="M22 80H78"/></g>`+RAYS(30,36,44),
+ snow:[0,60,120].map(a=>`<g transform="rotate(${a} 50 50)"><path d="M50 14V86M50 24L42 16M50 24L58 16M50 76L42 84M50 76L58 84"/></g>`).join(''),
+ hourglass:`<path d="M30 14H70M30 86H70M34 14C34 40 50 44 50 50C50 56 34 60 34 86M66 14C66 40 50 44 50 50C50 56 66 60 66 86"/>`,
+ phone:`<rect x="24" y="14" width="36" height="70" rx="8"/><path d="M38 76H46"/><path d="M62 24H86Q90 24 90 28V44Q90 48 86 48H74L68 56V48H62Q58 48 58 44V28Q58 24 62 24Z" style="color:#F5C26B"/>`,
+ msg:`<path d="M18 22H82Q88 22 88 28V58Q88 64 82 64H44L30 78V64H18Q12 64 12 58V28Q12 22 18 22Z"/><circle class="f" cx="34" cy="43" r="3.5"/><circle class="f" cx="50" cy="43" r="3.5"/><circle class="f" cx="66" cy="43" r="3.5"/>`,
+ brain:`<path d="M50 20C36 12 18 22 22 38C10 44 14 64 28 66C30 80 46 82 50 74C54 82 70 80 72 66C86 64 90 44 78 38C82 22 64 12 50 20Z"/><path d="M50 20V74M30 40Q38 44 36 52M70 40Q62 44 64 52M32 60Q40 58 44 64M68 60Q60 58 56 64"/>`,
+ lock:`<rect x="28" y="46" width="44" height="36" rx="6"/><path d="M36 46V34C36 18 64 18 64 34V46"/><circle cx="50" cy="62" r="4"/><path d="M50 66V72"/>`,
+ unlock:`<rect x="28" y="46" width="44" height="36" rx="6"/><path d="M36 46V34C36 18 64 18 64 30"/><circle cx="50" cy="62" r="4"/>`,
+ key:`<circle cx="30" cy="50" r="12"/><path d="M42 50H84M72 50V61M80 50V58"/>`+RAYS(20,40,47),
+ clock:`<circle cx="50" cy="50" r="34"/><path d="M50 50V28M50 50L64 58"/>`,
+ shield:`<path d="M50 12L80 24V48C80 68 66 82 50 90C34 82 20 68 20 48V24Z"/><path d="M50 14L44 40L56 52L47 88"/>`,
+ no:`<circle cx="50" cy="50" r="34"/><path d="M32 32L68 68M68 32L32 68"/>`,
+ check:[24,46,68].map(y=>`<path d="M14 ${y}L20 ${y+6}L30 ${y-6}M40 ${y}H88"/>`).join(''),
+ q:`<path d="M34 34C34 16 66 16 66 34C66 46 50 48 50 60V66"/><circle class="f" cx="50" cy="78" r="4"/>`,
+ gift:`<rect x="20" y="42" width="60" height="42" rx="3"/><rect x="16" y="30" width="68" height="12" rx="3"/><path d="M50 30V84M50 30C42 16 28 20 34 30M50 30C58 16 72 20 66 30"/>`,
+ moon:`<path d="M60 16A34 34 0 1 0 84 62A26 26 0 1 1 60 16Z"/><path d="M76 22L78 28L84 30L78 32L76 38L74 32L68 30L74 28Z" style="stroke-width:2"/>`,
+ sun:`<circle cx="50" cy="50" r="18"/>`+RAYS(12,28,40),
+ eye:`<path d="M10 50Q50 16 90 50Q50 84 10 50Z"/><circle cx="50" cy="50" r="12"/><circle class="f" cx="50" cy="50" r="4"/>`,
+ fire:`<path d="M50 88C28 88 22 66 32 50C36 60 42 60 42 52C42 38 52 30 56 14C66 30 80 44 76 64C74 80 62 88 50 88Z"/>`,
+ spiral:`<path d="M50 50C52 48 54 50 54 52C54 56 48 58 45 55C40 50 44 42 50 41C58 40 64 47 63 55C62 66 50 70 42 66C30 60 30 44 38 36C48 26 66 28 72 42C78 56 70 74 54 78"/>`,
+ house:`<path d="M18 50L50 20L82 50M26 44V84H74V44"/><path d="M44 84V64H56V84"/>`,
+ door:man(-18)+`<rect x="58" y="14" width="28" height="78" rx="2"/><circle class="f" cx="64" cy="54" r="2.5"/>`,
+ mail:`<rect x="16" y="26" width="68" height="48" rx="4"/><path d="M16 30L50 54L84 30"/>`,
+ cal:`<rect x="18" y="22" width="64" height="60" rx="6"/><path d="M18 38H82M34 16V28M66 16V28"/>`+[0,1,2].map(r=>[0,1,2,3].map(c=>`<circle class="f" cx="${30+c*13}" cy="${50+r*11}" r="2.6"/>`).join('')).join(''),
+ scale:`<path d="M50 18V82M32 82H68M22 32H78M22 32L12 56H32ZM78 32L68 56H88Z"/>`,
+ sparkle:`<path d="M50 14L56 44L86 50L56 56L50 86L44 56L14 50L44 44Z"/>`,
+ bubbles:`<path d="M14 26H48Q52 26 52 30V42Q52 46 48 46H26L20 52V46H14Q10 46 10 42V30Q10 26 14 26Z"/><path d="M52 56H86Q90 56 90 60V72Q90 76 86 76H80V82L74 76H52Q48 76 48 72V60Q48 56 52 56Z"/>`,
+ wm:woman(-22)+`<g transform="translate(22,0)"><path d="M50 20C42 20 38 26 38 34C38 42 44 46 50 46C56 46 62 42 62 34C62 26 58 20 50 20Z" style="color:#F2B8C9"/></g>`,
+ sleep:man(-16)+`<text x="68" y="30" class="f" style="font:700 16px Inter">Z</text><text x="78" y="18" class="f" style="font:700 12px Inter">z</text>`,
+ ring:`<circle cx="50" cy="58" r="24"/><path d="M40 34L50 20L60 34Z"/>`+RAYS(16,40,46),
+};
+const DRAW=s=>s.replace(/<(path|rect|circle)(?![^>]*class="f")/g,'<$1 pathLength="1"');
+const cl=x=>Math.max(0,Math.min(1,x)),ez=x=>1-Math.pow(1-cl(x),3);
+const TOTAL=END;
+window.SFX=[];B.forEach((b,i)=>{if(i>0)SFX.push([b.a,b.big||b.i=='sixty'||b.i=='logo'?'whoosh':'pop'])});
+function scene(b,t){const k=t-b.a,c=COL[b.c]||b.c||'#fff',p=ez(k/.22),dr=cl(k/.4),pulse=1+Math.sin(t*3)*.02;
+ const glow=`drop-shadow(0 0 4px ${c}) drop-shadow(0 0 14px ${c})`;let h='',bg='';
+ if(b.big){bg=`radial-gradient(ellipse 70% 40% at 50% 50%, ${c}44, transparent 70%)`;
+  h+=`<div class="big" style="color:${c};opacity:${p};transform:scale(${.7+.3*p});text-shadow:0 0 8px ${c},0 0 24px ${c},0 0 50px ${c}">${b.big}</div>`;return [h,bg]}
+ if(b.i=='sixty'){h+=`<div class="big" style="top:400px;font-size:150px;color:#F5C26B;opacity:${p};transform:scale(${(.6+.4*p)*pulse});text-shadow:0 0 10px #F5C26B,0 0 30px #F5A93B">60</div>`;
+  h+=`<svg class="ic" viewBox="0 0 100 100" style="color:#F5C26B;filter:${glow};left:120px;top:360px;width:300px;height:300px;transform:rotate(${t*8}deg);opacity:${p*.8}">${RAYS(40,38,48)}</svg>`;return [h,bg]}
+ if(b.i=='bio'){h+=`<svg class="ic" viewBox="0 0 100 100" style="left:90px;top:400px;width:150px;height:170px;color:#fff;filter:drop-shadow(0 0 6px #fff)">${woman()}</svg>`;
+  const ar=Math.sin(t*6)*5;h+=`<div style="position:absolute;left:250px;top:420px;width:190px;height:130px;border:3px solid #FF3B4E;border-radius:8px;box-shadow:0 0 10px #FF3B4E,inset 0 0 10px #FF3B4E55;opacity:${p}"><div style="position:absolute;left:22px;top:22px;width:44px;height:44px;border:3px solid #fff;border-radius:50%"></div><div style="position:absolute;right:22px;top:26px;font:700 26px Inter;color:#fff">Bio</div><div style="position:absolute;left:80px;top:${74+ar}px;font:700 40px Inter;color:#FF5C8A;text-shadow:0 0 8px #FF5C8A">↑</div></div>`;
+  h+=`<div class="pill" style="top:668px;opacity:${p}">الرابط في البايو</div>`;return [h,bg]}
+ if(b.i=='logo'){bg=`radial-gradient(ellipse 60% 35% at 50% 50%, #F5C26B33, transparent 70%)`;
+  h+=`<svg class="ic" viewBox="0 0 100 100" style="color:#F5C26B;filter:${glow};left:110px;top:265px;width:320px;height:320px;transform:rotate(${t*6}deg);opacity:${p}">${RAYS(48,36,48)}</svg>`;
+  h+=`<div style="position:absolute;left:180px;top:335px;width:180px;height:180px;border-radius:50%;overflow:hidden;border:4px solid #F5C26B;box-shadow:0 0 20px #F5C26B;opacity:${p};transform:scale(${(.7+.3*p)*pulse})"><img src="product.png" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%"></div>`;
+  h+=`<div style="position:absolute;top:590px;left:0;right:0;text-align:center;font-family:'Aref Ruqaa';font-size:46px;color:#fff;opacity:${p};text-shadow:0 0 12px #F5C26B">صندوق الشوق</div><div style="position:absolute;top:652px;left:0;right:0;text-align:center;font-size:16px;font-weight:700;color:#F5C26B;opacity:${p}">خليه يشتاق لك.. بدون ما تلاحقينه</div><div class="pill" style="top:690px;opacity:${p}">الرابط في البايو</div>`;return [h,bg]}
+ if(b.i=='box'){bg=`radial-gradient(ellipse 60% 35% at 50% 52%, #FF5C8A33, transparent 70%)`;
+  h+=`<img src="product.png" style="position:absolute;left:185px;top:355px;width:170px;border-radius:8px;box-shadow:0 0 30px #FF5C8A88,0 20px 40px #000;opacity:${p};transform:perspective(700px) rotateY(${-14+Math.sin(t*1.4)*6}deg) scale(${.7+.3*p})">`;return [h,bg]}
+ const svg=DRAW(IC[b.i]||IC.heart);
+ h+=`<svg class="ic" viewBox="0 0 100 100" style="color:${c};filter:${glow};opacity:${cl(k/.08)};transform:scale(${(.75+.25*p)*pulse})"><g style="stroke-dasharray:1;stroke-dashoffset:${1-dr}">${svg}</g></svg>`;
+ if(b.e)h+=`<div style="position:absolute;left:372px;top:372px;font-family:'Noto Color Emoji';font-size:40px;opacity:${p};transform:scale(${.5+.5*p})">${b.e}</div>`;
+ return [h,bg]}
+window.render=function(t){
+ document.getElementById('hook').innerHTML=HOOK.join('<br>');
+ let b=B[0];B.forEach(x=>{if(t>=x.a)b=x});const [h,bg]=scene(b,t);
+ document.getElementById('st').innerHTML=h;document.getElementById('bg').style.background=bg||'none';
+ let wi=-1;T.forEach((x,i)=>{if(t>=x)wi=i});const w=document.getElementById('wd');
+ const c=COL[b.c]||b.c||'#fff';
+ if(wi>=0&&!b.big&&b.i!='logo'&&b.i!='bio'&&t<T[wi]+1.2){const k=cl((t-T[wi])/.1);w.textContent=W[wi].replace(/[.،,:؟?!«»"]+/g,'');w.style.color=b.i=='sixty'?'#fff':c;w.style.opacity=k;w.style.textShadow=`0 0 10px ${c}66`}
+ else w.textContent='';
+};
+</script></body></html>
