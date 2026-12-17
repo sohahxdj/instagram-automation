@@ -5,7 +5,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:540px;height:960px;overflow:hidden;background:#000;color:#fff;font-family:Alexandria,'Noto Color Emoji'}
 #bg{position:absolute;inset:0}
-#hook{position:absolute;top:196px;left:30px;right:30px;text-align:center;font-weight:700;font-size:23px;line-height:34px;color:#fff;text-shadow:0 0 10px rgba(255,255,255,.15)}
+#hook{position:absolute;top:196px;transition:none;left:30px;right:30px;text-align:center;font-weight:700;font-size:23px;line-height:34px;color:#fff;text-shadow:0 0 10px rgba(255,255,255,.15)}
 #st{position:absolute;inset:0}
 .ic{position:absolute;left:170px;top:385px;width:200px;height:200px;overflow:visible}
 .ic *{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
@@ -59,11 +59,12 @@ const IC={
  sleep:man(-16)+`<text x="68" y="30" class="f" style="font:700 16px Inter">Z</text><text x="78" y="18" class="f" style="font:700 12px Inter">z</text>`,
  ring:`<circle cx="50" cy="58" r="24"/><path d="M40 34L50 20L60 34Z"/>`+RAYS(16,40,46),
 };
+const INTRO=Math.min(2.6,(B[1]||{a:2.6}).a);
 const DRAW=s=>s.replace(/<(path|rect|circle)(?![^>]*class="f")/g,'<$1 pathLength="1"');
 const cl=x=>Math.max(0,Math.min(1,x)),ez=x=>1-Math.pow(1-cl(x),3);
 const TOTAL=END;
 window.SFX=[];B.forEach((b,i)=>{if(i>0)SFX.push([b.a,b.big||b.i=='sixty'||b.i=='logo'?'whoosh':'pop'])});
-function scene(b,t){const k=t-b.a,c=COL[b.c]||b.c||'#fff',p=ez(k/.22),dr=cl(k/.4),pulse=1+Math.sin(t*3)*.02;
+function scene(b,t){const k=t-b.a,c=COL[b.c]||b.c||'#fff',p=ez(k/.18),dr=cl(k/.2),pulse=1+Math.sin(t*3)*.02;
  const glow=`drop-shadow(0 0 4px ${c}) drop-shadow(0 0 14px ${c})`;let h='',bg='';
  if(b.big){bg=`radial-gradient(ellipse 70% 40% at 50% 50%, ${c}44, transparent 70%)`;
   h+=`<div class="big" style="color:${c};opacity:${p};transform:scale(${.7+.3*p});text-shadow:0 0 8px ${c},0 0 24px ${c},0 0 50px ${c}">${b.big}</div>`;return [h,bg]}
@@ -83,7 +84,11 @@ function scene(b,t){const k=t-b.a,c=COL[b.c]||b.c||'#fff',p=ez(k/.22),dr=cl(k/.4
  if(b.e)h+=`<div style="position:absolute;left:372px;top:372px;font-family:'Noto Color Emoji';font-size:40px;opacity:${p};transform:scale(${.5+.5*p})">${b.e}</div>`;
  return [h,bg]}
 window.render=function(t){
- document.getElementById('hook').innerHTML=HOOK.join('<br>');
+ const hk=document.getElementById('hook');hk.innerHTML=HOOK.join('<br>');
+ if(t<INTRO){const k=ez(t/.25),out=cl((t-(INTRO-.25))/.25);hk.style.cssText=`top:${250-60*out}px;font-family:Lalezar;font-size:${46-20*out}px;line-height:${64-28*out}px;text-shadow:0 0 18px rgba(255,92,138,.55)`;
+  const c0=COL[B[0].c]||'#FF5C8A';document.getElementById('st').innerHTML=`<svg class="ic" viewBox="0 0 100 100" style="top:430px;color:${c0};filter:drop-shadow(0 0 4px ${c0}) drop-shadow(0 0 14px ${c0});transform:scale(${1+Math.sin(t*5)*.04})">${IC[B[0].i]||IC.heart}</svg>`;
+  document.getElementById('bg').style.background=`radial-gradient(ellipse 70% 40% at 50% 45%, ${c0}33, transparent 70%)`;document.getElementById('wd').textContent='';return}
+ hk.style.cssText='';
  let b=B[0];B.forEach(x=>{if(t>=x.a)b=x});const [h,bg]=scene(b,t);
  document.getElementById('st').innerHTML=h;document.getElementById('bg').style.background=bg||'none';
  let wi=-1;T.forEach((x,i)=>{if(t>=x)wi=i});const w=document.getElementById('wd');
