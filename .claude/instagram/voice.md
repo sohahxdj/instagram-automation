@@ -85,3 +85,8 @@ Only real, verified numbers and testimonials. Leave `{{شهادة حقيقية}}
 ## Fixed caption (user, 2026-12-16) — replaces every earlier caption/hashtag rule
 Use exactly, for every reel:
 رابط باقة سيكولوجية السيطرة في البايو اعلى صفحتي...#سيكولوجية_السيطرة #علم_النفس #tiktok #foryou #د_مها_أحمد #سيكولوجية_السيطرة #سيكولوجية_السيطرة #علم_النفس #tiktok
+
+## TikTok results read (2026-12-17, screenshot of @dr.maha grid)
+- Winners: «كلمة وحدة تخليه يصرف عليك» 58K (0:28), «لا تختفين ٣ أيام» 14.6K (0:29), «إذا قارنك بغيرك» 10.6K (0:41), «لا تعاتبينه» 7.8K (0:43).
+- Losers: every 1:00+ dark-theme reel (~500-1K); reels whose cover had no title (463, 499); vague hook «حركة وحدة تاكل عقله» 635; niche situations («متزوج ويقول صديقة» 824, «مرت سنة وما عرفك على أهله» 721).
+- Rules from this: target 28-40s; hook = a clear gain for her (money, attention, he chases) or a forbidden command in a very common situation; always set a titled cover; book light theme over dark; make sequels of the 58K money hook.
