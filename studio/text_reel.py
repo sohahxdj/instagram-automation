@@ -8,7 +8,7 @@ def F(n, s): return ImageFont.truetype(FD + n, s, layout_engine=ImageFont.Layout
 src, out = sys.argv[1], sys.argv[2]; secs = float(sys.argv[3]) if len(sys.argv) > 3 else 5
 title, body = open(src, encoding="utf-8").read().split("\n---\n")
 im = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(im)
-ft, fb = F("NotoNaskhArabicUI-SemiBold.ttf", 54), F("NotoNaskhArabicUI-Medium.ttf", 38)
+ft, fb = F("KacstOne.ttf", 56), F("KacstOne.ttf", 40)
 def wrap(txt, f, maxw):
     lines = []
     for para in txt.split("\n"):
@@ -20,10 +20,13 @@ def wrap(txt, f, maxw):
         lines.append(cur)
     return lines
 y = 330
-for ln in wrap(title.strip(), ft, 860):           # pill per line, like IG text background
-    w = ft.getlength(ln, direction="rtl"); h = 96
-    d.rounded_rectangle([W/2 - w/2 - 34, y, W/2 + w/2 + 34, y + h], 30, fill=(255, 255, 255))
-    d.text((W/2, y + h/2 + 4), ln, font=ft, fill=(10, 10, 10), anchor="mm", direction="rtl"); y += h - 8
+tl = wrap(title.strip(), ft, 860); h = 96
+for i, ln in enumerate(tl):                       # pills first, then text, so pills never cover dots
+    w = ft.getlength(ln, direction="rtl"); yy = y + i * (h - 8)
+    d.rounded_rectangle([W/2 - w/2 - 34, yy, W/2 + w/2 + 34, yy + h], 30, fill=(255, 255, 255))
+for i, ln in enumerate(tl):
+    d.text((W/2, y + i * (h - 8) + h/2 + 4), ln, font=ft, fill=(10, 10, 10), anchor="mm", direction="rtl")
+y += len(tl) * (h - 8)
 y += 70
 for ln in wrap(body.strip(), fb, 900):
     if ln: d.text((W/2, y), ln, font=fb, fill=(245, 240, 240), anchor="mm", direction="rtl")
