@@ -92,3 +92,12 @@ Use exactly, for every reel:
 - Rules from this: target 28-40s; hook = a clear gain for her (money, attention, he chases) or a forbidden command in a very common situation; always set a titled cover; book light theme over dark; make sequels of the 58K money hook.
 - «يصرف عليك» analytics: 58.7K views, avg watch 10.1s of 27.7s (37%), only 6.45% watched to the end, about half left in the first second, 1,045 saves, 700 shares, 365 new followers, 99.3% For You, 80% women, 45% aged 25-34. Countries: Libya 21%, KSA 21%, Yemen 19%, Iraq 11%; Gulf outside KSA under 2%. Zero sales.
 - So the CTA at the end reaches only about 6% of viewers: name the product mid-video and keep a persistent bio badge on screen. The first frame must be the titled cover with the hook voice from 0.0. Check the bio link is clickable and that the checkout accepts payment methods that work for the audience's countries.
+
+## Caption split (user, 2026-12-17)
+- The fixed caption with #tiktok #foryou is for TikTok only.
+- Instagram uses: hook line + one line of value (no answer given) + «علقي بكلمة «سيطرة» وتوصلك التفاصيل بالخاص 🔥📍 ورابط باقة سيكولوجية السيطرة في البايو أعلى صفحتي 👆» + Gulf/IG hashtags (no #tiktok/#foryou).
+
+## Instagram results read (2026-12-17)
+- «يصرف عليك» on IG: 13.1K views, 9.9K accounts, avg watch 11s of 27s, retention about 50% by 3s and near 0 at the end. Saves 504, shares 172, follows 114, profile visits 69, bio link clicks 4, sales 0. 92% non-followers. Sources: Reels tab 62%, Feed 21%, Explore 16%. Countries: KSA 20%, Iraq 14%, Syria 12%, Jordan 10%.
+- The same video posted twice got 13K and 1.4K. «٣ حركات» was posted twice too (2.5K / 1.7K). Do not repost identical videos.
+- Combined TikTok + IG rules: hook settles in the first 2s; under 30s; one step only, with the rest in the book; product named mid-video; persistent bio badge; DM keyword «سيطرة» must actually get a reply; payment methods are the main sales blocker.
