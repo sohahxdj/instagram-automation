@@ -71,6 +71,10 @@ def dot(r):
     return im.filter(ImageFilter.GaussianBlur(r * 0.8))
 
 def scene_idx(t): return max([j for j, s in enumerate(SC) if s["t"] <= t] or [0])
+@functools.lru_cache(None)
+def badge_img(txt):
+    p = FE.pill(txt, 34, bg=(160, 14, 22), fg=(255, 240, 230)); bk = FE.BOOK.resize((max(1, FE.BOOK.width * 92 // FE.BOOK.height), 92))
+    im = Image.new("RGBA", (p.width + bk.width + 14, max(p.height, bk.height))); im.alpha_composite(p, (0, (im.height - p.height) // 2)); im.alpha_composite(bk, (p.width + 14, 0)); return im
 def draw_scene(i, t):
     s = SC[i]; u = t - s["t"]; img = FE.BG.copy(); st = {}
     if s.get("chap"):
@@ -88,6 +92,8 @@ def draw_scene(i, t):
             k = eo(uu / 0.35); im2 = im if k > 0.98 else im.filter(ImageFilter.GaussianBlur(6 * (1 - k)))
             paste(img, im2, W / 2, y + im.height / 2 + 14 * (1 - k), k, 1.06 - 0.06 * k)
         y += im.height - 22
+    if FE.SPEC.get("BADGE") and not any(e[1] == "product" for e in s.get("els", [])):   # persistent book badge (top)
+        paste(img, badge_img(FE.SPEC["BADGE"]), W / 2, 268, min(1, max(0, (t - 0.5) / 0.3)))
     ImageDraw.Draw(img).text((W // 2, 1600), "د. مها أحمد", font=font("Tajawal-Bold.ttf", 32), fill=(160, 14, 22, 255) if BOOK else (170, 128, 104, 255), anchor="mm", direction="rtl")
     out = img.convert("RGB")
     z = 1 + s.get("zoom", 0.045) * eo(u / max(0.1, s["e"] - s["t"])); dx = dy = 0

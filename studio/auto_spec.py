@@ -130,7 +130,8 @@ for li in range(len(lines)):
     its = by_line[li]
     if li == last:   # CTA -> product
         t = its[0][4]; ts = its[min(1, len(its) - 1)][4]; tp = next((x[4] for x in its if "الرابط" in x[1]), its[-1][4])
-        out.append(f'  PROD({t}, "كل الأساليب النفسية خطوة بخطوة", "في باقة «الهالة المسيطرة»", {ts}, {tp}, "الرابط بالبايو.. مثبت فوق"),')
+        pc, ps = CFG.get("prod", ["كل الأساليب النفسية خطوة بخطوة", "في باقة «الهالة المسيطرة»"])
+        out.append(f'  PROD({t}, {q(pc)}, {q(ps)}, {ts}, {tp}, "الرابط بالبايو.. مثبت فوق"),')
         continue
     groups = [its[k:k + 2] for k in range(0, len(its), 2)]
     if len(groups) > 1 and len(groups[-1]) == 1 and len(its) == 3: groups = [its[:1], its[1:]] if len(its[0][1]) > 30 else [its[:2], its[2:]]
@@ -168,6 +169,8 @@ for li in range(len(lines)):
 hdr = open("../reels/cine12-yisrif/spec.py").read().split("SCENES = [")[0]
 hdr = re.sub(r"^# .*\n", f"# نوع ١٢ — {CFG.get('title', '')} (توليد تلقائي من auto_spec.py)\n", hdr, 1)
 hdr = re.sub(r"TP, VDUR = round\(MP\([\d.]+\), 3\), MP\([\d.]+\)", f"TP, VDUR = round(MP({TP_RAW}), 3), MP({round(DURR, 2)})", hdr)
+if CFG.get("fast"):   # new rules: no switch-off pause after the hook, persistent book badge
+    hdr = hdr.replace("GAP = 0.6", "GAP = 0.0").replace("OFF = (TP, GAP)", "OFF = None").replace('THEME = "book"', 'THEME = "book"\nBADGE = "سيكولوجية السيطرة.. الرابط بالبايو"')
 open(f"{D}/spec.py", "w").write(hdr + "SCENES = [\n" + "\n".join(out) + "\n]\n")
 print("TP_RAW", TP_RAW, "DUR", round(DURR, 2), "scenes", len(out))
 for x in items: print(f"{x[4]:6.2f}  {x[1]}")
