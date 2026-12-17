@@ -101,3 +101,10 @@ Use exactly, for every reel:
 - «يصرف عليك» on IG: 13.1K views, 9.9K accounts, avg watch 11s of 27s, retention about 50% by 3s and near 0 at the end. Saves 504, shares 172, follows 114, profile visits 69, bio link clicks 4, sales 0. 92% non-followers. Sources: Reels tab 62%, Feed 21%, Explore 16%. Countries: KSA 20%, Iraq 14%, Syria 12%, Jordan 10%.
 - The same video posted twice got 13K and 1.4K. «٣ حركات» was posted twice too (2.5K / 1.7K). Do not repost identical videos.
 - Combined TikTok + IG rules: hook settles in the first 2s; under 30s; one step only, with the rest in the book; product named mid-video; persistent bio badge; DM keyword «سيطرة» must actually get a reply; payment methods are the main sales blocker.
+
+## قراءة 17 ديسمبر (مساء)
+- «يصرف عليك»: TikTok 58.7K→140.2K، IG 13.1K→127K. مبيعة واحدة.
+- TikTok الرابحة: «لا تختفين ٣ أيام» 25.7K، «إذا قارنك بغيرك» 22.5K، «إذا أمه انتقدتك» 18K. خاسرة: «حركة وحدة تاكل عقله» 778 (هوك غامض).
+- IG: بوست نص أسود «ليش الرجل يعشق اللي تتعبه» 79.1K. ريلز القواعد الجديدة (هدية/زميلته/فلوس ~430-490) عمرها ساعات، تُقيَّم بعد 48 ساعة.
+- الصراعات الحادة (مقارنة، أهله، اختفاء) تفوز. الكاروسيل/البوست النصي الداكن يفوز على IG.
+- عنق الزجاجة: من المشاهدة إلى الرابط/الشراء، مو المشاهدات.
