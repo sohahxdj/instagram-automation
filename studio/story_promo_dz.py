@@ -22,6 +22,16 @@ COPY = {
   "bundle": dict(title="باقة «الهالة المسيطرة»", sub=["كتاب «سيكولوجية السيطرة» + تطبيق «طوارئ العلاقة»", "كلش واش تحتاجيه.. باش يولّي هو اللي يجري موراك"],
                  ticks=["أسرار عقل الراجل", "ردود واجدة لكل موقف", "خطوات تطبقيها من اليوم"], badge="الباقة\nكاملة"),
 }[PROD]
+CTA = os.environ.get("CTA", "ردّي على الستوري بكلمة «سيطرة»")
+LINK = os.environ.get("LINK", "saytara-dz.vercel.app")
+@functools.lru_cache(None)
+def link_chip():
+    f = font("Tajawal-ExtraBold.ttf", 42); tw = int(f.getlength(LINK)); e = emoji("🔗", 44)
+    w, h = tw + e.width + 90, 84; im = Image.new("RGBA", (w + 40, h + 40)); sh = Image.new("RGBA", im.size)
+    ImageDraw.Draw(sh).rounded_rectangle((20, 28, w + 20, h + 28), h // 2, fill=(0, 0, 0, 110)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
+    d = ImageDraw.Draw(im); d.rounded_rectangle((20, 20, w + 20, h + 20), h // 2, fill=(255, 255, 255, 40), outline=GOLD + (255,), width=3)
+    im.alpha_composite(e, (20 + 34, 20 + h // 2 - e.height // 2))
+    d.text((20 + 34 + e.width + 16, 20 + h / 2 + 2), LINK, font=f, fill=WHITE + (255,), anchor="lm"); return im
 BOOK = Image.open("assets_dz/book.png").convert("RGBA"); APP = Image.open("assets_dz/app.png").convert("RGBA")
 
 def paste(img, im, cx, cy, a=1.0, s=1.0, rot=0):
@@ -67,7 +77,7 @@ def emoji(ch, size):
     im = im.crop(im.getbbox()); r = size / max(im.size); return im.resize((int(im.width * r), int(im.height * r)), Image.LANCZOS)
 @functools.lru_cache(None)
 def pill(bg, fg):
-    f = font("Tajawal-ExtraBold.ttf", 46); t1 = "ردّي على الستوري بكلمة «سيطرة»"; tw = f.getlength(t1, direction="rtl")
+    f = font("Tajawal-ExtraBold.ttf", 46); t1 = CTA; tw = f.getlength(t1, direction="rtl")
     w, h = int(tw) + 210, 120; im = Image.new("RGBA", (w + 60, h + 60)); sh = Image.new("RGBA", im.size)
     ImageDraw.Draw(sh).rounded_rectangle((30, 40, w + 30, h + 40), h // 2, fill=(0, 0, 0, 120)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)))
     d = ImageDraw.Draw(im); d.rounded_rectangle((30, 30, w + 30, h + 30), h // 2, fill=bg + (255,))
@@ -130,9 +140,10 @@ def frame(t):
         paste(img, glow((255, 90, 100, 110), 380), W / 2, 1060, k)
         paste(img, pi, W / 2, 1060 + bob + 120 * (1 - k), k, 0.82 + 0.18 * k, rot=math.sin(t * 1.1) * 1.2)
         paste(img, text("مع أ. سهام مقراني", "Tajawal-ExtraBold.ttf", 44, WHITE, glow=(90, 0, 8)), W / 2, 1442, eo((t - 1.1) / 0.4))
+        if LINK: paste(img, link_chip(), W / 2, 1518, eo((t - 1.2) / 0.4), back((t - 1.2) / 0.45) * (1 + 0.02 * math.sin(t * 4)))
         paste(img, badge(COPY["badge"]), 968, 662 + bob, eo((t - 1.3) / 0.2), 0.74 * back((t - 1.3) / 0.35) * (1 + 0.03 * math.sin(t * 5)))
-        paste(img, pill(WHITE, INK), W / 2, 1650, eo((t - 0.5) / 0.3), back((t - 0.5) / 0.4) * (1 + 0.025 * math.sin(t * 6)))
-        paste(img, emoji("👇", 76), W / 2, 1540 + abs(math.sin(t * 5)) * 22, eo((t - 1.6) / 0.2))
+        paste(img, pill(WHITE, INK), W / 2, 1718, eo((t - 0.5) / 0.3), back((t - 0.5) / 0.4) * (1 + 0.025 * math.sin(t * 6)))
+        paste(img, emoji("👇", 62), W / 2, 1588 + abs(math.sin(t * 5)) * 16, eo((t - 1.6) / 0.2))
     else:
         img.alpha_composite(spot())
         for x, y, r, sp, ph in SPARK:
