@@ -83,6 +83,7 @@ def boundaries(rid):
             opts = [(Dp[i - 1, j - 1] + c, (i - 1, j - 1)), (Dp[i, j - 1] + 0.02, (i, j - 1)), (Dp[i - 1, j] + 0.15, (i - 1, j))]
             Dp[i, j], P[i, j] = min(opts, key=lambda o: o[0])
     i, j = K, N; match = {}
+    if K == N: i = 0; match = {k: k for k in range(K)}   # every beep heard: beep k is pause k
     while i > 0 and j > 0:
         pi, pj = P[i, j]
         if pi == i - 1 and pj == j - 1: match[i - 1] = j - 1

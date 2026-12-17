@@ -282,7 +282,7 @@ def plan(i):
     """free spots for the step numeral and every emoji of scene i (relative to their target head), chosen once per scene"""
     s = SCN[i]; tt = max(s["t"] + 0.5, s["e"] - 0.3)
     PLAN_MODE[0] = True; BOXES.clear(); draw_scene(i, tt); PLAN_MODE[0] = False
-    obs = [b[1:] for b in BOXES if b[0] in ("char", "name", "bubble", "thought")] + [(0, 0, W, TXT_BOT + 12), (0, 1760, W, H)]
+    obs = [b[1:] for b in BOXES if b[0] in ("char", "name", "bubble", "thought", "prop")] + [(0, 0, W, TXT_BOT + 12), (0, 1760, W, H)]
     def hit(bx, m=10): return sum(max(0, min(bx[2], o[2]) + m - max(bx[0], o[0])) * max(0, min(bx[3], o[3]) + m - max(bx[1], o[1])) for o in obs)
     def inside(bx): return bx[0] >= 20 and bx[2] <= W - 20
     out = {}
@@ -299,10 +299,11 @@ def plan(i):
             offs = [(-190 * side, -40), (190 * side, -40), (-200 * side, 120), (200 * side, 120), (-180 * side, -170), (180 * side, -170),
                     (-260 * side, 40), (260 * side, 40), (0, -190), (-220 * side, 260), (220 * side, 260), (-300 * side, -120), (300 * side, -120),
                     (-150 * side, -210), (150 * side, -210), (-320 * side, 200), (320 * side, 200)] if pp_ else \
-                   [(0, 0), (260, 60), (-260, 60), (0, 190), (330, -80), (-330, -80), (260, 250), (-260, 250)]
+                   [(0, 0), (260, 60), (-260, 60), (0, 190), (330, -80), (-330, -80), (260, 250), (-260, 250), (400, -150), (-400, -150), (400, 120), (-400, 120), (0, -120), (420, 300), (-420, 300), (-250, 520), (250, 520), (0, 560), (-300, 700), (300, 700), (0, 760)]
             def score(o):
                 bx = (hx + o[0] - r, hy + o[1] - r, hx + o[0] + r, hy + o[1] + r); return hit(bx) + (0 if inside(bx) else 1e9)
             o = min(offs, key=lambda o: (score(o) > 0, score(o), offs.index(o)))
+            if score(o) > 0: out[(ai, j)] = None; continue   # no free spot: skip this emoji rather than overlap
             out[(ai, j)] = o; obs.append((hx + o[0] - r, hy + o[1] - r, hx + o[0] + r, hy + o[1] + r))
     return out
 def draw_scene(i, t):
@@ -314,13 +315,13 @@ def draw_scene(i, t):
     cast = s["cast"]
     # stage props
     if cast == "lock":
-        k = eo(u / 0.35); paste(img, secret_card(), 450, 1020 + 40 * (1 - k), k, (0.8 + 0.2 * back(u / 0.4)) * (1 + 0.015 * math.sin(t * 5)))
-        paste(img, emoji("🔒", 120), 450 + 250, 1020 - 150, k, back((u - 0.25) / 0.35), rot=8 * math.sin(t * 6))
+        k = eo(u / 0.35); paste(img, secret_card(), 450, 1020 + 40 * (1 - k), k, (0.8 + 0.2 * back(u / 0.4)) * (1 + 0.015 * math.sin(t * 5)), tag="prop")
+        paste(img, emoji("🔒", 120), 450 + 250, 1020 - 150, k, back((u - 0.25) / 0.35), rot=8 * math.sin(t * 6), tag="prop")
     if cast == "product":
         k = eo(u / 0.5); paste(img, glow(380, (220, 50, 50), 150), 540, 1100, k)
-        paste(img, BOOK, 400, 1120 + 60 * (1 - k), k, (0.82 + 0.18 * back(u / 0.5)) * (1 + 0.01 * math.sin(t * 3)), rot=-4)
-        paste(img, APP, 760, 1150 + 60 * (1 - k), eo((u - 0.25) / 0.4), 0.55 * (0.82 + 0.18 * back((u - 0.25) / 0.5)), rot=5)
-        pa = eo((u - 0.9) / 0.3); paste(img, pill("الكتاب + التطبيق • 1500 دج", 40, bg=(120, 18, 26), fg=(255, 226, 190)), 540, 1560, pa, back((u - 0.9) / 0.35))
+        paste(img, BOOK, 360, 1120 + 60 * (1 - k), k, 0.92 * (0.82 + 0.18 * back(u / 0.5)) * (1 + 0.01 * math.sin(t * 3)), rot=-3, tag="prop")
+        paste(img, APP, 800, 1140 + 60 * (1 - k), eo((u - 0.25) / 0.4), 0.55 * (0.82 + 0.18 * back((u - 0.25) / 0.5)), rot=4, tag="prop")   # side by side: the phone never covers the book
+        pa = eo((u - 0.9) / 0.3); paste(img, pill("الكتاب + التطبيق • 1500 دج", 40, bg=(120, 18, 26), fg=(255, 226, 190)), 540, 1560, pa, back((u - 0.9) / 0.35), tag="prop")
         pb = s["acts"][-1]["t0"] - s["t"]; kk = back((u - pb) / 0.35) * (1 + 0.04 * math.sin(t * 7)); paste(img, pill("الرابط في البايو", 50), 540, 1680, eo((u - pb) / 0.25), kk)
         paste(img, emoji("👆", 80), 540 + 250 * kk, 1670 - 12 * abs(math.sin(t * 6)), eo((u - pb) / 0.25), kk)
     # characters (cairo layer)
@@ -372,10 +373,11 @@ def draw_scene(i, t):
         ua = t - a["t0"]
         if ua < 0: continue
         for j, (ch, w_) in enumerate(a["em"]):
-            if PLAN_MODE[0]: break
+            if PLAN_MODE[0] or cast == "product": break
             pp_ = s["pos"].get(w_)
             if pp_: hx, hy = pp_.get("_x", pp_["x"]), pp_.get("_y", pp_["y"]) - 9.6 * pp_.get("_s", pp_["s"])
             else: hx, hy = 540, (1000 if cast not in ("lock", "product") else 820)
+            if PL.get((ai, j)) is None: continue
             ox, oy = PL[(ai, j)]
             out = s["e"] - 0.15; fa = 1 - eo((t - out) / 0.15) if t > out else 1
             paste(img, emoji_badge(ch, 150 if (w_ == "c" and not pp_) else 118), hx + ox, hy + oy + math.sin(t * 3.3 + j) * 8, fa,
@@ -563,7 +565,8 @@ def audio():
         if s["cast"] == "lock": heartbeat(s["t"], s["e"] - s["t"]); riser(s["t"], 0.8, 0.12)
         if s["cast"] == "product": riser(s["t"] - 0.8, 0.8, 0.22); ding(s["t"] + 0.3, 0.3); ding(s["t"] + 0.45, 0.2)
         for a in s["acts"]:
-            for j, _ in enumerate(a["em"]): pop(a["t0"] + 0.02 + j * 0.06)
+            for j, _ in enumerate(a["em"]):
+                if s["cast"] != "product": pop(a["t0"] + 0.02 + j * 0.06)
             for _ in a["b"]: pop(a["t0"], 0.18)
             for _ in a["no"]: thud(a["t0"], 0.55)
             for f in a["fx"]:
@@ -590,7 +593,7 @@ if __name__ == "__main__":
                         for q_ in bx[i_ + 1:]:
                             pair = {p_[0], q_[0]}
                             if p_[0] == q_[0] and p_[0] != "emoji": continue
-                            if pair & {"text"} or pair <= {"name", "bubble", "emoji", "num", "thought"} or pair in ({"char", "num"},):
+                            if pair & {"text"} or pair <= {"name", "bubble", "emoji", "num", "thought"} or pair in ({"char", "num"}, {"prop", "emoji"}, {"prop", "num"}):
                                 if ov(p_, q_): bad += 1; print(f"{RID} t={tt:.2f} scene{s['i']} {p_[0]}x{q_[0]} {p_[1:]} {q_[1:]} | {a_['txt'][:30]}")
                     for p_ in bx:
                         if p_[0] == "text" and p_[4] > TXT_BOT + 20: bad += 1; print(f"{RID} t={tt:.2f} text too low {p_[4]}")

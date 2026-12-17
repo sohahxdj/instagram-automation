@@ -203,12 +203,28 @@ def build_aligned(rid):
     for i in range(need, 0, -1): B.append(cand[jj - 1]); jj = P[i, jj]
     B = sorted(B)   # boundary silences (mid, len, frac) between flat chunks
     try:   # exact boundaries from the beep transcription where available
-        import dz_beep; eb = dz_beep.boundaries(rid); nfix = 0
+        import dz_seg; eb, _ = dz_seg.boundaries2(rid); nfix = 0
+        bad_ = [eb[i_] is not None and any(e2 is not None and ((j2 < i_ and e2 >= eb[i_]) or (j2 > i_ and e2 <= eb[i_])) for j2, e2 in enumerate(eb)) for i_ in range(len(eb))]
+        eb = [None if b_ else e_ for e_, b_ in zip(eb, bad_)]   # exact points must be strictly increasing: drop any that collide
+        fixed = [None] * len(eb)
         for i_, e_ in enumerate(eb):
             if e_ is not None:
-                c_ = [c for c in cand if c[0] == e_]
-                if c_ and B[i_][0] != e_: B[i_] = c_[0]; nfix += 1
-        B = sorted(B); print(f"  {rid}: beep boundaries {sum(e is not None for e in eb)}/{len(eb)}, changed {nfix}", flush=True)
+                c_ = sorted(cand, key=lambda c: abs(c[0] - e_))[:1]
+                if c_ and abs(c_[0][0] - e_) <= 1:
+                    fixed[i_] = c_[0]
+                    if abs(c_[0][0] / 100 - gst[i_]) > 1.6: print(f"   ! {rid} boundary {i_ + 1}: exact {c_[0][0] / 100:.2f}s vs gemini {gst[i_]:.2f}s", flush=True)
+        for i_ in range(len(fixed)):   # fill the rest: DP choice if it fits between the neighbours, else best pause in that window
+            if fixed[i_] is not None: continue
+            lo = max([f[0] for f in fixed[:i_] if f is not None] + [-1]); hi = min([f[0] for f in fixed[i_ + 1:] if f is not None] + [1e9])
+            if lo < B[i_][0] < hi: fixed[i_] = B[i_]
+            else:
+                win = [c for c in cand if lo < c[0] < hi]
+                fixed[i_] = min(win, key=lambda c: abs(c[2] - cum[i_]) * 3 - min(c[1], 50) * 0.01) if win else B[i_]
+            if i_ and fixed[i_ - 1] is not None and fixed[i_][0] <= fixed[i_ - 1][0]:
+                later = [c for c in cand if c[0] > fixed[i_ - 1][0]]; fixed[i_] = later[0] if later else fixed[i_]
+        nfix = sum(1 for a_, b_ in zip(fixed, B) if a_ != b_); B = fixed
+        assert all(B[k][0] < B[k + 1][0] for k in range(len(B) - 1)), "boundaries not increasing"
+        print(f"  {rid}: exact boundaries {sum(e is not None for e in eb)}/{len(eb)}, changed {nfix}", flush=True)
     except FileNotFoundError: pass
     bsil = []
     for b in B:
@@ -229,6 +245,7 @@ def build_aligned(rid):
                 if a < s_ and e_ < b and e_ - s_ > 34:
                     parts.append(fade(x[p0 * fr:(s_ + 12) * fr])); p0 = e_ - 12
             parts.append(fade(x[p0 * fr:b * fr])); y = np.concatenate(parts)
+            if not re.sub(r"[^\w]", "", c): y = np.zeros(int(0.55 * SR))   # word-less chunk (e.g. «؟» bubble): silence, not whatever the TTS said
             seg["chunks"].append(dict(t0=t, t1=t + len(y) / SR, txt=c)); out.append(y); t += len(y) / SR
             if j < len(ch) - 1:
                 g = 0.06; out.append(np.zeros(int(g * SR))); t += g
