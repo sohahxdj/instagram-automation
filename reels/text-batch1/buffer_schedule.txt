@@ -1,0 +1,9 @@
+IG dr.maha_psychology (Algeria time, Dec 18) - silent, music to be swapped in when the Kalimat file arrives
+02:00 01-yit3allaq     6b2461d651188606e6f7f769
+04:00 02-yi3tathir     6b2461db1944729d888f6bce
+06:00 03-samt          6b2461dd9ad967ec1ed44d60
+08:00 04-la-tuqadmin   6b2461e0c0c7ba1de15c83cf
+14:00 05-ma-yitghayar  6b2461e31944729d888f6c8f
+16:00 06-mahwoos       6b2461e6fe56bf747cce7216
+18:00 07-mutala3ib     6b2461f04487d8c96904a8a2
+Pending (Buffer free limit 10): 08-12
