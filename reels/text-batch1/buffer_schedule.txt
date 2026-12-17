@@ -1,9 +1,16 @@
-IG dr.maha_psychology (Algeria time, Dec 18) - silent, music to be swapped in when the Kalimat file arrives
-02:00 01-yit3allaq     6b2461d651188606e6f7f769
-04:00 02-yi3tathir     6b2461db1944729d888f6bce
-06:00 03-samt          6b2461dd9ad967ec1ed44d60
-08:00 04-la-tuqadmin   6b2461e0c0c7ba1de15c83cf
-14:00 05-ma-yitghayar  6b2461e31944729d888f6c8f
-16:00 06-mahwoos       6b2461e6fe56bf747cce7216
-18:00 07-mutala3ib     6b2461f04487d8c96904a8a2
-Pending (Buffer free limit 10): 08-12
+IG dr.maha_psychology - alternating plan (Algeria time). T = dark text reel, C = light cartoon reel.
+Dec18 00:00 C الطلعة            6b23ad65087dd18807102e34
+Dec18 02:00 T 01-yit3allaq      6b2461d651188606e6f7f769
+Dec18 04:00 C غالي              6b23ad69087dd18807102e84
+Dec18 06:00 T 02-yi3tathir      6b2461db1944729d888f6bce
+Dec18 08:00 C الشكر الغلط        6b23ad6b391948b0d006d11f
+Dec18 10:00 T 03-samt           6b2461dd9ad967ec1ed44d60
+Dec18 12:00 C [cine19-yisrif2 - pending approval]
+Dec18 14:00 T 04-la-tuqadmin    6b2461e0c0c7ba1de15c83cf
+Dec18 16:00 C [cine19-ikhtafa - pending approval]
+Dec18 18:00 T 05-ma-yitghayar   6b2461e31944729d888f6c8f
+Dec18 20:00 C [cine19-qarank - pending approval]
+Dec18 22:00 T 06-mahwoos        6b2461e6fe56bf747cce7216
+Dec19 00:00 C [cine19-ahlah - pending approval]
+Dec19 02:00 T 07-mutala3ib      6b2461f04487d8c96904a8a2
+Then T 08..12 alternating with new C reels. Buffer free plan caps at 10 scheduled.
