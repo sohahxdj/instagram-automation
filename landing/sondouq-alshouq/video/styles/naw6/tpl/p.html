@@ -207,6 +207,6 @@ window.render=function(t){
 };
 window.TOTAL=TOTAL;
 window.SFX=[];SC.forEach((s,i)=>{if(i)SFX.push([s.s,'whoosh']);if(s.bub)SFX.push([s.bub.a,'pop']);if(s.prod)SFX.push([s.prod.a,'ding']);if(s.ipad){SFX.push([s.ipad.a,'ding']);s.chips.forEach(c=>SFX.push([c.a,'pop']))}});
-IC.forEach(([a,p,n])=>{if(n!='hearts')SFX.push([a,'pop'])});SFX.push([OUTRO,'whoosh']);
+IC.forEach(([a,p,n])=>{if(n!='hearts')SFX.push([a,'pop'])});if(OUTRO<TOTAL)SFX.push([OUTRO,'whoosh']);
 document.fonts.ready.then(()=>{layout();render(0)});
 </script></body></html>

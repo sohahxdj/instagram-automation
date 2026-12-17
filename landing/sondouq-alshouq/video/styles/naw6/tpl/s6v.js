@@ -12,7 +12,7 @@ const SC=[
  T('٤','رابع موضوع',48,50,'وش أحلى ذكرى بيننا<br>تتمنى ترجع؟','#e3a21a','#f1e7c7'),
  {s:w(56)-.2,bg:'#dbe3ef',type:'text',lines:[{a:w(56),t:'واسمعيه بدون ما تقاطعينه',c:'blk2',y:149},{a:w(60),t:'وبتشوفين كيف',c:'pur',y:205},{a:w(62),t:'يقرب منك!',c:'hl big',y:262},{a:w(64),t:'الرابط بالبايو',c:'btn',y:345}]},
 ];
-const OUTRO=VDUR+.3, TOTAL=OUTRO+2.4;
+const TOTAL=VDUR+1.4, OUTRO=TOTAL+99;
 // تعابير وأيقونات تلقائية حسب المشاهد
 const EXP=[],IC=[];
 SC.forEach((s,i)=>{const e=i<SC.length-1?SC[i+1].s:OUTRO;

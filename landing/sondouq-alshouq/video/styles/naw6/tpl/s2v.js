@@ -27,7 +27,7 @@ const SC=[
    {a:w(78),t:'يدوّرك!',c:'hl big',y:262},
    {a:w(80),t:'الرابط بالبايو',c:'btn',y:345}]},
 ];
-const OUTRO=VDUR+.3, TOTAL=OUTRO+2.4;
+const TOTAL=VDUR+1.4, OUTRO=TOTAL+99;
 const EXP=[[0,'w','wink'],[0,'m','o'],[w(4),'w','laugh'],[w(6),'m','hearts'],
  [w(8),'w','smile'],[w(8),'m','smile'],[w(15),'m','happy'],[w(15),'w','wink'],
  [w(16),'w','smile'],[w(16),'m','smile'],[w(25),'m','happy'],[w(25),'w','happy'],

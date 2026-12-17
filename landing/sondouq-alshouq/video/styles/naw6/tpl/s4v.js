@@ -13,7 +13,7 @@ const SC=[
  {s:w(56)-.2,bg:'#dbe3ef',type:'text',lines:[{a:w(57),t:'الرجل يرجع بسرعة',c:'blk2 b',y:149},{a:w(60),t:'للبيت اللي يحس فيه إنه',c:'pur',y:205},{a:w(65),t:'مرتاح.. مو مطلوب',c:'hl big',y:265}]},
  {s:w(68)-.2,bg:'#e1daee',type:'text',lines:[{a:w(68),t:'جربيها بكرة!',c:'hl big',y:175},{a:w(70),t:'الرابط بالبايو',c:'btn',y:265}]},
 ];
-const OUTRO=VDUR+.3, TOTAL=OUTRO+2.4;
+const TOTAL=VDUR+1.4, OUTRO=TOTAL+99;
 // تعابير وأيقونات تلقائية حسب المشاهد
 const EXP=[],IC=[];
 SC.forEach((s,i)=>{const e=i<SC.length-1?SC[i+1].s:OUTRO;

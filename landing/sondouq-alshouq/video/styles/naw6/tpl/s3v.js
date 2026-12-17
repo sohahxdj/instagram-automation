@@ -15,7 +15,7 @@ const SC=[
  T('٧',59,60,'وإذا سألك: وش فيك؟','قولي: أحبك بس','#6f5aa0','#e1daee'),
  {s:w(67)-.2,bg:'#dbe3ef',type:'text',lines:[{a:w(67),t:'جربي وحدة',c:'blk2 b',y:160},{a:w(69),t:'الليلة!',c:'hl big',y:222},{a:w(70),t:'الرابط بالبايو',c:'btn',y:310}]},
 ];
-const OUTRO=VDUR+.3, TOTAL=OUTRO+2.4;
+const TOTAL=VDUR+1.4, OUTRO=TOTAL+99;
 // تعابير وأيقونات تلقائية حسب المشاهد
 const EXP=[],IC=[];
 SC.forEach((s,i)=>{const e=i<SC.length-1?SC[i+1].s:OUTRO;

@@ -13,7 +13,7 @@ const SC=[
  T('٥','الرسالة الخامسة',49,50,'لا تنسى إن فيه وحدة<br>تفكر فيك الحين','#3a86c8','#f9e1ca'),
  {s:w(58)-.2,bg:'#dbe3ef',type:'text',lines:[{a:w(58),t:'اختاري وحدة',c:'blk2 b',y:149},{a:w(60),t:'وأرسليها بكرة الصبح!',c:'hl',y:210},{a:w(63),t:'الرابط بالبايو',c:'btn',y:300}]},
 ];
-const OUTRO=VDUR+.3, TOTAL=OUTRO+2.4;
+const TOTAL=VDUR+1.4, OUTRO=TOTAL+99;
 // تعابير وأيقونات تلقائية حسب المشاهد
 const EXP=[],IC=[];
 SC.forEach((s,i)=>{const e=i<SC.length-1?SC[i+1].s:OUTRO;
