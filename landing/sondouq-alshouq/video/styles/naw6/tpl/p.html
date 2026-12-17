@@ -40,6 +40,18 @@ html,body{width:540px;height:960px;overflow:hidden;background:#000}
 .btn span{background:#f7cd1e;border:2.5px solid #2b2622;border-radius:26px;padding:6px 30px 9px;font:800 22px Rubik;box-shadow:3px 4px 0 rgba(60,50,70,.18)}
 .prod{position:absolute;left:38px;top:122px;width:168px;height:242px;background:#fbf6ef;border:3px solid #2b2622;border-radius:4px;box-shadow:6px 7px 0 rgba(60,50,70,.15);padding:7px;transform-origin:50% 60%}
 .prod img{width:100%;height:100%;object-fit:cover;border-radius:2px}
+/* ipad */
+.glow{position:absolute;left:90px;top:150px;width:360px;height:330px;border-radius:50%;background:radial-gradient(closest-side,rgba(217,139,160,.55),rgba(217,139,160,0));opacity:0}
+.tab{position:absolute;left:155px;top:156px;width:230px;height:300px;border-radius:24px;padding:11px;
+  background:linear-gradient(145deg,#4a4a52,#1b1b20 45%,#2c2c33);box-shadow:0 0 0 1.5px #0d0d10,inset 0 0 0 1.5px rgba(255,255,255,.18),18px 26px 40px rgba(40,20,35,.38),4px 6px 10px rgba(40,20,35,.25);transform-origin:50% 60%}
+.tab .scr{position:relative;width:100%;height:100%;border-radius:13px;overflow:hidden;background:#000}
+.tab img{width:100%;height:100%;object-fit:cover;display:block}
+.tab .gl{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.28) 0,rgba(255,255,255,.06) 32%,rgba(255,255,255,0) 33%,rgba(255,255,255,0) 100%)}
+.tab .cam{position:absolute;top:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#0a0a0c;box-shadow:0 0 0 1px #3c3c44}
+.tab .btnr{position:absolute;right:-3px;top:46px;width:3px;height:26px;border-radius:2px;background:#2a2a30}
+.chips{position:absolute;top:478px;left:0;right:0;display:flex;justify-content:center;gap:7px;direction:rtl}
+.chips b{white-space:nowrap;background:#fff;border:2.2px solid #2b2622;border-radius:18px;padding:4px 11px 6px;font:700 15px Rubik;box-shadow:3px 4px 0 rgba(60,50,70,.14);opacity:0}
+.chips b:nth-child(odd){background:#f6d860}
 /* characters */
 .ch{position:absolute;top:545px}
 #cw{left:62px;width:156px}#cm{left:306px;width:186px}
@@ -66,9 +78,10 @@ $('#handle').textContent=HANDLE; $('#igh').textContent=HANDLE.toUpperCase();
 const P=$('#pages');
 SC.forEach((s,i)=>{const d=document.createElement('div');d.className='page '+s.type;d.id='p'+i;let h='';
  if(s.type=='topic'){h+=`<div class="num">${s.n}</div><div class="pill" style="background:${s.pc}">${s.pill}</div>
-  <div class="bub"><div class="ask">اسأليه</div><div class="q">${s.bub.q}</div>
+  <div class="bub"><div class="ask">${s.bub.ask||'اسأليه'}</div><div class="q">${s.bub.q}</div>
   <svg class="tail" viewBox="0 0 34 26"><path d="M1 0 L17 24 L33 0" fill="#fff" ${SK}/><rect x="3" y="-3" width="28" height="4" fill="#fff"/></svg></div>`;
   if(s.sub)h+=`<div class="sub">${s.sub.t}</div>`}
+ if(s.type=='ipad')h+=`<div class="glow"></div><div class="tab"><div class="scr"><img src="../../tools/product.png"><div class="gl"></div></div><i class="cam"></i><i class="btnr"></i></div><div class="chips">${s.chips.map(c=>`<b>${c.t}</b>`).join('')}</div>`;
  if(s.prod)h+=`<div class="prod"><img src="../../tools/product.png"></div>`;
  (s.lines||[]).forEach(l=>h+=`<div class="ln ${l.c}" style="top:${l.y}px;transform:translateY(-50%)"><span>${l.t}</span></div>`);
  d.innerHTML=h;P.appendChild(d);
@@ -166,6 +179,11 @@ window.render=function(t){
    el.querySelector('.pill').style.transform=`scale(${pop(tt,s.s+.15)})`;
    const b=s._b;b.style.visibility='visible';const pb=pop(tt,s.bub.a-.05,.35);b.style.transform=`scale(${pb})`;b.style.opacity=cl((tt-s.bub.a+.05)/.1);
    if(s._s){s._s.style.opacity=cl((tt-s.sub.a)/.15);s._s.style.transform=`translateY(${(1-eo(cl((tt-s.sub.a)/.3)))*14}px)`}}
+  if(s.type=='ipad'){const ip=el.querySelector(".tab"),p=pop(tt,s.ipad.a,.5),fl=Math.sin((tt-s.ipad.a)*1.8);
+   ip.style.opacity=cl((tt-s.ipad.a)/.12);
+   ip.style.transform=`perspective(900px) translateY(${(1-p)*70+fl*3}px) rotateY(${-14-(1-p)*25}deg) rotateX(6deg) rotateZ(${-3+fl*.6}deg) scale(${.65+.35*p})`;
+   el.querySelector('.glow').style.opacity=cl((tt-s.ipad.a-.1)/.4)*(.85+.15*fl);
+   el.querySelectorAll('.chips b').forEach((b,j)=>{const a=s.chips[j].a,pc=pop(tt,a,.3);b.style.opacity=cl((tt-a)/.1);b.style.transform=`scale(${pc})`})}
   if(s.prod){const pe=el.querySelector('.prod');const pp=pop(tt,s.prod.a-.1,.4);pe.style.transform=`scale(${pp}) rotate(${(1-pp)*-8}deg)`;pe.style.opacity=cl((tt-s.prod.a+.1)/.1)}
   el.querySelectorAll('.ln').forEach((l,j)=>{const a=s.lines[j].a;const pl=a<=s.s+.01&&i==0?1:pop(tt,a,.3);
    l.style.opacity=a<=0?1:cl((tt-a)/.1);l.style.transform=`translateY(-50%) scale(${pl})`});
@@ -188,7 +206,7 @@ window.render=function(t){
  $('#igh').style.opacity=cl((t-OUTRO-.45)/.25);
 };
 window.TOTAL=TOTAL;
-window.SFX=[];SC.forEach((s,i)=>{if(i)SFX.push([s.s,'whoosh']);if(s.bub)SFX.push([s.bub.a,'pop']);if(s.prod)SFX.push([s.prod.a,'ding'])});
+window.SFX=[];SC.forEach((s,i)=>{if(i)SFX.push([s.s,'whoosh']);if(s.bub)SFX.push([s.bub.a,'pop']);if(s.prod)SFX.push([s.prod.a,'ding']);if(s.ipad){SFX.push([s.ipad.a,'ding']);s.chips.forEach(c=>SFX.push([c.a,'pop']))}});
 IC.forEach(([a,p,n])=>{if(n!='hearts')SFX.push([a,'pop'])});SFX.push([OUTRO,'whoosh']);
 document.fonts.ready.then(()=>{layout();render(0)});
 </script></body></html>
