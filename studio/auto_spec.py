@@ -145,6 +145,9 @@ for li in range(len(lines)):
         if Wacts and Wacts[0][1:3] == ("neutral", "idle") and not num:
             Wacts, Macts, flash, emo = acts_for(lines[li], None, ts)
         els = []
+        if CFG.get("fast") and gi == 0 and "سيكولوجية السيطرة" in lines[li]:   # mid-video book mention -> show the book + app right away
+            out.append(f"  S({t}, " + ", ".join(f"({a_}, {q(b_)}, {q(c_)})" for a_, b_, c_ in txt) + f", zoom=0.02,\n    els=[(T({t + 0.05}), \"product\", dict())]),")
+            continue
         if li == 0 and gi == 0:
             k, mood, pose = CFG["cu"]; t_end = round(ts[-1] + 0.9 if len(ts) > 1 else t + 1.3, 2)
             t_end = min(t_end, t + 1.4)

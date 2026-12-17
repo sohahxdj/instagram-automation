@@ -5,7 +5,7 @@ _B = json.load(open(os.environ["VID"] + "/bps.json"))      # سكتات أقصر
 def MP(t): return remap(_B, t)
 GAP = 0.0
 TP, VDUR = round(MP(3.63), 3), MP(28.62)
-DUR = VDUR + GAP
+DUR = VDUR + 1.6   # hold the product card
 OFF = None                 # انطفاء الكاميرا + صوت الانطفاء بعد الخطاف
 OFF_MUTE = False                # الموسيقى تكمل تحت الانطفاء
 THEME = "book"
@@ -38,9 +38,8 @@ SCENES = [
   S(9.35, (9.35, "بس يركض للمكان اللي يحس فيه إنه بطل.", "c"),
     els=[WA(330, 9.35, (9.35, "happy", "idle"), (10.65, "worry", "phone")),
          MA(760, 9.35, (9.35, "happy", "phone"), (10.65, "bored", "ear"), flip=True)]),
-  S(12.53, (12.53, "وهذي قاعدة من كتابي «سيكولوجية السيطرة».", "c"),
-    els=[WA(330, 12.53, (12.53, "neutral", "idle"), (13.83, "think", "chinup")),
-         MA(760, 12.53, (12.53, "neutral", "idle"), flip=True)]),
+  S(12.53, (12.53, "وهذي قاعدة من كتابي «سيكولوجية السيطرة».", "c"), zoom=0.02,
+    els=[(T(12.58), "product", dict())]),
   S(16.09, (16.09, "قولي له:", "c"), (16.85, "«أبي رايك بشي.. إنت تعرف أحسن مني».", "h"),
     els=[WA(330, 16.09, (16.09, "neutral", "idle"), (16.85, "think", "chinup")),
          MA(760, 16.09, (16.09, "neutral", "idle"), flip=True)]),
