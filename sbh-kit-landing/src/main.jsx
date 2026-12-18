@@ -3,12 +3,18 @@ import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
 import "./styles.css";
 
-// ?shot renders only the 3D scene on a transparent page (used to export mockup images).
+// Export modes (used to render mockup images, not shown to visitors):
+//   ?shot              -> hero 3D scene alone on a transparent page
+//   ?studio=<scene>    -> product-photo studio scene (see Studio.jsx)
+//   &bg=<hex>          -> optional solid page background
+const q = new URLSearchParams(location.search);
 const Scene = lazy(() => import("./Scene.jsx"));
-const shot = new URLSearchParams(location.search).has("shot");
-if (shot) document.documentElement.classList.add("shot");
-const bg = new URLSearchParams(location.search).get("bg");
-if (bg) document.documentElement.style.setProperty("background", "#" + bg, "important");
+const Studio = lazy(() => import("./Studio.jsx"));
+const shot = q.has("shot"), studio = q.get("studio");
+if (shot || studio) document.documentElement.classList.add("shot");
+if (q.get("bg")) document.documentElement.style.setProperty("background", "#" + q.get("bg"), "important");
+
+const full = (el) => <div style={{ width: "100vw", height: "100vh" }}><Suspense fallback={null}>{el}</Suspense></div>;
 createRoot(document.getElementById("root")).render(
-  shot ? <div style={{ width: "100vw", height: "100vh" }}><Suspense fallback={null}><Scene /></Suspense></div> : <App />
+  studio ? full(<Studio name={studio} />) : shot ? full(<Scene />) : <App />
 );

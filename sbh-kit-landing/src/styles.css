@@ -14,7 +14,7 @@ h2{font-size:clamp(32px,5vw,52px);line-height:1.08;margin-bottom:34px}
 
 .topbar{background:var(--ink);color:var(--cream);text-align:center;font-size:11px;letter-spacing:.26em;text-transform:uppercase;padding:10px}
 
-.hero{position:relative;overflow:clip;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:20px;max-width:1180px;margin:0 auto;padding:60px 22px 40px;min-height:88vh}
+.hero{position:relative;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:20px;max-width:1180px;margin:0 auto;padding:60px 22px 40px;min-height:88vh}
 .hero::before{content:"";position:absolute;inset:-10% -30% auto auto;width:70vw;height:70vw;background:radial-gradient(circle,#f7d3d8 0%,transparent 62%);z-index:-1;filter:blur(10px)}
 .hero h1{font-size:clamp(42px,6.4vw,80px);line-height:1.02;margin-bottom:24px}
 .hero h1 em{font-size:1.1em}
@@ -61,7 +61,7 @@ h2{font-size:clamp(32px,5vw,52px);line-height:1.08;margin-bottom:34px}
 .inside .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;perspective:1000px}
 .item h4{font-size:21px;margin:18px 0 8px}
 .item p{font-size:14.5px;line-height:1.6;color:#4a3638}
-.thumb{aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:var(--pink);box-shadow:0 30px 50px -28px rgba(43,29,31,.55);transform-style:preserve-3d}
+.thumb{aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:var(--pink);box-shadow:0 30px 50px -28px rgba(43,29,31,.55);transform-style:preserve-3d}
 .thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
 .sits{margin-top:60px;background:var(--ink);color:var(--cream);border-radius:30px;padding:40px}
 .sits .kicker{color:#d9a9ae}
@@ -114,3 +114,7 @@ footer nav button,footer nav a{text-decoration:underline;text-underline-offset:4
   .card,.col{padding:28px}
 }
 html.shot body{background:transparent!important}
+
+.banner{margin:0 -22px 50px;border-radius:34px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(91,47,53,.45)}
+.banner img{display:block;width:100%;height:auto}
+@media (min-width:861px){.banner{margin:0 0 60px}}

@@ -120,16 +120,17 @@ function Demo() {
 }
 
 const INSIDE = [
-  { img: "./img/screen.jpg", t: "The Reply Vault", d: "120 replies for 10 real situations, each in 3 tones: Soft, Queen, Vanish. A PDF made to read on your phone at 11pm." },
-  { img: "./img/plan.jpg", t: "The 72-Hour Pause Plan", d: "What to do with your hands, your phone and your head between his message and your reply. Hour by hour." },
-  { img: "./img/tracker.jpg", t: "Printables", d: "30-day no-contact tracker, the pause plan, and a 7-question \"before you hit send\" checklist to keep by your bed." },
-  { img: "./img/wall.jpg", t: "6 Lock-Screen Wallpapers", d: "Reminders you'll see every time you reach for the phone. \"I don't chase. I choose.\"" },
+  { img: "./img/shots/vault.jpg", t: "The Reply Vault", d: "120 replies for 10 real situations, each in 3 tones: Soft, Queen, Vanish. A PDF made to read on your phone at 11pm." },
+  { img: "./img/shots/cover.jpg", t: "The 72-Hour Pause Plan", d: "What to do with your hands, your phone and your head between his message and your reply. Hour by hour." },
+  { img: "./img/shots/prints.jpg", t: "Printables", d: "30-day no-contact tracker, the pause plan, and a 7-question \"before you hit send\" checklist to keep by your bed." },
+  { img: "./img/shots/walls.jpg", t: "6 Lock-Screen Wallpapers", d: "Reminders you'll see every time you reach for the phone. \"I don't chase. I choose.\"" },
 ];
 
 function Inside() {
   return (
     <section className="inside">
       <Reveal><p className="kicker center">What you get</p><h2 className="center">Everything in <em>The Cold Reply Kit</em></h2></Reveal>
+      <Reveal className="banner"><img src="./img/shots/banner.jpg" alt="The Cold Reply Kit: phone Vault, printables and wallpapers" loading="lazy" /></Reveal>
       <div className="grid">
         {INSIDE.map((x, k) => (
           <Reveal key={k} className="item" delay={k * 0.08}>
