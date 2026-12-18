@@ -14,10 +14,10 @@ def make_bg(seed=1):
     n=r.normal(0,1.4,(H,W,1)); base=base+n
     return base.clip(0,255).astype(np.uint8)
 
-def make_bg_book(seed=1):
+def make_bg_book(seed=1, base_rgb=(250,248,247)):
     yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
     d=np.sqrt(((xx-W/2)/(W*0.75))**2+((yy-H*0.42)/(H*0.62))**2)
     v=np.clip(d,0,1.4)**1.8
-    base=np.array([250,248,247],np.float32)-v[...,None]*np.array([40,40,40],np.float32)
+    base=np.array(base_rgb,np.float32)-v[...,None]*np.array([40,40,40],np.float32)
     r=np.random.default_rng(seed); base=base+r.normal(0,1.2,(H,W,1))
     return base.clip(0,255).astype(np.uint8)

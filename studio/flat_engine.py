@@ -25,7 +25,7 @@ THEME = SPEC.get("THEME")   # "book": the book-cover identity (white studio bg, 
 if THEME == "book":
     flat.C.update(hijab=(22, 20, 20), abaya=(30, 28, 28), inner=(150, 14, 22), cream=(232, 226, 222), top=(205, 200, 196),
                   collar=(150, 14, 22), pants=(34, 32, 34), screen=(170, 20, 28), phone_w=(60, 56, 56))
-    BG = Image.fromarray(flat_bg.make_bg_book()).convert("RGBA")
+    BG = Image.fromarray(flat_bg.make_bg_book(base_rgb=tuple(SPEC.get("BGTINT", (250, 248, 247))))).convert("RGBA")   # BGTINT: per-reel studio colour
 else:
     BG = Image.fromarray(flat_bg.make_bg()).convert("RGBA")
 GLOW = (168, 16, 24) if THEME == "book" else (200, 40, 30)

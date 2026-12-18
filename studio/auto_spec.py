@@ -174,6 +174,7 @@ hdr = re.sub(r"^# .*\n", f"# نوع ١٢ — {CFG.get('title', '')} (توليد 
 hdr = re.sub(r"TP, VDUR = round\(MP\([\d.]+\), 3\), MP\([\d.]+\)", f"TP, VDUR = round(MP({TP_RAW}), 3), MP({round(DURR, 2)})", hdr)
 if CFG.get("fast"):   # new rules: no switch-off pause after the hook, persistent book badge
     hdr = hdr.replace("GAP = 0.6", "GAP = 0.28").replace("OFF = (TP, GAP)", "OFF = (TP, GAP)\nOFF_SFXD = 0.28   # quick switch-off sound").replace("DUR = VDUR + GAP", "DUR = VDUR + GAP + 1.6   # hold the product card").replace('THEME = "book"', 'THEME = "book"\nBADGE = "سيكولوجية السيطرة.. الرابط بالبايو"')
+if CFG.get("tint"): hdr = hdr.replace('THEME = "book"', f'THEME = "book"\nBGTINT = {tuple(CFG["tint"])}')
 open(f"{D}/spec.py", "w").write(hdr + "SCENES = [\n" + "\n".join(out) + "\n]\n")
 print("TP_RAW", TP_RAW, "DUR", round(DURR, 2), "scenes", len(out))
 for x in items: print(f"{x[4]:6.2f}  {x[1]}")
