@@ -173,7 +173,7 @@ function wallpaperHTML(text, dark) {
   };
   await pdf(vaultHTML(), "1_Cold_Reply_Vault.pdf");
   await pdf(printablesHTML(), "2_Printables_Tracker_Plan_Checklist.pdf");
-  await pdf(freeHTML(), "FREE_5_Replies_Guide.pdf");
+  // Free guide is built separately: node free.js
 
   // Wallpapers: 6 AI-art originals + 20 designed = 26
   const WP = require("./wallpapers.js");
