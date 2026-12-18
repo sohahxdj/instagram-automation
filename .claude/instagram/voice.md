@@ -109,3 +109,4 @@ Use exactly, for every reel:
 - الصراعات الحادة (مقارنة، أهله، اختفاء) تفوز. الكاروسيل/البوست النصي الداكن يفوز على IG.
 - عنق الزجاجة: من المشاهدة إلى الرابط/الشراء، مو المشاهدات.
 - Rule (Dec 17): alternate every 2h: dark maroon text reel (KacstOne, 5s) then light cartoon reel.
+- Standing approval (Dec 18): the user said schedule everything without asking each time. Build, schedule, and report. No pre-approval needed for scheduling.
