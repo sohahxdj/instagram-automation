@@ -110,3 +110,8 @@ Use exactly, for every reel:
 - عنق الزجاجة: من المشاهدة إلى الرابط/الشراء، مو المشاهدات.
 - Rule (Dec 17): alternate every 2h: dark maroon text reel (KacstOne, 5s) then light cartoon reel.
 - Standing approval (Dec 18): the user said schedule everything without asking each time. Build, schedule, and report. No pre-approval needed for scheduling.
+
+## Dec 18 rule — IG caption order (user instruction)
+Every Instagram caption STARTS with: علقي بكلمة «سيطرة» وتوصلك التفاصيل بالخاص 🔥📍
+Then hook + teaser, then «ورابط باقة سيكولوجية السيطرة في البايو أعلى صفحتي 👆», then hashtags.
+Buffer cannot edit already-published posts; give the user the new text to paste manually.
