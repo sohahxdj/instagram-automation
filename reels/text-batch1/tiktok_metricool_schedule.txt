@@ -9,4 +9,9 @@ Dec20 14:00 cine20-ghira     474274944
 Dec20 16:00 cine20-munasaba  474275088
 NOTE: same brand already holds 13 Algerian-dialect posts (siham.psychology content) also targeting TikTok dr.maha.control
 (Dec18 10/12/18/20, Dec19 10/12/18/20, Dec20 10/12/18/20, Dec21 10). Not created by this session; flagged to user.
-Not scheduled yet: cine18 (ghali, hadiya, ma-indi-flous, shukr, yitla3ik) - awaiting user confirmation whether posted manually.
+cine18 (user confirmed never posted on TikTok):
+Dec19 08:00 cine18-yitla3ik      474279149
+Dec20 08:00 cine18-ghali         474279662
+Dec20 22:00 cine18-shukr         474279842
+Dec21 14:00 cine18-hadiya        474280037
+Dec21 16:00 cine18-ma-indi-flous 474280176
