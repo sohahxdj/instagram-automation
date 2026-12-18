@@ -50,3 +50,4 @@ Buffer assets: tadhiya-b 6b25899b26749507214cab9e | yirja3 6b2589a451b2a5af4370e
 IG (old cartoons replaced via edit_post): Dec19 00:00 tadhiya-b (6b24ed91...232db), 04:00 yirja3 (6b24ee4c...6cd1), 08:00 ma-yisrif (6b251492...2dc2)
 IG new: Dec19 12:00 ahibbak-awwal 6b258a51582f23ac1b01ddfe, 16:00 tayba-zyada 6b258a542b182f5020c1e14a
 IG pending (reminder 22:15): Dec19 18 T11, 20 yatazawwaj, 22 T12, Dec20 00 la-ta3tadhrin, 04 yitrok, 08 ghira, 12 rasail
+IG 22:15 wave: Dec19 18:00 T11 post 6b25a583a59049041a61727b (cap 10/10). Next wave reminder Dec19 06:15 Algeria.
