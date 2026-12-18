@@ -121,3 +121,9 @@ Buffer cannot edit already-published posts; give the user the new text to paste 
 - After the hook: a QUICK TV switch-off with a quick switch-off sound (OFF gap 0.28 s, sfx 0.28 s), music keeps playing. Not the old 0.6 s pause, not removed.
 - Hooks: reuse the proven winners' formulas (money/he-gives gain, «لا تختفين ٣ أيام», «إذا قارنك بغيرك», «إذا أمه انتقدتك», «لا تعاتبينه»): a clear gain or a forbidden command in a very common situation. Never vague hooks.
 - Structure: the winning one above — hook in the first 2 s → mirror the mistake → one male-psychology law → one step → withhold the rest (book named mid-video) → CTA. 25–30 s.
+
+## Cartoon v2 (Dec 18, approved by the user)
+- No maroon/title cover frame at the start. Frame 0 = a shocking clash between her and him (cfg "clash"), sharp from frame 0, screen shake + crack + emoji burst.
+- Fast cuts (XF 0.1), fast voice, quick switch-off after the hook.
+- Backgrounds rotate yellow (255,214,40, black text) → teal (20,112,122, white text) → charcoal (66,62,70, white text).
+- Scripts always researched for shock/curiosity/debate: shock hook → mirror → one real psychology principle → 3 saveable steps → book + "4th step" → split-opinion question + "أرسليه للي…" → link. ~30 s.
