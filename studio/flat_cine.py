@@ -226,10 +226,10 @@ def audio():
             m = M(.45); g = rng.normal(0, 1, len(m)); g = np.repeat(g[::40], 40)[:len(m)]; add(t0, 0.14 * g * (np.sin(m * 70) > 0))
     sx *= 0.85 / max(1e-6, np.abs(sx).max()); sx *= gate
     if OFF:   # CRT switch-off sound: falling whine + static zap + low thump, synced to the collapse
-        t0 = OFF[0] - 0.1; m = M(0.45); f = 200 + 2600 * np.exp(-m * 14)
-        z = 0.5 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-m * 9)
-        z += 0.45 * np.convolve(rng.normal(0, 1, len(m)), np.ones(6) / 6, "same") * np.exp(-m * 30)
-        z += 0.6 * np.sin(2 * np.pi * (70 - 30 * m) * m) * np.exp(-m * 14)
+        t0 = OFF[0] - 0.1; sd = FE.SPEC.get("OFF_SFXD", 0.45); k_ = 0.45 / sd; m = M(sd); f = 200 + 2600 * np.exp(-m * 14 * k_)
+        z = 0.5 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-m * 9 * k_)
+        z += 0.45 * np.convolve(rng.normal(0, 1, len(m)), np.ones(6) / 6, "same") * np.exp(-m * 30 * k_)
+        z += 0.6 * np.sin(2 * np.pi * (70 - 30 * m) * m) * np.exp(-m * 14 * k_)
         add(t0, 0.75 * z / np.abs(z).max())
     wr(f"{VID}/sfx.wav", sx)
 
