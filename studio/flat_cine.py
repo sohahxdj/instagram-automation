@@ -115,7 +115,7 @@ def tv_off(out, k):
     if sy < 0.05: bg = Image.fromarray(np.maximum(np.asarray(bg), 0).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))
     return bg
 if OFF:   # next scene appears (with a bright wash) 0.25s before speech resumes; black before that
-    _j = min(j for j, s_ in enumerate(SC) if s_["t"] >= OFF[0]); _ns = SC[_j]["t"]; WS = max(OFF[0] + 0.25, _ns - 0.25)
+    _j = min(j for j, s_ in enumerate(SC) if s_["t"] >= OFF[0] - 0.05 and j > 0); _ns = SC[_j]["t"]; WS = max(OFF[0] + 0.25, _ns - 0.25)
     SC[_j]["t"] = WS; SC[_j - 1]["e"] = WS
     SC[_j]["lines"] = [(WS if abs(t0 - _ns) < 0.02 else t0, x, k) for t0, x, k in SC[_j].get("lines", [])]
     SC[_j]["els"] = [(WS if abs(e[0] - _ns) < 0.02 else e[0],) + tuple(e[1:]) for e in SC[_j].get("els", [])]
