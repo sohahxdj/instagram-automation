@@ -15,3 +15,12 @@ Dec19 00:00 C [cine19-ahlah approved, asset 6b24785f14537338687fa57a, waiting fo
 Dec19 02:00 T 07-mutala3ib      6b2461f04487d8c96904a8a2
 Then T 08..12 alternating with new C reels. Buffer free plan caps at 10 scheduled.
 Text reels in Buffer now carry Kalimat music (reels/text-batch1/music/).
+
+== Wave Dec18 09:25 (Algeria) — 10/10 slots full ==
+Dec18 16:00  C cine19-ikhtafa   post 6b24ed45b91efb231723d0c5
+Dec18 20:00  C cine19-qarank    post 6b24ed8a53ff05cb2911359d
+Dec19 00:00  C cine19-ahlah     post 6b24ed9193eccca857c232db
+Dec19 04:00  C cine20-yirsil    post 6b24ee4c93eccca857c26cd1
+cine20 assets uploaded: yirsil 6b24ee2b2d8efe94b5d80fae, tayba 6b24ee2e4f30c6289965a387,
+  ghira 6b24ee31eb332c57fdb4ab21, munasaba 6b24ee345d71b0e2a8f75de9
+Next (reminder 14:15): Dec19 06 T08, 08 tayba, 10 T09, 12 ghira, 14 T10, 16 munasaba, 18 T11, 20 new cartoon, 22 T12
