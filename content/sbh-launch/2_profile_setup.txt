@@ -1,0 +1,35 @@
+SHE.BECAME.HER · PROFILE SETUP
+=====================================================
+
+USERNAME:   she.became.her
+
+NAME FIELD (searchable, keep keywords):
+  She Became Her | Healing & Self-Respect
+
+BIO (4 lines, copy exactly):
+  For the woman done chasing mixed signals 🤍
+  Calm replies · healing · self-respect
+  Comment COLD for the free guide ⬇️
+  The Cold Reply Kit ($12) 👇
+
+LINK:   she-became-her-kit.vercel.app
+  (Edit profile > Links > Add external link, title: "The Cold Reply Kit")
+
+PROFILE PICTURE:   profile/profile_pic_dark.jpg   (recommended: stands out in feeds)
+                   profile/profile_pic_pink.jpg   (alternative)
+
+CATEGORY:   Digital creator   (Edit profile > Category; show category: off or on, your choice)
+ACCOUNT TYPE: Creator (Professional), required for automations & insights.
+CONTACT BUTTONS: remove email/phone, keep only "Message".
+
+HIGHLIGHTS (covers in highlights/, add in this order):
+  1. Free      -> story: "Comment COLD on any post 🤍" + a slide of the guide
+  2. The Kit   -> 3-4 stories using payhip images 01, 02, 05 + link sticker to the site
+  3. Replies   -> stories of carousel 1 slides (the 7 texts)
+  4. Walls     -> 5-6 of the wallpapers (shows the product)
+  5. Healing   -> your best quotes (q01, q02...)
+
+CLEAN-UP BEFORE POSTING BATCH 2:
+  - Archive (not delete) old posts that don't match the new look.
+  - Remove the old Netlify / detachment-lab link everywhere.
+  - Pin to the top of the grid: Carousel 1, reel r01, reel r03.

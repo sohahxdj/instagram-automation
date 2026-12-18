@@ -1,0 +1,51 @@
+PAYHIP PRODUCT PAGE
+=====================================================
+
+PRODUCT NAME:
+  The Cold Reply Kit: 120 Calm Replies for When He Comes Back
+
+PRICE: $12   (no fake "was $97" price)
+
+FILE TO UPLOAD: products/cold-reply-kit/dist/Cold_Reply_Kit.zip
+
+IMAGES (upload in this order, the first is the cover):
+  payhip/payhip_01_cover.jpg
+  payhip/payhip_02_inside.jpg
+  payhip/payhip_03_vault.jpg
+  payhip/payhip_04_printables.jpg
+  payhip/payhip_05_wallpapers.jpg
+  payhip/payhip_06_how.jpg
+
+DESCRIPTION (copy as is):
+-----------------------------------------------------
+He went quiet. Then "wyd" at 11pm. Then "I miss you" after three weeks.
+
+You know you shouldn't chase. You just don't know what to say instead.
+
+The Cold Reply Kit gives you the words. Calm, short, dignified replies for the 10 moments that make us lose our peace, so you never have to over-explain again.
+
+WHAT'S INSIDE
+• The Cold Reply Vault: 120 ready-to-send replies for 10 situations, each in 3 tones (Soft, Queen, Vanish). Made for your phone.
+• Printables: 30-day no-contact tracker, 72-hour pause plan, before-you-send checklist.
+• 26 premium lock-screen wallpapers, so you see your standards every time you reach for your phone.
+
+THE 10 SITUATIONS
+He went quiet · "wyd" at 11pm · Hot and cold · He's back after weeks · "I miss you" · "You're overreacting" · Last-minute cancel · Setting a boundary · Ending it with dignity · When you want to double text
+
+HOW IT WORKS
+1. Download instantly after payment (PayPal or card).
+2. Save the Vault to your phone.
+3. When he texts, open it, pick your tone, copy, send. Or don't reply at all.
+
+This is for you if you're tired of decoding mixed signals and want to protect your peace.
+This is not therapy, and it's not a manipulation script to "make him come back".
+
+14-day refund: if it doesn't help, message me and you get your money back.
+Questions? DM @she.became.her on Instagram.
+-----------------------------------------------------
+
+PAYHIP SETTINGS TO CHECK:
+  - Refund policy text: 14 days.
+  - Checkout: PayPal + card (Stripe) both connected.
+  - "Product page link" -> the landing page button already uses your checkout link.
+  - Custom email after purchase: "Your Cold Reply Kit is here 🤍 Save the Vault to your phone first."
