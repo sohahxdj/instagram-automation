@@ -54,6 +54,7 @@ CFG = {
     "cine20-tayba": ([("إذا قال لك", "c"), ("«إنتي طيبة زيادة»", "h"), ("لا تفرحين", "s")], [A(W_, 300, "smug", "shh"), A(M_, 780, "happy", "heart", True), E("😇", 120, 900), E("🚫", 960, 900)]),
     "cine20-ghira": ([("تبينه يغار عليك؟", "c"), ("لا تسوين هالغلطة", "h")], [A(W_, 300, "wink", "phone"), A(M_, 780, "worry", "phone", True), E("🔥", 960, 900), E("👀", 120, 900)]),
     "cine20-munasaba": ([("إذا نسى مناسبتكم..", "c"), ("لا تذكّرينه", "h")], [A(W_, 300, "smug", "flower"), A(M_, 780, "confused", "gift", True), E("🎂", 120, 900), E("💭", 960, 900)]),
+    "cine21-zi3il": ([("إذا زعل وسكت..", "c"), ("لا تلحقينه بالأسئلة", "h")], [A(W_, 300, "smug", "heart"), A(M_, 780, "worry", "phone", True), E("🤐", 120, 900), E("💭", 960, 900)]),
 }
 name = os.path.basename(os.path.normpath(FE.VID)); lines, els = CFG[name]
 img = FE.BG.copy(); st = {}
