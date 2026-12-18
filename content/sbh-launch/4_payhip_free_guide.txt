@@ -33,6 +33,5 @@ Self-help content, not therapy.
 -----------------------------------------------------
 
 AFTER PUBLISHING
-- Copy the free product's Payhip link and send it to me: I'll put it in the COLD
-  auto-reply DM instead of the direct PDF link (so every download = a new email).
+- Free product link (used in the COLD DM): https://payhip.com/buy?s=1&cart_links%5B%5D=C7qnI&qty%5BC7qnI%5D=1
 - Payhip > Marketing > Upsell (if your plan has it): offer the $12 kit after the free download.
