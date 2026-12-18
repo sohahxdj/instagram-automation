@@ -117,7 +117,7 @@ Then hook + teaser, then «ورابط باقة سيكولوجية السيطرة
 Buffer cannot edit already-published posts; give the user the new text to paste manually.
 
 ## Voice and pacing rule (Dec 18, from the user — applies to every new reel)
-- Voice: soft, expert, confident, FAST. No long pauses or silences between sentences, so the viewer stays to the end. (TTS style prompt is the default PRE in the voice script; tighten tempo 1.10, max gap 0.10 s.)
+- Voice: soft, expert, confident, FAST. No long pauses or silences between sentences, so the viewer stays to the end. (Done in post: tighten tempo 1.10, max gap 0.10 s. Do NOT put style instructions in the TTS prompt: the model reads them aloud.)
 - After the hook: a QUICK TV switch-off with a quick switch-off sound (OFF gap 0.28 s, sfx 0.28 s), music keeps playing. Not the old 0.6 s pause, not removed.
 - Hooks: reuse the proven winners' formulas (money/he-gives gain, «لا تختفين ٣ أيام», «إذا قارنك بغيرك», «إذا أمه انتقدتك», «لا تعاتبينه»): a clear gain or a forbidden command in a very common situation. Never vague hooks.
 - Structure: the winning one above — hook in the first 2 s → mirror the mistake → one male-psychology law → one step → withhold the rest (book named mid-video) → CTA. 25–30 s.
