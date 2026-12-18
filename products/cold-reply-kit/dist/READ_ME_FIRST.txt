@@ -8,4 +8,4 @@ Inside:
 Tip: save the Vault PDF to your phone's Books / Files app so it's one tap away at 11pm.
 
 For personal use only. This kit is self-help, not therapy or medical advice.
-Questions: DM @she.became.her on Instagram.
+Questions: DM @she.became_her on Instagram.

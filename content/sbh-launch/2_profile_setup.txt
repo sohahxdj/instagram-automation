@@ -1,7 +1,7 @@
 SHE.BECAME.HER · PROFILE SETUP
 =====================================================
 
-USERNAME:   she.became.her
+USERNAME:   she.became_her   (she.became.her was taken)
 
 NAME FIELD (searchable, keep keywords):
   She Became Her | Healing & Self-Respect

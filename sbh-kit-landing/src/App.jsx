@@ -228,9 +228,9 @@ function Faq() {
 }
 
 const LEGAL = {
-  Privacy: `We don't run trackers on this page beyond standard hosting logs. Payments are processed by Payhip and its payment partners (Stripe / PayPal); we never see your full card details. Your email is used to deliver your purchase and, only if you opt in, occasional updates. To ask for your data to be deleted, message @she.became.her on Instagram.`,
+  Privacy: `We don't run trackers on this page beyond standard hosting logs. Payments are processed by Payhip and its payment partners (Stripe / PayPal); we never see your full card details. Your email is used to deliver your purchase and, only if you opt in, occasional updates. To ask for your data to be deleted, message @she.became_her on Instagram.`,
   Terms: `The Cold Reply Kit is a digital product for personal use. You may not resell, share or redistribute the files. The content is educational self-help and is not medical, psychological or legal advice. Results depend on you; no outcome in any relationship is promised.`,
-  Refunds: `If the Kit isn't for you, message @she.became.her on Instagram within ${REFUND_DAYS} days of purchase with your order email, and you'll get a full refund.`,
+  Refunds: `If the Kit isn't for you, message @she.became_her on Instagram within ${REFUND_DAYS} days of purchase with your order email, and you'll get a full refund.`,
 };
 
 function Footer() {
@@ -240,7 +240,7 @@ function Footer() {
       <p className="brand">SHE.BECAME.HER</p>
       <nav>
         {Object.keys(LEGAL).map((k) => <button key={k} onClick={() => setM(k)}>{k}</button>)}
-        <a href={INSTAGRAM}>Contact: DM @she.became.her</a>
+        <a href={INSTAGRAM}>Contact: DM @she.became_her</a>
       </nav>
       <p className="tiny">© {new Date().getFullYear()} She.Became.Her · Self-help content, not therapy.</p>
       <AnimatePresence>

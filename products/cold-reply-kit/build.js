@@ -203,7 +203,7 @@ Inside:
 Tip: save the Vault PDF to your phone's Books / Files app so it's one tap away at 11pm.
 
 For personal use only. This kit is self-help, not therapy or medical advice.
-Questions: DM @she.became.her on Instagram.
+Questions: DM @she.became_her on Instagram.
 `);
   execSync(`cd "${OUT}" && rm -f Cold_Reply_Kit.zip && zip -qr Cold_Reply_Kit.zip 1_Cold_Reply_Vault.pdf 2_Printables_Tracker_Plan_Checklist.pdf wallpapers READ_ME_FIRST.txt`);
   console.log("done");
