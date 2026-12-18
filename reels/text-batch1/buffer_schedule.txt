@@ -5,12 +5,13 @@ Dec18 04:00 C غالي              6b23ad69087dd18807102e84
 Dec18 06:00 T 02-yi3tathir      6b2461db1944729d888f6bce
 Dec18 08:00 C الشكر الغلط        6b23ad6b391948b0d006d11f
 Dec18 10:00 T 03-samt           6b2461dd9ad967ec1ed44d60
-Dec18 12:00 C [cine19-yisrif2 - pending approval]
+Dec18 12:00 C cine19-yisrif2     6b247894fe56bf747cd66c6e
 Dec18 14:00 T 04-la-tuqadmin    6b2461e0c0c7ba1de15c83cf
-Dec18 16:00 C [cine19-ikhtafa - pending approval]
+Dec18 16:00 C [cine19-ikhtafa approved, asset 6b24785ab6b411fed2f8d21f, waiting for free slot]
 Dec18 18:00 T 05-ma-yitghayar   6b2461e31944729d888f6c8f
-Dec18 20:00 C [cine19-qarank - pending approval]
+Dec18 20:00 C [cine19-qarank approved, asset 6b24785dd0b93e2dd25f3911, waiting for free slot]
 Dec18 22:00 T 06-mahwoos        6b2461e6fe56bf747cce7216
-Dec19 00:00 C [cine19-ahlah - pending approval]
+Dec19 00:00 C [cine19-ahlah approved, asset 6b24785f14537338687fa57a, waiting for free slot]
 Dec19 02:00 T 07-mutala3ib      6b2461f04487d8c96904a8a2
 Then T 08..12 alternating with new C reels. Buffer free plan caps at 10 scheduled.
+Text reels in Buffer now carry Kalimat music (reels/text-batch1/music/).
