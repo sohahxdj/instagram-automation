@@ -36,3 +36,10 @@ Dec19 10:00  T09 -> cap hit (10/10), goes in the 14:15 reminder wave
 Dec19 10:00  T 09-la-tbadlin  post 6b25455202443b01c3e89d5c   (10/10 full)
 Next reminder 22:15: Dec19 12 ghira, 14 T10, 16 munasaba, 18 T11, 20 cine21 (new), 22 T12
 cine21-zi3il buffer asset 6b25466430ccb24173482fd4 (IG Dec19 20:00 + TikTok)
+
+== Dec 18 ~17:00 — swapped to text-batch2 (user's new texts), CTA-first captions ==
+Dec18 18:00 N1 خذيه على قد عقله   asset 6b2557f36cfe235932e3b45e  post 6b2461e31944729d888f6c8f
+Dec18 22:00 N5 الأغنياء/الفقراء    asset 6b25581a85aea7c220d4b36f  post 6b2461e6fe56bf747cce7216
+Dec19 06:00 N3 يختفي ويرجع (v2 expanded) asset 6b25593b6cfe235932e3b698 post 6b251485a069ac2a2a361bf2
+Dec19 10:00 N2 لا تقدّمين          asset 6b2557fcffe1c98335d3f713  post 6b25455202443b01c3e89d5c
+Dec19 14:00 N4 يلاحقها (v2 expanded) asset 6b25594714d4a6769935c23e post 6b2461f04487d8c96904a8a2 (moved from Dec19 02:00)

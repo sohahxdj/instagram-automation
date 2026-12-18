@@ -28,9 +28,15 @@ for i, ln in enumerate(tl):
     d.text((W/2, y + i * (h - 8) + h/2 + 4), ln, font=ft, fill=(10, 10, 10), anchor="mm", direction="rtl")
 y += len(tl) * (h - 8)
 y += 70
-for ln in wrap(body.strip(), fb, 900):
+body_top = y
+for bs in (40, 38, 36, 34, 32, 30, 28):           # shrink body until it fits above the watermark
+    fb = F("KacstOne.ttf", bs); step, gap = int(bs * 1.45), int(bs * 0.85)
+    bl = wrap(body.strip(), fb, 900)
+    if body_top + sum(step if l else gap for l in bl) < H - 200: break
+y = body_top
+for ln in bl:
     if ln: d.text((W/2, y), ln, font=fb, fill=(245, 240, 240), anchor="mm", direction="rtl")
-    y += 58 if ln else 34
+    y += step if ln else gap
 d.text((W/2, H - 140), "د. مها أحمد", font=F("NotoNaskhArabic.ttf", 28), fill=(170, 120, 120), anchor="mm", direction="rtl")
 png = out.rsplit(".", 1)[0] + ".png"; im.save(png); print("bottom y", y)
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-i", png, "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
