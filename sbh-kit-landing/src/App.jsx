@@ -44,7 +44,7 @@ function Hero() {
         </motion.p>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }}>
           <Buy />
-          <p className="micro">Instant download · PDF made for your phone · Printables + wallpapers</p>
+          <p className="micro">Instant download · PDF made for your phone · Printables + 26 wallpapers</p>
         </motion.div>
       </div>
       <motion.div className="hero-3d" style={{ y }}>
@@ -123,7 +123,7 @@ const INSIDE = [
   { img: "./img/shots/vault.jpg", t: "The Reply Vault", d: "120 replies for 10 real situations, each in 3 tones: Soft, Queen, Vanish. A PDF made to read on your phone at 11pm." },
   { img: "./img/shots/cover.jpg", t: "The 72-Hour Pause Plan", d: "What to do with your hands, your phone and your head between his message and your reply. Hour by hour." },
   { img: "./img/shots/prints.jpg", t: "Printables", d: "30-day no-contact tracker, the pause plan, and a 7-question \"before you hit send\" checklist to keep by your bed." },
-  { img: "./img/shots/walls.jpg", t: "6 Lock-Screen Wallpapers", d: "Reminders you'll see every time you reach for the phone. \"I don't chase. I choose.\"" },
+  { img: "./img/shots/walls.jpg", t: "26 Premium Wallpapers", d: "26 lock-screen designs, from black satin and roses to soft sunsets. A reminder every time you reach for the phone." },
 ];
 
 function Inside() {
@@ -142,6 +142,12 @@ function Inside() {
           </Reveal>
         ))}
       </div>
+      <Reveal className="walls">
+        <p className="kicker center">26 premium lock-screen wallpapers</p>
+        <div className="wtrack">{[...Array(26).keys(), ...Array(26).keys()].map((i, k) => (
+          <img key={k} src={`./img/walls/${String(i + 1).padStart(2, "0")}.jpg`} alt="" loading="lazy" />
+        ))}</div>
+      </Reveal>
       <Reveal className="sits">
         <p className="kicker center">The 10 situations</p>
         <ol>{CHAPTERS.map((c, k) => <li key={k}><span>{String(k + 1).padStart(2, "0")}</span>{c}</li>)}</ol>
@@ -184,7 +190,7 @@ function Price() {
           <li>The Reply Vault: 120 replies, 10 situations, 3 tones</li>
           <li>The 72-Hour Pause Plan</li>
           <li>Printables: 30-day tracker + send-check</li>
-          <li>6 lock-screen wallpapers</li>
+          <li>26 premium lock-screen wallpapers</li>
           <li>Instant download, keep it forever</li>
         </ul>
         <Buy dark={false} />

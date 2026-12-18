@@ -143,7 +143,7 @@ function freeHTML() {
     ${picks.map(([s, r], i) => `<div style="background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:0 6px 20px rgba(80,40,40,.07)"><div class="kicker" style="font-size:9px">${String(i + 1).padStart(2, "0")} · ${esc(s)}</div><div class="serif" style="font-size:16px;margin-top:6px">"${esc(r)}"</div></div>`).join("")}
     <div style="margin-top:20px;background:#2b1d1f;color:#f6ece6;border-radius:16px;padding:18px">
       <div class="serif" style="font-size:18px">Want the other 115?</div>
-      <div style="font-size:12px;opacity:.8;margin-top:6px;line-height:1.5">The Cold Reply Kit: 120 replies for 10 situations in 3 tones, the 72-hour pause plan, printables and lock-screen wallpapers. $12, instant download.</div>
+      <div style="font-size:12px;opacity:.8;margin-top:6px;line-height:1.5">The Cold Reply Kit: 120 replies for 10 situations in 3 tones, the 72-hour pause plan, printables and 26 lock-screen wallpapers. $12, instant download.</div>
       <div style="font-size:11px;letter-spacing:.2em;margin-top:10px;color:#d9a9ae">LINK IN BIO · @SHE.BECAME.HER</div>
     </div>
   </section></body></html>`;
@@ -175,11 +175,20 @@ function wallpaperHTML(text, dark) {
   await pdf(printablesHTML(), "2_Printables_Tracker_Plan_Checklist.pdf");
   await pdf(freeHTML(), "FREE_5_Replies_Guide.pdf");
 
-  const wp = await browser.newPage({ viewport: { width: 1170, height: 2532 } });
-  for (const [i, t] of C.affirmations.entries()) {
-    await wp.setContent(wallpaperHTML(t, i % 2 === 1), { waitUntil: "networkidle" });
-    await wp.waitForTimeout(300);
-    await wp.screenshot({ path: path.join(OUT, "wallpapers", `wallpaper_${i + 1}.png`) });
+  // Wallpapers: 6 AI-art originals + 20 designed = 26
+  const WP = require("./wallpapers.js");
+  const wdir = path.join(OUT, "wallpapers");
+  fs.rmSync(wdir, { recursive: true, force: true });
+  fs.mkdirSync(wdir, { recursive: true });
+  const ai = fs.readdirSync(path.join(__dirname, "assets", "ai-wallpapers")).sort();
+  ai.forEach((f) => fs.copyFileSync(path.join(__dirname, "assets", "ai-wallpapers", f), path.join(wdir, f)));
+  const wp = await browser.newPage({ viewport: { width: WP.W, height: WP.H } });
+  for (const [i, [l1, l2, style]] of WP.LIST.entries()) {
+    await wp.setContent(WP.html(l1, l2, style, i + 3, FONTS), { waitUntil: "networkidle" });
+    await wp.waitForTimeout(250);
+    const n = String(ai.length + i + 1).padStart(2, "0");
+    const slug = (l1 + " " + l2).toLowerCase().replace(/[^a-z ]/g, "").trim().split(/\s+/).slice(0, 4).join("_");
+    await wp.screenshot({ path: path.join(wdir, `${n}_${slug}.jpg`), type: "jpeg", quality: 93 });
   }
   await browser.close();
 
@@ -189,7 +198,7 @@ function wallpaperHTML(text, dark) {
 Inside:
  1_Cold_Reply_Vault.pdf  ->  120 replies, 10 situations, 3 tones. Made for your phone.
  2_Printables_...pdf     ->  30-day no-contact tracker, 72-hour pause plan, before-you-send checklist.
- wallpapers/             ->  6 lock-screen wallpapers (set one tonight).
+ wallpapers/             ->  26 premium lock-screen wallpapers (set one tonight).
 
 Tip: save the Vault PDF to your phone's Books / Files app so it's one tap away at 11pm.
 

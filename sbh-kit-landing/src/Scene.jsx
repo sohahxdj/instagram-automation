@@ -29,7 +29,7 @@ export default function Scene({ onReady }) {
           <Sheet src={K + "print_tracker.jpg"} position={[-1.2, 0.4, -1.1]} rotation={[0.05, 0.45, -0.12]} w={1.5} />
         </Float>
         <Float speed={1.2} rotationIntensity={0.2} floatIntensity={0.4}>
-          <Phone src={K + "wall2.jpg"} position={[1.1, -0.08, -0.6]} rotation={[0.04, -0.5, 0.06]} scale={0.86} frame="#d9c3bd" />
+          <Phone src={K + "ai5.jpg"} position={[1.1, -0.08, -0.6]} rotation={[0.04, -0.5, 0.06]} scale={0.86} frame="#d9c3bd" />
         </Float>
         <Float speed={1.6} rotationIntensity={0.18} floatIntensity={0.6}>
           <Phone src={K + "vault_ch1.jpg"} position={[0, 0, 0.2]} rotation={[0.02, -0.12, 0]} scale={1.0} />

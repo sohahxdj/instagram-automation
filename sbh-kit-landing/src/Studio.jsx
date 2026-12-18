@@ -16,6 +16,12 @@ function useTex(src) {
 export function Phone({ src, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, body = "#2b1d1f", frame = "#c9a7a3" }) {
   const tex = useTex(src);
   const W = 1.0, H = 2.16;
+  // cover-fit: crop the image sides instead of stretching it to the screen
+  const img = tex.image;
+  if (img && img.width && /\/ai\d/.test(src)) {
+    const rx = (W / H) / (img.width / img.height);
+    if (rx < 1) { tex.repeat.set(rx, 1); tex.offset.set((1 - rx) / 2, 0); }
+  }
   return (
     <group position={position} rotation={rotation} scale={scale}>
       {/* metal frame */}
@@ -104,9 +110,9 @@ const SCENES = {
   </>) },
   // the three lock-screen wallpapers fanned out
   walls: { cam: [0, 0.3, 7.6], fov: 30, el: () => (<>
-    <Phone src={K + "wall1.jpg"} position={[-1.25, -0.2, -0.4]} rotation={[0, 0.42, 0.1]} scale={0.9} frame="#d9c3bd" />
-    <Phone src={K + "wall3.jpg"} position={[1.25, -0.2, -0.4]} rotation={[0, -0.42, -0.1]} scale={0.9} frame="#d9c3bd" />
-    <Phone src={K + "wall2.jpg"} position={[0, -0.12, 0.3]} rotation={[0, 0, 0]} scale={0.98} />
+    <Phone src={K + "ai2.jpg"} position={[-1.25, -0.2, -0.4]} rotation={[0, 0.42, 0.1]} scale={0.9} frame="#d9c3bd" />
+    <Phone src={K + "ai5.jpg"} position={[1.25, -0.2, -0.4]} rotation={[0, -0.42, -0.1]} scale={0.9} frame="#d9c3bd" />
+    <Phone src={K + "ai1.jpg"} position={[0, -0.12, 0.3]} rotation={[0, 0, 0]} scale={0.98} />
     <Podium r={2.1} />
   </>) },
   // printables fanned with a phone leaning in front
@@ -122,7 +128,7 @@ const SCENES = {
     <Sheet src={K + "print_tracker.jpg"} position={[-1.3, 0.01, -0.35]} rotation={[-Math.PI / 2, 0, 0.12]} w={2.2} />
     <Sheet src={K + "print_check.jpg"} position={[-1.75, 0.0, 0.75]} rotation={[-Math.PI / 2, 0, -0.18]} w={2.1} />
     <Phone src={K + "vault_ch1.jpg"} position={[0.35, 0.08, 0.05]} rotation={[-Math.PI / 2, 0, -0.08]} scale={1.15} />
-    <Phone src={K + "wall2.jpg"} position={[1.85, 0.08, -0.55]} rotation={[-Math.PI / 2, 0, 0.16]} scale={1.0} frame="#d9c3bd" />
+    <Phone src={K + "ai5.jpg"} position={[1.85, 0.08, -0.55]} rotation={[-Math.PI / 2, 0, 0.16]} scale={1.0} frame="#d9c3bd" />
     <Mug position={[1.9, 0.36, 1.75]} rotation={[0, 0.6, 0]} />
   </>) },
   // tall cover: vault cover phone front, plan phone behind, tracker sheet

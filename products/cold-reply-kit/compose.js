@@ -43,14 +43,14 @@ const designs = {
     <img class="r" src="${img("cover")}" style="width:1080px;left:260px;top:390px">
     <div class="badge" style="right:150px;top:430px"><b>120</b><span>replies</span></div>
     <div style="position:absolute;bottom:90px;left:0;right:0;display:flex;gap:16px;justify-content:center">
-      <span class="pill">3 tones</span><span class="pill">Printables</span><span class="pill">Instant download</span></div>`],
+      <span class="pill">3 tones</span><span class="pill">26 wallpapers</span><span class="pill">Instant download</span></div>`],
 
   "payhip_02_inside": [S, S, `${bg(S, S)}
     <div style="position:absolute;top:100px;left:0;right:0;text-align:center"><div class="kick">Everything inside</div>
     <h2 style="font-size:96px;margin-top:18px">One kit. <em>Every 11pm.</em></h2></div>
     <img class="r" src="${img("flatlay")}" style="width:1500px;left:50px;top:250px">
     <div style="position:absolute;bottom:80px;left:90px;right:90px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
-      ${[["120", "replies in the Vault"], ["10", "real situations"], ["30", "day tracker"], ["6", "lock-screen wallpapers"]].map(([n, t]) => `<div style="background:#fffaf7;border-radius:24px;padding:24px;text-align:center;box-shadow:0 20px 40px -24px #5b2f3566"><div style="font-family:'Playfair Display';font-size:64px">${n}</div><div style="font-size:19px;color:#5a4446">${t}</div></div>`).join("")}
+      ${[["120", "replies in the Vault"], ["10", "real situations"], ["30", "day tracker"], ["26", "premium wallpapers"]].map(([n, t]) => `<div style="background:#fffaf7;border-radius:24px;padding:24px;text-align:center;box-shadow:0 20px 40px -24px #5b2f3566"><div style="font-family:'Playfair Display';font-size:64px">${n}</div><div style="font-size:19px;color:#5a4446">${t}</div></div>`).join("")}
     </div>`],
 
   "payhip_03_vault": [S, S, `${bg(S, S)}
@@ -71,7 +71,7 @@ const designs = {
       <span class="pill">30-day no-contact tracker</span><span class="pill">72-hour pause plan</span><span class="pill">Send-check</span></div>`],
 
   "payhip_05_wallpapers": [S, S, `${bg(S, S)}
-    <div style="position:absolute;top:100px;left:0;right:0;text-align:center"><div class="kick">6 lock-screen wallpapers</div>
+    <div style="position:absolute;top:100px;left:0;right:0;text-align:center"><div class="kick">26 premium lock-screen wallpapers</div>
     <h2 style="font-size:98px;margin-top:18px">See it before <em>you text him.</em></h2></div>
     <img class="r" src="${img("walls")}" style="width:1500px;left:50px;top:300px">`],
 

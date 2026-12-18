@@ -118,3 +118,6 @@ html.shot body{background:transparent!important}
 .banner{margin:0 -22px 50px;border-radius:34px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(91,47,53,.45)}
 .banner img{display:block;width:100%;height:auto}
 @media (min-width:861px){.banner{margin:0 0 60px}}
+.walls{margin-top:60px;overflow:hidden}
+.wtrack{display:flex;gap:16px;width:max-content;animation:mq 70s linear infinite;padding:10px 0 30px}
+.wtrack img{width:150px;aspect-ratio:9/19.5;object-fit:cover;border-radius:22px;border:5px solid #2b1d1f;box-shadow:0 20px 30px -18px rgba(43,29,31,.6)}
