@@ -12,7 +12,7 @@ fi
 NF=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 $V/video_only.mp4); [ "$NF" -eq "$N" ] || { echo "FRAMES $NF != $N in $V"; exit 1; }
 VID=$V python3 flat_cine.py audio
 if [ -n "$MUSICFILE" ]; then   # real track as a low background bed instead of the generated one
-  ffmpeg -y -loglevel error -stream_loop -1 -i "$MUSICFILE" -t $D -af "aresample=48000,volume=0.3,afade=t=in:d=0.3,afade=t=out:st=$(python3 -c "print(max(0,$D-1.2))"):d=1.2" -ac 2 $V/music.wav
+  ffmpeg -y -loglevel error -stream_loop -1 -i "$MUSICFILE" -t $D -af "aresample=48000,volume=0.42,afade=t=in:d=0.3,afade=t=out:st=$(python3 -c "print(max(0,$D-1.2))"):d=1.2" -ac 2 $V/music.wav
 fi
 # voice normalised in its own pass (inside the sidechain graph loudnorm dropped the last seconds)
 ffmpeg -y -loglevel error -i $V/voice.wav -af "aresample=48000,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,apad=pad_dur=1" -ac 2 $V/voice_n.wav
