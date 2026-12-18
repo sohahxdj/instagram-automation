@@ -31,3 +31,7 @@ Dec19 10:00 N3 يختفي ويرجع v2    (id 474775896)
 Dec19 12:00 N2 لا تقدّمين         (id 474776038)
 Dec19 18:00 N4 يلاحقها v2        (id 474776129)
 Dec19 20:00 T06 unchanged (474283825)
+
+== cine22 cartoon reels (isAigc true), created 2026-12-18 ==
+Dec21 08:00 tadhiya-b 475012685 | Dec21 20:00 yirja3 475012950 | Dec21 22:00 ma-yisrif 475013246
+Dec22 08:00 ahibbak-awwal 475013536 | 10:00 tayba-zyada 475013866 | 12:00 yatazawwaj 475014249 | 14:00 la-ta3tadhrin 475014550 | 16:00 yitrok 475014836 | 18:00 ghira 475015164 | 20:00 rasail 475015477
