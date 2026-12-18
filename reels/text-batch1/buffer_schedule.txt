@@ -43,3 +43,4 @@ Dec18 22:00 N5 الأغنياء/الفقراء    asset 6b25581a85aea7c220d4b36f
 Dec19 06:00 N3 يختفي ويرجع (v2 expanded) asset 6b25593b6cfe235932e3b698 post 6b251485a069ac2a2a361bf2
 Dec19 10:00 N2 لا تقدّمين          asset 6b2557fcffe1c98335d3f713  post 6b25455202443b01c3e89d5c
 Dec19 14:00 N4 يلاحقها (v2 expanded) asset 6b25594714d4a6769935c23e post 6b2461f04487d8c96904a8a2 (moved from Dec19 02:00)
+Dec19 02:00 T10 (old text, user OK'd old ones for remaining slots) asset 6b247994eecd35674980d880 post 6b25642a968b653692b8540f
