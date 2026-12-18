@@ -31,8 +31,8 @@ def PROD(t, c, s, ts, tp, pill="الرابط بالبايو.. مثبت فوق"):
     els=[(T(t + 0.1), "product", dict()), (T(tp), "pill", dict(txt=pill, x=540, y=1730, size=52))])
 SCENES = [
   S(0.0, (0.0, "كل ما ضحّيتي له أكثر..", "c"), (1.8, "حبّك قلّ بعينه.", "h"), shake=True,
-    els=[WA(330, 0.0, (0.0, "love", "gift"), (0.35, "angry", "pointin", dict(fx='shake')), (1.0, "angry", "fists")),
-         MA(760, 0.0, (0.0, "bored", "phone"), (0.35, "shock", "stop", dict(fx='recoil')), (1.0, "bored", "cross"), flip=True),
+    els=[WA(330, 0.0, (0.0, "love", "gift"), (0.35, "angry", "pointin", dict(fx='shake')), (1.0, "angry", "fists"), fade=False),
+         MA(760, 0.0, (0.0, "bored", "phone"), (0.35, "shock", "stop", dict(fx='recoil')), (1.0, "bored", "cross"), flip=True, fade=False),
          *SHOCK(0.35, 540, 1150, ["💔", "⚖️", "💥"], 18)]),
   S(3.42, (3.42, "وهذا مو رأيي..", "c"), (4.64, "هذا عقله.", "h"),
     els=[WA(330, 3.42, (3.42, "neutral", "idle"), (4.64, "think", "chinup")),
