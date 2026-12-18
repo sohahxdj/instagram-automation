@@ -148,6 +148,13 @@ for li in range(len(lines)):
         if CFG.get("fast") and gi == 0 and "سيكولوجية السيطرة" in lines[li]:   # mid-video book mention -> show the book + app right away
             out.append(f"  S({t}, " + ", ".join(f"({a_}, {q(b_)}, {q(c_)})" for a_, b_, c_ in txt) + f", zoom=0.02,\n    els=[(T({t + 0.05}), \"product\", dict())]),")
             continue
+        if li == 0 and gi == 0 and CFG.get("clash"):   # opening = a shocking clash between her and him from frame 0
+            c = CFG["clash"]; t_end = round(min(ts[-1] + 0.9 if len(ts) > 1 else t + 1.3, t + 1.6), 2)
+            els.append(f"WA({c.get('wx', 330)}, {t}, " + ", ".join(act_s((round(t + a[0], 2), a[1], a[2], a[3] if len(a) > 3 else {})) for a in c["w"]) + ", fade=False)")
+            els.append(f"MA({c.get('mx', 760)}, {t}, " + ", ".join(act_s((round(t + a[0], 2), a[1], a[2], a[3] if len(a) > 3 else {})) for a in c["m"]) + ", flip=True, fade=False)")
+            els.append(f'*SHOCK({round(t + c.get("hit", 0.35), 2)}, 540, 1150, {q(CFG["shock"])}, 18)')
+            out.append(f"  S({t}, " + ", ".join(f"({a_}, {q(b_)}, {q(c_)})" for a_, b_, c_ in txt) + ", shake=True,\n    els=[" + ",\n         ".join(els) + "]),")
+            continue
         if li == 0 and gi == 0:
             k, mood, pose = CFG["cu"]; t_end = round(ts[-1] + 0.9 if len(ts) > 1 else t + 1.3, 2)
             t_end = min(t_end, t + 1.4)
@@ -175,6 +182,8 @@ hdr = re.sub(r"TP, VDUR = round\(MP\([\d.]+\), 3\), MP\([\d.]+\)", f"TP, VDUR = 
 if CFG.get("fast"):   # new rules: no switch-off pause after the hook, persistent book badge
     hdr = hdr.replace("GAP = 0.6", "GAP = 0.28").replace("OFF = (TP, GAP)", "OFF = (TP, GAP)\nOFF_SFXD = 0.28   # quick switch-off sound").replace("DUR = VDUR + GAP", "DUR = VDUR + GAP + 1.6   # hold the product card").replace('THEME = "book"', 'THEME = "book"\nBADGE = "سيكولوجية السيطرة.. الرابط بالبايو"')
 if CFG.get("tint"): hdr = hdr.replace('THEME = "book"', f'THEME = "book"\nBGTINT = {tuple(CFG["tint"])}')
+if CFG.get("txt"): hdr = hdr.replace('THEME = "book"', f'THEME = "book"\nTXT = {tuple(CFG["txt"])}')
+if CFG.get("xf") is not None: hdr = hdr.replace('THEME = "book"', f'THEME = "book"\nXF = {CFG["xf"]}')
 open(f"{D}/spec.py", "w").write(hdr + "SCENES = [\n" + "\n".join(out) + "\n]\n")
 print("TP_RAW", TP_RAW, "DUR", round(DURR, 2), "scenes", len(out))
 for x in items: print(f"{x[4]:6.2f}  {x[1]}")

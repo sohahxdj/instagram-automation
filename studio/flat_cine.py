@@ -15,7 +15,9 @@ CREAM, SALMON, RED, GOLD = (240, 220, 196), (240, 140, 108), (210, 40, 36), (226
 BOOK = FE.THEME == "book"
 if BOOK: CREAM, SALMON, RED = (18, 16, 16), (160, 14, 22), (160, 14, 22)   # main text black, sub text + pill blood red
 HTXT = (255, 255, 255) if BOOK else (44, 10, 8)
+if FE.SPEC.get("TXT"): CREAM = tuple(FE.SPEC["TXT"])   # main caption colour for dark/colour backgrounds
 SHC, SHK = ((150, 140, 140), 0.45) if BOOK else ((8, 0, 0), 0.8)
+if FE.SPEC.get("TXT"): SHC, SHK = (0, 0, 0), 0.7
 clamp, eo, back, paste, font = FE.clamp, FE.eo, FE.back, FE.paste, FE.font
 
 # ---------------------------------------------------------------- text (bigger, clearer)
@@ -89,7 +91,7 @@ def draw_scene(i, t):
     for t0, txt, kind in s.get("lines", []):
         im = text_img(txt, kind); uu = t - t0
         if uu >= 0:
-            k = eo(uu / 0.35); im2 = im if k > 0.98 else im.filter(ImageFilter.GaussianBlur(6 * (1 - k)))
+            k = 1.0 if (t0 < 0.01 and FE.SPEC.get("XF") is not None) else eo(uu / 0.35); im2 = im if k > 0.98 else im.filter(ImageFilter.GaussianBlur(6 * (1 - k)))
             paste(img, im2, W / 2, y + im.height / 2 + 14 * (1 - k), k, 1.06 - 0.06 * k)
         y += im.height - 22
     if FE.SPEC.get("BADGE") and not any(e[1] == "product" for e in s.get("els", [])):   # persistent book badge (top)
@@ -132,7 +134,7 @@ def render(t):
     return out
 def render_core(t):
     i = scene_idx(t); s = SC[i]; u = t - s["t"]; out = draw_scene(i, t)
-    XF = 0 if (OFF and abs(s["t"] - WS) < 1e-6) else 0.32
+    XF = 0 if (OFF and abs(s["t"] - WS) < 1e-6) else FE.SPEC.get("XF", 0.32)
     if i and u < XF: out = Image.blend(draw_scene(i - 1, t), out, eo(u / XF))
     a = np.asarray(out).astype(np.float32)
     if (s.get("chap") or s.get("leak")) and u < 0.9:   # warm light leak sweep
