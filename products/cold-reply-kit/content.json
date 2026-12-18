@@ -1,0 +1,147 @@
+{
+  "title": "The Cold Reply Kit",
+  "subtitle": "What to text when he goes quiet, comes back, or keeps you guessing.",
+  "tones": {
+    "Soft": "When you still care and want to stay kind.",
+    "Queen": "When you need respect and a clear line.",
+    "Vanish": "When you are done and want to close the door with grace."
+  },
+  "chapters": [
+    {
+      "id": "ghosted",
+      "title": "He went quiet",
+      "when": "Days of silence after things felt good.",
+      "rule": "Silence is information. You do not need to chase it to understand it.",
+      "replies": {
+        "Soft": ["Hey, I noticed things went quiet. Hope you're okay.", "No pressure, just checking you're alright.", "Hope your week's been kind to you.", "Thinking of you. Reach out when you're ready."],
+        "Queen": ["I enjoy talking to you, but I need consistency.", "I'm not into on-and-off. Let me know where you stand.", "Disappearing doesn't work for me.", "If you're not interested anymore, I'd rather hear it."],
+        "Vanish": ["Got it. Wishing you well.", "I'll take the silence as your answer. Take care.", "All good. Good luck with everything.", "Understood. Take care of yourself."]
+      }
+    },
+    {
+      "id": "wyd",
+      "title": "\"wyd\" at 11pm",
+      "when": "A late-night text after a day (or a week) of nothing.",
+      "rule": "Late-night availability is a schedule, not a mystery.",
+      "replies": {
+        "Soft": ["Heading to bed. Talk tomorrow?", "Winding down. Hope your day was good.", "Just finishing my night. Let's talk in daylight.", "About to sleep. Call me tomorrow if you want to catch up."],
+        "Queen": ["If you want to see me, ask me out properly.", "I'm not a late-night option.", "Text me at a reasonable hour and we'll see.", "I make plans in advance. Try that."],
+        "Vanish": ["Sleeping. Good night.", "Not tonight.", "I'm good, thanks.", "(No reply. Answer tomorrow, or don't.)"]
+      }
+    },
+    {
+      "id": "breadcrumbs",
+      "title": "Hot and cold",
+      "when": "Likes your stories, sends a meme, then vanishes again.",
+      "rule": "Crumbs are not a meal. You are allowed to want the whole thing.",
+      "replies": {
+        "Soft": ["Haha cute. What have you been up to?", "That made me smile. How are you, really?", "Nice to hear from you. What's new?", "Good to see you here. Everything okay?"],
+        "Queen": ["You send memes but never make plans. What's going on?", "I like you, but I need more than story likes.", "Either we talk properly or we don't.", "Mixed signals aren't really my thing."],
+        "Vanish": ["Ha. Have a good one.", "Lol. Take care.", "(React with one emoji. Do not reply.)", "Glad you're doing well."]
+      }
+    },
+    {
+      "id": "comeback",
+      "title": "He's back after weeks",
+      "when": "\"Hey stranger\" after he disappeared.",
+      "rule": "He left without a word. You owe him a calm one, not a warm one.",
+      "replies": {
+        "Soft": ["Hey. Doing well, hope you are too.", "Long time. Hope life's been good to you.", "Hi. I'm good, thanks for asking.", "Hey. Surprised to hear from you. Hope you're well."],
+        "Queen": ["You disappeared. Why are you reaching out now?", "Before we talk, I need to know what changed.", "I'm open to talking, but not to repeating the past.", "If you're back, show it. Words are easy."],
+        "Vanish": ["Hey. I've moved on, but I wish you well.", "Glad you're okay. I'm going to leave it there.", "Thanks, but I'm not interested in picking this back up.", "Hi. All good on my side. Take care."]
+      }
+    },
+    {
+      "id": "missyou",
+      "title": "\"I miss you\"",
+      "when": "Usually late, usually without a plan attached.",
+      "rule": "Missing you is a feeling. Choosing you is an action.",
+      "replies": {
+        "Soft": ["That's sweet. What do you miss?", "I appreciate you saying that.", "I'm glad I meant something to you.", "That's kind. I hope you're doing okay."],
+        "Queen": ["Missing me and choosing me are different things.", "Then what are you going to do about it?", "I'd need more than missing me.", "Feelings are nice. Consistency is better."],
+        "Vanish": ["I hope you find what you're looking for.", "I'm in a good place now. Take care.", "That chapter is closed for me.", "Thank you. I wish you well."]
+      }
+    },
+    {
+      "id": "overreacting",
+      "title": "\"You're overreacting\"",
+      "when": "You named a feeling and he turned it into your problem.",
+      "rule": "A feeling does not need his permission to be real.",
+      "replies": {
+        "Soft": ["Maybe. But it still bothered me, and I'd like to talk.", "I'm not trying to fight. I'm telling you how I feel.", "Can we talk about it calmly later?", "I hear you. I still need you to hear me."],
+        "Queen": ["My feelings aren't up for debate.", "Calling it an overreaction doesn't solve it.", "I'm not overreacting. I'm being clear.", "I won't argue about whether I'm allowed to feel this."],
+        "Vanish": ["Okay. I'll step back.", "Then we see this differently. I'm done discussing it.", "Noted. Take care.", "I'll leave it there."]
+      }
+    },
+    {
+      "id": "cancelled",
+      "title": "Last-minute cancel",
+      "when": "\"Something came up\" an hour before.",
+      "rule": "Once is life. A pattern is a preference.",
+      "replies": {
+        "Soft": ["No worries, hope everything's okay.", "Okay. Let me know when works for you.", "Totally fine. Take care of what you need to.", "Thanks for letting me know."],
+        "Queen": ["That's the second time. Next plan is yours to make.", "I keep my word. I need the same.", "If you want to reschedule, suggest a day.", "I don't do last-minute plans. Let's leave it."],
+        "Vanish": ["All good. I made other plans.", "No problem.", "Okay. Good luck with everything.", "Got it."]
+      }
+    },
+    {
+      "id": "boundary",
+      "title": "Setting a boundary",
+      "when": "Something keeps happening and you are tired of swallowing it.",
+      "rule": "Short is strong. One sentence. No essay.",
+      "replies": {
+        "Soft": ["I'd really appreciate a heads-up next time.", "It would mean a lot if we planned ahead.", "I'm happier when we talk directly.", "Can we try doing this differently?"],
+        "Queen": ["I'm not okay with that. Please don't do it again.", "That doesn't work for me.", "Talk to me with respect, or don't talk to me.", "I don't share my time with people who waste it."],
+        "Vanish": ["I'm stepping back from this.", "This isn't working for me anymore.", "I've decided to end this here.", "I'm choosing peace. Take care."]
+      }
+    },
+    {
+      "id": "closure",
+      "title": "Ending it with dignity",
+      "when": "You know. You just need the words.",
+      "rule": "You do not need him to agree for it to be over.",
+      "replies": {
+        "Soft": ["I've enjoyed knowing you, but I don't think we want the same things.", "Thank you for the good moments. I'm going to move on.", "I care about you, and that's why I'm ending this honestly.", "I don't regret us. I just can't stay."],
+        "Queen": ["I deserve consistency. This isn't it.", "I'm ending this. Please respect that.", "I want someone sure about me. You're not.", "I'm done waiting for you to decide."],
+        "Vanish": ["I'm closing this chapter. Be well.", "This is goodbye. Take care.", "I'm done. Wishing you well.", "That's all from me. Goodbye."]
+      }
+    },
+    {
+      "id": "doubletext",
+      "title": "When you want to double text",
+      "when": "Your thumb is already typing. Read this first.",
+      "rule": "If you need to send it to feel calm, send it to your Notes app instead.",
+      "replies": {
+        "Soft": ["(Notes app) Write the full message. Save it. Read it tomorrow.", "(Text a friend instead) \"Talk me out of texting him.\"", "(Voice memo to yourself) Say it out loud. Delete it.", "(Wait one hour) Set a timer. Do one small thing for you."],
+        "Queen": ["(One message only, never two) \"Let me know when you're free to talk.\"", "(Ask once) \"Are we still on for Friday?\"", "(Say it plainly) \"I'd like to know where this is going.\"", "(Then stop) No follow-ups. Let the silence answer."],
+        "Vanish": ["(Archive the chat)", "(Mute his stories for 30 days)", "(Put the phone in another room for 20 minutes)", "(Do nothing. Nothing is a complete reply.)"]
+      }
+    }
+  ],
+  "pause_plan": [
+    ["Hour 0", "His message lands. Do not reply yet. Put the phone face down and take three slow breaths."],
+    ["Hour 0 to 1", "Write the reply you WANT to send in your Notes app. All of it. Do not send it."],
+    ["Hour 1 to 6", "Do one thing just for you: walk, shower, call a friend, finish a task."],
+    ["Hour 6 to 24", "Reread his message once. Ask: is he being clear, kind and consistent? Write yes or no."],
+    ["Hour 24", "Pick ONE reply from the Kit that matches the tone you choose. Short is strong."],
+    ["Hour 24 to 48", "Whatever he says next, wait at least as long as he made you wait."],
+    ["Hour 48 to 72", "Check in with yourself, not him. Calmer than day one? That's the win."]
+  ],
+  "checklist": [
+    "Am I replying to him, or to my anxiety?",
+    "Is this more than two sentences? Cut it.",
+    "Am I explaining something he didn't ask about?",
+    "Would I be okay if he never replied to this?",
+    "Is it after 11pm? Then it can wait until morning.",
+    "Did I ask a question just to keep him talking?",
+    "Would I send this to a friend I respect?"
+  ],
+  "affirmations": [
+    "My peace is not up for negotiation.",
+    "I don't chase. I choose.",
+    "Silence is an answer. I heard it.",
+    "Confusion is not chemistry.",
+    "I am allowed to want more than crumbs.",
+    "Not replying is also a reply."
+  ]
+}
