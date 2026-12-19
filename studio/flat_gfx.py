@@ -7,6 +7,8 @@ import cairocffi as cairo
 
 FD = "fonts/"
 RED, DARK, CREAM, GREEN = (178, 18, 28), (24, 20, 20), (252, 246, 240), (24, 140, 72)
+GOLD = (255, 206, 60)
+DARKBG = False   # set by flat_engine when the reel uses a dark background (white captions)
 def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
 def eo(t): t = clamp(t); return 1 - (1 - t) ** 3
 def back(t):
@@ -29,7 +31,7 @@ def word_img(txt, style, size):
     while f.getlength(txt, direction="rtl") > 900 and size > 60: size -= 6; f = F(fn, size)
     bb = f.getbbox(txt, direction="rtl"); tw, th = bb[2] - bb[0], bb[3] - bb[1]
     if style == "ruqaa":   # calligraphy in red with cream stroke, no box
-        im = Image.new("RGBA", (tw + 80, th + 90)); ImageDraw.Draw(im).text((40 - bb[0], 45 - bb[1]), txt, font=f, fill=RED + (255,), direction="rtl", stroke_width=7, stroke_fill=CREAM + (255,))
+        im = Image.new("RGBA", (tw + 80, th + 90)); ImageDraw.Draw(im).text((40 - bb[0], 45 - bb[1]), txt, font=f, fill=(GOLD if DARKBG else RED) + (255,), direction="rtl", stroke_width=7, stroke_fill=(DARK if DARKBG else CREAM) + (255,))
         return im
     im = card(tw + 90, th + 70, RED if style != "dark" else DARK, r=28)
     ImageDraw.Draw(im).text((20 + 45 - bb[0], 20 + 35 - bb[1]), txt, font=f, fill=CREAM + (255,), direction="rtl")
@@ -94,7 +96,7 @@ def draw(img, t, u, kind, p, paste, emoji):
         import numpy as np
         b = np.ndarray((h_, w_, 4), np.uint8, s.get_data()).copy()[..., [2, 1, 0, 3]]; g = Image.fromarray(b, "RGBA")
         paste(img, g, x, y, eo(u / 0.25) * fade, back(u / 0.35))
-        if p.get("txt"): paste(img, label(p["txt"], 52, RED), x, y + h_ / 2 + 20, eo((u - 0.3) / 0.3) * fade)
+        if p.get("txt"): paste(img, label(p["txt"], 52, GOLD if DARKBG else RED), x, y + h_ / 2 + 20, eo((u - 0.3) / 0.3) * fade)
     elif kind == "icons":       # row of emoji icons with small labels popping one by one
         its = p["items"]; n = len(its); sp = p.get("sp", 250)
         for i, it in enumerate(its):
