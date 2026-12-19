@@ -49,3 +49,7 @@ reels/chat-*/tts/
 reels/chat-*/tts_old/
 reels/ig-buffer/
 reels/*/video_only.mp4
+reels/n9-*/clips/
+reels/n9-*/work/
+naw9/engine/clips/
+naw9/engine/work/
