@@ -50,3 +50,5 @@ reels/chat-*/tts_old/
 content/sbh-launch/*.zip
 sbh-kit-landing/public/m/
 content/music/*.mp3
+content/sbh-reels/clips/
+content/sbh-reels/overlays/
