@@ -1,1 +1,5 @@
-Prebuilt + QA OK on 2026-12-19 (not yet scheduled): 02-ikhtibarat 03-tajahul 04-dala3 05-3ashiqa 06-layl 07-kizba. TikTok title = first line of the .txt. IG caption = <name>_caption_ig.txt.
+Prebuilt + QA OK on 2026-12-19 (circled book name v2). TikTok ALREADY SCHEDULED (Metricool):
+ Dec23 10:00 02-ikhtibarat 475581738 | 14:00 03-tajahul 475581769 | 18:00 04-dala3 475581797 | 22:00 05-3ashiqa 475581816 | Dec24 02:00 06-layl 475581836 | 06:00 07-kizba 475581874
+=> Daily task: DO NOT build/schedule text reels today. Put today's 6 cartoons on TikTok at Dec23 08:00, 12:00, 16:00, 20:00, Dec24 00:00, 04:00 (alternating with these).
+Buffer asset ids (for IG, captions <name>_caption_ig.txt): 02 6b2633bc16adc71f1b29df50 | 03 6b2633bd269aecb79897e470 | 04 6b2633bd8802ed390b7df80f | 05 6b2633be443dbef9c09ab22d | 06 6b2633bf269aecb79897e473 | 07 6b2633bf7ca606f0dc9b61d2
+IG: not scheduled yet (cap 10) — add to IG waves after the Dec20 16:00 shahwa text, alternating with today's cartoons.
