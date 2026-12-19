@@ -42,8 +42,6 @@ if os.environ.get('BED') == 'pulse':  # dark electronic pulse (type 7)
         for k in range(4):
             L = int(sr * .3); tt = np.arange(L) / sr
             add(mus, t0 + k * beat, .3 * np.exp(-tt * 14) * np.sin(2 * np.pi * (45 + 110 * np.exp(-tt * 35)) * tt))
-            L = int(sr * .04); tt = np.arange(L) / sr
-            add(mus, t0 + k * beat + beat / 2, .035 * np.exp(-tt * 90) * rng.standard_normal(L))
         L = int(sr * 4 * beat); tt = np.arange(L) / sr
         pad = sum(np.sin(2 * np.pi * f(n) * tt) for n in (r + 12, r + 15, r + 19))
         add(mus, t0, .018 * np.sin(np.pi * tt / tt[-1]) * pad)
@@ -84,12 +82,22 @@ def drop():
     L = int(sr * 1.8); tt = np.arange(L) / sr
     return .9 * np.exp(-tt * 2.2) * np.sin(2 * np.pi * np.cumsum(32 + 90 * np.exp(-tt * 6)) / sr)
 S = {'boom': boom(), 'hit': hit(), 'glitch': glitch(), 'shutter': shutter(), 'riser': riser(), 'drop': drop(), 'whoosh': whoosh(), 'pop': pop(), 'ding': ding(), 'send': send()}
+if os.environ.get('BED') == 'pulse':  # clean tonal versions: no hiss/crackle
+    def sweep(L, f0, f1, a, att=.15):
+        tt = np.arange(int(sr * L)) / sr; fr = f0 + (f1 - f0) * (tt / tt[-1]) ** 1.5
+        env = np.minimum(tt / att, 1) * np.exp(-np.maximum(tt - att, 0) * 7)
+        return a * env * np.sin(2 * np.pi * np.cumsum(fr) / sr)
+    def thump(a, f0=48, d=6):
+        tt = np.arange(int(sr * .7)) / sr
+        return a * np.exp(-tt * d) * np.sin(2 * np.pi * np.cumsum(f0 + 60 * np.exp(-tt * 25)) / sr) * np.minimum(tt / .004, 1)
+    S.update({'whoosh': sweep(.45, 700, 160, .18), 'boom': thump(.5, 40, 3.5), 'hit': thump(.32), 'glitch': sweep(.12, 1200, 900, .05, .01),
+              'shutter': sweep(.1, 2200, 1800, .08, .005), 'riser': sweep(2.2, 180, 900, .14, 2.0), 'drop': thump(.6, 34, 2.4)})
 fx = np.zeros(N)
 for at, kind in json.load(open(evf)):
     sig = S.get(kind, S['pop'])
     add(fx, max(0, at - (.12 if kind == 'whoosh' else len(sig) / sr if kind == 'riser' else 0)), sig)
 
-mix = fx * .8
+mix = fx * (.55 if os.environ.get('BED') == 'pulse' else .8)
 if voice:
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', voice, '-af', 'loudnorm=I=-14:TP=-1.5', '-ac', '1', '-ar', str(sr), '-f', 's16le', '-'], capture_output=True).stdout
     v = np.frombuffer(raw, np.int16).astype(float) / 32768
