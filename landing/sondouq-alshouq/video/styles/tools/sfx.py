@@ -130,6 +130,15 @@ if os.environ.get('BED') == 'pulse':  # clean tonal versions: no hiss/crackle
     hb = thump(.35, 50, 14); hb[int(sr * .22):] += thump(.25, 46, 14)[:len(hb) - int(sr * .22)]
     S['heart'] = hb
     S['zap'] = sweep(.32, 1900, 70, .3, .004)
+    def bandnoise(L, lo, hi):
+        n = rng.standard_normal(int(sr * L)); F = np.fft.rfft(n); fr = np.fft.rfftfreq(len(n), 1 / sr)
+        F[(fr < lo) | (fr > hi)] = 0; y = np.fft.irfft(F, len(n)); return y / np.max(np.abs(y))
+    tt = np.arange(int(sr * .65)) / sr
+    S['static'] = .32 * bandnoise(.65, 1200, 9000) * (.55 + .45 * tt / tt[-1]) * (1 + .25 * np.sin(2 * np.pi * 31 * tt)) * np.minimum(tt / .03, 1)
+    tt = np.arange(int(sr * .95)) / sr
+    S['hisstail'] = .035 * bandnoise(.95, 2500, 9000) * np.power(10, -tt * 15 / 20)
+    tt = np.arange(int(sr * .14)) / sr
+    S['glitchn'] = .22 * bandnoise(.14, 3000, 11000) * (np.floor(tt * 90) % 2) * np.exp(-tt * 8)
     S['swoosh'] = sweep(.5, 500, 1400, .12, .35)
     S.update({'whoosh': sweep(.45, 700, 160, .18), 'boom': thump(.5, 40, 3.5), 'hit': thump(.32), 'glitch': sweep(.12, 1200, 900, .05, .01),
               'shutter': sweep(.1, 2200, 1800, .08, .005), 'riser': sweep(2.2, 180, 900, .14, 2.0), 'drop': thump(.6, 34, 2.4)})
@@ -138,6 +147,10 @@ for at, kind in json.load(open(evf)):
     sig = S.get(kind, S['pop'])
     add(fx, max(0, at - (.12 if kind == 'whoosh' else len(sig) / sr if kind == 'riser' else 0)), sig)
 
+if os.environ.get('MUTE'):
+    a, b = map(float, os.environ['MUTE'].split(',')); g = np.ones(N)
+    i, j = int(a * sr), int(b * sr); g[i:j] = 0; r = int(.25 * sr); g[j:j + r] = np.linspace(0, 1, len(g[j:j + r]))
+    mus = mus * g
 mix = fx * (.55 if os.environ.get('BED') == 'pulse' else .8)
 if voice:
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', voice, '-af', 'loudnorm=I=-14:TP=-1.5', '-ac', '1', '-ar', str(sr), '-f', 's16le', '-'], capture_output=True).stdout

@@ -25,6 +25,6 @@ for k in range(1,len(S)):
     tr='fade'
     fl.append(f'[{cur}][v{k}]xfade=transition={tr}:duration={X}:offset={acc-X/2:.3f}[x{k}]');cur=f'x{k}'
     acc+=en[k]-st[k]
-fl.append(f'[{cur}]noise=alls=9:allf=t,trim=0:{TOT:.3f}[out]')
+fl.append(f'[{cur}]gblur=sigma=1.1,rgbashift=rh=3:bh=-3:rv=1,noise=alls=16:allf=t,trim=0:{TOT:.3f}[out]')
 cmd=['ffmpeg','-y','-loglevel','error']+inp+['-filter_complex',';'.join(fl),'-map','[out]','-c:v','libx264','-crf','18','-preset','veryfast','-r','30',out]
 subprocess.run(cmd,check=True);print('ok',TOT)

@@ -12,6 +12,9 @@ body.prev{background:#556}
 .wd{display:inline-block;font-size:58px;margin:0 6px;text-shadow:0 3px 0 rgba(0,0,0,.35),0 6px 22px rgba(0,0,0,.75)}
 .box{display:inline-block;margin-top:8px;padding:4px 18px 0;background:#C8161D;border-radius:9px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
 .box .wd{text-shadow:0 2px 0 rgba(0,0,0,.25);margin:0 4px}
+#scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+#dust{position:absolute;inset:0;width:540px;height:960px;opacity:.55}
+#flk{position:absolute;inset:0;background:#fff;mix-blend-mode:overlay;opacity:0}
 #blk{position:absolute;inset:0;background:#000;opacity:0}
 #crt{position:absolute;inset:0;display:none}
 #crt .t,#crt .b{position:absolute;left:0;right:0;background:#000}
@@ -24,7 +27,7 @@ body.prev{background:#556}
 <div id="dim"></div><div id="vig"></div><div id="card"></div>
 <div id="tx"></div>
 <div class="gb" id="g1"></div><div class="gb" id="g2"></div><div class="gb" id="g3"></div>
-<div id="blk"></div>
+<div id="scan"></div><canvas id="dust" width="270" height="480"></canvas><div id="flk"></div><div id="blk"></div>
 <div id="crt"><div class="t"></div><div class="b"></div><div class="line"></div></div>
 <img src="../../tools/product.png" style="position:absolute;width:1px;height:1px;opacity:0"><div id="ftr">@sandouq.alshouq</div>
 </div>
@@ -32,7 +35,7 @@ body.prev{background:#556}
 <script>
 if(location.search.includes('prev'))document.body.className='prev';
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=x=>1-Math.pow(1-cl(x),3),hs=n=>{n=Math.sin(n*127.1+311.7)*43758.5453;return n-Math.floor(n)};
-const TOTAL=VDUR+1.6;
+const TOTAL=VDUR+1.6;const TC=BO[0]-.05,TB=W[12]-.15;
 // red highlight groups
 const RED=new Set([10,11,15,16,22,23,29,30,31,33,34,35,42,43,54,55,63,64,77,78,83,93,94,111,112,116,117,129,130,137,142,143,150,157,158,159,160,164,165,166]);
 const brk=new Set([12,17,24,27,32,36,40,44,49,53,58,62,65,73,79,84,88,92,95,102,106,110,113,118,126,131,133,138,144,151,155,159,161,164]);
@@ -40,15 +43,22 @@ const CH=[];let cur=[];
 WT.forEach((w,i)=>{if(brk.has(i)&&cur.length){CH.push(cur);cur=[]}cur.push(i);if(/[.!؟]$/.test(w)||cur.length>=5){CH.push(cur);cur=[]}});if(cur.length)CH.push(cur);
 const clean=w=>w.replace(/[،:,]$/,'').replace(/[.]$/,'..');
 const DIPS=[24,58,79,131,151];const GL=[12,27,40,62,84,106,126,138,144];
-const SFX=[[BO[0]-.25,'boom'],[BO[0]-.05,'zap']];
+const SFX=[[BO[0]-.05-.65,'static'],[BO[0]-.05,'hisstail'],[W[12]-.15,'glitchn']];
 DIPS.forEach(i=>SFX.push([W[i]-.15,'whoosh']));GL.forEach(i=>SFX.push([W[i],'glitch']));
 SFX.push([W[131]-1.2,'riser'],[W[159],'swoosh'],[W[164],'ding']);window.SFX=SFX;
 const tx=document.getElementById('tx'),blk=document.getElementById('blk'),crt=document.getElementById('crt'),card=document.getElementById('card'),gbs=[...document.querySelectorAll('.gb')];
 const ct=crt.querySelector('.t'),cb=crt.querySelector('.b'),cline=crt.querySelector('.line');
 let lastCh=-1,wEls=[];
-window.render=function(t){
+const dc=document.getElementById('dust').getContext('2d'),flk=document.getElementById('flk');
+function film(t){const f=Math.floor(t*30);dc.clearRect(0,0,270,480);
+ for(let k=0;k<14;k++){const x=hs(f*3.1+k)*270,y=hs(f*7.7+k*2)*480,r=.4+hs(f+k*5)*1.3;dc.fillStyle=hs(f+k)>.5?'rgba(255,255,255,.7)':'rgba(0,0,0,.8)';dc.beginPath();dc.arc(x,y,r,0,7);dc.fill()}
+ if(hs(f*.37)>.55){const x=hs(f*1.3)*270;dc.strokeStyle='rgba(255,255,255,.35)';dc.lineWidth=.6;dc.beginPath();dc.moveTo(x,0);dc.lineTo(x+(hs(f)-.5)*6,480);dc.stroke()}
+ if(hs(f*.91)>.8){const x=hs(f*2.3)*270;dc.strokeStyle='rgba(0,0,0,.5)';dc.lineWidth=.8;dc.beginPath();dc.moveTo(x,hs(f)*200);dc.lineTo(x,480);dc.stroke()}
+ for(let k=0;k<2;k++){if(hs(f*1.9+k)>.7){const y=hs(f*5.3+k)*480;dc.fillStyle='rgba(255,255,255,.06)';dc.fillRect(0,y,270,1+hs(f+k)*3)}}
+ flk.style.opacity=(hs(f*.53)*.08).toFixed(3)}
+window.render=function(t){film(t);
  // captions
- let ci=-1;for(let k=0;k<CH.length;k++)if(t>=W[CH[k][0]]-.04)ci=k;if(t>=VDUR+.4||(t>=BO[0]-.05&&t<W[12]-.04))ci=-1;
+ let ci=-1;for(let k=0;k<CH.length;k++)if(t>=W[CH[k][0]]-.04)ci=k;if(t>=VDUR+.4||(t>=TC-.08&&t<W[12]-.04))ci=-1;
  if(ci!=lastCh){lastCh=ci;tx.innerHTML='';wEls=[];if(ci>=0){const ids=CH[ci];const norm=ids.filter(i=>!RED.has(i)),red=ids.filter(i=>RED.has(i));
    const mk=(i,par)=>{const s=document.createElement('span');s.className='wd';s.textContent=clean(WT[i]);par.appendChild(s);wEls.push([i,s])};
    if(norm.length){const l=document.createElement('span');l.className='ln';norm.forEach(i=>mk(i,l));tx.appendChild(l)}
@@ -57,19 +67,14 @@ window.render=function(t){
   el.style.opacity=cl(d/.08);el.style.transform=isBox?`scale(${.6+.4*p})`:`translateY(${(1-p)*6}px) scale(${1.12-.12*p})`});
  tx.style.top=(t>=W[151]-.1?240:330)+'px';
  // glitch on chosen scene starts
- let gl=false;GL.forEach(i=>{const d=t-W[i];if(d>=0&&d<.18)gl=true});const f=Math.floor(t*30);
+ var gl=false;GL.forEach(i=>{const d=t-W[i];if(d>=0&&d<.18)gl=true});const f=Math.floor(t*30);
  tx.style.textShadow='';tx.querySelectorAll('.wd').forEach(s=>s.style.textShadow=gl?'-3px 0 #ff2448,3px 0 #22d3ff':'');tx.style.transform=gl?`translateX(${(hs(f)-.5)*10}px)`:'';
  gbs.forEach((g,k)=>{if(gl){g.style.display='block';g.style.top=hs(f+k*7)*920+'px';g.style.height=(3+hs(f+k)*26)+'px';g.style.background=['#ff244855','#22d3ff44','#ffffff30'][k]}else g.style.display='none'});
  // dips to black between sections
  let bo=0;DIPS.forEach(i=>{const c=W[i]-.15,d=t-c;if(d>-.3&&d<.3)bo=Math.max(bo,1-Math.abs(d)/.3)});
- // CRT switch-off + blackout after hook
- const c0=BO[0]-.05,c1=BO[0]+BO[1];
- if(t>=c0-.02&&t<c1){crt.style.display='block';const d=t-c0;
-   const h=480*(1-eo(d/.12));ct.style.height=(480-h)+'px';cb.style.height=(480-h)+'px';
-   const w=d<.12?540:540*(1-eo((d-.12)/.14));cline.style.width=Math.max(w,0)+'px';cline.style.opacity=d<.26?1:cl(1-(d-.26)/.1);
-   cline.style.height=(d<.12?Math.max(4,2*h):4)+'px';if(d>.36)bo=1;}
- else crt.style.display='none';
- if(t>=c1&&t<c1+.25)bo=Math.max(bo,1-(t-c1)/.25);
+ // blackout after hook (squeeze done in post)
+ if(t>=TC+.2&&t<TB)bo=1;
+ if(t>=TB&&t<TB+.22){bo=Math.max(bo,1-(t-TB)/.22);gl=true}
  if(t<.0)bo=1;
  if(t>VDUR+.5)bo=Math.max(bo,cl((t-VDUR-.5)/1));
  blk.style.opacity=bo;
