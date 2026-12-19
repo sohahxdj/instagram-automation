@@ -46,7 +46,7 @@ if os.environ.get('BED') == 'pulse':  # dark electronic pulse (type 7)
         pad = sum(np.sin(2 * np.pi * f(n) * tt) for n in (r + 12, r + 15, r + 19))
         add(mus, t0, .018 * np.sin(np.pi * tt / tt[-1]) * pad)
 if os.environ.get('MUS') == 'drama':  # cinematic minor: strings pad + piano + cello + soft timpani
-    mus = np.zeros(N); bpm = 72; beat = 60 / bpm; bar = 4 * beat
+    mus = np.zeros(N); bpm = 92 if os.environ.get('EPIC') else 72; beat = 60 / bpm; bar = 4 * beat
     prog = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]  # Am F C G
     for b in range(int(dur / bar) + 2):
         ch = prog[b % 4]; t0 = b * bar; L = int(sr * (bar + 1.5)); tt = np.arange(L) / sr
@@ -61,6 +61,13 @@ if os.environ.get('MUS') == 'drama':  # cinematic minor: strings pad + piano + c
             n = arp[k]; Lp = int(sr * 2.2); tp = np.arange(Lp) / sr
             e = np.exp(-tp * 2.6) * np.minimum(tp / .006, 1)
             add(mus, t0 + k * beat, .07 * e * (np.sin(2 * np.pi * f(n) * tp) + .35 * np.sin(4 * np.pi * f(n) * tp) + .12 * np.sin(6 * np.pi * f(n) * tp)))
+        if os.environ.get('EPIC'):  # driving pulse: kick each beat + 8th bass ostinato
+            for k in range(4):
+                Lk = int(sr * .35); tk = np.arange(Lk) / sr
+                add(mus, t0 + k * beat, .32 * np.exp(-tk * 11) * np.sin(2 * np.pi * (44 + 120 * np.exp(-tk * 30)) * tk))
+            for k in range(8):
+                Lb = int(sr * beat / 2); tb = np.arange(Lb) / sr
+                add(mus, t0 + k * beat / 2, .09 * np.minimum(tb / .005, 1) * np.exp(-tb * 7) * np.sin(2 * np.pi * f(ch[0] - 12) * tb))
         if b % (1 if os.environ.get('STRONG') else 2) == 0:
             Lt = int(sr * 1.4); tq = np.arange(Lt) / sr
             add(mus, t0, .16 * np.exp(-tq * 3) * np.sin(2 * np.pi * np.cumsum(55 + 25 * np.exp(-tq * 8)) / sr))
