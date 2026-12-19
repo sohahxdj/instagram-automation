@@ -23,11 +23,10 @@ function overlayHTML(s) {
   .t{position:absolute;left:0;right:0;top:${s.top||760}px;display:flex;justify-content:center}
   .t p{width:${s.width||640}px;text-align:center;color:#fff;font-family:'Source Serif 4';font-weight:500;font-size:${s.size||56}px;line-height:1.24;text-shadow:0 2px 14px rgba(0,0,0,.45)}
   .t p.sub{margin-top:46px;font-size:${Math.round((s.size||56)*.82)}px;opacity:.95}
+  .hd{text-align:center;margin-top:44px;color:#fff;opacity:.8;font-family:Oswald;font-weight:500;font-size:26px;letter-spacing:1.5px}
   .wm{position:absolute;left:0;right:0;top:1440px;text-align:center;color:#fff;opacity:.55;font-family:'Source Serif 4';font-size:20px;letter-spacing:5px}
   </style></head><body>
-  <div class="top"><div class="h">${HANDLE}</div><div class="c">${esc(s.credit)}</div></div>
-  <div class="t"><div><p>${esc(s.text).replace(/\n/g,'<br>')}</p>${s.sub?`<p class="sub">${esc(s.sub).replace(/\n/g,'<br>')}</p>`:''}</div></div>
-  <div class="wm">SHE.BECAME_HER</div></body></html>`;
+  <div class="t"><div><p>${esc(s.text).replace(/\n/g,'<br>')}</p>${s.sub?`<p class="sub">${esc(s.sub).replace(/\n/g,'<br>')}</p>`:''}<div class="hd">${HANDLE}</div></div></div></body></html>`;
 }
 function endHTML(color) {
   return `<!doctype html><html><head>${FONTS}<style>${base}
@@ -46,8 +45,6 @@ async function main() {
   const specs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
   const br = await chromium.launch(); const page = await br.newPage({ viewport: { width: W, height: H } });
   const ov = path.join(ROOT,'overlays');
-  await shot(page, endHTML(false), path.join(ov,'end_white.png'));
-  await shot(page, endHTML(true), path.join(ov,'end_color.png'));
   for (const s of specs) {
     const ovp = path.join(ov, s.id + '.png'); await shot(page, overlayHTML(s), ovp);
     const D = s.dur, body = D - END + 0.4;                 // footage runs under end card too
@@ -58,18 +55,13 @@ async function main() {
       fc += `[${i}:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},fps=30,setsar=1,trim=duration=${seg.toFixed(3)},setpts=PTS-STARTPTS[v${i}];`;
     });
     const n = s.clips.length;
-    args.push('-loop','1','-t',String(D),'-i',ovp, '-loop','1','-t',String(D),'-i',path.join(ov,'end_white.png'),
-              '-loop','1','-t',String(D),'-i',path.join(ov,'end_color.png'), '-i', path.join(MUSIC, s.music + '.mp3'));
+    args.push('-loop','1','-t',String(D),'-i',ovp, '-i', path.join(MUSIC, s.music + '.mp3'));
     const st = (D-END).toFixed(2);
     fc += s.clips.map((_,i)=>`[v${i}]`).join('') + `concat=n=${n}:v=1:a=0,` +
       `eq=brightness=-0.07:contrast=1.05:saturation=0.78,vignette=PI/4.2,` +
       `drawbox=x=0:y=0:w=iw:h=ih:color=black@0.28:t=fill,format=yuva420p[bg];` +
-      `[bg][${n}:v]overlay=0:0[a1];` +
-      `color=c=black:s=${W}x${H}:d=${D},format=yuva420p,colorchannelmixer=aa=0.72,fade=t=in:st=${st}:d=0.6:alpha=1[dim];` +
-      `[a1][dim]overlay=0:0[a2];` +
-      `[${n+1}:v]format=rgba,fade=t=in:st=${(+st+0.35).toFixed(2)}:d=0.35:alpha=1[ew];[a2][ew]overlay=0:0[a3];` +
-      `[${n+2}:v]format=rgba,fade=t=in:st=${(+st+1.05).toFixed(2)}:d=0.45:alpha=1[ec];[a3][ec]overlay=0:0,format=yuv420p[v];` +
-      `[${n+3}:a]atrim=start=${s.mss||0},asetpts=PTS-STARTPTS,afade=t=in:d=0.4,afade=t=out:st=${(D-1.2).toFixed(2)}:d=1.2,loudnorm=I=-16:TP=-1.5[a]`;
+      `[bg][${n}:v]overlay=0:0,format=yuv420p[v];` +
+      `[${n+1}:a]atrim=start=${s.mss||0},asetpts=PTS-STARTPTS,afade=t=in:d=0.4,afade=t=out:st=${(D-1.2).toFixed(2)}:d=1.2,loudnorm=I=-16:TP=-1.5[a]`;
     const out = path.join(ROOT,'out', s.id + '.mp4');
     args.push('-filter_complex', fc, '-map','[v]','-map','[a]','-t',String(D),
       '-c:v','libx264','-preset','medium','-crf','19','-pix_fmt','yuv420p','-r','30','-c:a','aac','-b:a','192k','-ar','44100','-movflags','+faststart', out);

@@ -1,0 +1,162 @@
+[
+ {
+  "id": "fr01_she_is_you",
+  "dur": 13,
+  "music": "Inspired",
+  "credit": "Kevin MacLeod • Inspired",
+  "text": "Somewhere there's a woman\nwith your face, your name\nand none of your fears.\nShe is you. Soon.",
+  "sub": "Affirm it + send it to yourself.",
+  "clips": [
+   {
+    "file": "mk44557.mp4",
+    "ss": 2
+   },
+   {
+    "file": "mk35540.mp4",
+    "ss": 3
+   },
+   {
+    "file": "mk4280.mp4",
+    "ss": 4
+   },
+   {
+    "file": "mk44542.mp4",
+    "ss": 2
+   },
+   {
+    "file": "mk51562.mp4",
+    "ss": 3
+   },
+   {
+    "file": "mk43884.mp4",
+    "ss": 2
+   },
+   {
+    "file": "mk44548.mp4",
+    "ss": 5
+   },
+   {
+    "file": "mk35576.mp4",
+    "ss": 3
+   },
+   {
+    "file": "mk44500.mp4",
+    "ss": 4
+   }
+  ],
+  "width": 740
+ },
+ {
+  "id": "fr02_too_much",
+  "dur": 10,
+  "music": "Despair_and_Triumph",
+  "credit": "Kevin MacLeod • Despair and Triumph",
+  "text": "The girl they called\n“too much” became\nthe woman they now\ncan't afford to lose.",
+  "clips": [
+   {
+    "file": "mk44542.mp4",
+    "ss": 1
+   },
+   {
+    "file": "mk44548.mp4",
+    "ss": 6
+   }
+  ]
+ },
+ {
+  "id": "fr03_2027_peace",
+  "dur": 10,
+  "music": "Dreamy_Flashback",
+  "credit": "Kevin MacLeod • Dreamy Flashback",
+  "text": "2027, I'm not asking\nfor much.\nJust peace, my own money\nand people who stay.",
+  "clips": [
+   {
+    "file": "mk44500.mp4",
+    "ss": 2
+   },
+   {
+    "file": "mk17980.mp4",
+    "ss": 3
+   }
+  ]
+ },
+ {
+  "id": "fr04_busy_building",
+  "dur": 12,
+  "music": "Fearless_First",
+  "credit": "Kevin MacLeod • Fearless First",
+  "width": 800,
+  "text": "Become the woman who\ndoesn't check if he texted back.\nShe's busy. She's booked.\nShe's building.",
+  "sub": "Affirm it + send it to yourself.",
+  "clips": [
+   {
+    "file": "mk49513.mp4",
+    "ss": 1
+   },
+   {
+    "file": "mk35987.mp4",
+    "ss": 2
+   },
+   {
+    "file": "mk4521.mp4",
+    "ss": 2
+   },
+   {
+    "file": "mk44557.mp4",
+    "ss": 6
+   },
+   {
+    "file": "mk40654.mp4",
+    "ss": 2
+   },
+   {
+    "file": "mk4280.mp4",
+    "ss": 8
+   },
+   {
+    "file": "mk51562.mp4",
+    "ss": 8
+   },
+   {
+    "file": "mk44785.mp4",
+    "ss": 4
+   }
+  ]
+ },
+ {
+  "id": "fr05_miss_him_distance",
+  "dur": 10,
+  "music": "Heartbreaking",
+  "credit": "Kevin MacLeod • Heartbreaking",
+  "text": "Some nights you'll miss him.\nMiss him from a distance.\nThat's what healing\nlooks like sometimes.",
+  "clips": [
+   {
+    "file": "mk24679.mp4",
+    "ss": 1
+   },
+   {
+    "file": "mk25145.mp4",
+    "ss": 2
+   }
+  ],
+  "width": 800
+ },
+ {
+  "id": "fr06_2027_find_me",
+  "dur": 10,
+  "music": "Touching_Moments_Two_-_Higher",
+  "credit": "Kevin MacLeod • Touching Moments Two",
+  "text": "May 2027 find me calmer,\nricher, softer\nand nowhere near the people\nwho drained me.",
+  "clips": [
+   {
+    "file": "mk4629.mp4",
+    "ss": 1
+   },
+   {
+    "file": "mk1567.mp4",
+    "ss": 2
+   }
+  ],
+  "width": 800
+ }
+]
