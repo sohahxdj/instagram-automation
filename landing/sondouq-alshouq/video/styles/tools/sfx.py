@@ -134,11 +134,14 @@ if os.environ.get('BED') == 'pulse':  # clean tonal versions: no hiss/crackle
         n = rng.standard_normal(int(sr * L)); F = np.fft.rfft(n); fr = np.fft.rfftfreq(len(n), 1 / sr)
         F[(fr < lo) | (fr > hi)] = 0; y = np.fft.irfft(F, len(n)); return y / np.max(np.abs(y))
     tt = np.arange(int(sr * .65)) / sr
-    S['static'] = .32 * bandnoise(.65, 1200, 9000) * (.55 + .45 * tt / tt[-1]) * (1 + .25 * np.sin(2 * np.pi * 31 * tt)) * np.minimum(tt / .03, 1)
+    S['static'] = .55 * bandnoise(.65, 1200, 9000) * (.55 + .45 * tt / tt[-1]) * (1 + .25 * np.sin(2 * np.pi * 31 * tt)) * np.minimum(tt / .03, 1)
     tt = np.arange(int(sr * .95)) / sr
     S['hisstail'] = .035 * bandnoise(.95, 2500, 9000) * np.power(10, -tt * 15 / 20)
     tt = np.arange(int(sr * .14)) / sr
     S['glitchn'] = .22 * bandnoise(.14, 3000, 11000) * (np.floor(tt * 90) % 2) * np.exp(-tt * 8)
+    po = thump(1.0, 38, 3.0); z = sweep(.45, 2400, 55, .45, .003); po[:len(z)] += z
+    ck = np.zeros(int(sr * .02)); ck[:30] = .9; ck[30:60] = -.6; po[:len(ck)] += ck
+    S['poweroff'] = po
     S['swoosh'] = sweep(.5, 500, 1400, .12, .35)
     S.update({'whoosh': sweep(.45, 700, 160, .18), 'boom': thump(.5, 40, 3.5), 'hit': thump(.32), 'glitch': sweep(.12, 1200, 900, .05, .01),
               'shutter': sweep(.1, 2200, 1800, .08, .005), 'riser': sweep(2.2, 180, 900, .14, 2.0), 'drop': thump(.6, 34, 2.4)})
