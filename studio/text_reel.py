@@ -32,17 +32,33 @@ for i, ln in enumerate(tl):
 y += len(tl) * (h - 8)
 y += 70
 body_top = y
+# product names get their own line: calligraphy + hand-drawn red circle
+body = _re.sub(r"\s*«(سيكولوجية السيطرة|الهالة المسيطرة|باقة الهالة المسيطرة)»\s*", lambda m: "\n§" + m.group(1) + "\n", body)
+def lh(l, step, gap): return int(step * 3.3) if l.startswith("§") else (step if l else gap)
 for bs in (40, 38, 36, 34, 32, 30, 28):           # shrink body until it fits above the watermark
     fb = F("KacstOne.ttf", bs); step, gap = int(bs * 1.45), int(bs * 0.85)
     bl = wrap(body.strip(), fb, 900)
-    if body_top + sum(step if l else gap for l in bl) < H - 200: break
+    if body_top + sum(lh(l, step, gap) for l in bl) < H - 200: break
 EMO = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
 LEAD = ("✅", "❌", "⚠️", "💡", "🚫", "👈", "🔥", "📌")
 def emoji(ch, size):
     e = Image.new("RGBA", (160, 160)); ImageDraw.Draw(e).text((80, 80), ch, font=ImageFont.truetype(EMO, 109), embedded_color=True, anchor="mm")
     e = e.crop(e.getbbox()); r = size / max(e.size); return e.resize((max(1, int(e.width * r)), max(1, int(e.height * r))), Image.LANCZOS)
+import math, random
+def circled(name, cy):
+    fr = F("ArefRuqaa-Bold.ttf", int(bs * 2.0)); tw = fr.getlength(name, direction="rtl")
+    d.text((W/2, cy), name, font=fr, fill=(255, 206, 60), anchor="mm", direction="rtl")
+    R = random.Random(len(name)); rx, ry = tw / 2 + 60, bs * 1.75
+    for k in range(2):   # two loose pen strokes, overshooting like a hand-drawn circle
+        a0 = math.radians(-30 + R.uniform(-10, 10)); pts = []
+        for i in range(91):
+            a = a0 + (2 * math.pi + math.radians(40)) * i / 90; j = 1 + 0.06 * math.sin(3 * a + k) + R.uniform(-0.01, 0.01)
+            pts.append((W/2 + 6 * k + rx * j * math.cos(a), cy + 10 + 4 * k + ry * j * math.sin(a) * (1 + 0.1 * i / 90)))
+        d.line(pts, fill=(235, 38, 44), width=7 - 2 * k, joint="curve")
 y = body_top
 for ln in bl:
+    if ln.startswith("§"):
+        st = int(step * 3.3); circled(ln[1:], y + st / 2 - step / 2); y += st; continue
     em = next((e_ for e_ in LEAD if ln.startswith(e_)), None)
     if em:   # leading status emoji: text centred, colour emoji drawn at its RTL start (right side)
         t = ln[len(em):].strip(); tw = fb.getlength(t, direction="rtl"); ei = emoji(em, int(bs * 1.05))

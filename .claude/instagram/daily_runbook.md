@@ -23,6 +23,7 @@ Source: `reels/scripts-bank/tiktok_scripts.md` (76 scripts, "## N"). Track usage
 
 ## Text reel (✅❌ save-worthy, same dark-maroon structure, 5 s, Kalimat)
 - Pick the boldest scripts; turn the content into a checklist people save: title (hook question) / `---` / one short line / ❌ lines / ✅ lines / one punch line / book line «بكتابي «سيكولوجية السيطرة» بالبايو».
+- The product name «سيكولوجية السيطرة» / «الهالة المسيطرة» in the book line is auto-rendered by text_reel.py on its own line in gold Ruqaa calligraphy inside a hand-drawn red circle (user request 2026-12-19) — always write it with «» so it gets detected. Text reels ONLY — cartoons keep their normal product scenes (user 2026-12-19).
 - Emoji only at line start (✅ ❌ ⚠️ 💡 🚫 👈 🔥 📌); text_reel.py asserts this.
 - `python3 studio/text_reel.py <txt> <mp4> 5`, then add music (ffmpeg atrim 0:5, afade out 4.5), then verify_reel.py + look at the png.
 - Files in `reels/text-batch3/NN-<slug>.txt|mp4`.

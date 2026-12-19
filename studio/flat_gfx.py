@@ -61,6 +61,14 @@ def draw(img, t, u, kind, p, paste, emoji):
         rot = p.get("rot", -4)
         if p.get("strike") and u > 0.35:   # red strike-through drawn across
             d = ImageDraw.Draw(im); v = eo((u - 0.35) / 0.25); d.line((30, im.height * 0.55, 30 + (im.width - 60) * v, im.height * 0.45), fill=(255, 255, 255, 255) if p.get("style") != "ruqaa" else DARK + (255,), width=12)
+        if p.get("circle") and u > 0.2:   # hand-drawn red pen circle that draws itself around the word
+            pad = 70; c = Image.new("RGBA", (im.width + 2 * pad, im.height + 2 * pad)); c.alpha_composite(im, (pad, pad)); im = c
+            d = ImageDraw.Draw(im); v = eo((u - 0.2) / 0.45); cx, cy = im.width / 2, im.height / 2 + 8
+            rx, ry = im.width / 2 - 14, im.height / 2 - 18; a0 = math.radians(-30); span = (2 * math.pi + math.radians(40)) * v
+            for kk in range(2):
+                pts = [(cx + 5 * kk + rx * (1 + 0.05 * math.sin(3 * a + kk)) * math.cos(a), cy + 4 * kk + ry * (1 + 0.05 * math.sin(3 * a + kk)) * math.sin(a) * (1 + 0.08 * i / 60))
+                       for i in range(61) for a in [a0 + span * i / 60]]
+                d.line(pts, fill=(230, 30, 40, 255), width=9 - 3 * kk, joint="curve")
         im = im.rotate(rot, expand=True, resample=Image.BICUBIC)
         paste(img, im, x, y, k * fade, s)
     elif kind == "vs":          # two cards side by side: ❌ left label vs ✅ right label (RTL: right = good)
