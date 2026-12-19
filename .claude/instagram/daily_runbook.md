@@ -19,6 +19,8 @@ Source: `reels/scripts-bank/tiktok_scripts.md` (76 scripts, "## N"). Track usage
    - Before final render, render stills of every scene (`cd studio && VID=../reels/<dir> python3 flat_cine.py stills t...`) and LOOK: no graphic over captions or faces.
 5. QA: `python3 studio/verify_reel.py <final.mp4> scratchpad/sheet_<slug>.png` must print OK, then LOOK at the sheet (text readable, no overlap, no black, product badge + book card at end). Fix and rebuild on any problem.
 
+## Text reel — if `reels/text-batch3/READY_<today>.txt` exists, those 6 text reels are already built and QA'd: schedule them instead of building new ones.
+
 ## Text reel (✅❌ save-worthy, same dark-maroon structure, 5 s, Kalimat)
 - Pick the boldest scripts; turn the content into a checklist people save: title (hook question) / `---` / one short line / ❌ lines / ✅ lines / one punch line / book line «بكتابي «سيكولوجية السيطرة» بالبايو».
 - Emoji only at line start (✅ ❌ ⚠️ 💡 🚫 👈 🔥 📌); text_reel.py asserts this.
