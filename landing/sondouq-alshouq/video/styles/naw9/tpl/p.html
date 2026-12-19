@@ -43,7 +43,7 @@ const CH=[];let cur=[];
 WT.forEach((w,i)=>{if(brk.has(i)&&cur.length){CH.push(cur);cur=[]}cur.push(i);if(/[.!؟]$/.test(w)||cur.length>=5){CH.push(cur);cur=[]}});if(cur.length)CH.push(cur);
 const clean=w=>w.replace(/[،:,]$/,'').replace(/[.]$/,'..');
 const DIPS=[24,58,79,131,151];const GL=[12,27,40,62,84,106,126,138,144];
-const SFX=[[BO[0]-.05-.65,'static'],[BO[0]-.05,'poweroff'],[BO[0]-.05,'hisstail'],[W[12]-.15,'glitchn']];
+const SFX=[[BO[0]-.05-.65,'static'],[BO[0]-.05,'off4'],[BO[0]-.05,'hisstail'],[W[12]-.15,'glitchn']];
 DIPS.forEach(i=>SFX.push([W[i]-.15,'whoosh']));GL.forEach(i=>SFX.push([W[i],'glitch']));
 SFX.push([W[131]-1.2,'riser'],[W[159],'swoosh'],[W[164],'ding']);window.SFX=SFX;
 const tx=document.getElementById('tx'),blk=document.getElementById('blk'),crt=document.getElementById('crt'),card=document.getElementById('card'),gbs=[...document.querySelectorAll('.gb')];
