@@ -16,7 +16,7 @@ const base = `*{margin:0;padding:0;box-sizing:border-box}html,body{width:${W}px;
 
 function overlayHTML(s) {
   return `<!doctype html><html><head>${FONTS}<style>${base}
-  .top{position:absolute;right:76px;top:452px;text-align:right;color:#fff}
+  .top{position:absolute;right:76px;top:536px;text-align:right;color:#fff}
   .ig{width:62px;height:62px;margin-left:auto;margin-bottom:22px}
   .h{font-family:Oswald;font-weight:600;font-size:34px;letter-spacing:.5px;line-height:1}
   .c{font-family:'Source Serif 4';font-size:27px;opacity:.82;margin-top:10px}
@@ -25,15 +25,15 @@ function overlayHTML(s) {
   .t p.sub{margin-top:46px;font-size:${Math.round((s.size||56)*.82)}px;opacity:.95}
   .wm{position:absolute;left:0;right:0;top:1440px;text-align:center;color:#fff;opacity:.55;font-family:'Source Serif 4';font-size:20px;letter-spacing:5px}
   </style></head><body>
-  <div class="top"><div class="ig">${IG('#fff')}</div><div class="h">${HANDLE}</div><div class="c">${esc(s.credit)}</div></div>
+  <div class="top"><div class="h">${HANDLE}</div><div class="c">${esc(s.credit)}</div></div>
   <div class="t"><div><p>${esc(s.text).replace(/\n/g,'<br>')}</p>${s.sub?`<p class="sub">${esc(s.sub).replace(/\n/g,'<br>')}</p>`:''}</div></div>
   <div class="wm">SHE.BECAME_HER</div></body></html>`;
 }
 function endHTML(color) {
   return `<!doctype html><html><head>${FONTS}<style>${base}
-  .e{position:absolute;left:0;right:0;top:800px;display:flex;flex-direction:column;align-items:center;color:#fff}
-  .ig{width:178px;height:178px}.h{font-family:Oswald;font-weight:600;font-size:52px;margin-top:34px;letter-spacing:.5px}
-  </style></head><body><div class="e"><div class="ig">${IG(color?'url(#g)':'#fff')}</div><div class="h">${HANDLE}</div></div></body></html>`;
+  .e{position:absolute;left:0;right:0;top:880px;display:flex;flex-direction:column;align-items:center;color:#fff}
+  .ig{width:178px;height:178px}.h{font-family:Oswald;font-weight:600;font-size:60px;margin-top:0;letter-spacing:.5px}
+  </style></head><body><div class="e"><div class="h">${HANDLE}</div></div></body></html>`;
 }
 async function shot(page, html, out) {
   await page.setContent(html, { waitUntil: 'networkidle' });
