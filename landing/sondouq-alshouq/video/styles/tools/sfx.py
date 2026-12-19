@@ -64,6 +64,24 @@ if os.environ.get('MUS') == 'drama':  # cinematic minor: strings pad + piano + c
         if b % (1 if os.environ.get('STRONG') else 2) == 0:
             Lt = int(sr * 1.4); tq = np.arange(Lt) / sr
             add(mus, t0, .16 * np.exp(-tq * 3) * np.sin(2 * np.pi * np.cumsum(55 + 25 * np.exp(-tq * 8)) / sr))
+if os.environ.get('MUS') == 'ambient':  # downtempo underscore: muffled synth bass pulses, soft e-piano, subtle beat
+    mus = np.zeros(N); bpm = 82; beat = 60 / bpm; bar = 4 * beat
+    prog = [[50, 53, 57, 60], [46, 50, 53, 57], [53, 57, 60, 64], [48, 52, 55, 59]]  # Dm7 Bbmaj7 F Cmaj7
+    for b in range(int(dur / bar) + 2):
+        ch = prog[b % 4]; t0 = b * bar
+        for k in range(8):  # muffled bass 8ths
+            L = int(sr * beat / 2); tt = np.arange(L) / sr; env = np.minimum(tt / .01, 1) * np.exp(-tt * 6)
+            add(mus, t0 + k * beat / 2, .11 * env * np.sin(2 * np.pi * f(ch[0] - 12) * tt))
+        for k in (0, 2.5):  # e-piano chord stabs
+            L = int(sr * 2.4); tt = np.arange(L) / sr; env = np.minimum(tt / .008, 1) * np.exp(-tt * 1.6) * (1 + .12 * np.sin(2 * np.pi * 4.5 * tt))
+            add(mus, t0 + k * beat, .028 * env * sum(np.sin(2 * np.pi * f(n) * tt) + .25 * np.sin(2 * np.pi * f(n) * 4.01 * tt) * np.exp(-tt * 5) for n in ch))
+        for k in range(4):  # soft kick + rim
+            L = int(sr * .3); tt = np.arange(L) / sr
+            if k in (0, 2): add(mus, t0 + k * beat, .18 * np.exp(-tt * 16) * np.sin(2 * np.pi * (48 + 80 * np.exp(-tt * 40)) * tt))
+            else:
+                L2 = int(sr * .08); t2 = np.arange(L2) / sr; add(mus, t0 + k * beat, .05 * np.exp(-t2 * 70) * np.sin(2 * np.pi * 1650 * t2))
+        L = int(sr * (bar + 1)); tt = np.arange(L) / sr; env = np.minimum(tt / 1.5, 1) * np.minimum(np.maximum(bar + 1 - tt, 0), 1)
+        add(mus, t0, .012 * env * sum(np.sin(2 * np.pi * f(n + 12) * tt) for n in ch[1:]))
 mus *= np.minimum(t / 1.0, 1) * np.minimum((dur - t) / 2.0, 1)
 
 # ---------- sfx
@@ -111,6 +129,8 @@ if os.environ.get('BED') == 'pulse':  # clean tonal versions: no hiss/crackle
         return a * np.exp(-tt * d) * np.sin(2 * np.pi * np.cumsum(f0 + 60 * np.exp(-tt * 25)) / sr) * np.minimum(tt / .004, 1)
     hb = thump(.35, 50, 14); hb[int(sr * .22):] += thump(.25, 46, 14)[:len(hb) - int(sr * .22)]
     S['heart'] = hb
+    S['zap'] = sweep(.32, 1900, 70, .3, .004)
+    S['swoosh'] = sweep(.5, 500, 1400, .12, .35)
     S.update({'whoosh': sweep(.45, 700, 160, .18), 'boom': thump(.5, 40, 3.5), 'hit': thump(.32), 'glitch': sweep(.12, 1200, 900, .05, .01),
               'shutter': sweep(.1, 2200, 1800, .08, .005), 'riser': sweep(2.2, 180, 900, .14, 2.0), 'drop': thump(.6, 34, 2.4)})
 fx = np.zeros(N)
