@@ -53,3 +53,4 @@ IG pending (reminder 22:15): Dec19 18 T11, 20 yatazawwaj, 22 T12, Dec20 00 la-ta
 IG 22:15 wave: Dec19 18:00 T11 post 6b25a583a59049041a61727b (cap 10/10). Next wave reminder Dec19 06:15 Algeria.
 IG 06:15 wave (Dec19): 20:00 yatazawwaj 6b261f14d0c4ec9f2a3e5d9e | 22:00 T12 6b261f2526775268ff2e7500 | Dec20 00:00 la-ta3tadhrin 6b261f29d0c4ec9f2a3e618f | Dec20 02:00 N1 (reuse) 6b261f2c87352906be039518. Cap 10/10. Next wave Dec19 14:15.
 IG queued for 14:15 wave: Dec20 14:00 cine23-shahwa (Buffer asset 6b262f096543c7db530ef8e4, caption reels/cine23-shahwa/caption_ig.txt) | Dec20 16:00 text3 01-shahwa (asset 6b2632e8443dbef9c09ab178 v2, caption reels/text-batch3/01-shahwa_caption_ig.txt)
+IG Dec19 08:40: Dec20 04:00 cine22-yitrok 6b2634804d1fecd24a941025 (cap 10/10). Wave reminder 14:15 continues from Dec20 06:00.
