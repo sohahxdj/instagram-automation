@@ -1,0 +1,11 @@
+Music by Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+Credit each track in the caption: Music: "<Title>" by Kevin MacLeod (incompetech.com), CC BY 4.0
+
+Moods:
+  hopeful / dreamy : Dreamy Flashback, Heartwarming, Wholesome, Touching Moments Two - Higher
+  empowering       : Inspired, Fearless First, Rising Game, Hero Theme, Brightly Fancy
+  sad / emotional  : Heartbreaking, Sad Trio, Lightless Dawn, Long Note Four
+  drama / tension  : Despair and Triumph, Dark Times, Epic Unease, Deliberate Thought
+  calm / healing   : Healing, Ethereal Relaxation
