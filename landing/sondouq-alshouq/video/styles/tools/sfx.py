@@ -30,6 +30,23 @@ for b in range(int(dur / (4 * beat)) + 2):
         add(mus, t0 + k * beat, .22 * np.exp(-tt * 18) * np.sin(2 * np.pi * (55 + 90 * np.exp(-tt * 40)) * tt))
         L = int(sr * .06); tt = np.arange(L) / sr
         add(mus, t0 + k * beat + beat / 2, .03 * np.exp(-tt * 60) * rng.standard_normal(L))
+import os
+if os.environ.get('BED') == 'pulse':  # dark electronic pulse (type 7)
+    mus = np.zeros(N); bpm = 100; beat = 60 / bpm; roots = [45, 45, 41, 43]
+    for b in range(int(dur / (4 * beat)) + 2):
+        r = roots[b % 4]; t0 = b * 4 * beat
+        for k in range(8):
+            L = int(sr * beat / 2); tt = np.arange(L) / sr; env = np.exp(-tt * 9)
+            ph = 2 * np.pi * f(r - 12) * tt
+            add(mus, t0 + k * beat / 2, .16 * env * (np.sin(ph) + .3 * np.sin(2 * ph) + .12 * np.sin(3 * ph)))
+        for k in range(4):
+            L = int(sr * .3); tt = np.arange(L) / sr
+            add(mus, t0 + k * beat, .3 * np.exp(-tt * 14) * np.sin(2 * np.pi * (45 + 110 * np.exp(-tt * 35)) * tt))
+            L = int(sr * .04); tt = np.arange(L) / sr
+            add(mus, t0 + k * beat + beat / 2, .035 * np.exp(-tt * 90) * rng.standard_normal(L))
+        L = int(sr * 4 * beat); tt = np.arange(L) / sr
+        pad = sum(np.sin(2 * np.pi * f(n) * tt) for n in (r + 12, r + 15, r + 19))
+        add(mus, t0, .018 * np.sin(np.pi * tt / tt[-1]) * pad)
 mus *= np.minimum(t / 1.0, 1) * np.minimum((dur - t) / 2.0, 1)
 
 # ---------- sfx
@@ -48,11 +65,29 @@ def ding():
 def send():
     L = int(sr * .14); tt = np.arange(L) / sr
     return .3 * np.exp(-tt * 20) * np.sin(2 * np.pi * np.cumsum(500 + 1400 * tt / tt[-1]) / sr)
-S = {'whoosh': whoosh(), 'pop': pop(), 'ding': ding(), 'send': send()}
+def boom():
+    L = int(sr * 1.2); tt = np.arange(L) / sr
+    return .7 * np.exp(-tt * 3.5) * np.sin(2 * np.pi * np.cumsum(38 + 70 * np.exp(-tt * 9)) / sr) + .15 * np.exp(-tt * 30) * rng.standard_normal(L)
+def hit():
+    L = int(sr * .35); tt = np.arange(L) / sr
+    return .55 * np.exp(-tt * 12) * np.sin(2 * np.pi * np.cumsum(60 + 160 * np.exp(-tt * 40)) / sr) + .12 * np.exp(-tt * 50) * rng.standard_normal(L)
+def glitch():
+    L = int(sr * .22); y = rng.standard_normal(L) * .25
+    y *= (np.floor(np.arange(L) / 400) % 2); return y * np.sign(np.sin(2 * np.pi * 180 * np.arange(L) / sr))
+def shutter():
+    L = int(sr * .12); tt = np.arange(L) / sr; n = rng.standard_normal(L)
+    return .4 * (np.exp(-tt * 80) + .6 * np.exp(-np.maximum(tt - .05, 0) * 90) * (tt > .05)) * n
+def riser():
+    L = int(sr * 2.2); tt = np.arange(L) / sr; e = (tt / tt[-1]) ** 2
+    return .3 * e * (np.sin(2 * np.pi * np.cumsum(200 + 1400 * e) / sr) * .5 + rng.standard_normal(L) * .5)
+def drop():
+    L = int(sr * 1.8); tt = np.arange(L) / sr
+    return .9 * np.exp(-tt * 2.2) * np.sin(2 * np.pi * np.cumsum(32 + 90 * np.exp(-tt * 6)) / sr)
+S = {'boom': boom(), 'hit': hit(), 'glitch': glitch(), 'shutter': shutter(), 'riser': riser(), 'drop': drop(), 'whoosh': whoosh(), 'pop': pop(), 'ding': ding(), 'send': send()}
 fx = np.zeros(N)
 for at, kind in json.load(open(evf)):
     sig = S.get(kind, S['pop'])
-    add(fx, max(0, at - (.12 if kind == 'whoosh' else 0)), sig)
+    add(fx, max(0, at - (.12 if kind == 'whoosh' else len(sig) / sr if kind == 'riser' else 0)), sig)
 
 mix = fx * .8
 if voice:
