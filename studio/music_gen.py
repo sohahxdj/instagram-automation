@@ -81,7 +81,7 @@ def render(mood, secs, out, seed=0):
     fade = max(0, secs - 1.5)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af",
                     f"aecho=0.8:0.6:60|120:0.25|0.15,atrim=0:{secs},afade=t=in:d=0.4,afade=t=out:st={fade}:d=1.5,"
-                    "loudnorm=I=-16:TP=-2:LRA=9,aresample=48000", "-ac", "2", out], check=True)
+                    "loudnorm=I=-13:TP=-1.5:LRA=9,aresample=48000", "-ac", "2", out], check=True)
 
 
 if __name__ == "__main__":
