@@ -142,6 +142,17 @@ if os.environ.get('BED') == 'pulse':  # clean tonal versions: no hiss/crackle
     po = thump(1.0, 38, 3.0); z = sweep(.45, 2400, 55, .45, .003); po[:len(z)] += z
     ck = np.zeros(int(sr * .02)); ck[:30] = .9; ck[30:60] = -.6; po[:len(ck)] += ck
     S['poweroff'] = po
+    tt = np.arange(int(sr * .5)) / sr  # 1: old TV: high whine + pop
+    S['off1'] = .18 * np.sin(2 * np.pi * 7800 * tt) * np.exp(-tt * 9) + np.concatenate([[.8, -.7, .5, -.3], np.zeros(len(tt) - 4)]) + thump(.5, 70, 22)[:len(tt)]
+    tt = np.arange(int(sr * 2.2)) / sr  # 2: cinematic braam boom with long tail
+    S['off2'] = (.8 * np.exp(-tt * 1.6) * (np.sin(2 * np.pi * 41 * tt) + .5 * np.sin(2 * np.pi * 82.4 * tt) + .25 * np.sign(np.sin(2 * np.pi * 41.3 * tt)) * np.exp(-tt * 4))) * np.minimum(tt / .01, 1)
+    tt = np.arange(int(sr * .35)) / sr  # 3: electric buzz then cut
+    S['off3'] = .35 * np.sign(np.sin(2 * np.pi * 100 * tt)) * (1 + .5 * np.sin(2 * np.pi * 7 * tt)) * np.minimum(tt / .01, 1) * (tt < .3) + np.concatenate([np.zeros(int(sr * .3)), thump(.6, 55, 16)])[:len(tt)]
+    tt = np.arange(int(sr * .6)) / sr  # 4: digital glitch shutdown (stutter + falling)
+    g = bandnoise(.6, 800, 9000) * (np.floor(tt * 40) % 2) * np.exp(-tt * 3) * .3 + .3 * np.sin(2 * np.pi * np.cumsum(1200 * np.exp(-tt * 6) + 40) / sr) * np.exp(-tt * 3)
+    S['off4'] = np.round(g * 8) / 8
+    tt = np.arange(int(sr * .7)) / sr  # 5: device power-down whoop + sub drop
+    S['off5'] = .4 * np.sin(2 * np.pi * np.cumsum(900 * np.exp(-tt * 4.5) + 30) / sr) * np.exp(-tt * 2.5) + thump(.7, 36, 3)[:len(tt)]
     S['swoosh'] = sweep(.5, 500, 1400, .12, .35)
     S.update({'whoosh': sweep(.45, 700, 160, .18), 'boom': thump(.5, 40, 3.5), 'hit': thump(.32), 'glitch': sweep(.12, 1200, 900, .05, .01),
               'shutter': sweep(.1, 2200, 1800, .08, .005), 'riser': sweep(2.2, 180, 900, .14, 2.0), 'drop': thump(.6, 34, 2.4)})
