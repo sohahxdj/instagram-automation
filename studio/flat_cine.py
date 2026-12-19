@@ -224,6 +224,7 @@ def audio():
         if kd == "pop": m = M(.09); f = 700 + 500 * np.exp(-m * 40); add(t0, 0.14 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-m * 45))
         elif kd == "ting": m = M(1.4); add(t0, 0.12 * (np.sin(2 * np.pi * 1760 * m) + 0.5 * np.sin(2 * np.pi * 2640 * m)) * np.exp(-m * 3.5))
         elif kd == "thud": m = M(.35); add(t0, 0.35 * np.sin(2 * np.pi * (90 - 40 * m) * m) * np.exp(-m * 12))
+        elif kd == "whoosh": whoosh(t0, 0.45, 0.4)
         elif kd == "glitch":
             m = M(.45); g = rng.normal(0, 1, len(m)); g = np.repeat(g[::40], 40)[:len(m)]; add(t0, 0.14 * g * (np.sin(m * 70) > 0))
     sx *= 0.85 / max(1e-6, np.abs(sx).max()); sx *= gate

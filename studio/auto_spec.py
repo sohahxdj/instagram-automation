@@ -148,6 +148,29 @@ for li in range(len(lines)):
         if CFG.get("fast") and gi == 0 and "سيكولوجية السيطرة" in lines[li]:   # mid-video book mention -> show the book + app right away
             out.append(f"  S({t}, " + ", ".join(f"({a_}, {q(b_)}, {q(c_)})" for a_, b_, c_ in txt) + f", zoom=0.02,\n    els=[(T({t + 0.05}), \"product\", dict())]),")
             continue
+        DIR = CFG.get("dir"); gidx = sum(1 for o_ in out if not o_.lstrip().startswith("PROD"))
+        if DIR and gidx < len(DIR) and DIR[gidx] and not (li == 0 and gi == 0 and CFG.get("clash")):   # hand-directed scene (editor's shot list)
+            dr = DIR[gidx]; cast = dr.get("cast", "both"); els = []
+            def spread_(lst): return [(round(ts[k] if k < len(ts) else ts[-1] + 0.9 * (k - len(ts) + 1), 2), a_[0], a_[1], a_[2] if len(a_) > 2 else {}) for k, a_ in enumerate(lst)]
+            sc_ = dr.get("s", 1.22); y_ = dr.get("y", 1480)
+            if cast in ("cuw", "cum"):
+                k_ = cast[-1]; m_, p_ = (dr.get(k_) or [["shock", "head"]])[0][:2]
+                els.append(f'CU({q(k_)}, {t}, {round(g[-1][4] + 2.5, 2)}, {q(m_)}, {q(p_)}, x={dr.get(k_ + "x", 540)})')
+            else:
+                if cast in ("both", "w"):
+                    wa = spread_(dr.get("w", [["neutral", "idle"]])); wx_ = dr.get("wx", 330 if cast == "both" else 540)
+                    els.append(f"AC('w', {wx_}, {wa[0][0]}, [" + ", ".join(act_s(a_) for a_ in wa) + f"], s={sc_}, y={y_}" + (", flip=True" if dr.get("wflip") else "") + ")")
+                if cast in ("both", "m"):
+                    ma = spread_(dr.get("m", [["neutral", "idle"]])); mx_ = dr.get("mx", 760 if cast == "both" else 540)
+                    els.append(f"AC('m', {mx_}, {ma[0][0]}, [" + ", ".join(act_s(a_) for a_ in ma) + f"], s={sc_}, y={y_}" + ("" if dr.get("mflip") is False else ", flip=True") + ")")
+            for gk, gp, *gdt in dr.get("g", []):
+                els.append(f"(T({round(t + (gdt[0] if gdt else 0.1), 2)}), {q(gk)}, {gp!r})")
+            for ch, ex, ey, *edt in dr.get("e", []):
+                els.append(f'E({q(ch)}, {ex}, {ey}, {round(t + (edt[0] if edt else 0.2), 2)}, 90)')
+            kw = "".join(f", {k_}=True" for k_ in ("flash", "shake", "leak") if dr.get(k_))
+            if dr.get("zoom") is not None: kw += f", zoom={dr['zoom']}"
+            out.append(f"  S({t}, " + ", ".join(f"({a_}, {q(b_)}, {q(c_)})" for a_, b_, c_ in txt) + f"{kw},\n    els=[" + ",\n         ".join(els) + "]),")
+            continue
         if li == 0 and gi == 0 and CFG.get("clash"):   # opening = a shocking clash between her and him from frame 0
             c = CFG["clash"]; t_end = round(min(ts[-1] + 0.9 if len(ts) > 1 else t + 1.3, t + 1.6), 2)
             els.append(f"WA({c.get('wx', 330)}, {t}, " + ", ".join(act_s((round(t + a[0], 2), a[1], a[2], a[3] if len(a) > 3 else {})) for a in c["w"]) + ", fade=False)")

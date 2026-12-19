@@ -251,6 +251,8 @@ def draw_el(img, t, t0, kind, p, st):
         paste(img, gl.filter(ImageFilter.GaussianBlur(90)), 540, 1150)
         paste(img, BOOK, 400, 1170 + 40 * (1 - k), k, 0.8 + 0.2 * k); paste(img, APP, 720, 1170 + 40 * (1 - k), k, 0.8 + 0.2 * k)
         if p.get("tag"): paste(img, pill(p["tag"], 38, bg=(120, 24, 26), fg=(240, 214, 180)), 540, 1560, eo((u - 0.6) / 0.3), back((u - 0.6) / 0.35))
+    elif kind in ("word", "vs", "bars", "gauge", "icons", "checks", "arrow", "flashword"):
+        import flat_gfx; flat_gfx.draw(img, t, u, kind, p, paste, emoji)
     elif kind == "progress":
         k = clamp(u / p.get("d", 1.2)); bar = Image.new("RGBA", (260, 26)); d = ImageDraw.Draw(bar)
         d.rounded_rectangle((0, 0, 259, 25), 12, fill=(70, 30, 24, 255)); d.rounded_rectangle((0, 0, max(26, int(259 * k)), 25), 12, fill=SALMON + (255,))
@@ -292,7 +294,9 @@ def sfx_times():
     for s in SC:
         for t0, kind, p in s.get("els", []):
             if kind in ("emoji", "bubble", "pill", "hearts", "qcards"): ev.append((t0, "pop"))
-            if kind == "stamp": ev.append((t0, "thud"))
+            if kind in ("stamp", "word"): ev.append((t0, "thud"))
+            if kind in ("vs", "icons", "checks", "bars", "gauge"): ev.append((t0, "pop"))
+            if kind == "flashword": ev.append((t0, "whoosh"))
             if kind == "product": ev.append((t0, "ting"))
             if kind == "door": ev.append((p["open"], "creak"))
             if kind == "qcards":
