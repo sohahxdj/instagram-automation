@@ -1,0 +1,66 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@700;800&family=Aref+Ruqaa:wght@700&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:540px;height:960px;overflow:hidden;background:transparent}
+body.prev{background:#333}
+#st{position:absolute;inset:0;overflow:hidden;font-family:Almarai,sans-serif;color:#fff}
+#shade{position:absolute;left:0;right:0;top:430px;height:530px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55) 45%,rgba(0,0,0,.7))}
+#topshade{position:absolute;left:0;right:0;top:0;height:170px;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0))}
+#bar{position:absolute;top:0;right:0;height:4px;background:linear-gradient(270deg,#EFD3A0,#D4AF72);box-shadow:0 0 10px #D4AF72}
+#chap{position:absolute;top:44px;left:0;right:0;text-align:center;direction:rtl}
+#chap .n{display:inline-block;font:800 13px Almarai;letter-spacing:3px;color:#EFD3A0;opacity:.95}
+#chap .t{display:block;margin-top:6px;font:700 30px 'Aref Ruqaa';color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.6)}
+#chap .ln{display:block;margin:8px auto 0;height:1.5px;background:linear-gradient(90deg,transparent,#D4AF72,transparent)}
+#tx{position:absolute;left:26px;right:26px;top:600px;display:flex;flex-wrap:wrap;direction:rtl;justify-content:center;align-items:baseline;gap:0 11px}
+.wd{display:inline-block;font-weight:800;font-size:37px;line-height:1.45;text-shadow:0 2px 3px rgba(0,0,0,.5),0 6px 24px rgba(0,0,0,.65)}
+.wd.k{font-family:'Aref Ruqaa';font-weight:700;font-size:52px;line-height:1.2;color:#EFD3A0}
+.wd.r{color:#F2B8C9}
+#cta{position:absolute;left:0;right:0;top:120px;height:430px;perspective:900px}
+#card{position:absolute;left:135px;top:20px;width:270px;height:360px;border-radius:18px;background:#FBEFF2 url(../../tools/product.png) center/cover;box-shadow:0 0 0 2px #D4AF72,0 0 60px rgba(212,175,114,.55),0 30px 60px rgba(0,0,0,.6)}
+#card:after{content:'';position:absolute;inset:0;border-radius:18px;background:linear-gradient(115deg,rgba(255,255,255,.35),transparent 35%)}
+#ftr{position:absolute;bottom:22px;left:0;right:0;text-align:center;font:700 13px Almarai;color:#fff;opacity:.7;direction:ltr;letter-spacing:.5px}
+</style></head><body><div id="st">
+<div id="topshade"></div><div id="shade"></div>
+<div id="bar"></div><div id="chap"></div>
+<div id="cta"><div id="card"></div></div>
+<div id="tx"></div><div id="ftr">@sandouq.alshouq</div>
+</div>
+<script src="w1.js"></script>
+<script>
+if(location.search.includes('prev'))document.body.className='prev';
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=x=>1-Math.pow(1-cl(x),3);
+const TOTAL=VDUR+1.6;
+const CHAP=[[0,'','شهوة.. ولا حب؟'],[24,'الجزء الأول','اللي يبيك شهوة'],[58,'الجزء الأول','وإنتي معه'],[79,'الجزء الثاني','اللي يحبك بصدق'],[126,'الجزء الثاني','الفرق'],[131,'الجزء الأخير','الاختبار'],[151,'','صندوق الشوق']];
+const KEY=new Set([3,16,23,26,28,31,35,39,42,43,49,52,55,63,64,69,78,83,87,90,94,96,105,109,111,115,117,120,123,124,126,129,130,137,143,147,150,153,157,158,159,160,164]);
+const ROSE=new Set([3,26,49,52,55,63,64,126,129,130,143,150]);
+const CH=[];let cur=[];const brk=new Set([12,17,24,58,79,131,151,159]);
+WT.forEach((w,i)=>{if(brk.has(i)&&cur.length){CH.push(cur);cur=[]}cur.push(i);if(/[،.!؟:,]$/.test(w)||cur.length>=3){CH.push(cur);cur=[]}});if(cur.length)CH.push(cur);
+const clean=w=>w.replace(/[،.!؟:,]/g,'');
+// SFX cues for the sound tool
+const SFX=[];[12,24,58,79,131,151,159].forEach(i=>SFX.push([W[i]-.2,'boom']));[16,63,78,130,150].forEach(i=>SFX.push([W[i],'hit']));
+SFX.push([W[151],'riser'],[W[159],'drop'],[W[164],'ding']);
+for(let i=58;i<79;i+=4)SFX.push([W[i],'heart']);for(let i=138;i<151;i+=4)SFX.push([W[i],'heart']);
+window.SFX=SFX;
+const tx=document.getElementById('tx'),chap=document.getElementById('chap'),bar=document.getElementById('bar'),cta=document.getElementById('cta'),card=document.getElementById('card');
+let lastCh=-1,lastCp=-1,wEls=[];
+window.render=function(t){
+ bar.style.width=(cl(t/VDUR)*540)+'px';
+ // chapter label
+ let cp=0;CHAP.forEach((c,k)=>{if(t>=W[c[0]]-.2)cp=k});
+ if(cp!=lastCp){lastCp=cp;const c=CHAP[cp];chap.innerHTML=c[2]?`${c[1]?`<span class="n">${c[1]}</span>`:''}<span class="t">${c[2]}</span><span class="ln"></span>`:'';}
+ const ct=t-(W[CHAP[cp][0]]-.2);const ce=eo(ct/.8);
+ chap.style.opacity=CHAP[cp][2]?ce:0;chap.style.transform=`translateY(${(1-ce)*-12}px)`;
+ const ln=chap.querySelector('.ln');if(ln)ln.style.width=(ce*160)+'px';
+ // CTA card
+ const c0=W[151]-.1;if(t>=c0){const e=eo((t-c0)/.9);cta.style.display='block';cta.style.opacity=e;
+  card.style.transform=`translateY(${(1-e)*60+Math.sin((t-c0)*1.5)*5}px) rotateY(${-10+Math.sin((t-c0)*.8)*6}deg) scale(${.9+.1*e+(t>=W[159]?.04:0)})`}else cta.style.display='none';
+ // captions
+ let ci=-1;for(let k=0;k<CH.length;k++)if(t>=W[CH[k][0]]-.05)ci=k;if(t>=VDUR+.3)ci=-1;
+ if(ci!=lastCh){lastCh=ci;tx.innerHTML='';wEls=[];if(ci>=0)CH[ci].forEach(i=>{const sp=document.createElement('span');sp.className='wd'+(KEY.has(i)?' k':'')+(ROSE.has(i)?' r':'');sp.textContent=clean(WT[i]);tx.appendChild(sp);wEls.push([i,sp])})}
+ tx.style.top=(t>=W[151]-.1?640:600)+'px';
+ wEls.forEach(([i,sp])=>{const d=t-W[i];if(d<-.03){sp.style.opacity=0;return}const p=eo(d/.35);
+  sp.style.opacity=p;sp.style.transform=`translateY(${(1-p)*12}px)`;sp.style.filter=p<.98?`blur(${(1-p)*5}px)`:''});
+};
+render(0);
+</script></body></html>

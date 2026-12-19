@@ -53,7 +53,7 @@ if os.environ.get('MUS') == 'drama':  # cinematic minor: strings pad + piano + c
         env = np.minimum(tt / 1.2, 1) * np.minimum(np.maximum(bar + 1.5 - tt, 0) / 1.5, 1)
         pad = sum(np.sin(2 * np.pi * f(n) * (1 + d) * tt + d * 50) * (1 + .15 * np.sin(2 * np.pi * 5 * tt)) * .5
                   for n in ch for d in (-.003, .003))
-        add(mus, t0, .022 * env * pad)
+        add(mus, t0, (.034 if os.environ.get('STRONG') else .022) * env * pad)
         cel = np.sin(2 * np.pi * f(ch[0] - 24) * tt) + .4 * np.sin(4 * np.pi * f(ch[0] - 24) * tt)
         add(mus, t0, .07 * env * cel)
         arp = [ch[0] + 12, ch[1] + 12, ch[2] + 12, ch[1] + 24 - 12]
@@ -61,7 +61,7 @@ if os.environ.get('MUS') == 'drama':  # cinematic minor: strings pad + piano + c
             n = arp[k]; Lp = int(sr * 2.2); tp = np.arange(Lp) / sr
             e = np.exp(-tp * 2.6) * np.minimum(tp / .006, 1)
             add(mus, t0 + k * beat, .07 * e * (np.sin(2 * np.pi * f(n) * tp) + .35 * np.sin(4 * np.pi * f(n) * tp) + .12 * np.sin(6 * np.pi * f(n) * tp)))
-        if b % 2 == 0:
+        if b % (1 if os.environ.get('STRONG') else 2) == 0:
             Lt = int(sr * 1.4); tq = np.arange(Lt) / sr
             add(mus, t0, .16 * np.exp(-tq * 3) * np.sin(2 * np.pi * np.cumsum(55 + 25 * np.exp(-tq * 8)) / sr))
 mus *= np.minimum(t / 1.0, 1) * np.minimum((dur - t) / 2.0, 1)
@@ -109,6 +109,8 @@ if os.environ.get('BED') == 'pulse':  # clean tonal versions: no hiss/crackle
     def thump(a, f0=48, d=6):
         tt = np.arange(int(sr * .7)) / sr
         return a * np.exp(-tt * d) * np.sin(2 * np.pi * np.cumsum(f0 + 60 * np.exp(-tt * 25)) / sr) * np.minimum(tt / .004, 1)
+    hb = thump(.35, 50, 14); hb[int(sr * .22):] += thump(.25, 46, 14)[:len(hb) - int(sr * .22)]
+    S['heart'] = hb
     S.update({'whoosh': sweep(.45, 700, 160, .18), 'boom': thump(.5, 40, 3.5), 'hit': thump(.32), 'glitch': sweep(.12, 1200, 900, .05, .01),
               'shutter': sweep(.1, 2200, 1800, .08, .005), 'riser': sweep(2.2, 180, 900, .14, 2.0), 'drop': thump(.6, 34, 2.4)})
 fx = np.zeros(N)
@@ -123,7 +125,7 @@ if voice:
     vv = np.zeros(N); vv[:min(N, len(v))] = v[:N]
     # duck music under voice
     env = np.convolve(np.abs(vv), np.ones(2205) / 2205, 'same'); duck = 1 - (.3 if os.environ.get('MUS') == 'drama' else .55) * np.clip(env * 12, 0, 1)
-    mix += vv + mus * .55 * duck
+    mix += vv + mus * (float(os.environ.get('MUSG', .55))) * duck
 else:
     mix += mus * 1.0
 mix = mix / max(1e-6, np.max(np.abs(mix))) * .92
