@@ -17,7 +17,7 @@ fi
 # voice normalised in its own pass (inside the sidechain graph loudnorm dropped the last seconds)
 ffmpeg -y -loglevel error -i $V/voice.wav -af "aresample=48000,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,apad=pad_dur=1" -ac 2 $V/voice_n.wav
 ffmpeg -y -loglevel error -i $V/voice_n.wav -i $V/music.wav -i $V/sfx.wav -filter_complex \
- "[0]asplit=2[va][vb];[1]aresample=48000,aformat=channel_layouts=stereo,volume=0.16[m];[2]aresample=48000,aformat=channel_layouts=stereo,volume=0.35[s];[m][vb]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=400[md];[va][md][s]amix=inputs=3:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000" -ar 48000 $V/mix.wav
+ "[0]asplit=2[va][vb];[1]aresample=48000,aformat=channel_layouts=stereo,volume=0.16[m];[2]aresample=48000,aformat=channel_layouts=stereo,volume=0.35[s];[m][vb]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=400[md];[va][md][s]amix=inputs=3:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.7:level=false:attack=1,aresample=48000" -ar 48000 $V/mix.wav
 ffmpeg -y -loglevel error -i $V/video_only.mp4 -i $V/mix.wav -map 0:v -map 1:a -c:v libx264 -preset slow -crf 21 -maxrate 6M -bufsize 12M -pix_fmt yuv420p -c:a aac -b:a 192k -t $D -movflags +faststart $V/final.mp4
 rm -f $V/voice_n.wav
 echo BUILT $V $(ffprobe -v error -show_entries format=duration -of csv=p=0 $V/final.mp4)
