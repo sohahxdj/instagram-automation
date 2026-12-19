@@ -10,6 +10,7 @@ G0={'w':'eq=contrast=1.08:saturation=0.9:brightness=-0.02,colorbalance=rs=-.04:b
    'p':'eq=contrast=1.12:saturation=0.45:brightness=-0.05,colorbalance=rs=-.03:bs=.06',
    'g':'eq=contrast=1.06:saturation=0.95:brightness=0.0,colorbalance=rh=.08:gh=.03:bh=-.06'}
 G={k:'eq=contrast=1.12:saturation=0.55:brightness=-0.08:gamma=0.9,colorbalance=rs=-.03:bs=.04' for k in G0}
+G['f']='eq=contrast=1.18:saturation=1.25:brightness=0.0,colorbalance=rh=.06:bh=-.05'
 G['g']='eq=contrast=1.1:saturation=0.65:brightness=-0.06:gamma=0.92,colorbalance=rh=.06:bh=-.04'
 st=[0 if k==0 else T[s[0]]-.2 for k,s in enumerate(S)]
 en=st[1:]+[TOT]
