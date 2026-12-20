@@ -141,7 +141,7 @@ function setupVideo(cfg) {
   });
   const hl = new Set(cfg.highlight.map(norm));
   const END = T.duration + 0.15, TOTAL = END + 3.2;
-  window.TOTAL = TOTAL;
+  window.TOTAL = TOTAL; window.SCN = cfg.scenes.map(s => ({ t: s.t0, f: !!s.flash, cta: !!s.cta })); window.VEND = T.duration;
   document.getElementById('title').innerHTML = cfg.title;
   const ctaAt = cfg.scenes.find(s => s.cta);
 

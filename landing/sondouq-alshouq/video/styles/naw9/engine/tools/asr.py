@@ -1,5 +1,5 @@
 import sys,os,json,base64,urllib.request
-key=open(os.environ['GEMINI_KEY_FILE']).read().strip()
+key=(open(os.environ['GEMINI_KEY_FILE']).read().strip() if os.environ.get('GEMINI_KEY_FILE') else 'proxy-injected')
 b=base64.b64encode(open(sys.argv[1],'rb').read()).decode()
 body={"contents":[{"parts":[{"inline_data":{"mime_type":"audio/mp3","data":b}},{"text":"Transcribe this Arabic audio exactly, word for word, with no additions."}]}]}
 for m in ['gemini-flash-latest']:
