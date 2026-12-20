@@ -34,3 +34,10 @@ Source: `reels/scripts-bank/tiktok_scripts.md` (76 scripts, "## N"). Track usage
 - Instagram (Buffer channel 6b239244b77058c040f6bef6): CTA-first caption (CTA / hook+teaser / link line / hashtags — see summary rules). Buffer free plan caps at 10 scheduled posts: fill what fits, keep a send_later wave (~every 8 h) to add the rest in order.
 - Log in `reels/text-batch1/buffer_schedule.txt` + `tiktok_metricool_schedule.txt`, commit (git add -f mp4/png), push to `claude/professional-script-audio-edit-e3dzdp`.
 - Report in Gulf Arabic: what was built, QA result, what got scheduled where/when, anything skipped and why.
+
+## Type-9 realistic (APPROVED style, 2026-12-19)
+- User approved the realistic type-9 look for scripts-bank reels. Template dir: `reels/n9-s2-bard` (copy it per reel).
+- Steps: write `voice/v1.txt` → `GEMINI_KEY_FILE=… HOOK_LAST=n bash tools/voice.sh Laomedeia 1.1` → ASR check → choose scenes in `tpl/scenes.json` ([word, mixkitID, offset, grade]) → patch cues with `scratchpad/patch9.py`-style config (H, CARD end, MID card, RISER, SWOOSH, DING, DIPS, GL, RED, BRK) → `bash build.sh $PWD/final.mp4` → `studio/verify_reel.py` (only the blackout stretch may be flagged).
+- Scenes: Mixkit 5-digit IDs only (`assets.mixkit.co/videos/ID/ID-720.mp4`), first scene bold/shocking with grade 'f' (full colour), modest clothing, no too-dark clips (they cause black frames). Use the web-fetch agent to list Mixkit category pages (curl gets a 429 challenge).
+- Product card: cut-out `tpl/product.png` (book + app, no background, drop shadow), shown mid-reel for 2.8 s and again at the end.
+- Pexels needs an API key (none); don't use Canva unless the user asks.

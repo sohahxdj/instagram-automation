@@ -6,3 +6,6 @@
 25 text text-batch3/05-3ashiqa 2026-12-19
 26 text text-batch3/06-layl 2026-12-19
 28 text text-batch3/07-kizba 2026-12-19
+1 n9 n9-shahwa-v2 2026-12-19
+2 n9 n9-s2-bard 2026-12-19
+3 n9 n9-s3-buka 2026-12-19
