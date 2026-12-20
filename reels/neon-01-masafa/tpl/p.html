@@ -2,7 +2,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@800&display=block" rel="stylesheet">
 <style>
 html,body{margin:0;width:540px;height:960px;background:#000;overflow:hidden}
-#hook{position:absolute;top:58px;left:16px;right:16px;text-align:center;font-family:Almarai,sans-serif;font-weight:800;font-size:42px;line-height:1.35;color:#fff;direction:rtl}
+#hook{position:absolute;top:112px;left:16px;right:16px;text-align:center;font-family:Almarai,sans-serif;font-weight:800;font-size:42px;line-height:1.35;color:#fff;direction:rtl}
 .red{color:#ff2d55}
 #sub{position:absolute;top:700px;left:24px;right:24px;text-align:center;font-family:Almarai,sans-serif;font-weight:800;font-size:29px;line-height:1.5;color:#fff;direction:rtl;
  paint-order:stroke fill;-webkit-text-stroke:5px #000}
@@ -13,14 +13,14 @@ svg{position:absolute;left:0;top:0}
 .tw{fill:#fff;font-family:Almarai,sans-serif;font-weight:800;direction:rtl}
 .tr{fill:#ff2d55;font-family:Almarai,sans-serif;font-weight:800;direction:rtl}
 #prod{position:absolute;opacity:0;filter:drop-shadow(0 0 12px rgba(255,45,85,.45))}
-#cta{position:absolute;top:585px;left:10px;right:10px;text-align:center;font-family:Almarai,sans-serif;font-weight:800;font-size:32px;line-height:1.75;color:#fff;direction:rtl;opacity:0}
+#cta{position:absolute;top:600px;left:10px;right:10px;text-align:center;font-family:Almarai,sans-serif;font-weight:800;font-size:32px;line-height:1.75;color:#fff;direction:rtl;opacity:0}
 </style></head><body>
 <div id="hook">إنتي اللي تخلّينه<br><span class="red">يهرب منك!</span></div>
 <svg width="540" height="960" viewBox="0 0 540 960">
 <defs>
 <filter id="gw" filterUnits="userSpaceOnUse" x="0" y="0" width="540" height="960"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feComponentTransfer in="b" result="b2"><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="gr" filterUnits="userSpaceOnUse" x="0" y="0" width="540" height="960"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/><feComponentTransfer in="b" result="b2"><feFuncA type="linear" slope=".6"/></feComponentTransfer><feMerge><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs><g id="root"></g></svg>
+</defs><g id="root" transform="translate(13.5,42) scale(.95)"></g></svg>
 <img id="prod" src="product.png">
 <div id="cta">كتاب <span class="red">سيكولوجية السيطرة</span><br>الرابط في البايو 👆</div>
 <svg width="540" height="960" viewBox="0 0 540 960"><path id="ringp" class="r" d=""/></svg>
@@ -207,7 +207,7 @@ S(50.5,52.3);
  P('M155,560 H385','w',50.9,.4).p.style.strokeDasharray='8 10';}
 // ---------- product
 const prod=document.getElementById('prod'),cta=document.getElementById('cta'),ringp=document.getElementById('ringp'),sub=document.getElementById('sub');
-ringp.setAttribute('d','M 70,606 C 90,568 450,566 472,604 C 486,632 420,642 270,642 C 120,642 52,632 70,606 C 86,582 200,574 300,574');
+ringp.setAttribute('d','M 70,621 C 90,583 450,581 472,619 C 486,647 420,657 270,657 C 120,657 52,647 70,621 C 86,597 200,589 300,589');
 const ringL=ringp.getTotalLength();ringp.style.strokeDasharray=ringL;
 // subtitles: chunks split on punctuation, max 5 words
 const CH=[];{let c=[];const flush=()=>{if(!c.length)return;if(c.length>6){const h=Math.ceil(c.length/2);CH.push(c.slice(0,h));CH.push(c.slice(h));}else CH.push(c);c=[];};
@@ -230,8 +230,8 @@ function render(t){
    it.p.style.strokeDasharray=it.len;it.p.style.strokeDashoffset=it.len*(1-ease(k));it.p.style.opacity=k<=0?0:1;}}
  // mid product (19.6-21.1, left) + end
  let pv=0,px=0,py=0,pw=0;
- if(t>=21.3&&t<23.3){pv=Math.min(cl((t-21.3)/.2),1-cl((t-23.1)/.2));pw=130;px=12;py=250;}
- if(t>=52.2){pv=cl((t-52.2)/.35);const k=ease((t-52.2)/.6);pw=320+30*k+5*Math.sin(t*2);px=270-pw/2;py=225+(1-k)*30;}
+ if(t>=21.3&&t<23.3){pv=Math.min(cl((t-21.3)/.2),1-cl((t-23.1)/.2));pw=125;px=12;py=290;}
+ if(t>=52.2){pv=cl((t-52.2)/.35);const k=ease((t-52.2)/.6);pw=320+30*k+5*Math.sin(t*2);px=270-pw/2;py=262+(1-k)*30;pw*=.92;px=270-pw/2;}
  prod.style.opacity=pv;prod.style.width=pw+'px';prod.style.left=px+'px';prod.style.top=py+'px';
  cta.style.opacity=cl((t-56.9)/.3);
  ringp.style.strokeDashoffset=ringL*(1-ease((t-57.4)/.8));ringp.style.opacity=t>=57.4?1:0;
