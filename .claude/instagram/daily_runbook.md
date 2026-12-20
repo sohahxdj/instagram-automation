@@ -41,3 +41,12 @@ Source: `reels/scripts-bank/tiktok_scripts.md` (76 scripts, "## N"). Track usage
 - Scenes: Mixkit 5-digit IDs only (`assets.mixkit.co/videos/ID/ID-720.mp4`), first scene bold/shocking with grade 'f' (full colour), modest clothing, no too-dark clips (they cause black frames). Use the web-fetch agent to list Mixkit category pages (curl gets a 429 challenge).
 - Product card: cut-out `tpl/product.png` (book + app, no background, drop shadow), shown mid-reel for 2.8 s and again at the end.
 - Pexels needs an API key (none); don't use Canva unless the user asks.
+
+
+## UPDATE 2026-12-20 — TikTok plan (supersedes the type-9 realistic section for TikTok)
+- Realistic type-9 REJECTED for TikTok ("غير ناجح"). Cartoons dropped from TikTok (drafted in Metricool).
+- TikTok = 4/day alternating: 10:00 text · 12:00 neon · 15:00 text · 18:00 neon (Algeria; Gulf +2).
+- Text reels: keep exactly as they are (style + writing).
+- Neon: black bg, white neon line-art drawn in code, red accent glow, top 2-line hook, fixed bottom 2-line title,
+  55–65s Gulf voice, "technique" scripts ending «كتاب سيكولوجية السيطرة.. الرابط في البايو». Sample must be approved first.
+- Instagram: keep current Buffer schedule; future IG = text reels + a new type the user will describe.

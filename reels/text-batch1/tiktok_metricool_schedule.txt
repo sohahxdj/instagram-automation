@@ -43,3 +43,15 @@ Text-batch3 (circled book name): Dec23 10 02-ikhtibarat 475581738 | 14 03-tajahu
 2026-12-19/20 type-9 realistic approved. Dec20 slots replaced: 16:00 n9-shahwa-v2 476647020 | 18:00 n9-s2-bard 476647045 | 20:00 n9-s3-buka 476724068. Displaced Dec20 posts moved to Wed Dec23: 08:00 476395953 (اذا نسى مناسبتكم) | 12:00 476396002 (لا تبدلين الأدوار) | 16:00 476396079 (رغبات الرجل العميقة).
 2026-12-20 08:54 Algeria: user asked to test type-9 at peak times today. TikTok (Metricool best-time peaks 10/12/18): 10:00 n9-shahwa-v2 476728106 | 12:00 n9-s2-bard 476728161 | 18:00 n9-s3-buka 476728234; displaced 10:00 (المتلاعب) -> 16:00 476728134, 12:00 (يتمنى رضاك) -> 20:00 476728189.
 2026-12-20 12:03: TikTok 10:00 n9-shahwa-v2 FAILED (Metricool 'account limit'); rescheduled to 19:00 (id 476865137).
+
+== 2026-12-20 21:13 Algeria — TikTok restructure (user: 4/day alternating text/neon; realistic+cartoon dropped) ==
+DRAFTED (kept, not deleted): 16 cartoon/other TikTok posts Dec20 22:00 → Dec23 08:00 (new ids 477448099..477449091)
+TEXT reels moved to 10:00 / 15:00 Algeria (12:00 / 17:00 Gulf):
+ Dec21 10 الرجل يشتاق أكثر (477450605) | 15 أسرار نجاح العلاقة (477450677)
+ Dec22 10 يبيك شهوة (477450735) | 15 5 اختبارات (477450794)
+ Dec23 10 لا تبدّلين الأدوار (477450854) | 15 لما يتجاهلك (477450907)
+ Dec24 10 رغبات الرجل (477450956) | 15 الدلع الكثير (477451018)
+ Dec25 10 العشيقة (477451082) | 15 يرسل لك بس بالليل (477451155)
+ Dec26 10 تجاهليه بيرجع (477451221)
+NEON slots 12:00 / 18:00 Algeria (14:00 / 20:00 Gulf): empty until neon sample approved.
+NOTE: Metricool publishing currently blocked: "You have reached your Metricool account limit."
