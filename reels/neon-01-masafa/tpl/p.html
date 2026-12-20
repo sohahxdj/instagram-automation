@@ -1,183 +1,244 @@
 <!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@800&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@800&display=block" rel="stylesheet">
 <style>
 html,body{margin:0;width:540px;height:960px;background:#000;overflow:hidden}
-#hook{position:absolute;top:62px;left:20px;right:20px;text-align:center;font-family:Lalezar,sans-serif;font-size:40px;line-height:1.25;color:#fff;direction:rtl;
- text-shadow:0 0 6px rgba(255,255,255,.6),0 0 16px rgba(255,255,255,.25)}
-.red{color:#ff2d55;text-shadow:0 0 6px #ff2d55,0 0 18px rgba(255,45,85,.7)}
-#title{position:absolute;top:688px;left:26px;right:26px;text-align:center;font-family:Tajawal,sans-serif;font-weight:800;font-size:25px;line-height:1.45;color:#fff;direction:rtl;
- text-shadow:0 0 5px rgba(255,255,255,.5)}
-#title .red{font-size:27px}
+#hook{position:absolute;top:58px;left:16px;right:16px;text-align:center;font-family:Almarai,sans-serif;font-weight:800;font-size:42px;line-height:1.35;color:#fff;direction:rtl}
+.red{color:#ff2d55}
+#sub{position:absolute;top:700px;left:24px;right:24px;text-align:center;font-family:Almarai,sans-serif;font-weight:800;font-size:29px;line-height:1.5;color:#fff;direction:rtl;
+ paint-order:stroke fill;-webkit-text-stroke:5px #000}
+#sub span.on{color:#ff2d55}
 svg{position:absolute;left:0;top:0}
-.w{stroke:#fff;fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:url(#gw)}
-.r{stroke:#ff2d55;fill:none;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;filter:url(#gr)}
-.tw{fill:#fff;font-family:Lalezar,sans-serif;filter:url(#gw);direction:rtl}
-.tr{fill:#ff2d55;font-family:Lalezar,sans-serif;filter:url(#gr);direction:rtl}
-#prod{position:absolute;opacity:0;filter:drop-shadow(0 0 14px rgba(255,45,85,.55)) drop-shadow(0 0 4px rgba(255,255,255,.4))}
-#cta{position:absolute;top:560px;left:10px;right:10px;text-align:center;font-family:Lalezar,sans-serif;font-size:34px;color:#fff;direction:rtl;opacity:0;
- text-shadow:0 0 6px rgba(255,255,255,.6)}
+.w{stroke:#fff;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:url(#gw)}
+.r{stroke:#ff2d55;fill:none;stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round;filter:url(#gr)}
+.tw{fill:#fff;font-family:Almarai,sans-serif;font-weight:800;direction:rtl}
+.tr{fill:#ff2d55;font-family:Almarai,sans-serif;font-weight:800;direction:rtl}
+#prod{position:absolute;opacity:0;filter:drop-shadow(0 0 12px rgba(255,45,85,.45))}
+#cta{position:absolute;top:585px;left:10px;right:10px;text-align:center;font-family:Almarai,sans-serif;font-weight:800;font-size:32px;line-height:1.75;color:#fff;direction:rtl;opacity:0}
 </style></head><body>
-<div id="hook">ليش <span class="red">يرجع يلاحقك</span><br>لما <span class="red">تبعدين</span> خطوة؟</div>
-<svg id="s" width="540" height="960" viewBox="0 0 540 960">
+<div id="hook">إنتي اللي تخلّينه<br><span class="red">يهرب منك!</span></div>
+<svg width="540" height="960" viewBox="0 0 540 960">
 <defs>
-<filter id="gw" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<filter id="gr" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<g id="root"></g>
-</svg>
+<filter id="gw" filterUnits="userSpaceOnUse" x="0" y="0" width="540" height="960"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feComponentTransfer in="b" result="b2"><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="gr" filterUnits="userSpaceOnUse" x="0" y="0" width="540" height="960"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/><feComponentTransfer in="b" result="b2"><feFuncA type="linear" slope=".6"/></feComponentTransfer><feMerge><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><g id="root"></g></svg>
 <img id="prod" src="product.png">
-<div id="cta"><span id="bk">كتاب سيكولوجية السيطرة</span><br><span style="font-size:30px">الرابط في البايو 👆</span></div>
-<svg id="ring" width="540" height="960" viewBox="0 0 540 960" style="pointer-events:none"><path id="ringp" class="r" d=""/></svg>
-<div id="title">تكنيك <span class="red">"المسافة الذهبية"</span>..<br>السر اللي يخليه يدور عليك</div>
+<div id="cta">كتاب <span class="red">سيكولوجية السيطرة</span><br>الرابط في البايو 👆</div>
+<svg width="540" height="960" viewBox="0 0 540 960"><path id="ringp" class="r" d=""/></svg>
+<div id="sub"></div>
+<script src="../voice2/w.js"></script>
 <script>
-const TOTAL=55.2;
+const TOTAL=62.2;
 const NS='http://www.w3.org/2000/svg', root=document.getElementById('root');
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ease=x=>1-Math.pow(1-cl(x),3);
 const circ=(x,y,r)=>`M${x-r},${y} a${r},${r} 0 1,0 ${2*r},0 a${r},${r} 0 1,0 ${-2*r},0`;
 const rrect=(x,y,w,h,r)=>`M${x+r},${y} H${x+w-r} A${r},${r} 0 0 1 ${x+w},${y+r} V${y+h-r} A${r},${r} 0 0 1 ${x+w-r},${y+h} H${x+r} A${r},${r} 0 0 1 ${x},${y+h-r} V${y+r} A${r},${r} 0 0 1 ${x+r},${y} Z`;
 const heart=(x,y,s)=>`M${x},${y+15*s} C${x-40*s},${y-15*s} ${x-25*s},${y-45*s} ${x},${y-28*s} C${x+25*s},${y-45*s} ${x+40*s},${y-15*s} ${x},${y+15*s} Z`;
 const qmark=(x,y,s)=>`M${x-12*s},${y-20*s} C${x-12*s},${y-40*s} ${x+15*s},${y-40*s} ${x+15*s},${y-22*s} C${x+15*s},${y-8*s} ${x},${y-8*s} ${x},${y+6*s} M${x},${y+17*s} l0,0.5`;
-// stick figure; returns array of path strings. ph = run phase (radians) or null
+const gear=(cx,cy,r,n,a)=>{let d='';for(let i=0;i<n*2;i++){const r1=i%2?r:r*1.28;const a0=a+i*Math.PI/n,a1=a+(i+1)*Math.PI/n;
+  d+=(i?'L':'M')+(cx+r1*Math.cos(a0))+','+(cy+r1*Math.sin(a0))+' L'+(cx+r1*Math.cos(a1))+','+(cy+r1*Math.sin(a1))+' ';}return d+'Z '+circ(cx,cy,r*.35);};
 function fig(x,y,s,o={}){const d=o.dir||1,P=[];const hy=y-150*s;
   P.push(circ(x,hy,19*s));
   const hip=[x,y-58*s], sh=[x,y-118*s];
-  if(o.woman){P.push(`M${x-19*s},${hy-2*s} Q${x-30*s},${hy+30*s} ${x-16*s},${hy+44*s} M${x+19*s},${hy-2*s} Q${x+30*s},${hy+30*s} ${x+16*s},${hy+44*s}`);
+  if(o.woman){P.push(`M${x-19*s},${hy-2*s} Q${x-31*s},${hy+30*s} ${x-16*s},${hy+44*s} M${x+19*s},${hy-2*s} Q${x+31*s},${hy+30*s} ${x+16*s},${hy+44*s}`);
     P.push(`M${x},${y-131*s} L${x-30*s},${y-56*s} L${x+30*s},${y-56*s} Z`);}
   else P.push(`M${x},${y-131*s} L${x},${y-58*s}`);
-  let ph=o.ph, legs, arms;
-  if(ph==null){const st=o.stand||0;legs=`M${hip[0]-6*s},${hip[1]} L${x-14*s},${y} M${hip[0]+6*s},${hip[1]} L${x+14*s},${y}`;
-    arms=o.arms||`M${sh[0]},${sh[1]} L${x-26*s},${y-72*s} M${sh[0]},${sh[1]} L${x+26*s},${y-72*s}`;}
+  const ph=o.ph;let legs,arms;
+  if(ph==null){legs=`M${hip[0]-6*s},${hip[1]} L${x-14*s},${y} M${hip[0]+6*s},${hip[1]} L${x+14*s},${y}`;
+    arms=`M${sh[0]},${sh[1]} L${x-26*s},${y-72*s} M${sh[0]},${sh[1]} L${x+26*s},${y-72*s}`;}
   else{const L=(a)=>{const k=[hip[0]+d*Math.sin(a)*30*s,hip[1]+Math.cos(a)*30*s];const b=a-(o.walk?.25:.9)*Math.max(0,-Math.sin(a))-.15;const f=[k[0]+d*Math.sin(b-.2)*30*s,k[1]+Math.cos(b-.2)*30*s];return `M${hip[0]},${hip[1]} L${k[0]},${k[1]} L${f[0]},${f[1]}`};
     const A=o.walk?.45:.8; legs=L(Math.sin(ph)*A)+' '+L(-Math.sin(ph)*A);
     const ar=(a)=>{const e=[sh[0]+d*Math.sin(a)*26*s,sh[1]+Math.cos(a)*26*s];const h=[e[0]+d*Math.sin(a+(o.walk?.2:1.2))*24*s,e[1]+Math.cos(a+(o.walk?.2:1.2))*24*s];return `M${sh[0]},${sh[1]} L${e[0]},${e[1]} L${h[0]},${h[1]}`};
     arms=ar(-Math.sin(ph)*A)+' '+ar(Math.sin(ph)*A);}
+  if(o.arms)arms=o.arms(sh,s);
   P.push(legs);P.push(arms);return P;}
-// ---------- scene system
 const scenes=[];let cur=null;
-function S(t0,t1,cx=270,cy=440){cur={t0,t1,cx,cy,g:document.createElementNS(NS,'g'),items:[],fx:[]};root.appendChild(cur.g);scenes.push(cur);return cur;}
-function P(d,c,s,du=.7,dyn=null,parent=null){const p=document.createElementNS(NS,'path');p.setAttribute('d',typeof d==='function'?d(s):d);p.setAttribute('class',c);
+function S(t0,t1,cx=270,cy=430){cur={t0,t1,cx,cy,g:document.createElementNS(NS,'g'),items:[],fx:[]};root.appendChild(cur.g);scenes.push(cur);return cur;}
+function P(d,c,s,du=.6,dyn=null,parent=null){const p=document.createElementNS(NS,'path');p.setAttribute('d',typeof d==='function'?d(s):d);p.setAttribute('class',c);
   (parent||cur.g).appendChild(p);const it={p,s,du,dyn,len:0,c};cur.items.push(it);return it;}
-function F(arr,c,s,step=.12,du=.55,parent=null){return arr.map((d,i)=>P(d,c,s+i*step,du,null,parent));}
-function T(txt,x,y,size,c,s,du=.35,parent=null){const t=document.createElementNS(NS,'text');t.textContent=txt;t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('font-size',size);
-  t.setAttribute('class',c);t.setAttribute('text-anchor','middle');(parent||cur.g).appendChild(t);cur.items.push({t,s,du,txt:true,c});return t;}
-function G(fn){const g=document.createElementNS(NS,'g');cur.g.appendChild(g);cur.fx.push({g,fn});return g;}
-function DYN(fn,c,s,du=.7,parent=null){return P(fn(s),c,s,du,fn,parent);}
+function F(arr,c,s,step=.08,du=.45,parent=null){return arr.map((d,i)=>P(d,c,s+i*step,du,null,parent));}
+function T(txt,x,y,size,c,s,parent=null){const t=document.createElementNS(NS,'text');t.textContent=txt;t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('font-size',size);
+  t.setAttribute('class',c);t.setAttribute('text-anchor','middle');(parent||cur.g).appendChild(t);cur.items.push({t,s,txt:true});return t;}
+function G(fn,parent=null){const g=document.createElementNS(NS,'g');(parent||cur.g).appendChild(g);cur.fx.push({g,fn});return g;}
+function DYN(fn,c,s,du=.5,parent=null){return P(fn(s),c,s,du,fn,parent);}
+function FIG(fn,c,s,n,parent=null,step=.06){for(let k=0;k<n;k++)DYN(t=>fn(t)[k],c,s+k*step,.4,parent);}
+const W=WT.map((w,i)=>({w,t:WS[i]}));const at=i=>W[i].t;
 
-// S1 0-3.6 she chases, he runs further
-S(0,3.65);
-{const gw=G(t=>`translate(${-20+18*t},0)`), gm=G(t=>`translate(${40*ease(t/3.6)+10*t},0)`);
- const wf=fig(150,560,1,{woman:true,ph:0,dir:1}); wf.forEach((d,i)=>{const k=i;DYN(t=>fig(150,560,1,{woman:true,ph:t*9,dir:1})[k],'w',.05+i*.09,.5,gw)});
- [0,1,2,3].forEach(k=>DYN(t=>fig(390,560,1,{ph:t*11+1,dir:1})[k],'w',.3+k*.09,.5,gm));
- P(heart(205,440,.55),'r',.9,.6,null,gw);
- DYN(t=>{const a=200+18*t-20,b=360+40*ease(t/3.6)+10*t;return `M${a},620 L${b},620 M${a+12},610 L${a},620 L${a+12},630 M${b-12},610 L${b},620 L${b-12},630`},'r',1.3,.6);
- T('بعد أكثر',300,665,30,'tr',2.4);}
-// S2 3.65-6.4 she goes quiet, he comes back
-S(3.65,6.45);
-{const gm=G(t=>`translate(${-70*ease((t-3.65)/2.6)},0)`);
- F(fig(170,560,1,{woman:true,arms:`M170,442 L150,500 M170,442 L192,500`}),'w',3.7,.08,.45);
- T('...',170,375,46,'tw',4.1);
- [0,1,2,3].forEach(k=>DYN(t=>fig(410,560,1,{ph:t*7,dir:-1,walk:true})[k],'w',4.4+k*.08,.45,gm));
- P(heart(410,360,.6),'r',4.9,.5,null,gm);
- T('رجع يدور عليك',290,640,30,'tr',4.9);}
-// S3 6.4-11.35 technique title
-S(6.45,11.35);
-{F([rrect(70,300,400,170,26)],'w',6.5,0,.9);
- T('مو صدفة',270,360,34,'tw',6.6);
- T('تكنيك',270,395,30,'tw',9.2);
- T('المسافة الذهبية',270,450,52,'tr',9.6,.4);
- F(fig(140,640,.62,{woman:true}),'w',7.9,.06,.4);F(fig(400,640,.62,{}),'w',8.1,.06,.4);
- P('M180,600 L360,600 M192,590 L180,600 L192,610 M348,590 L360,600 L348,610','r',9.6,.6);}
-// S4 11.35-15.55 brain chases what may escape
-S(11.35,15.55);
-{const bx=190,by=430,b=(d)=>d;
- const brain=['M-70,0 C-95,-10 -90,-55 -60,-60 C-55,-90 -15,-95 0,-75 C15,-95 55,-90 60,-60 C90,-55 95,-10 70,0 C80,30 50,55 25,45 C15,65 -15,65 -25,45 C-50,55 -80,30 -70,0 Z',
-  'M0,-75 C-10,-40 10,-10 0,45','M-50,-30 C-30,-40 -25,-15 -40,-5','M50,-30 C30,-40 25,-15 40,-5','M-45,20 C-30,10 -15,25 -20,35','M45,20 C30,10 15,25 20,35'];
- const gb=G(t=>`translate(${bx},${by}) scale(1.1)`); F(brain,'w',11.4,.15,.7,gb);
- const gh=G(t=>`translate(${380+30*Math.max(0,t-13.9)},${440-8*Math.sin(t*5)})`);
- P(heart(0,0,1),'r',12.4,.6,null,gh);P('M-55,-10 h-25 M-50,8 h-30 M-58,25 h-18','w',14.3,.3,null,gh);
- P('M280,430 C300,400 320,400 330,420','r',12.6,.4);P('M318,410 L332,422 L316,430','r',12.9,.2);
- T('يلاحق اللي ممكن يفلت',270,600,32,'tw',13.4);}
-// S5 15.55-19.35 guaranteed -> relaxes, stops trying
-S(15.55,19.35);
-{F([rrect(85,380,90,75,12),'M105,380 V350 A25,25 0 0 1 155,350 V380',circ(130,412,8)+' M130,420 V435'],'w',15.6,.12,.5);
- P('M100,480 L122,500 L165,455','r',16.5,.4);T('مضمونة',130,545,30,'tr',16.5);
- F(['M250,520 H470','M262,520 V470 Q262,455 277,455 H445 Q460,455 460,470 V520','M268,520 v18 M452,520 v18','M250,520 V490 H268 M470,520 V490 H452'],'w',17.1,.1,.4);
- F([circ(300,440,17),'M316,452 L385,488 L425,470 L455,496','M330,462 L355,440'],'w',17.4,.12,.4);
- T('Z',370,410,30,'tw',18.0);T('z',395,385,22,'tw',18.3);T('يوقف يحاول',360,600,30,'tw',18.2);}
-// S6 19.35-29.65 instant replies example
-S(19.35,29.65);
-{F([rrect(150,265,240,380,30),'M240,285 H300'],'w',19.4,.2,.8);
- T('مثال',270,250,34,'tr',19.4);
- F([rrect(175,320,150,46,16)],'w',20.4,0,.4);T('هلا.. توني فاضي',250,350,20,'tw',20.6);
- F([circ(350,343,15),'M350,343 V333 M350,343 L358,348'],'r',20.9,.1,.35);
- F([rrect(215,390,155,44,16)],'r',22.3,0,.35);T('وين كنت؟',292,419,22,'tr',22.4);
- T('1 ثانية',186,418,15,'tw',22.7);
- F([rrect(195,450,175,44,16)],'r',23.7,0,.35);T('ليش ما رديت؟؟',282,479,22,'tr',23.8);
- F([rrect(205,510,165,44,16)],'r',25.1,0,.35);T('رد علي!!',287,539,22,'tr',25.2);
- F(['M415,520 L435,540 L475,495'],'r',27.0,0,.4);T('مرتاح',450,580,26,'tw',27.2);}
-// S7 29.65-34.7 reply after a while, calm, short, carry on
-S(29.65,34.7);
-{F([circ(150,420,70),circ(150,420,4)],'w',29.7,.1,.6);
- DYN(t=>{const a=(t-29.7)*4.2;return `M150,420 L${150+55*Math.sin(a)},${420-55*Math.cos(a)}`},'r',30.0,.3);
- DYN(t=>{const a=(t-29.7)*.5;return `M150,420 L${150+35*Math.sin(a)},${420-35*Math.cos(a)}`},'w',30.1,.3);
- T('بعد وقت',150,530,28,'tw',30.3);
- F([rrect(275,350,150,46,16)],'w',31.8,0,.35);T('تمام',350,381,22,'tw',32.0);
- T('بهدوء.. وقصيرة',350,440,24,'tr',32.3);
- [0,1,2,3,4].forEach(k=>DYN(t=>fig(350,640,.7,{woman:true,ph:t*6,walk:true,dir:-1})[k],'w',33.1+k*.06,.35));
- T('وكملتي يومك',165,600,26,'tw',33.5);}
-// S8 34.7-39.7 his mind starts asking
-S(34.7,39.7);
+// B1 0-2.3 she runs after him
+S(0,2.3);
+{const gw=G(t=>`translate(${-30+35*t},0)`),gm=G(t=>`translate(${25*t},0)`);
+ FIG(t=>fig(140,580,1,{woman:true,ph:t*10,arms:(sh,s)=>`M${sh[0]},${sh[1]} L${sh[0]+30},${sh[1]+10} L${sh[0]+58},${sh[1]-2} M${sh[0]},${sh[1]} L${sh[0]-22},${sh[1]+40}`}),'w',.05,5,gw);
+ FIG(t=>fig(370,580,1,{ph:t*11+1}),'w',.2,4,gm);
+ P(heart(215,420,.45),'r',.7,.4,null,gw);P(heart(180,385,.3),'r',1.1,.3,null,gw);}
+// B2 2.3-3.6 he gets further away
+S(2.3,3.6);
+{F(fig(130,580,1,{woman:true,arms:(sh)=>`M${sh[0]},${sh[1]} L${sh[0]+35},${sh[1]+5} L${sh[0]+62},${sh[1]-8} M${sh[0]},${sh[1]} L${sh[0]-20},${sh[1]+45}`}),'w',2.32,.04,.3);
+ const gm=G(t=>{const k=ease((t-2.3)/1.3);return `translate(${330+130*k},${580-110*k}) scale(${1-.6*k})`});
+ FIG(t=>fig(0,0,1,{ph:t*14}),'w',2.35,4,gm,.04);
+ F(['M40,590 L500,590','M200,590 L470,470','M320,590 L490,500'],'w',2.4,.05,.4);
+ DYN(t=>{const k=ease((t-2.3)/1.3);const b=360+120*k;return `M210,640 L${b},640 M222,630 L210,640 L222,650 M${b-12},630 L${b},640 L${b-12},650`},'r',2.6,.3);}
+// B3 3.6-4.6 she goes quiet (shh)
+S(3.6,4.6);
+{F([circ(270,420,100),'M170,410 Q160,520 205,560 M370,410 Q380,520 335,560','M172,395 Q200,300 270,320 Q340,300 368,395','M225,410 q15,10 30,0 M285,410 q15,10 30,0','M250,470 H290'],'w',3.62,.05,.35);
+ F([rrect(262,430,18,82,9),'M255,512 Q250,560 290,575 Q310,560 300,512'],'r',3.95,.1,.3);}
+// B4 4.6-6.8 he comes back searching for you
+S(4.6,6.8);
+{F(fig(110,590,.85,{woman:true}),'w',4.62,.04,.3);
+ const gm=G(t=>`translate(${-150*ease((t-4.6)/2.2)},0)`);
+ FIG(t=>fig(470,590,1,{ph:t*7,dir:-1,walk:true,arms:(sh)=>`M${sh[0]},${sh[1]} L${sh[0]-28},${sh[1]+15} L${sh[0]-52},${sh[1]-5} M${sh[0]},${sh[1]} L${sh[0]+18},${sh[1]+45}`}),'w',4.7,5,gm);
+ F([circ(393,450,22),'M409,466 L420,478'],'r',5.0,.1,.3,gm);
+ P(qmark(470,370,1.1),'r',5.4,.35,null,gm);}
+// B5 6.8-8.0 not a coincidence (dice crossed)
+S(6.8,8.0);
+{F([rrect(205,370,120,120,16),'M205,386 L245,340 H360 L325,370','M325,370 L360,340 V450 L325,490'],'w',6.82,.08,.35);
+ F([circ(240,405,8),circ(265,430,8),circ(290,455,8),circ(265,357,6),circ(300,357,6),circ(342,400,5),circ(342,440,5)],'w',7.0,.02,.15);
+ P('M175,320 L390,530 M390,320 L175,530','r',7.2,.35);}
+// B6 8.0-9.8 psychology
+S(8.0,9.8);
+{F(['M270,540 C230,515 180,515 130,530 V405 C180,390 230,390 270,415 Z','M270,540 C310,515 360,515 410,530 V405 C360,390 310,390 270,415 Z','M160,440 C190,432 225,432 250,445 M160,470 C190,462 225,462 250,475 M290,445 C315,432 350,432 380,440 M290,475 C315,462 350,462 380,470'],'w',8.02,.12,.4);
+ P('M235,290 C235,345 305,345 305,290 M270,270 V375 M252,375 H288','r',8.7,.4);
+ F(['M200,300 L180,285','M340,300 L360,285','M210,340 L185,345','M330,340 L355,345'],'w',9.0,.05,.2);}
+// B7 9.8-12.0 golden distance
+S(9.8,12.0);
+{F(fig(120,600,.9,{woman:true}),'w',9.82,.04,.3);F(fig(420,600,.9,{}),'w',9.9,.04,.3);
+ P('M165,560 L375,560 M180,548 L165,560 L180,572 M360,548 L375,560 L360,572','r',10.2,.45);
+ T('المسافة الذهبية',270,370,48,'tr',10.25);
+ F(['M110,395 H430'],'w',10.6,0,.4);}
+// B8 12.0-16.5 his brain is programmed to chase what may escape
+S(12.0,16.5);
+{const gb=G(t=>`translate(160,420) scale(.95)`);
+ F(['M-70,0 C-95,-10 -90,-55 -60,-60 C-55,-90 -15,-95 0,-75 C15,-95 55,-90 60,-60 C90,-55 95,-10 70,0 C80,30 50,55 25,45 C15,65 -15,65 -25,45 C-50,55 -80,30 -70,0 Z','M0,-75 C-10,-40 10,-10 0,45'],'w',12.02,.15,.5,gb);
+ F(['M-50,-30 h18 v20 h16','M50,-30 h-18 v20 h-16','M-45,20 h20 v-10','M45,20 h-20 v-10',circ(-16,-10,4),circ(16,-10,4),circ(-25,10,3),circ(25,10,3)],'r',12.7,.04,.25,gb);
+ const gh=G(t=>{const fl=Math.max(0,t-15.1);return `translate(${400+120*fl*fl},${430-8*Math.sin(t*6)-90*fl*fl})`});
+ const wing=G(t=>`scale(1,${.55+.45*Math.abs(Math.sin(t*9))})`,gh);
+ P(heart(0,0,1),'r',13.2,.4,null,gh);
+ F(['M18,-14 C35,-50 75,-48 68,-14 C55,-22 45,-8 30,-6','M-18,-14 C-35,-50 -75,-48 -68,-14 C-55,-22 -45,-8 -30,-6'],'w',13.4,.05,.3,wing);
+ DYN(t=>{const fl=Math.max(0,t-15.1);const x=330+120*fl*fl;return `M245,420 C275,390 ${x-40},390 ${x-10},415`},'r',13.3,.4);}
+// B9 16.5-18.8 once sure you're guaranteed (heart in a locked cage)
+S(16.5,18.8);
+{F(['M180,540 H360','M195,540 V420 C195,320 345,320 345,420 V540','M230,540 V345 M270,540 V325 M310,540 V345','M195,440 H345',circ(270,310,12)],'w',16.52,.1,.4);
+ P(heart(270,480,.85),'r',16.9,.4);
+ F([rrect(315,470,42,36,6),'M322,470 V456 A14,14 0 0 1 350,456 V470'],'r',17.6,.12,.3);}
+// B10 18.8-21.2 relaxes, stops trying
+S(18.8,21.2);
+{F(['M230,540 H480','M242,540 V490 Q242,475 257,475 H455 Q470,475 470,490 V540','M248,540 v18 M462,540 v18','M230,540 V510 H248 M480,540 V510 H462'],'w',18.82,.06,.35);
+ F([circ(280,455,19),'M296,467 L365,503 L405,485 L435,511','M312,478 L282,440 L270,436','M272,460 q8,6 16,0'],'w',19.0,.08,.35);
+ T('Z',380,420,34,'tw',19.3);T('z',410,390,24,'tw',19.6);
+ F([rrect(330,290,18,55,5),rrect(362,290,18,55,5)],'r',20.0,.1,.3);}
+// B11 21.2-23.4 he texts you late
+S(21.2,23.4);
+{F([rrect(170,250,200,380,28),'M240,268 H300'],'w',21.22,.15,.5);
+ T('2:47 ص',270,310,20,'tw',21.5);
+ F([rrect(190,340,140,44,16)],'w',22.0,0,.3);T('هلا.. شخبارك',260,369,18,'tw',22.2);
+ P('M440,250 A34,34 0 1,0 462,316 A26,26 0 1,1 440,250 Z','r',21.4,.4);}
+// B12 23.4-25.1 you reply in a second
+S(23.4,25.1);
+{F(fig(220,600,1,{woman:true,arms:(sh)=>`M${sh[0]},${sh[1]} L${sh[0]+18},${sh[1]+38} L${sh[0]+40},${sh[1]+25} M${sh[0]},${sh[1]} L${sh[0]-10},${sh[1]+40} L${sh[0]+30},${sh[1]+30}`}),'w',23.42,.04,.3);
+ F([rrect(252,465,26,42,6)],'w',23.6,0,.2);
+ P('M360,300 L325,385 H352 L330,460 L398,365 H368 L392,300 Z','r',23.8,.35);
+ T('ثانية وحدة',395,505,24,'tr',24.2);
+ DYN(t=>{const o=Math.sin(t*40)*3;return `M285,440 l15,${-8+o} M288,455 l18,${o} M285,470 l15,${8+o}`},'w',23.9,.2);}
+// B13 25.1-28.8 "where were you? why didn't you reply?"
+S(25.1,28.8);
+{const gp=G(t=>`translate(${t>27.6?Math.sin(t*50)*3:0},0)`);
+ F([rrect(150,240,240,400,30),'M240,258 H300'],'w',25.12,.1,.4,gp);
+ F([rrect(170,280,130,40,15)],'w',25.3,0,.25,gp);T('هلا.. شخبارك',235,306,16,'tw',25.4,gp);
+ F([rrect(215,345,155,44,16)],'r',26.2,0,.25,gp);T('وين كنت؟',292,374,21,'tr',26.3,gp);
+ F([rrect(195,405,175,44,16)],'r',27.2,0,.25,gp);T('ليش ما رديت؟',282,434,21,'tr',27.3,gp);
+ F([rrect(245,465,125,44,16)],'r',27.8,0,.25,gp);T('؟؟؟',307,494,23,'tr',27.9,gp);
+ F([rrect(225,525,145,44,16)],'r',28.2,0,.25,gp);T('رد علي!!',297,554,21,'tr',28.3,gp);}
+// B14 28.8-32.2 you gave him full reassurance, effortless
+S(28.8,32.2);
+{F(fig(170,600,1,{arms:(sh)=>`M${sh[0]},${sh[1]} L${sh[0]-30},${sh[1]-20} L${sh[0]-6},${sh[1]-48} M${sh[0]},${sh[1]} L${sh[0]+30},${sh[1]-20} L${sh[0]+6},${sh[1]-48}`}),'w',28.82,.05,.35);
+ P('M161,455 q9,8 18,0','w',29.1,.2);
+ F([rrect(300,360,150,80,12),'M450,385 h12 v30 h-12'],'w',29.1,.1,.35);
+ [0,1,2,3].forEach(i=>P(`M${318+i*32},376 v48`,'r',29.5+i*.15,.12).p.style.strokeWidth=18);
+ T('100%',375,480,26,'tr',30.2);
+ T('Z',230,380,30,'tw',31.2);T('z',255,352,22,'tw',31.5);}
+// B15 32.2-35.0 but if you replied later, calmly
+S(32.2,35.0);
+{F([circ(270,410,105),circ(270,410,5)],'w',32.22,.1,.45);
+ [0,1,2,3,4,5,6,7,8,9,10,11].forEach(i=>{const a=i*Math.PI/6;P(`M${270+90*Math.sin(a)},${410-90*Math.cos(a)} L${270+100*Math.sin(a)},${410-100*Math.cos(a)}`,'w',32.4+i*.02,.1)});
+ DYN(t=>{const a=Math.max(0,t-32.4)*9;return `M270,410 L${270+80*Math.sin(a)},${410-80*Math.cos(a)}`},'r',32.4,.2);
+ DYN(t=>{const a=Math.max(0,t-32.4)*.9;return `M270,410 L${270+50*Math.sin(a)},${410-50*Math.cos(a)}`},'w',32.45,.2);
+ DYN(t=>{let d='';for(let k=0;k<3;k++){d+=`M120,${560+k*22} `;for(let x=120;x<=420;x+=10)d+=`L${x},${560+k*22+5*Math.sin(x/28+t*2+k)} `;}return d},'w',34.0,.6);}
+// B16 35.0-36.3 with a short sentence
+S(35.0,36.3);
+{F([rrect(170,250,200,380,28),'M240,268 H300'],'w',35.02,.1,.35);
+ F([rrect(270,420,80,44,16)],'w',35.3,0,.25);T('تمام.',310,449,22,'tw',35.45);
+ P('M300,478 l6,7 l12,-14 M312,478 l6,7 l12,-14','r',35.7,.25);}
+// B17 36.3-38.3 and carried on with your day normally
+S(36.3,38.3);
+{F([circ(110,300,30)],'r',36.32,0,.35);
+ [0,1,2,3,4,5,6,7].forEach(i=>{const a=i*Math.PI/4;P(`M${110+40*Math.cos(a)},${300+40*Math.sin(a)} L${110+52*Math.cos(a)},${300+52*Math.sin(a)}`,'r',36.5+i*.02,.1)});
+ const gw=G(t=>`translate(${60*(t-36.3)},0)`);
+ FIG(t=>fig(200,600,1,{woman:true,ph:t*6,walk:true,arms:(sh)=>`M${sh[0]},${sh[1]} L${sh[0]+24},${sh[1]+28} L${sh[0]+38},${sh[1]+5} M${sh[0]},${sh[1]} L${sh[0]-16},${sh[1]+48}`}),'w',36.35,5,gw,.05);
+ F(['M228,488 L232,470 H252 L256,488 Z M252,476 q8,2 4,10'],'w',36.7,0,.25,gw);
+ F(['M181,532 q-10,8 -6,24 h22 q4,-16 -6,-24'],'w',36.8,0,.25,gw);}
+// B18 38.3-43.7 his mind starts asking
+S(38.3,43.7);
 {const prof='M150,640 L150,585 C110,575 95,540 100,500 C105,455 140,425 185,425 C235,425 262,460 262,500 L276,525 L262,531 L264,552 L255,556 L258,575 C250,586 232,588 212,584 L212,640';
- P(prof,'w',34.75,1.0);
- F([circ(285,430,7),circ(305,400,11)],'w',35.4,.12,.3);
- F(['M300,370 C280,350 300,320 330,330 C340,300 395,300 405,325 C440,315 465,345 450,370 C470,395 440,420 410,410 C395,435 340,435 330,412 C300,425 280,395 300,370 Z'],'w',35.6,0,.6);
- T('وش اللي تغير؟',375,378,26,'tr',36.3);
- P(qmark(90,380,1.4),'r',37.6,.4);P(qmark(470,480,1.1),'r',38.1,.4);
- T('ليش مو مهتمة مثل قبل؟',270,268,30,'tw',37.8);}
-// S9 39.7-42.0 he chases back
-S(39.7,42.05);
-{const gm=G(t=>`translate(${60*ease((t-39.7)/2.3)},0)`);
- [0,1,2,3].forEach(k=>DYN(t=>fig(150,580,1,{ph:t*12,dir:1})[k],'w',39.75+k*.06,.35,gm));
- P('M60,470 h-40 M70,500 h-55 M62,530 h-40','w',40.2,.3,null,gm);
- F(fig(410,580,1,{woman:true}),'w',39.9,.06,.35);
- P(heart(410,380,.7),'r',40.4,.4);
- T('يرجع يلاحقك',280,660,36,'tr',40.6);}
-// S10 42.05-47.3 golden distance: not cold, not ignoring; space to miss you
-S(42.05,47.3);
-{F(fig(130,600,.85,{woman:true}),'w',42.1,.06,.4);F(fig(410,600,.85,{}),'w',42.2,.06,.4);
- const gh=G(t=>{const k=1+.08*Math.sin((t-42)*6);return `translate(270,470) scale(${k})`});P(heart(0,0,1.2),'r',42.6,.6,null,gh);
- T('مو برود',150,330,30,'tw',42.9);P('M95,322 L205,325','r',43.2,.25).p.style.strokeWidth=2;
- T('ولا تجاهل',390,330,30,'tw',43.6);P('M330,322 L450,325','r',43.9,.25).p.style.strokeWidth=2;
- P('M175,610 L365,610 M187,600 L175,610 L187,620 M353,600 L365,610 L353,620','r',44.8,.6);
- T('مساحة يشتاق فيها',270,665,34,'tr',45.6);}
-// ---------- product (mid + end)
-const prod=document.getElementById('prod'), cta=document.getElementById('cta'), ringp=document.getElementById('ringp');
-const ringD='M 95,585 C 120,548 420,545 450,580 C 470,605 420,622 270,622 C 120,622 70,608 95,585 C 110,565 200,556 300,556';
-ringp.setAttribute('d',ringD);const ringL=ringp.getTotalLength();ringp.style.strokeDasharray=ringL;
-const hook=document.getElementById('hook'), title=document.getElementById('title');
-addEventListener('load',()=>{for(const sc of scenes)for(const it of sc.items)if(it.p){it.len=it.p.getTotalLength()+2;}});
+ P(prof,'w',38.32,.8);
+ DYN(t=>gear(165,500,20,8,t*2),'r',38.7,.3);DYN(t=>gear(212,478,13,6,-t*3+.3),'w',38.8,.3);
+ F([circ(290,420,6),circ(310,392,10)],'w',39.5,.1,.2);
+ F(['M300,365 C280,345 300,315 330,325 C340,295 395,295 405,320 C440,310 465,340 450,365 C470,390 440,415 410,405 C395,430 340,430 330,407 C300,420 280,390 300,365 Z'],'w',39.7,0,.45);
+ const gw=G(t=>`translate(${380+20*Math.max(0,t-42.1)},405) scale(.38)`);
+ FIG(t=>fig(0,0,1,{woman:true,ph:t*6,walk:true}),'w',42.1,5,gw,.03);
+ P(qmark(85,350,1.5),'r',40.0,.3);P(qmark(470,500,1.2),'r',40.5,.3);P(qmark(450,250,.9),'r',41.6,.3);}
+// B19 43.7-46.6 right here he chases you back
+S(43.7,46.6);
+{const gm=G(t=>`translate(${80*ease((t-43.7)/2.9)},0)`);
+ FIG(t=>fig(130,600,1,{ph:t*12,arms:(sh)=>`M${sh[0]},${sh[1]} L${sh[0]+30},${sh[1]+8} L${sh[0]+55},${sh[1]-10} M${sh[0]},${sh[1]} L${sh[0]-15},${sh[1]+30} L${sh[0]-30},${sh[1]+15}`}),'w',43.72,5,gm,.05);
+ F(['M185,472 L200,430 M185,472 L212,440 M185,472 L190,425'],'w',44.0,.05,.2,gm);
+ F([circ(200,425,9),circ(214,436,9),circ(190,418,8)],'r',44.2,.05,.2,gm);
+ P('M50,480 h-35 M58,510 h-45 M50,540 h-35','w',44.3,.2,null,gm);
+ F(fig(430,600,1,{woman:true}),'w',43.8,.04,.3);
+ P(heart(430,395,.7),'r',45.3,.35);}
+// B20 46.6-50.5 not coldness, not ignoring
+S(46.6,50.5);
+{F(['M160,320 V500','M82,365 L238,455','M82,455 L238,365','M145,335 L160,320 L175,335 M145,485 L160,500 L175,485','M90,385 L82,365 L103,362 M90,435 L82,455 L103,458 M230,385 L238,365 L217,362 M230,435 L238,455 L217,458'],'w',46.62,.08,.3);
+ P('M70,310 L250,510 M250,310 L70,510','r',48.2,.3);
+ F(['M300,410 Q380,350 460,410','M300,410 Q380,445 460,410','M320,425 l-10,14 M350,437 l-5,16 M380,441 v17 M410,437 l5,16 M440,425 l10,14'],'w',48.6,.08,.3);
+ P('M290,320 L470,510 M470,320 L290,510','r',49.5,.3);}
+// B21 50.5-52.3 give him space to miss you
+S(50.5,52.3);
+{F(fig(110,600,.9,{woman:true}),'w',50.52,.03,.25);F(fig(430,600,.9,{}),'w',50.55,.03,.25);
+ const gh=G(t=>{const k=.7+.5*ease((t-51.2)/1)+.06*Math.sin(t*7);return `translate(270,450) scale(${k})`});P(heart(0,0,1.3),'r',51.0,.35,null,gh);
+ [0,1,2].forEach(i=>{const g=G(t=>{const u=((t-51.5)*.9+i*.33)%1;return `translate(${400-110*u},${420-60*u}) scale(${.35*(1-u)})`});P(heart(0,0,1),'r',51.5+i*.1,.2,null,g)});
+ P('M155,560 H385','w',50.9,.4).p.style.strokeDasharray='8 10';}
+// ---------- product
+const prod=document.getElementById('prod'),cta=document.getElementById('cta'),ringp=document.getElementById('ringp'),sub=document.getElementById('sub');
+ringp.setAttribute('d','M 70,606 C 90,568 450,566 472,604 C 486,632 420,642 270,642 C 120,642 52,632 70,606 C 86,582 200,574 300,574');
+const ringL=ringp.getTotalLength();ringp.style.strokeDasharray=ringL;
+// subtitles: chunks split on punctuation, max 5 words
+const CH=[];{let c=[];const flush=()=>{if(!c.length)return;if(c.length>6){const h=Math.ceil(c.length/2);CH.push(c.slice(0,h));CH.push(c.slice(h));}else CH.push(c);c=[];};
+ W.forEach((w,i)=>{c.push(i);const end=/[؟?.!]$/.test(w.w),comma=/[،:]$/.test(w.w);if(end||(comma&&c.length>=3)||c.length>=8)flush();});flush();}
 function hash(n){const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x);}
+let lastChunk=-1;
 function render(t){
- for(const sc of scenes){const on=t>=sc.t0-.01&&t<sc.t1+.25;sc.g.style.display=on?'':'none';if(!on)continue;
-  const fi=cl((t-sc.t0)/.15), fo=1-cl((t-sc.t1)/.25);sc.g.style.opacity=Math.min(fi,fo);
-  const z=1+.05*cl((t-sc.t0)/(sc.t1-sc.t0));sc.g.setAttribute('transform',`translate(${sc.cx},${sc.cy}) scale(${z}) translate(${-sc.cx},${-sc.cy})`);
+ for(const sc of scenes){const on=t>=sc.t0-.01&&t<sc.t1+.18;sc.g.style.display=on?'':'none';if(!on)continue;
+  const fi=cl((t-sc.t0)/.12),fo=1-cl((t-sc.t1)/.18);sc.g.style.opacity=Math.min(fi,fo);
+  const z=1+.04*cl((t-sc.t0)/(sc.t1-sc.t0));sc.g.setAttribute('transform',`translate(${sc.cx},${sc.cy}) scale(${z}) translate(${-sc.cx},${-sc.cy})`);
   for(const f of sc.fx)f.g.setAttribute('transform',f.fn(t));
-  for(const it of sc.items){const k=cl((t-it.s)/it.du);
-   if(it.txt){let o=k<=0?0:(k<1?(hash(Math.floor(t*30)+it.s)>.45?k:0.15):1);it.t.style.opacity=o;continue;}
-   if(it.dyn){if(t>=it.s+it.du){it.p.setAttribute('d',it.dyn(t));it.p.style.strokeDasharray='none';it.p.style.opacity=1;continue;}else it.p.setAttribute('d',it.dyn(it.s));
-     it.len=it.p.getTotalLength()+2;}
+  for(const it of sc.items){
+   if(it.txt){const k=cl((t-it.s)/.2);it.t.style.opacity=k;it.t.setAttribute('transform','');continue;}
+   const k=cl((t-it.s)/it.du);
+   if(it.dyn){if(t>=it.s+it.du){it.p.setAttribute('d',it.dyn(t));it.p.style.strokeDasharray=it.p.dataset.da||'none';it.p.style.strokeDashoffset=0;it.p.style.opacity=1;continue;}
+     it.p.setAttribute('d',it.dyn(it.s));it.len=it.p.getTotalLength()+2;}
    if(!it.len)it.len=it.p.getTotalLength()+2;
-   it.p.style.strokeDasharray=it.len;it.p.style.strokeDashoffset=it.len*(1-ease(k));it.p.style.opacity=k<=0?0:1;
-   if(it.c==='r'&&k>=1){const n=hash(Math.floor(t*12)+it.s*7);it.p.style.opacity=n>.93?.35:1;}}}
- // mid product 27.4-29.6 (small, top-right inside phone scene), end 47.3+
+   if(it.p.style.strokeWidth==='18px'){it.p.style.opacity=k>0?1:0;it.p.style.strokeDasharray='none';continue;}
+   if(k>=1&&it.p.dataset.done){continue;}
+   it.p.style.strokeDasharray=it.len;it.p.style.strokeDashoffset=it.len*(1-ease(k));it.p.style.opacity=k<=0?0:1;}}
+ // mid product (19.6-21.1, left) + end
  let pv=0,px=0,py=0,pw=0;
- if(t>=27.3&&t<29.7){pv=Math.min(cl((t-27.3)/.25),1-cl((t-29.45)/.25));pw=140;px=393;py=300;}
- if(t>=47.2){pv=cl((t-47.2)/.4);const k=ease((t-47.2)/.6);pw=300+40*k+6*Math.sin(t*2);px=270-pw/2;py=230+(1-k)*30;}
+ if(t>=21.3&&t<23.3){pv=Math.min(cl((t-21.3)/.2),1-cl((t-23.1)/.2));pw=130;px=12;py=250;}
+ if(t>=52.2){pv=cl((t-52.2)/.35);const k=ease((t-52.2)/.6);pw=320+30*k+5*Math.sin(t*2);px=270-pw/2;py=225+(1-k)*30;}
  prod.style.opacity=pv;prod.style.width=pw+'px';prod.style.left=px+'px';prod.style.top=py+'px';
- cta.style.opacity=t>=49.9?(hash(Math.floor(t*30))>.4||t>50.4?1:.2):0;
- ringp.style.strokeDashoffset=ringL*(1-ease((t-50.4)/.8));ringp.style.opacity=t>=50.4?1:0;
- const tv=t<47.2?1:1-cl((t-47.2)/.3);title.style.opacity=tv;
- hook.style.opacity=cl(t/.2);
+ cta.style.opacity=cl((t-56.9)/.3);
+ ringp.style.strokeDashoffset=ringL*(1-ease((t-57.4)/.8));ringp.style.opacity=t>=57.4?1:0;
+ // subtitles
+ let ci=-1;for(let i=0;i<CH.length;i++)if(t>=W[CH[i][0]].t-.05)ci=i;
+ const show=ci>=0&&t<56.9;sub.style.opacity=show?1:0;
+ if(show){const html=CH[ci].map(i=>`<span class="${(t>=W[i].t-.03&&(i+1>=W.length||t<W[i+1].t-.03))?'on':''}">${W[i].w}</span>`).join(' ');if(html!==sub._h){sub.innerHTML=html;sub._h=html;}}
 }
 render(0);
 </script></body></html>
