@@ -21,7 +21,7 @@
 - المنظمة `6b2387b0c7f75bd53da6e7f4` — إنستغرام `6b238a7fb77058c040f6750d` — تيك توك `6b238bb8b77058c040f68491`.
 - **لا تلمس القناة `6b239244b77058c040f6bef6`** (مو لنا).
 - رفع: `upload_asset {file:{name,size}}` ثم `curl --fail-with-body -X PUT --data-binary @file URL` ثم `create_post` (`customScheduled`، `dueAt` بـ +01:00).
-- إنستغرام كاروسيل: `metadata.instagram={type:"post",shouldShareToFeed:true}` مع ٧ صور. فيديو: `{type:"reel",shouldShareToFeed:true}`. تيك توك: الأصول فقط. ⚠️ الكاروسيل على تيك توك لا يُنشر كصور (يفشل عبر Buffer) — حوّله فيديو بـ `video/styles/k1/slideshow.sh مجلد_الصور out.mp4` وانشر الفيديو على تيك توك، والصور على إنستغرام.
+- إنستغرام كاروسيل: `metadata.instagram={type:"post",shouldShareToFeed:true}` مع ٧ صور. فيديو: `{type:"reel",shouldShareToFeed:true}`. تيك توك: الأصول فقط. ⚠️ الكاروسيل على تيك توك يُنشر كصور (رغبة صاحبة الحساب). إذا فشل بخطأ «TikTok is currently experiencing issues with publishing photo posts» أعد المحاولة مرة، وإن فشل أرسل الصور للمستخدمة لتنشرها يدوياً وأخبرها. لا تحوّله فيديو إلا إذا طلبت (الأداة موجودة: `video/styles/k1/slideshow.sh`).
 - الوصف: خطاف + «اسحبي للآخر / شوفي للآخر» + سؤال للتعليقات + محتوى المنتج + «الرابط في البايو» + هاشتاقات (#صندوق_الشوق #الحياة_الزوجية #زوجي #نصائح_زوجية #السعودية ...).
 
 ## الكاروسيل (k1)
