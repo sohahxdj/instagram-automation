@@ -48,6 +48,7 @@ for s in ev['riser']:
 for s in ev['tick']: add(sfx, s, tick, .13, rng.uniform(-.4, .4))
 for s in ev['shutter']:
     for o in (0, .055): t = T(.04); add(sfx, s + o, flt(rng.standard_normal(len(t)), [1800, 8000], 'band') * np.exp(-t * 130), .5)
+for s in ev.get('bell', []): t = T(2.4); add(sfx, s, sum(a * np.sin(2 * np.pi * 620 * k * t) * np.exp(-t * d) for k, a, d in ((1, .6, 1.6), (2.0, .8, 2.2), (2.42, .5, 3), (3.01, .5, 3.6), (4.2, .35, 5))) * np.minimum(1, t / .003), .1)
 for s, d in ev.get('ring', []): t = T(d); add(sfx, s, (np.sin(2 * np.pi * 1330 * t) + .7 * np.sin(2 * np.pi * 1670 * t) + .3 * np.sin(2 * np.pi * 3990 * t)) * (.55 + .45 * np.sign(np.sin(2 * np.pi * 22 * t))) * np.minimum(1, (d - t) / .08), .06)
 for s in ev.get('sting', []):  # metallic shimmer
     t = T(1.3); add(sfx, s, sum(np.sin(2 * np.pi * q * t + q) for q in (2093, 2637, 3136, 4186)) * np.exp(-t * 4.2), .022)
