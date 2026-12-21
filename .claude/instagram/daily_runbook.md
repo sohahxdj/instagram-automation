@@ -110,7 +110,7 @@ Status: sample reels/collage-01-haiba sent to user, waiting for approval. User w
 
 ### تحديث النوع 21 (الكولاج السينمائي): الطريقة السريعة
 - الأصول المشتركة: `studio/collage/lib/` (engine.js + Marhey + img). كل ريلز = مجلد فيه `p.html` (نسخة من lib/page.html) و`scenes.js` و`script.txt` و`tts.txt` و`ev.txt`.
-- الصوت: Leda فقط، **توليد واحد لكل سكربت**، النبرة بوسوم داخل السطر `[whispering close, warm]` (لا TTS_STYLE: ينطقه بصوت عالي). الحصة المجانية يومية (429 PerDay): تتجدد 08:00 UTC.
+- الصوت: Leda فقط، **توليد واحد لكل سكربت**، النبرة بوسوم داخل السطر `[whispering close, warm]` (لا TTS_STYLE: ينطقه بصوت عالي). الحصة المجانية يومية لكل مشروع ولكل موديل (429 PerDay)، تتجدد 08:00 UTC؛ عند نفادها: `TTS_MODEL=gemini-3.8-flash-lite-tts` بنفس صوت Leda.
 - `studio/collage/finish.sh reels/.../NN` يعمل كل شي: تنظيف الصوت، توقيت الكلمات، المؤثرات، الرندر.
 - المشاهد تتوقت بالكلمة: `W(i)` = بداية الكلمة رقم i. مساعدات جاهزة: bub، tagBox، door، calendar، rain، heart، hilite، strike، circ، cracks، shardsBurst، bundle.
 - أول فريم = صورة صادمة كاملة + الجملة ظاهرة (عين داخل جوال، رسالة على صحن، جبل فوق راسها، قناع بعيون حمر، باب داخل راسها).
