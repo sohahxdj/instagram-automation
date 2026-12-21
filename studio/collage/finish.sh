@@ -12,4 +12,4 @@ def r(x):
     return T if x=='END' else x
 json.dump({k:r(v) for k,v in json.load(open(D+'/ev.txt')).items()},open(D+'/events.json','w'))
 P
-python3 $H/mix.py $D/a.wav $(cat $D/total) $D/v.wav $D/events.json; [ -n "$NORENDER" ] || $H/render.sh $D
+python3 $H/mix2.py $D/a.wav $(cat $D/total) $D/v.wav $D/events.json; [ -n "$NORENDER" ] || $H/render.sh $D
