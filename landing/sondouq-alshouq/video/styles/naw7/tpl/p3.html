@@ -1,0 +1,159 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Lalezar&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:540px;height:960px;overflow:hidden;background:#000}
+#st{position:absolute;inset:0;overflow:hidden;font-family:Cairo,sans-serif}
+.bg{position:absolute;inset:-20px}
+.bk{background:radial-gradient(circle at 50% 40%,#2a0f1a 0,#0E0A0C 62%)}
+.bw{background:radial-gradient(circle at 50% 38%,#8a1834 0,#4a0a1c 58%,#260510 100%)}
+.bg_{background:linear-gradient(170deg,#e4dfe0,#b9b1b4)}
+.bc{background:linear-gradient(170deg,#FBEFF2,#efdccd)}
+#win{position:absolute;inset:-200px;background:repeating-linear-gradient(104deg,transparent 0 70px,rgba(20,8,14,.32) 70px 150px);filter:blur(16px);mix-blend-mode:multiply}
+#vig{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 55%,rgba(0,0,0,.45) 100%);pointer-events:none}
+#gr{position:absolute;inset:0;width:540px;height:960px;mix-blend-mode:overlay;opacity:.22;image-rendering:pixelated}
+.im{position:absolute;transform-origin:50% 100%}
+.im img{height:100%;display:block;filter:drop-shadow(7px 7px 0 #9E1B3A) drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+.sh{position:absolute}
+#tx{position:absolute;left:22px;right:22px;display:flex;flex-wrap:wrap;direction:rtl;justify-content:center;align-items:baseline;gap:2px 12px;text-align:center}
+.wd{position:relative;display:inline-block;font-weight:900;font-size:42px;line-height:1.25}
+.wd.k{font-family:Lalezar;font-weight:400;font-size:70px;line-height:1.05}
+.wd svg{position:absolute;left:-6%;bottom:-14px;width:112%;height:22px;overflow:visible}
+.tape{position:absolute;top:58px;right:-8px;padding:6px 26px 4px 22px;background:linear-gradient(90deg,#D4AF72,#EFD3A0);color:#24101C;font-family:Lalezar;font-size:30px;transform:rotate(-4deg);box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.tape:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 3px,transparent 3px 9px)}
+#wipe{position:absolute;left:50%;top:50%;border-radius:50%;background:radial-gradient(circle,#fff 55%,rgba(255,255,255,0) 72%);transform:translate(-50%,-50%);pointer-events:none}
+#fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.gl{position:absolute;left:0;right:0;pointer-events:none;mix-blend-mode:difference}
+.tab{position:absolute;left:120px;top:110px;width:300px;height:390px;border-radius:26px;padding:12px;background:linear-gradient(145deg,#2b2529,#0b0809);box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 2px #3a3237 inset}
+.tab .scr{width:100%;height:100%;border-radius:16px;overflow:hidden;background:#FBEFF2 url(../../naw10/product.png) center/cover}
+.tab .glr{position:absolute;inset:12px;border-radius:16px;background:linear-gradient(120deg,rgba(255,255,255,.28),transparent 40%)}
+#ftr{position:absolute;bottom:26px;left:0;right:0;text-align:center;font:700 15px Cairo;letter-spacing:.5px;opacity:.75;direction:ltr}
+</style></head><body><div id="st">
+<div id="bg" class="bg bk"></div><div id="win"></div>
+<div id="L"></div>
+<div id="tx"></div>
+<div id="tp"></div>
+<canvas id="gr" width="270" height="480"></canvas><div id="vig"></div>
+<div class="gl" id="g1"></div><div class="gl" id="g2"></div>
+<div id="wipe"></div><div id="fl"></div><div id="ftr">@sandouq.alshouq</div>
+</div>
+<script>const _q=new URLSearchParams(location.search).get("c");const _x=new XMLHttpRequest();_x.open("GET","../c/"+_q+".json",false);_x.send();const _D=JSON.parse(_x.responseText);const W=_D.W,WT=_D.WT,VDUR=_D.VDUR;</script>
+<script>
+const R='#E0315A',RD='#B0153A',GD='#E8C37E',CR='#FBEFF2',INK='#1A0F14';
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=x=>1-Math.pow(1-cl(x),3),eb=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const hs=n=>{n=Math.sin(n*127.1+311.7)*43758.5453;return n-Math.floor(n)};
+// ---------- shapes
+const SV=(w,h,inner,x,y,extra='')=>`<svg class="sh" ${extra} style="left:${x-w/2}px;top:${y-h/2}px" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${inner}</svg>`;
+const S={
+ circ:(x,y,r,c)=>SV(2*r,2*r,`<circle cx="${r}" cy="${r}" r="${r}" fill="${c}"/>`,x,y),
+ ring:(x,y,r,c)=>SV(2*r+8,2*r+8,`<circle cx="${r+4}" cy="${r+4}" r="${r}" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="10 7"/>`,x,y,'data-spin="1"'),
+ hatch:(x,y,r,c)=>SV(2*r,2*r,`<defs><pattern id="h${x}${y}" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="9" fill="${c}"/></pattern></defs><circle cx="${r}" cy="${r}" r="${r}" fill="url(#h${x}${y})"/>`,x,y),
+ hex:(x,y,s,c)=>{let p=[];for(let i=0;i<6;i++){const a=Math.PI/3*i+Math.PI/6;p.push((s/2+s/2.2*Math.cos(a)).toFixed(1)+','+(s/2+s/2.2*Math.sin(a)).toFixed(1))}return SV(s,s,`<polygon points="${p.join(' ')}" fill="none" stroke="${c}" stroke-width="3"/>`,x,y,'data-spin="1"')},
+ tri:(x,y,s,c)=>SV(s,s,`<polygon points="${s/2},4 ${s-4},${s-4} 4,${s-4}" fill="none" stroke="${c}" stroke-width="3"/>`,x,y,'data-spin="1"'),
+ sq:(x,y,s,c)=>SV(s,s,`<rect x="3" y="3" width="${s-6}" height="${s-6}" fill="none" stroke="${c}" stroke-width="3"/>`,x,y,'data-spin="1"'),
+ sqf:(x,y,s,c)=>SV(s,s,`<rect width="${s}" height="${s}" fill="${c}"/>`,x,y),
+ zig:(x,y,w,c)=>{let p=[];for(let i=0;i<=12;i++)p.push((i*w/12).toFixed(1)+','+(i%2?4:22));return SV(w,26,`<polyline points="${p.join(' ')}" fill="none" stroke="${c}" stroke-width="4" stroke-linejoin="miter" class="dr"/>`,x,y)},
+ arr:(x,y,c,s=46)=>`<div class="sh" data-arr="1" style="left:${x-s*1.6}px;top:${y-s/2}px;font:${s}px/1 sans-serif;color:${c};letter-spacing:-6px">▸▸▸</div>`,
+ heart:(x,y,s,c)=>SV(s,s,`<path class="dr" d="M${s/2} ${s*.86} C${s*.08} ${s*.56} ${s*.02} ${s*.2} ${s*.28} ${s*.14} C${s*.42} ${s*.11} ${s/2} ${s*.24} ${s/2} ${s*.3} C${s/2} ${s*.24} ${s*.58} ${s*.11} ${s*.72} ${s*.14} C${s*.98} ${s*.2} ${s*.92} ${s*.56} ${s/2} ${s*.86}Z" fill="none" stroke="${c}" stroke-width="5"/>`,x,y),
+ inf:(x,y,w,c)=>SV(w,w/2,`<path class="dr" d="M${w/2} ${w/4} C${w*.35} ${w*.05} ${w*.06} ${w*.05} ${w*.06} ${w/4} C${w*.06} ${w*.45} ${w*.35} ${w*.45} ${w/2} ${w/4} C${w*.65} ${w*.05} ${w*.94} ${w*.05} ${w*.94} ${w/4} C${w*.94} ${w*.45} ${w*.65} ${w*.45} ${w/2} ${w/4}Z" fill="none" stroke="${c}" stroke-width="6"/>`,x,y),
+ bub:(x,y,w,h,c,X)=>SV(w,h+24,`<path d="M14 2 H${w-14} Q${w-2} 2 ${w-2} 14 V${h-12} Q${w-2} ${h} ${w-14} ${h} H${w*.35} L${w*.22} ${h+20} L${w*.24} ${h} H14 Q2 ${h} 2 ${h-12} V14 Q2 2 14 2Z" fill="${c}"/><g fill="#fff" opacity=".85"><circle cx="${w*.3}" cy="${h/2}" r="7"/><circle cx="${w*.5}" cy="${h/2}" r="7"/><circle cx="${w*.7}" cy="${h/2}" r="7"/></g>`+(X?`<path class="dr" d="M10 10 L${w-10} ${h-6} M${w-10} 10 L10 ${h-6}" stroke="${R}" stroke-width="9" stroke-linecap="round"/>`:''),x,y),
+ q:(x,y,s,c)=>`<div class="sh" data-q="1" style="left:${x-s/2}px;top:${y-s*.6}px;width:${s}px;text-align:center;font:${s}px/1.2 Lalezar;color:${c}">؟</div>`,
+ chk:(x,y,s,c)=>SV(s,s,`<path class="dr" d="M${s*.12} ${s*.52} L${s*.4} ${s*.8} L${s*.9} ${s*.18}" fill="none" stroke="${c}" stroke-width="${s*.12}" stroke-linecap="round" stroke-linejoin="round"/>`,x,y),
+ warn:(x,y,s,c)=>SV(s,s,`<polygon points="${s/2},5 ${s-5},${s-6} 5,${s-6}" fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="round"/><rect x="${s/2-4}" y="${s*.36}" width="8" height="${s*.3}" fill="${c}"/><circle cx="${s/2}" cy="${s*.78}" r="5" fill="${c}"/>`,x,y),
+ crack:(c)=>{let p=[];let yy=300;for(let i=0;i<=14;i++){p.push((i*40)+','+(yy+=(hs(i)*2-1)*46));}return SV(560,600,`<polyline class="dr" points="${p.join(' ')}" fill="none" stroke="${c}" stroke-width="4"/>`,270,480)},
+ road:(c)=>{let l='';for(let i=-5;i<=5;i++)l+=`<line x1="270" y1="430" x2="${270+i*130}" y2="960" stroke="${c}" stroke-width="2" opacity=".7"/>`;for(let k=1;k<7;k++){const yy=430+Math.pow(k/7,2)*530;l+=`<line x1="0" y1="${yy}" x2="540" y2="${yy}" stroke="${c}" stroke-width="1.5" opacity=".5"/>`}return SV(540,960,l+`<circle cx="270" cy="430" r="34" fill="${GD}"/>`,270,480)},
+ rays:(x,y,r,c)=>{let l='';for(let i=0;i<24;i++){const a=i*Math.PI/12;l+=`<line x1="${r+Math.cos(a)*r*.35}" y1="${r+Math.sin(a)*r*.35}" x2="${r+Math.cos(a)*r}" y2="${r+Math.sin(a)*r}" stroke="${c}" stroke-width="${i%2?2:5}"/>`}return SV(2*r,2*r,l,x,y,'data-spin="1"')},
+ speed:(c)=>{let l='';for(let i=0;i<16;i++)l+=`<line x1="${hs(i)*540}" y1="${40+i*58}" x2="${hs(i)*540+120+hs(i+9)*160}" y2="${40+i*58}" stroke="${c}" stroke-width="${2+hs(i+3)*4}" stroke-linecap="round"/>`;return SV(540,960,l,270,480,'data-speed="1"')},
+ tab:()=>`<div class="sh" data-tab="1" style="left:0;top:0;width:540px;height:620px;perspective:900px"><div class="tab"><div class="scr"></div><div class="glr"></div></div></div>`,
+};
+// ---------- scenes: w=start word, b=bg, i=image, s=shapes, z=text zone, tp=tape, fx, tr
+const IM=(src,x,y,h,from,rot=0)=>({src,x,y,h,from,rot});
+const LAY={
+A:i=>({b:'g',i:IM(i,280,900,560,'r',-2),s:[S.circ(290,640,190,RD),S.arr(110,330,RD),S.hex(460,330,90,INK)],z:'t'}),
+B:i=>({b:'c',i:IM(i,280,910,540,'l',2),s:[S.circ(270,640,180,'#D4AF72'),S.ring(270,640,225,RD),S.sq(450,330,60,INK)],z:'t'}),
+C:i=>({b:'k',i:IM(i,270,900,500,'b',0),s:[S.ring(270,690,230,'#E0315A88'),S.tri(90,420,90,R)],z:'t',fx:'glitch'}),
+D:i=>({b:'w',i:IM(i,280,920,600,'r',3),s:[S.circ(270,620,170,'#ffffff33'),S.arr(110,300,GD)],z:'t'}),
+E:i=>({b:'c',i:IM(i,280,920,560,'l',-2),s:[S.circ(270,640,180,RD),S.heart(450,330,110,RD),S.zig(120,330,150,INK)],z:'t',tr:'wipe'}),
+F:i=>({b:'k',i:IM(i,280,910,560,'r',-3),s:[S.zig(270,300,320,R),S.ring(280,640,220,'#ffffff44')],z:'t',fx:'glitch'}),
+T1:()=>({b:'k',s:[S.speed('#ffffff22'),S.zig(400,360,200,R),S.hatch(110,760,80,'#ffffff44')],z:'m',fx:'glitch'}),
+T2:()=>({b:'w',s:[S.hex(110,230,120,GD),S.hex(440,760,150,GD),S.ring(270,480,230,'#ffffff55'),S.arr(400,250,GD)],z:'m',tr:'wipe'}),
+TA:()=>({b:'k',s:[S.rays(270,330,300,'#D4AF7255'),S.tab()],z:'b',tr:'wipe'}),
+TB:()=>({b:'w',s:[S.rays(270,330,320,'#EFD3A088'),S.tab(),S.arr(420,880,GD)],z:'b',tp:'صندوق الشوق'})};
+const SC=_D.sc.map(x=>Object.assign(LAY[x.l](x.i),{w:x.w},x.tp?{tp:x.tp}:{}));
+const KEY=new Set(_D.key);
+const TOTAL=VDUR+1.6;
+SC.forEach((s,k)=>{s.t=k?W[s.w]-.05:0;});
+SC.forEach((s,k)=>{s.e=k<SC.length-1?SC[k+1].t:TOTAL;});
+// chunks
+const starts=new Set(SC.map(s=>s.w));const CH=[];let cur=[];
+WT.forEach((w,i)=>{if(starts.has(i)&&cur.length){CH.push(cur);cur=[]}cur.push(i);if(/[،.!؟:,]$/.test(w)||cur.length>=4){CH.push(cur);cur=[]}});if(cur.length)CH.push(cur);
+const clean=w=>w.replace(/[،.!؟:,]/g,'');
+// SFX
+const SFX=[];SC.forEach((s,k)=>{if(k)SFX.push([s.t,s.tr=='wipe'?'boom':'whoosh']);if(s.fx=='glitch')SFX.push([s.t+.05,'glitch']);if(s.flash)SFX.push([W[s.flash],'shutter']);});
+_D.hits.forEach(i=>SFX.push([W[i],"hit"]));
+SFX.push([W[_D.cta]-1.5,'riser'],[W[_D.cta],'drop'],[W[_D.box],'drop'],[W[WT.length-2],'ding']);
+window.SFX=SFX;
+// grain
+const gc=document.getElementById('gr').getContext('2d');const GR=[];for(let k=0;k<4;k++){const d=gc.createImageData(270,480);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}GR.push(d)}
+// build scene DOM
+const L=document.getElementById('L');
+SC.forEach((s,k)=>{const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;display:none';
+ let h=s.s?s.s.join(''):'';
+ if(s.i)h+=`<div class="im" style="height:${s.i.h}px;left:${s.i.x}px;top:${s.i.y-s.i.h}px"><img src="../${s.i.src}.png"></div>`;
+ d.innerHTML=h;L.appendChild(d);s.el=d;s.shs=[...d.querySelectorAll('.sh')];s.im=d.querySelector('.im');
+ if(s.im){const img=s.im.querySelector('img');img.onload=()=>{s.im.style.marginLeft=(-img.naturalWidth*s.i.h/img.naturalHeight/2)+'px'}}
+ d.querySelectorAll('.dr').forEach(p=>{const n=p.getTotalLength?p.getTotalLength():800;p.style.strokeDasharray=n;p.dataset.n=n});
+});
+const tx=document.getElementById('tx'),tp=document.getElementById('tp'),bg=document.getElementById('bg'),win=document.getElementById('win'),st=document.getElementById('st'),wipe=document.getElementById('wipe'),fl=document.getElementById('fl'),g1=document.getElementById('g1'),g2=document.getElementById('g2'),ftr=document.getElementById('ftr');
+let lastCh=-1,lastSc=-1,wEls=[];
+function swash(c){return `<svg viewBox="0 0 100 22" preserveAspectRatio="none"><path class="sw" d="M100 8 Q70 20 40 12 T0 14" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`}
+window.render=function(t){
+ let si=SC.findIndex(s=>t>=s.t&&t<s.e);if(si<0)si=SC.length-1;const s=SC[si],lt=t-s.t;
+ const dark=s.b=='k'||s.b=='w';
+ if(si!=lastSc){SC.forEach((q,k)=>q.el.style.display=k==si?'block':'none');bg.className='bg '+({k:'bk',w:'bw',g:'bg_',c:'bc'}[s.b]);
+  win.style.opacity={k:.35,w:.5,g:.95,c:.55}[s.b];tp.innerHTML=s.tp?`<div class="tape">${s.tp}</div>`:'';ftr.style.color=dark?CR:INK;lastSc=si;lastCh=-1}
+ // camera: zoom-blur in + slow push
+ const e=eo(lt/.32);let sc=1.14-.14*e+lt*.006,bl=(1-e)*9,jx=0,jy=0;
+ if(s.fx=='shake'){jx=(hs(Math.floor(t*30))-.5)*6;jy=(hs(Math.floor(t*30)+5)-.5)*6}
+ const gf=Math.floor(t*30),glOn=s.fx=='glitch'&&(lt<.25||hs(gf*1.7)>.9);
+ if(glOn){jx+=(hs(gf)-.5)*16}
+ st.style.transform=`translate(${jx}px,${jy}px) scale(${sc})`;st.style.filter=bl>.2?`blur(${bl}px)`:'';
+ win.style.transform=`translateX(${Math.sin(t*.25)*60}px) rotate(${-6+Math.sin(t*.1)*3}deg)`;
+ // glitch bars
+ [g1,g2].forEach((g,k)=>{if(glOn){g.style.display='block';g.style.top=(hs(gf+k*3)*900)+'px';g.style.height=(6+hs(gf+k)*40)+'px';g.style.background=k?'#2ad4ff55':'#ff2a5577'}else g.style.display='none'});
+ // wipe
+ if(s.tr=='wipe'&&lt<.55){const p=cl(lt/.3),r=p*1500;wipe.style.display='block';wipe.style.width=wipe.style.height=r+'px';wipe.style.opacity=lt<.3?1:1-(lt-.3)/.25}else wipe.style.display='none';
+ // flash
+ let fo=0;if(s.flash){const d=t-W[s.flash];if(d>=0&&d<.4)fo=1-d/.4}fl.style.opacity=fo;
+ // image
+ if(s.im){const p=eb(lt/.45),f=s.i.from,dist=(1-p);let dx=f=='r'?dist*480:f=='l'?-dist*480:0,dy=f=='b'?dist*600:0;
+  const bob=Math.sin(lt*2.2)*4;s.im.style.transform=`translate(${dx}px,${dy+bob}px) rotate(${s.i.rot+(1-p)*(f=='l'?-12:12)+Math.sin(lt*.8)*1.2}deg) scale(${1+lt*.012})`;
+  s.im.style.filter=cl(lt/.3)<1?`blur(${(1-cl(lt/.3))*12}px)`:''}
+ // shapes
+ s.shs.forEach((el,k)=>{const d=.06+k*.07,p=eb((lt-d)/.35);
+  let tr=`scale(${p}) rotate(${(1-p)*-50+(el.dataset.spin?lt*8*(k%2?-1:1):0)}deg)`;
+  if(el.dataset.speed)tr=`translateX(${-((lt*900)%540)}px)`;
+  if(el.dataset.arr)tr+=` translateX(${Math.sin(lt*6)*6}px)`;
+  if(el.dataset.tab){const q=eb((lt-.05)/.5);tr=`translateY(${(1-q)*500}px)`;el.firstChild.style.transform=`rotateY(${-16+Math.sin(lt*.9)*5}deg) rotateX(7deg) translateY(${Math.sin(lt*1.6)*6}px) scale(${si==SC.length-1?1.05:1})`}
+  el.style.transform=tr;el.style.opacity=el.dataset.speed?1:cl(p*1.5);
+  el.querySelectorAll('.dr').forEach(pp=>pp.style.strokeDashoffset=pp.dataset.n*(1-eo((lt-d)/.8)))});
+ // tape
+ const te=tp.firstChild;if(te){const p=eb((lt-.1)/.35);te.style.transform=`translateX(${(1-p)*300}px) rotate(-4deg)`}
+ // text chunk
+ let ci=-1;for(let k=0;k<CH.length;k++)if(t>=W[CH[k][0]]-.03)ci=k;
+ if(t>=VDUR+.2)ci=-1;
+ if(ci!=lastCh){lastCh=ci;tx.innerHTML='';wEls=[];if(ci>=0){CH[ci].forEach(i=>{const sp=document.createElement('span');const k=KEY.has(i);sp.className='wd'+(k?' k':'');
+   sp.innerHTML=clean(WT[i])+(k?swash(s.b=='w'?GD:dark?GD:RD):'');sp.style.color=k?(s.b=='w'?GD:dark?R:RD):(dark?CR:INK);
+   if(dark)sp.style.textShadow='0 4px 18px rgba(0,0,0,.6)';tx.appendChild(sp);wEls.push([i,sp])})}
+  tx.style.top={t:'104px',m:'0px',b:'640px'}[s.z];tx.style.bottom=s.z=='m'?'0px':'auto';tx.style.alignContent='center';if(s.z=='m'){tx.style.top='0';tx.style.height='960px'}else tx.style.height='auto'}
+ wEls.forEach(([i,sp])=>{const d=t-W[i];if(d<-.02){sp.style.visibility='hidden';return}sp.style.visibility='visible';const p=eo(d/.2);
+  sp.style.transform=`scale(${1.45-.45*p}) translateY(${(1-p)*-8}px)`;sp.style.opacity=cl(d/.1);sp.style.filter=p<1?`blur(${(1-p)*6}px)`:'';
+  const sw=sp.querySelector('.sw');if(sw){sw.style.strokeDasharray=200;sw.style.strokeDashoffset=200*(1-eo((d-.12)/.35))}});
+ if(glOn&&wEls.length)tx.style.textShadow='';tx.style.transform=glOn?`translateX(${(hs(gf+2)-.5)*10}px)`:'';
+ tx.querySelectorAll('.wd').forEach(sp=>{sp.style.textShadow=glOn?'-4px 0 #ff2a55,4px 0 #2ad4ff':(dark?'0 4px 18px rgba(0,0,0,.6)':'')});
+ // end fade
+ const fo2=cl((t-VDUR-.6)/1);st.style.opacity=1-fo2*.0;
+ gc.putImageData(GR[gf%4],0,0);
+};
+render(0);
+</script></body></html>

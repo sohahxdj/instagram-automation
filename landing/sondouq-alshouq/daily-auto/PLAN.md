@@ -1,3 +1,5 @@
+> **Update 2026-12-21:** from 2026-12-23 the program follows `QUEUE.md` (4 chat + 4 collage per day, alternating). Text reels and type 10 are paused because their stock is used up. When the queue runs low, make new ones from naw13/SCRIPTS.md and the collage generator (naw7/tpl/gen.py + /tmp/neonwork/r7.sh, saved in naw7/tpl/render.sh).
+
 # المهمة اليومية لصندوق الشوق (تشتغل كل يوم 00:20 بعد نص الليل بتوقيت الجزائر وتجهز منشورات نفس اليوم)
 
 > اقرأ هذا الملف كاملاً قبل أي خطوة. رد على صاحبة الحساب بالعربي فقط بدون مصطلحات إنجليزية.
