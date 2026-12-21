@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@700&family=Aref+Ruqaa:wght@700&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;width:540px;height:960px;overflow:hidden;font-family:'Noto Naskh Arabic',serif}
+body.maroon{background:radial-gradient(ellipse at 50% 45%,#3d0510 0%,#2a030b 60%,#1c0207 100%)}
+body.black{background:radial-gradient(ellipse at 50% 45%,#141010 0%,#070505 70%,#000 100%)}
+#wrap{position:absolute;left:34px;right:34px;top:150px;bottom:150px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#title{background:#fff;color:#111;font-weight:700;font-size:21px;line-height:1.55;text-align:center;padding:7px 16px 9px;border-radius:12px;box-shadow:0 2px 14px rgba(0,0,0,.35);max-width:440px;margin-bottom:22px}
+#body{color:#fff;text-align:center;font-weight:500;line-height:1.62;width:100%}
+#body p{margin:0}
+#body .gap{height:.75em}
+#body .sep{letter-spacing:2px;opacity:.85;line-height:1.1}
+#cta{margin-top:.9em;color:#fff;font-weight:700}
+.b{white-space:nowrap;color:#F6CF45;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:1.22em;padding:0 3px;text-shadow:0 0 12px rgba(246,207,69,.45)}
+#h{position:absolute;bottom:118px;left:0;right:0;text-align:center;color:rgba(255,255,255,.5);font:700 10px 'IBM Plex Sans Arabic';direction:ltr;letter-spacing:.5px}
+#brand{position:absolute;top:96px;left:0;right:0;text-align:center;font:700 18px 'Aref Ruqaa',serif;color:#E9C98B;opacity:.9}
+</style></head>
+<body class="maroon">
+<div id="brand">صندوق الشوق</div>
+<div id="wrap"><div id="title"></div><div id="body"></div></div>
+<div id="h">@sandouq.alshouq</div>
+<script>
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+window.build=function(d){
+  document.body.className=d.bg||'maroon';
+  document.getElementById('title').innerHTML=esc(d.title).replace(/\n/g,'<br>');
+  let h='';
+  for(const l of d.body){
+    if(l==='')h+='<div class="gap"></div>';
+    else if(l==='---')h+='<p class="sep">———</p>';
+    else h+='<p>'+esc(l)+'</p>';
+  }
+  h+='<p id="cta">'+esc(d.cta).replace(/\[\[(.+?)\]\]/g,'<span class="b">$1</span>')+'</p>';
+  const b=document.getElementById('body');b.innerHTML=h;
+  const w=document.getElementById('wrap');
+  let fs=18;b.style.fontSize=fs+'px';
+  while(w.scrollHeight>w.clientHeight+1&&fs>11){fs-=.5;b.style.fontSize=fs+'px'}
+  return fs;
+};
+</script></body></html>
