@@ -50,3 +50,21 @@ Source: `reels/scripts-bank/tiktok_scripts.md` (76 scripts, "## N"). Track usage
 - Neon: black bg, white neon line-art drawn in code, red accent glow, top 2-line hook, fixed bottom 2-line title,
   55–65s Gulf voice, "technique" scripts ending «كتاب سيكولوجية السيطرة.. الرابط في البايو». Sample must be approved first.
 - Instagram: keep current Buffer schedule; future IG = text reels + a new type the user will describe.
+
+## NEON reels — APPROVED style (2026-12-21) — TikTok 12:00 & 18:00 Algeria (14:00 / 20:00 Gulf)
+Reference builds: reels/neon-01-masafa (approved sample), reels/neon-02-ghumud.
+Recipe (copy neon-02-ghumud folder → reels/neon-NN-<slug>):
+1. Script (voice/v1.txt): original "technique" script, Gulf dialect, ~120 words → 53–62s. Provocative question → named technique
+   («تكنيك ...») → mechanism + concrete example → ends «... في كتاب سيكولوجية السيطرة. الرابط في البايو.» No repeated topics (check reels/neon-*/).
+2. Voice: TTS_STYLE="Read aloud the following Gulf Arabic (Khaleeji) script as a female storyteller in a highly energetic, dramatic and intense tone,
+   full of emotion and suspense, engaging the listener directly, like a viral TikTok narrator. Emphasize the key words, use dramatic pauses before the reveals. Only speak the script:"
+   python3 tools/gtts.py voice/v1.txt voice2/raw.wav Leda gemini-3.8-flash-tts   (retry on 503). Then ffmpeg chain (see neon-02 history): silenceremove, atempo 1.04–1.08, compressor → voice2/v.wav.
+   Verify with tools/asr.py (must match script; style prompt must NOT be spoken). Align: tools/al.py → voice2/t.json; fix drifted words vs silencedetect; write voice2/w.js (WT/WS).
+3. Page tpl/p.html = neon-02 template: replace hook (ONE shocking 2-line headline, red keyword), TOTAL (=voice+2s), the scene block (// B1 … before // ---------- product),
+   mid-product window (~middle, 2s, top-left), end product time (= «الطريقة» word), CTA/ring/subtitle-hide time (= «كتاب» word).
+   Scenes: ONE story scene per sentence/phrase, matching each word (stick figures, objects), white strokes + red key detail. Keep drawings inside y≈250–650.
+   Subtitles bottom (auto, current word red). Hook top at 112px (top safe area empty for app UI). Clean Almarai font, no text glow.
+   Glow filter MUST be userSpaceOnUse x=-700 y=-1000 w=1940 h=2960 (otherwise grouped/straight shapes get clipped).
+4. Preview stills (scratch still.js) → fix overlaps → render 3 parallel renderT.js → tools/neonmix.py work/a.wav TOTAL voice2/v.wav <scene cuts> <hits> → ffmpeg crf17 + loudnorm -14.
+5. Upload via Buffer upload_asset (file) + PUT → public S3 URL → Metricool createScheduledPost tiktok with fixed caption, title = hook line, isAigc true, videoCoverMilliseconds 1500.
+6. Commit (git add -f final.mp4 voice2/v.wav), log in reels/text-batch1/tiktok_metricool_schedule.txt, push.

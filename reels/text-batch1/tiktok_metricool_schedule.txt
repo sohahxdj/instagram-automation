@@ -55,3 +55,6 @@ TEXT reels moved to 10:00 / 15:00 Algeria (12:00 / 17:00 Gulf):
  Dec26 10 تجاهليه بيرجع (477451221)
 NEON slots 12:00 / 18:00 Algeria (14:00 / 20:00 Gulf): empty until neon sample approved.
 NOTE: Metricool publishing currently blocked: "You have reached your Metricool account limit."
+== 2026-12-21 NEON approved ==
+ Dec21 12:00 neon-01-masafa «إنتي اللي تخلّينه يهرب منك!» (478132964, uuid -6507500838444577542; media re-rendered w/ glow-clip fix)
+ Dec21 18:00 neon-02-ghumud «كل ما عرف عنك أكثر.. يملّ منك!» (478133034, uuid 3101837824698370301)
