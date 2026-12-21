@@ -17,6 +17,7 @@ def F(n, s): return ImageFont.truetype(FD + n, s, layout_engine=ImageFont.Layout
 src, out = sys.argv[1], sys.argv[2]; secs = float(sys.argv[3]) if len(sys.argv) > 3 else 5
 title, body = open(src, encoding="utf-8").read().split("\n---\n")
 import re as _re
+if TH["bf"].startswith("NotoNaskhArabicUI"): body = _re.sub(r"(?m)^(\s*[0-9٠-٩]+)\s*-", r"\1.", body).replace("-", "،")  # this font has no hyphen glyph (rendered as a box)
 _bad = [l for l in (title + "\n" + body).split("\n") if _re.search(r"[\U0001F000-\U0001FAFF\u2600-\u27BF]", l.lstrip("✅❌⚠️💡🚫👈🔥📌 "))]
 assert not _bad, f"emoji only allowed at line start (would render as a box): {_bad}"
 im = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(im)

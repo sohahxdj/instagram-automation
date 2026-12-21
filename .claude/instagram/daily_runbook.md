@@ -94,3 +94,7 @@ Never two of the same structure back-to-back. UPDATE: user wants strict ALTERNAT
 - Slots Algeria/Gulf: 10:00/12:00 C, 14:00/16:00 A (❌✅), 18:00/20:00 C, 21:00/23:00 B (example-style).
 - Carousels: studio/carousel_tpl2.py (clone of the user's «لا تلاحقين الرجل البارد» carousel). New sets via reels/carousel-<slug>/set.json. Buffer: images in order, instagram type "post".
 - Hooks from the user go to reels/carousel-hooks.txt (used first). No invented client names/numbers.
+
+## قائمة أنواع المونتاج (2026-12-21)
+- `brand/design-catalog/build.py` builds the numbered menu (20 types) the client picks from; when the user says a number or name, use that type. Names and source folders are in build.py.
+- Style 15 (WhatsApp chat): do not invent client names in new ones.
