@@ -107,3 +107,11 @@ Status: sample reels/collage-01-haiba sent to user, waiting for approval. User w
 4. Voice: fast TTS_STYLE "confident, magnetic female narrator of a fast-cut cinematic ad. Fast pace, no long pauses…"; target ~2.3 words/s. Align with al.py.
 5. Page: copy reels/collage-01-haiba/tpl (p.html, scenes.js) + studio/collage/engine.js; one scene per phrase (1–3 s), S.word times = voice times. For whip-pans put item x,y = camera target × layer z. Font Marhey 700 with tatweel; big words auto-fit to 900px.
 6. Audio: events.json (whoosh/boom/riser/tick/drop) → studio/collage/mix.py. Render: shoot.js ×4 in parallel (adaptive sub-frame motion blur) → blend.py.
+
+### تحديث النوع 21 (الكولاج السينمائي): الطريقة السريعة
+- الأصول المشتركة: `studio/collage/lib/` (engine.js + Marhey + img). كل ريلز = مجلد فيه `p.html` (نسخة من lib/page.html) و`scenes.js` و`script.txt` و`tts.txt` و`ev.txt`.
+- الصوت: Leda فقط، **توليد واحد لكل سكربت**، النبرة بوسوم داخل السطر `[whispering close, warm]` (لا TTS_STYLE: ينطقه بصوت عالي). الحصة المجانية يومية (429 PerDay): تتجدد 08:00 UTC.
+- `studio/collage/finish.sh reels/.../NN` يعمل كل شي: تنظيف الصوت، توقيت الكلمات، المؤثرات، الرندر.
+- المشاهد تتوقت بالكلمة: `W(i)` = بداية الكلمة رقم i. مساعدات جاهزة: bub، tagBox، door، calendar، rain، heart، hilite، strike، circ، cracks، shardsBurst، bundle.
+- أول فريم = صورة صادمة كاملة + الجملة ظاهرة (عين داخل جوال، رسالة على صحن، جبل فوق راسها، قناع بعيون حمر، باب داخل راسها).
+- الذاكرة 15GB: لا تشغّل falign مع القص أو الرندر مع بعض. falign ≈ 12GB.
