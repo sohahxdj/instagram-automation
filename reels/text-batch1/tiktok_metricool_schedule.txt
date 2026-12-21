@@ -58,3 +58,8 @@ NOTE: Metricool publishing currently blocked: "You have reached your Metricool a
 == 2026-12-21 NEON approved ==
  Dec21 12:00 neon-01-masafa «إنتي اللي تخلّينه يهرب منك!» (478132964, uuid -6507500838444577542; media re-rendered w/ glow-clip fix)
  Dec21 18:00 neon-02-ghumud «كل ما عرف عنك أكثر.. يملّ منك!» (478133034, uuid 3101837824698370301)
+== 2026-12-22 TikTok (sent to client, she posts herself) ==
+ 12:00 Gulf / 10:00 Alg  text-batch3/01-shahwa «يبيك شهوة ولا يحبك صدق؟»
+ 14:00 Gulf / 12:00 Alg  neon-03-samt «سكوتك يوجعه.. أكثر من كلامك!»
+ 17:00 Gulf / 15:00 Alg  text-batch3/02-ikhtibarat «قبل ما تتعلقين فيه.. 5 اختبارات»
+ 20:00 Gulf / 18:00 Alg  neon-04-istithmar «الرجل يتمسك.. باللي تعب عليها!»

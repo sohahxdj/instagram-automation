@@ -1,0 +1,208 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@800&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;width:540px;height:960px;background:#000;overflow:hidden}
+#hook{position:absolute;top:112px;left:16px;right:16px;text-align:center;font-family:Almarai,sans-serif;font-weight:800;font-size:42px;line-height:1.35;color:#fff;direction:rtl}
+.red{color:#ff2d55}
+#sub{position:absolute;top:700px;left:24px;right:24px;text-align:center;font-family:Almarai,sans-serif;font-weight:800;font-size:29px;line-height:1.5;color:#fff;direction:rtl;
+ paint-order:stroke fill;-webkit-text-stroke:5px #000}
+#sub span.on{color:#ff2d55}
+svg{position:absolute;left:0;top:0}
+.w{stroke:#fff;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:url(#gw)}
+.r{stroke:#ff2d55;fill:none;stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round;filter:url(#gr)}
+.tw{fill:#fff;font-family:Almarai,sans-serif;font-weight:800;direction:rtl}
+.tr{fill:#ff2d55;font-family:Almarai,sans-serif;font-weight:800;direction:rtl}
+#prod{position:absolute;opacity:0;filter:drop-shadow(0 0 12px rgba(255,45,85,.45))}
+#cta{position:absolute;top:600px;left:10px;right:10px;text-align:center;font-family:Almarai,sans-serif;font-weight:800;font-size:32px;line-height:1.75;color:#fff;direction:rtl;opacity:0}
+</style></head><body>
+<div id="hook">سكوتك يوجعه..<br><span class="red">أكثر من كلامك!</span></div>
+<svg width="540" height="960" viewBox="0 0 540 960">
+<defs>
+<filter id="gw" filterUnits="userSpaceOnUse" x="-700" y="-1000" width="1940" height="2960"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feComponentTransfer in="b" result="b2"><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="gr" filterUnits="userSpaceOnUse" x="-700" y="-1000" width="1940" height="2960"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/><feComponentTransfer in="b" result="b2"><feFuncA type="linear" slope=".6"/></feComponentTransfer><feMerge><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><g id="root" transform="translate(13.5,42) scale(.95)"></g></svg>
+<img id="prod" src="product.png">
+<div id="cta">كتاب <span class="red">سيكولوجية السيطرة</span><br>الرابط في البايو 👆</div>
+<svg width="540" height="960" viewBox="0 0 540 960"><path id="ringp" class="r" d=""/></svg>
+<div id="sub"></div>
+<script src="../voice2/w.js"></script>
+<script>
+const TOTAL=53.0;
+const NS='http://www.w3.org/2000/svg', root=document.getElementById('root');
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ease=x=>1-Math.pow(1-cl(x),3);
+const circ=(x,y,r)=>`M${x-r},${y} a${r},${r} 0 1,0 ${2*r},0 a${r},${r} 0 1,0 ${-2*r},0`;
+const rrect=(x,y,w,h,r)=>`M${x+r},${y} H${x+w-r} A${r},${r} 0 0 1 ${x+w},${y+r} V${y+h-r} A${r},${r} 0 0 1 ${x+w-r},${y+h} H${x+r} A${r},${r} 0 0 1 ${x},${y+h-r} V${y+r} A${r},${r} 0 0 1 ${x+r},${y} Z`;
+const heart=(x,y,s)=>`M${x},${y+15*s} C${x-40*s},${y-15*s} ${x-25*s},${y-45*s} ${x},${y-28*s} C${x+25*s},${y-45*s} ${x+40*s},${y-15*s} ${x},${y+15*s} Z`;
+const qmark=(x,y,s)=>`M${x-12*s},${y-20*s} C${x-12*s},${y-40*s} ${x+15*s},${y-40*s} ${x+15*s},${y-22*s} C${x+15*s},${y-8*s} ${x},${y-8*s} ${x},${y+6*s} M${x},${y+17*s} l0,0.5`;
+const gear=(cx,cy,r,n,a)=>{let d='';for(let i=0;i<n*2;i++){const r1=i%2?r:r*1.28;const a0=a+i*Math.PI/n,a1=a+(i+1)*Math.PI/n;
+  d+=(i?'L':'M')+(cx+r1*Math.cos(a0))+','+(cy+r1*Math.sin(a0))+' L'+(cx+r1*Math.cos(a1))+','+(cy+r1*Math.sin(a1))+' ';}return d+'Z '+circ(cx,cy,r*.35);};
+function fig(x,y,s,o={}){const d=o.dir||1,P=[];const hy=y-150*s;
+  P.push(circ(x,hy,19*s));
+  const hip=[x,y-58*s], sh=[x,y-118*s];
+  if(o.woman){P.push(`M${x-19*s},${hy-2*s} Q${x-31*s},${hy+30*s} ${x-16*s},${hy+44*s} M${x+19*s},${hy-2*s} Q${x+31*s},${hy+30*s} ${x+16*s},${hy+44*s}`);
+    P.push(`M${x},${y-131*s} L${x-30*s},${y-56*s} L${x+30*s},${y-56*s} Z`);}
+  else P.push(`M${x},${y-131*s} L${x},${y-58*s}`);
+  const ph=o.ph;let legs,arms;
+  if(ph==null){legs=`M${hip[0]-6*s},${hip[1]} L${x-14*s},${y} M${hip[0]+6*s},${hip[1]} L${x+14*s},${y}`;
+    arms=`M${sh[0]},${sh[1]} L${x-26*s},${y-72*s} M${sh[0]},${sh[1]} L${x+26*s},${y-72*s}`;}
+  else{const L=(a)=>{const k=[hip[0]+d*Math.sin(a)*30*s,hip[1]+Math.cos(a)*30*s];const b=a-(o.walk?.25:.9)*Math.max(0,-Math.sin(a))-.15;const f=[k[0]+d*Math.sin(b-.2)*30*s,k[1]+Math.cos(b-.2)*30*s];return `M${hip[0]},${hip[1]} L${k[0]},${k[1]} L${f[0]},${f[1]}`};
+    const A=o.walk?.45:.8; legs=L(Math.sin(ph)*A)+' '+L(-Math.sin(ph)*A);
+    const ar=(a)=>{const e=[sh[0]+d*Math.sin(a)*26*s,sh[1]+Math.cos(a)*26*s];const h=[e[0]+d*Math.sin(a+(o.walk?.2:1.2))*24*s,e[1]+Math.cos(a+(o.walk?.2:1.2))*24*s];return `M${sh[0]},${sh[1]} L${e[0]},${e[1]} L${h[0]},${h[1]}`};
+    arms=ar(-Math.sin(ph)*A)+' '+ar(Math.sin(ph)*A);}
+  if(o.arms)arms=o.arms(sh,s);
+  P.push(legs);P.push(arms);return P;}
+const scenes=[];let cur=null;
+function S(t0,t1,cx=270,cy=430){cur={t0,t1,cx,cy,g:document.createElementNS(NS,'g'),items:[],fx:[]};root.appendChild(cur.g);scenes.push(cur);return cur;}
+function P(d,c,s,du=.6,dyn=null,parent=null){const p=document.createElementNS(NS,'path');p.setAttribute('d',typeof d==='function'?d(s):d);p.setAttribute('class',c);
+  (parent||cur.g).appendChild(p);const it={p,s,du,dyn,len:0,c};cur.items.push(it);return it;}
+function F(arr,c,s,step=.08,du=.45,parent=null){return arr.map((d,i)=>P(d,c,s+i*step,du,null,parent));}
+function T(txt,x,y,size,c,s,parent=null){const t=document.createElementNS(NS,'text');t.textContent=txt;t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('font-size',size);
+  t.setAttribute('class',c);t.setAttribute('text-anchor','middle');(parent||cur.g).appendChild(t);cur.items.push({t,s,txt:true});return t;}
+function G(fn,parent=null){const g=document.createElementNS(NS,'g');(parent||cur.g).appendChild(g);cur.fx.push({g,fn});return g;}
+function DYN(fn,c,s,du=.5,parent=null){return P(fn(s),c,s,du,fn,parent);}
+function FIG(fn,c,s,n,parent=null,step=.06){for(let k=0;k<n;k++)DYN(t=>fn(t)[k],c,s+k*step,.4,parent);}
+const W=WT.map((w,i)=>({w,t:WS[i]}));const at=i=>W[i].t;
+
+// helpers for this reel
+const bub=(x,y,w,h,tx)=>rrect(x,y,w,h,16)+` M${x+tx},${y+h} l-8,22 l22,-22`;
+const phone=(x,y,w=80,h=140)=>[rrect(x,y,w,h,12),`M${x+w/2-8},${y+10} h16`];
+const lips=(x,y)=>`M${x-14},${y} Q${x},${y+8} ${x+14},${y}`;
+// B1 0-5.2 he comes back searching for the one who went silent
+S(0,5.2);
+{F(fig(400,600,1,{woman:true}),'w',.05,.05,.35);
+ P(`M392,448 h16`,'w',.6,.2);
+ P('M375,470 L425,430','r',1.0,.3);
+ const gm=G(t=>`translate(${120*ease((t-1.2)/3)},0)`);
+ FIG(t=>fig(120,600,1,{ph:t*7,walk:true}),'w',.8,4,gm,.05);
+ F([circ(190,430,24),'M207,447 L222,462'],'w',1.6,.1,.25,gm);
+ P(qmark(330,300,1.1),'r',3.3,.3);}
+// B2 5.2-7.2 forgets the one who never stops talking
+S(5.2,7.2);
+{F(fig(150,600,1,{woman:true}),'w',5.22,.04,.3);
+ F([bub(40,270,120,60,30),bub(175,250,110,55,25),bub(60,350,100,50,30)],'w',5.4,.15,.25);
+ F(['M65,300 h70','M195,278 h70','M80,375 h60'],'w',5.7,.1,.2);
+ const gm=G(t=>`translate(${80*ease((t-5.8)/1.4)},0)`);
+ FIG(t=>fig(390,600,1,{ph:t*7,walk:true}),'w',5.5,4,gm,.05);
+ P('M310,420 L370,420 M355,408 L370,420 L355,432','r',6.4,.3);}
+// B3 7.2-9.0 in psychology
+S(7.2,9.0);
+{F(['M270,540 C230,515 180,515 130,530 V405 C180,390 230,390 270,415 Z','M270,540 C310,515 360,515 410,530 V405 C360,390 310,390 270,415 Z'],'w',7.22,.1,.4);
+ P('M235,300 C235,355 305,355 305,300 M270,280 V385 M252,385 H288','r',7.7,.4);}
+// B4 9.0-10.99 the golden silence technique
+S(9.0,10.99);
+{F([circ(270,450,95),'M225,425 q12,-8 24,0 M291,425 q12,-8 24,0'],'w',9.02,.1,.35);
+ P(lips(270,495),'w',9.4,.25);
+ P('M270,470 V520','r',9.6,.25);P(circ(270,465,6),'r',9.7,.15);
+ T('الصمت الذهبي',270,320,40,'tr',9.85);}
+// B5 10.99-13.7 most girls send a long message when upset
+S(10.99,13.7);
+{F(phone(200,270,140,250),'w',11.0,.1,.35);
+ F([0,1,2,3,4,5,6,7].map(i=>`M${225},${310+i*24} h${i%3==2?60:90}`),'w',11.6,.12,.2);
+ F([circ(120,330,38),'M100,318 l14,6 M140,318 l-14,6','M104,350 q16,-10 32,0'],'w',11.96,.06,.25);P('M160,290 l12,-12 M168,300 l16,-4','r',12.2,.2);
+ const g=G(t=>`translate(0,${-40*cl((t-12.6)/1)})`);
+ P('M370,300 V480 M355,465 L370,480 L385,465','r',12.6,.3,null,g);}
+// B6 13.7-15.42 blame, explain, justify
+S(13.7,15.42);
+{F([bub(40,300,140,70,40)],'w',13.71,0,.25);T('ليش؟',110,345,28,'tw',13.8);
+ F([bub(200,260,140,70,40)],'w',14.24,0,.25);T('أنا قصدي',270,305,24,'tw',14.33);
+ F([bub(360,320,140,70,40)],'w',14.77,0,.25);T('لأنك..',430,365,28,'tw',14.86);
+ F(fig(270,620,.8,{woman:true}),'w',13.8,.04,.3);}
+// B7 15.42-19.11 he reads two lines, locks the phone, relaxes
+S(15.42,19.11);
+{F(fig(170,620,1,{arms:(sh)=>`M${sh[0]},${sh[1]} L${sh[0]+30},${sh[1]+20} L${sh[0]+55},${sh[1]-5} M${sh[0]},${sh[1]} L${sh[0]-22},${sh[1]+45}`}),'w',15.44,.04,.3);
+ F(phone(230,400,50,90),'w',15.6,.1,.25);
+ F(['M240,425 h30','M240,440 h25'],'r',16.0,.15,.2);
+ P('M235,410 L275,480 M275,410 L235,480','r',17.2,.25);
+ F([`M330,560 Q400,520 470,560`,'M350,560 V600 M450,560 V600'],'w',18.0,.1,.3);
+ T('Z',440,470,32,'tw',18.3);T('z',470,440,22,'tw',18.6);}
+// B8 19.11-20.86 because he knows everything in your heart
+S(19.11,20.86);
+{P(heart(270,470,3),'w',19.12,.5);
+ F([circ(320,420,40),'M348,448 L385,485'],'r',19.6,.1,.3);
+ F(['M225,455 h40','M225,475 h60','M225,495 h35'],'w',19.9,.1,.2);}
+// B9 20.86-24.41 when you go quietly silent, no blame, no drama
+S(20.86,24.41);
+{F(fig(170,620,1,{woman:true,arms:(sh)=>`M${sh[0]},${sh[1]} L${sh[0]-20},${sh[1]+45} M${sh[0]},${sh[1]} L${sh[0]+10},${sh[1]+15} L${sh[0]+2},${sh[1]-30}`}),'w',20.88,.04,.3);
+ P('M170,455 V478','r',21.5,.2);
+ F([bub(300,290,150,70,40)],'w',22.99,0,.25);P('M300,290 L450,360 M450,290 L300,360','r',23.3,.25);
+ F([circ(375,470,35),'M358,465 q8,-6 16,0 M380,465 q8,-6 16,0','M360,490 q15,-10 30,0'],'w',23.62,.05,.25);
+ P('M335,430 L415,510 M415,430 L335,510','r',23.95,.25);}
+// B10 24.41-25.30 his mind can't rest
+S(24.41,25.30);
+{F(['M-70,0 C-95,-10 -90,-55 -60,-60 C-55,-90 -15,-95 0,-75 C15,-95 55,-90 60,-60 C90,-55 95,-10 70,0 C80,30 50,55 25,45 C15,65 -15,65 -25,45 C-50,55 -80,30 -70,0 Z'].map(d=>d),'w',24.42,.1,.3,G(t=>'translate(270,440) scale(1.3)'));
+ DYN(t=>gear(240,430,26,8,t*4),'r',24.6,.2);DYN(t=>gear(305,455,18,7,-t*5),'r',24.7,.2);}
+// B11 25.30-28.24 he grabs his phone, opens the chat
+S(25.30,28.24);
+{F(fig(380,620,1,{arms:(sh)=>`M${sh[0]},${sh[1]} L${sh[0]-30},${sh[1]+20} L${sh[0]-55},${sh[1]-5} M${sh[0]},${sh[1]} L${sh[0]+22},${sh[1]+45}`}),'w',25.32,.04,.3);
+ F(phone(270,330,80,140),'w',25.61,.1,.3);
+ F([rrect(282,360,40,16,6),rrect(298,390,40,16,6)],'w',26.41,.2,.2);
+ P('M285,440 h20','r',26.9,.2);P('M315,440 h0.5','r',27.1,.1).p.style.strokeWidth=10;}
+// B12 28.24-31.89 why didn't she reply? what is she thinking?
+S(28.24,31.89);
+{const prof='M150,640 L150,585 C110,575 95,540 100,500 C105,455 140,425 185,425 C235,425 262,460 262,500 L276,525 L262,531 L264,552 L255,556 L258,575 C250,586 232,588 212,584 L212,640';
+ P(prof,'w',28.26,.6);
+ F([circ(300,400,14),circ(330,360,20)],'w',28.6,.15,.2);
+ F([rrect(330,250,170,90,30)],'w',28.81,0,.3);T('ليش ما ردت؟',415,305,26,'tw',28.95);
+ P(qmark(180,510,1.2),'r',29.4,.3);
+ P(qmark(420,400,1),'r',30.3,.25);P(qmark(470,440,.8),'r',30.6,.25);}
+// B13 31.89-33.93 silence is not punishment nor ignoring
+S(31.89,33.93);
+{F(['M110,500 L200,330','M200,330 l-20,-15 l40,-10 Z'],'w',31.9,.1,.3);
+ P('M80,350 L240,520 M240,350 L80,520','r',32.68,.25);
+ F([circ(390,430,65),'M362,420 h18 M400,420 h18','M372,465 h36'],'w',32.9,.08,.3);
+ P('M310,350 L470,510 M470,350 L310,510','r',33.48,.25);}
+// B14 33.93-37.67 respecting yourself more than explaining yourself
+S(33.93,37.67);
+{F(fig(200,630,1.15,{woman:true}),'w',33.95,.04,.3);
+ P('M170,410 L178,380 L192,400 L200,372 L208,400 L222,380 L230,410 Z','r',34.7,.4);
+ F([bub(320,330,150,70,40)],'w',36.05,0,.25);F(['M345,360 h100','M345,378 h70'],'w',36.2,.08,.15);
+ P('M320,330 L470,400 M470,330 L320,400','r',36.62,.25);}
+// B15 37.67-41.52 one calm word, then let your silence speak
+S(37.67,41.52);
+{F(fig(170,620,1,{woman:true}),'w',37.69,.04,.3);
+ F([bub(230,300,120,60,30)],'w',37.8,0,.25);T('تمام',290,340,30,'tw',38.0);
+ [0,1,2].forEach(i=>P(`M${230+i*28},${460-i*30} Q${270+i*40},${470} ${230+i*28},${480+i*30}`,'r',39.4+i*.3,.3));
+ T('...',420,480,60,'tr',40.4);}
+// B16 41.52-44.81 he comes to you, asks, tries to understand
+S(41.52,44.81);
+{F(fig(430,620,1,{woman:true}),'w',41.54,.04,.3);
+ const gm=G(t=>`translate(${130*ease((t-41.7)/1.3)},0)`);
+ FIG(t=>fig(130,620,1,t<43?{ph:t*7,walk:true}:{}),'w',41.6,4,gm,.05);
+ P(qmark(300,330,1.2),'r',43.04,.25);P(heart(360,300,.7),'r',44.0,.3);}
+// ---------- product
+const prod=document.getElementById('prod'),cta=document.getElementById('cta'),ringp=document.getElementById('ringp'),sub=document.getElementById('sub');
+ringp.setAttribute('d','M 70,621 C 90,583 450,581 472,619 C 486,647 420,657 270,657 C 120,657 52,647 70,621 C 86,597 200,589 300,589');
+const ringL=ringp.getTotalLength();ringp.style.strokeDasharray=ringL;
+// subtitles: chunks split on punctuation, max 5 words
+const CH=[];{let c=[];const flush=()=>{if(!c.length)return;if(c.length>6){const h=Math.ceil(c.length/2);CH.push(c.slice(0,h));CH.push(c.slice(h));}else CH.push(c);c=[];};
+ W.forEach((w,i)=>{c.push(i);const end=/[؟?.!]$/.test(w.w),comma=/[،:]$/.test(w.w);if(end||(comma&&c.length>=3)||c.length>=8)flush();});flush();}
+function hash(n){const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x);}
+let lastChunk=-1;
+function render(t){
+ for(const sc of scenes){const on=t>=sc.t0-.01&&t<sc.t1+.18;sc.g.style.display=on?'':'none';if(!on)continue;
+  const fi=cl((t-sc.t0)/.12),fo=1-cl((t-sc.t1)/.18);sc.g.style.opacity=Math.min(fi,fo);
+  const z=1+.04*cl((t-sc.t0)/(sc.t1-sc.t0));sc.g.setAttribute('transform',`translate(${sc.cx},${sc.cy}) scale(${z}) translate(${-sc.cx},${-sc.cy})`);
+  for(const f of sc.fx)f.g.setAttribute('transform',f.fn(t));
+  for(const it of sc.items){
+   if(it.txt){const k=cl((t-it.s)/.2);it.t.style.opacity=k;it.t.setAttribute('transform','');continue;}
+   const k=cl((t-it.s)/it.du);
+   if(it.dyn){if(t>=it.s+it.du){it.p.setAttribute('d',it.dyn(t));it.p.style.strokeDasharray=it.p.dataset.da||'none';it.p.style.strokeDashoffset=0;it.p.style.opacity=1;continue;}
+     it.p.setAttribute('d',it.dyn(it.s));it.len=it.p.getTotalLength()+2;}
+   if(!it.len)it.len=it.p.getTotalLength()+2;
+   if(it.p.style.strokeWidth==='18px'){it.p.style.opacity=k>0?1:0;it.p.style.strokeDasharray='none';continue;}
+   if(k>=1&&it.p.dataset.done){continue;}
+   it.p.style.strokeDasharray=it.len;it.p.style.strokeDashoffset=it.len*(1-ease(k));it.p.style.opacity=k<=0?0:1;}}
+ // mid product (19.6-21.1, left) + end
+ let pv=0,px=0,py=0,pw=0;
+ if(t>=27.3&&t<29.3){pv=Math.min(cl((t-27.3)/.2),1-cl((t-29.1)/.2));pw=125;px=12;py=290;}
+ if(t>=44.81){pv=cl((t-44.81)/.35);const k=ease((t-44.81)/.6);pw=320+30*k+5*Math.sin(t*2);px=270-pw/2;py=262+(1-k)*30;pw*=.92;px=270-pw/2;}
+ prod.style.opacity=pv;prod.style.width=pw+'px';prod.style.left=px+'px';prod.style.top=py+'px';
+ cta.style.opacity=cl((t-48.09)/.3);
+ ringp.style.strokeDashoffset=ringL*(1-ease((t-48.5)/.8));ringp.style.opacity=t>=48.5?1:0;
+ // subtitles
+ let ci=-1;for(let i=0;i<CH.length;i++)if(t>=W[CH[i][0]].t-.05)ci=i;
+ const show=ci>=0&&t<48.09;sub.style.opacity=show?1:0;
+ if(show){const html=CH[ci].map(i=>`<span class="${(t>=W[i].t-.03&&(i+1>=W.length||t<W[i+1].t-.03))?'on':''}">${W[i].w}</span>`).join(' ');if(html!==sub._h){sub.innerHTML=html;sub._h=html;}}
+}
+render(0);
+</script></body></html>

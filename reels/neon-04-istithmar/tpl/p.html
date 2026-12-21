@@ -1,0 +1,212 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@800&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;width:540px;height:960px;background:#000;overflow:hidden}
+#hook{position:absolute;top:112px;left:16px;right:16px;text-align:center;font-family:Almarai,sans-serif;font-weight:800;font-size:42px;line-height:1.35;color:#fff;direction:rtl}
+.red{color:#ff2d55}
+#sub{position:absolute;top:700px;left:24px;right:24px;text-align:center;font-family:Almarai,sans-serif;font-weight:800;font-size:29px;line-height:1.5;color:#fff;direction:rtl;
+ paint-order:stroke fill;-webkit-text-stroke:5px #000}
+#sub span.on{color:#ff2d55}
+svg{position:absolute;left:0;top:0}
+.w{stroke:#fff;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:url(#gw)}
+.r{stroke:#ff2d55;fill:none;stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round;filter:url(#gr)}
+.tw{fill:#fff;font-family:Almarai,sans-serif;font-weight:800;direction:rtl}
+.tr{fill:#ff2d55;font-family:Almarai,sans-serif;font-weight:800;direction:rtl}
+#prod{position:absolute;opacity:0;filter:drop-shadow(0 0 12px rgba(255,45,85,.45))}
+#cta{position:absolute;top:600px;left:10px;right:10px;text-align:center;font-family:Almarai,sans-serif;font-weight:800;font-size:32px;line-height:1.75;color:#fff;direction:rtl;opacity:0}
+</style></head><body>
+<div id="hook">الرجل يتمسك..<br><span class="red">باللي تعب عليها!</span></div>
+<svg width="540" height="960" viewBox="0 0 540 960">
+<defs>
+<filter id="gw" filterUnits="userSpaceOnUse" x="-700" y="-1000" width="1940" height="2960"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feComponentTransfer in="b" result="b2"><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="gr" filterUnits="userSpaceOnUse" x="-700" y="-1000" width="1940" height="2960"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/><feComponentTransfer in="b" result="b2"><feFuncA type="linear" slope=".6"/></feComponentTransfer><feMerge><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><g id="root" transform="translate(13.5,42) scale(.95)"></g></svg>
+<img id="prod" src="product.png">
+<div id="cta">كتاب <span class="red">سيكولوجية السيطرة</span><br>الرابط في البايو 👆</div>
+<svg width="540" height="960" viewBox="0 0 540 960"><path id="ringp" class="r" d=""/></svg>
+<div id="sub"></div>
+<script src="../voice2/w.js"></script>
+<script>
+const TOTAL=52.0;
+const NS='http://www.w3.org/2000/svg', root=document.getElementById('root');
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ease=x=>1-Math.pow(1-cl(x),3);
+const circ=(x,y,r)=>`M${x-r},${y} a${r},${r} 0 1,0 ${2*r},0 a${r},${r} 0 1,0 ${-2*r},0`;
+const rrect=(x,y,w,h,r)=>`M${x+r},${y} H${x+w-r} A${r},${r} 0 0 1 ${x+w},${y+r} V${y+h-r} A${r},${r} 0 0 1 ${x+w-r},${y+h} H${x+r} A${r},${r} 0 0 1 ${x},${y+h-r} V${y+r} A${r},${r} 0 0 1 ${x+r},${y} Z`;
+const heart=(x,y,s)=>`M${x},${y+15*s} C${x-40*s},${y-15*s} ${x-25*s},${y-45*s} ${x},${y-28*s} C${x+25*s},${y-45*s} ${x+40*s},${y-15*s} ${x},${y+15*s} Z`;
+const qmark=(x,y,s)=>`M${x-12*s},${y-20*s} C${x-12*s},${y-40*s} ${x+15*s},${y-40*s} ${x+15*s},${y-22*s} C${x+15*s},${y-8*s} ${x},${y-8*s} ${x},${y+6*s} M${x},${y+17*s} l0,0.5`;
+const gear=(cx,cy,r,n,a)=>{let d='';for(let i=0;i<n*2;i++){const r1=i%2?r:r*1.28;const a0=a+i*Math.PI/n,a1=a+(i+1)*Math.PI/n;
+  d+=(i?'L':'M')+(cx+r1*Math.cos(a0))+','+(cy+r1*Math.sin(a0))+' L'+(cx+r1*Math.cos(a1))+','+(cy+r1*Math.sin(a1))+' ';}return d+'Z '+circ(cx,cy,r*.35);};
+function fig(x,y,s,o={}){const d=o.dir||1,P=[];const hy=y-150*s;
+  P.push(circ(x,hy,19*s));
+  const hip=[x,y-58*s], sh=[x,y-118*s];
+  if(o.woman){P.push(`M${x-19*s},${hy-2*s} Q${x-31*s},${hy+30*s} ${x-16*s},${hy+44*s} M${x+19*s},${hy-2*s} Q${x+31*s},${hy+30*s} ${x+16*s},${hy+44*s}`);
+    P.push(`M${x},${y-131*s} L${x-30*s},${y-56*s} L${x+30*s},${y-56*s} Z`);}
+  else P.push(`M${x},${y-131*s} L${x},${y-58*s}`);
+  const ph=o.ph;let legs,arms;
+  if(ph==null){legs=`M${hip[0]-6*s},${hip[1]} L${x-14*s},${y} M${hip[0]+6*s},${hip[1]} L${x+14*s},${y}`;
+    arms=`M${sh[0]},${sh[1]} L${x-26*s},${y-72*s} M${sh[0]},${sh[1]} L${x+26*s},${y-72*s}`;}
+  else{const L=(a)=>{const k=[hip[0]+d*Math.sin(a)*30*s,hip[1]+Math.cos(a)*30*s];const b=a-(o.walk?.25:.9)*Math.max(0,-Math.sin(a))-.15;const f=[k[0]+d*Math.sin(b-.2)*30*s,k[1]+Math.cos(b-.2)*30*s];return `M${hip[0]},${hip[1]} L${k[0]},${k[1]} L${f[0]},${f[1]}`};
+    const A=o.walk?.45:.8; legs=L(Math.sin(ph)*A)+' '+L(-Math.sin(ph)*A);
+    const ar=(a)=>{const e=[sh[0]+d*Math.sin(a)*26*s,sh[1]+Math.cos(a)*26*s];const h=[e[0]+d*Math.sin(a+(o.walk?.2:1.2))*24*s,e[1]+Math.cos(a+(o.walk?.2:1.2))*24*s];return `M${sh[0]},${sh[1]} L${e[0]},${e[1]} L${h[0]},${h[1]}`};
+    arms=ar(-Math.sin(ph)*A)+' '+ar(Math.sin(ph)*A);}
+  if(o.arms)arms=o.arms(sh,s);
+  P.push(legs);P.push(arms);return P;}
+const scenes=[];let cur=null;
+function S(t0,t1,cx=270,cy=430){cur={t0,t1,cx,cy,g:document.createElementNS(NS,'g'),items:[],fx:[]};root.appendChild(cur.g);scenes.push(cur);return cur;}
+function P(d,c,s,du=.6,dyn=null,parent=null){const p=document.createElementNS(NS,'path');p.setAttribute('d',typeof d==='function'?d(s):d);p.setAttribute('class',c);
+  (parent||cur.g).appendChild(p);const it={p,s,du,dyn,len:0,c};cur.items.push(it);return it;}
+function F(arr,c,s,step=.08,du=.45,parent=null){return arr.map((d,i)=>P(d,c,s+i*step,du,null,parent));}
+function T(txt,x,y,size,c,s,parent=null){const t=document.createElementNS(NS,'text');t.textContent=txt;t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('font-size',size);
+  t.setAttribute('class',c);t.setAttribute('text-anchor','middle');(parent||cur.g).appendChild(t);cur.items.push({t,s,txt:true});return t;}
+function G(fn,parent=null){const g=document.createElementNS(NS,'g');(parent||cur.g).appendChild(g);cur.fx.push({g,fn});return g;}
+function DYN(fn,c,s,du=.5,parent=null){return P(fn(s),c,s,du,fn,parent);}
+function FIG(fn,c,s,n,parent=null,step=.06){for(let k=0;k<n;k++)DYN(t=>fn(t)[k],c,s+k*step,.4,parent);}
+const W=WT.map((w,i)=>({w,t:WS[i]}));const at=i=>W[i].t;
+
+// helpers for this reel
+const bub=(x,y,w,h,tx)=>rrect(x,y,w,h,16)+` M${x+tx},${y+h} l-8,22 l22,-22`;
+const phone=(x,y,w=80,h=140)=>[rrect(x,y,w,h,12),`M${x+w/2-8},${y+10} h16`];
+const coin=(x,y,r=22)=>[circ(x,y,r),`M${x},${y-r*.5} V${y+r*.5}`];
+const sofa=(x,y)=>[`M${x-90},${y} Q${x},${y-40} ${x+90},${y}`,`M${x-70},${y} V${y+40} M${x+70},${y} V${y+40}`];
+// B1 0-2.91 he holds on tight to the girl he worked hard for
+S(0,2.91);
+{F(fig(370,610,1,{woman:true}),'w',.05,.05,.3);
+ F(fig(170,610,1,{arms:(sh)=>`M${sh[0]},${sh[1]} L${sh[0]+55},${sh[1]+25} L${sh[0]+105},${sh[1]+20} M${sh[0]},${sh[1]} L${sh[0]-22},${sh[1]+45}`}),'w',.3,.05,.3);
+ P(heart(270,330,1.4),'r',1.0,.4);
+ F(['M150,640 l-10,-25 M170,645 l0,-28 M190,640 l10,-25'],'r',2.1,.1,.25);}
+// B2 2.91-5.41 and lets go of the one who came easily
+S(2.91,5.41);
+{F(fig(150,610,1,{woman:true}),'w',2.93,.04,.3);
+ const gm=G(t=>`translate(${150*ease((t-3.3)/2)},0)`);
+ FIG(t=>fig(300,610,1,{ph:t*7,walk:true}),'w',3.0,4,gm,.05);
+ P(heart(150,330,1),'w',3.4,.3);
+ P('M150,300 L140,320 L158,335 L146,355','r',4.29,.25);}
+// B3 5.41-6.92 in psychology
+S(5.41,6.92);
+{F(['M270,540 C230,515 180,515 130,530 V405 C180,390 230,390 270,415 Z','M270,540 C310,515 360,515 410,530 V405 C360,390 310,390 270,415 Z'],'w',5.43,.1,.35);
+ P('M235,300 C235,355 305,355 305,300 M270,280 V385 M252,385 H288','r',5.8,.35);}
+// B4 6.92-8.72 emotional investment technique
+S(6.92,8.72);
+{P(heart(270,470,2.2),'w',6.94,.4);
+ F(coin(270,455,26),'r',7.3,.1,.25);
+ P('M380,520 L380,330 M360,350 L380,330 L400,350','r',7.6,.3);
+ T('الاستثمار العاطفي',270,300,40,'tr',7.92);}
+// B5 8.72-11.99 the mind loves what it paid time and effort for
+S(8.72,11.99);
+{const prof='M150,640 L150,585 C110,575 95,540 100,500 C105,455 140,425 185,425 C235,425 262,460 262,500 L276,525 L262,531 L264,552 L255,556 L258,575 C250,586 232,588 212,584 L212,640';
+ P(prof,'w',8.74,.6);
+ P(heart(180,500,.9),'r',9.61,.3);
+ F([circ(380,380,50),'M380,350 V380 L400,395'],'w',11.3,.1,.3);
+ P('M380,470 C365,495 365,510 380,515 C395,510 395,495 380,470 Z','w',11.61,.3);}
+// B6 11.99-15.27 the more effort, the more precious
+S(11.99,15.27);
+{F(['M110,600 H450','M110,600 V300'],'w',12.0,.1,.25);
+ F([rrect(150,540,50,60,4),rrect(240,470,50,130,4),rrect(330,380,50,220,4)],'w',12.48,.25,.25);
+ P('M140,520 L230,440 L330,340 L400,280 M375,282 L400,280 L396,305','r',12.79,.5);
+ P('M355,300 l25,-30 l25,30 l-25,35 Z M355,300 h50','r',13.93,.35);
+ T('أغلى',220,330,38,'tr',13.93);}
+// B7 15.27-17.74 but you, from day one, initiate
+S(15.27,17.74);
+{F(fig(170,620,1,{woman:true,arms:(sh)=>`M${sh[0]},${sh[1]} L${sh[0]+30},${sh[1]+20} L${sh[0]+55},${sh[1]-5} M${sh[0]},${sh[1]} L${sh[0]-22},${sh[1]+45}`}),'w',15.29,.04,.3);
+ F(phone(225,400,50,90),'w',15.6,.1,.25);
+ F([bub(300,300,150,55,30)],'w',17.02,0,.25);T('صباح الخير',375,335,24,'tw',17.1);}
+// B8 17.74-19.90 send, plan, make up
+S(17.74,19.90);
+{F(fig(270,640,.8,{woman:true}),'w',17.76,.04,.3);
+ F(['M60,330 L180,290 L150,390 Z','M180,290 L120,350 L150,390'],'w',17.76,.1,.25);
+ F([rrect(210,270,120,110,10),'M210,300 H330','M240,260 V285 M300,260 V285','M240,330 h15 M285,330 h15 M240,355 h15'],'r',18.46,.06,.25);
+ P(heart(430,330,1.1),'w',19.18,.3);F(['M395,350 L465,310','M400,315 L460,350'],'r',19.4,.1,.2);}
+// B9 19.90-23.56 you became the one investing
+S(19.90,23.56);
+{F(fig(120,620,1,{woman:true,arms:(sh)=>`M${sh[0]},${sh[1]} L${sh[0]+45},${sh[1]+15} L${sh[0]+65},${sh[1]+10} M${sh[0]},${sh[1]} L${sh[0]+40},${sh[1]+35} L${sh[0]+62},${sh[1]+30}`}),'w',19.92,.04,.3);
+ F(fig(430,620,1),'w',20.1,.04,.3);
+ [0,1,2].forEach(i=>{const g=G(t=>`translate(${170*ease((t-(21.0+i*.6))/1.0)},${-20*Math.sin(Math.PI*cl((t-(21.0+i*.6))/1.0))})`);F(coin(200,480-i*8,20),'r',21.0+i*.6,.05,.2,g);});
+ P(heart(200,330,.9),'r',22.59,.3);}
+// B10 23.56-25.08 and he just receives
+S(23.56,25.08);
+{F(sofa(300,560),'w',23.58,.1,.3);
+ F(fig(300,560,.9,{arms:(sh)=>`M${sh[0]},${sh[1]} L${sh[0]+60},${sh[1]-10} M${sh[0]},${sh[1]} L${sh[0]-60},${sh[1]-10}`}),'w',23.6,.04,.3);
+ F([coin(170,590,16),coin(170,560,16),coin(170,530,16)],'r',24.07,.15,.15);
+ T('Z',400,400,30,'tw',24.4);}
+// B11 25.08-28.96 what he didn't work for is easy to leave
+S(25.08,28.96);
+{P(heart(150,350,1),'r',25.1,.3);
+ const gm=G(t=>`translate(${-160*ease((t-26.5)/2)},0)`);
+ FIG(t=>fig(330,620,1,t<26.5?{}:{ph:t*7,walk:true}),'w',25.2,4,gm,.05);
+ const gh=G(t=>`translate(0,${200*ease((t-26.6)/.6)})`);
+ P(heart(330,420,.7),'w',25.98,.3,null,gh);
+ P('M330,600 l-10,15 l15,10 l-8,15','r',27.25,.2);
+ F(coin(440,330,26),'w',27.86,.05,.2);P('M405,295 L475,365 M475,295 L405,365','r',28.1,.2);}
+// B12 28.96-30.99 the answer isn't to stop your love (product on the left)
+S(28.96,30.99);
+{P(heart(350,460,2.4),'r',28.98,.4);
+ F(['M330,420 V500','M370,420 V500'],'w',30.0,.1,.2);
+ P('M280,390 L420,530 M420,390 L280,530','r',30.57,.25);}
+// B13 30.99-33.94 give him a chance to work for you
+S(30.99,33.94);
+{F(['M90,620 H170 V560 H250 V500 H330 V440 H410 V380 H480'],'w',31.0,0,.4);
+ P(heart(445,320,1),'r',31.41,.3);
+ const gm=G(t=>{const k=ease((t-31.9)/1.6);return `translate(${240*k},${-180*k})`});
+ FIG(t=>fig(130,620,.8,{ph:t*7,walk:true}),'w',31.5,4,gm,.05);
+ [0,1].forEach(i=>P(`M${180+i*20},${520-i*12} q5,10 0,16`,'w',32.8+i*.2,.2,null,gm));}
+// B14 33.94-35.78 let him plan the outing
+S(33.94,35.78);
+{F(fig(170,620,1,{arms:(sh)=>`M${sh[0]},${sh[1]} L${sh[0]+30},${sh[1]+20} L${sh[0]+55},${sh[1]-5} M${sh[0]},${sh[1]} L${sh[0]-22},${sh[1]+45}`}),'w',33.96,.04,.3);
+ F([rrect(290,330,190,150,10),'M330,330 L360,480 M420,330 L400,480','M290,400 H480'],'w',34.4,.08,.3);
+ P('M380,420 C360,395 360,370 380,365 C400,370 400,395 380,420 Z M380,385 h0.5','r',34.88,.3);}
+// B15 35.78-37.40 he initiates asking
+S(35.78,37.40);
+{F(fig(170,620,1),'w',35.8,.04,.3);
+ F([bub(240,290,220,70,40)],'w',36.37,0,.25);T('شلونك اليوم؟',350,335,26,'tw',36.45);
+ F(phone(360,450,50,90),'w',36.0,.1,.2);}
+// B16 37.40-38.81 he makes up
+S(37.40,38.81);
+{F(fig(400,620,1,{woman:true}),'w',37.42,.04,.3);
+ F(fig(160,620,1,{arms:(sh)=>`M${sh[0]},${sh[1]} L${sh[0]+50},${sh[1]+5} L${sh[0]+90},${sh[1]-10} M${sh[0]},${sh[1]} L${sh[0]-22},${sh[1]+45}`}),'w',37.5,.04,.3);
+ P('M255,465 L280,410 M280,410 m-12,-12 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0','r',37.98,.3);}
+// B17 38.81-42.94 the more he gives, the more attached, afraid to lose you
+S(38.81,42.94);
+{F(fig(380,620,1,{woman:true}),'w',38.83,.04,.3);
+ F(fig(160,620,1),'w',38.9,.04,.3);
+ DYN(t=>heart(270,390,.6+.5*cl((t-39.25)/1.6)),'r',39.25,.3);
+ F(['M190,470 C230,500 300,500 345,470'],'r',40.1,0,.4);
+ P('M205,410 C198,422 198,430 205,433 C212,430 212,422 205,410 Z','w',41.48,.25);
+ T('بيخاف يخسرك',270,290,34,'tr',41.6);}
+
+// ---------- product
+const prod=document.getElementById('prod'),cta=document.getElementById('cta'),ringp=document.getElementById('ringp'),sub=document.getElementById('sub');
+ringp.setAttribute('d','M 70,621 C 90,583 450,581 472,619 C 486,647 420,657 270,657 C 120,657 52,647 70,621 C 86,597 200,589 300,589');
+const ringL=ringp.getTotalLength();ringp.style.strokeDasharray=ringL;
+// subtitles: chunks split on punctuation, max 5 words
+const CH=[];{let c=[];const flush=()=>{if(!c.length)return;if(c.length>6){const h=Math.ceil(c.length/2);CH.push(c.slice(0,h));CH.push(c.slice(h));}else CH.push(c);c=[];};
+ W.forEach((w,i)=>{c.push(i);const end=/[؟?.!]$/.test(w.w),comma=/[،:]$/.test(w.w);if(end||(comma&&c.length>=3)||c.length>=8)flush();});flush();}
+function hash(n){const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x);}
+let lastChunk=-1;
+function render(t){
+ for(const sc of scenes){const on=t>=sc.t0-.01&&t<sc.t1+.18;sc.g.style.display=on?'':'none';if(!on)continue;
+  const fi=cl((t-sc.t0)/.12),fo=1-cl((t-sc.t1)/.18);sc.g.style.opacity=Math.min(fi,fo);
+  const z=1+.04*cl((t-sc.t0)/(sc.t1-sc.t0));sc.g.setAttribute('transform',`translate(${sc.cx},${sc.cy}) scale(${z}) translate(${-sc.cx},${-sc.cy})`);
+  for(const f of sc.fx)f.g.setAttribute('transform',f.fn(t));
+  for(const it of sc.items){
+   if(it.txt){const k=cl((t-it.s)/.2);it.t.style.opacity=k;it.t.setAttribute('transform','');continue;}
+   const k=cl((t-it.s)/it.du);
+   if(it.dyn){if(t>=it.s+it.du){it.p.setAttribute('d',it.dyn(t));it.p.style.strokeDasharray=it.p.dataset.da||'none';it.p.style.strokeDashoffset=0;it.p.style.opacity=1;continue;}
+     it.p.setAttribute('d',it.dyn(it.s));it.len=it.p.getTotalLength()+2;}
+   if(!it.len)it.len=it.p.getTotalLength()+2;
+   if(it.p.style.strokeWidth==='18px'){it.p.style.opacity=k>0?1:0;it.p.style.strokeDasharray='none';continue;}
+   if(k>=1&&it.p.dataset.done){continue;}
+   it.p.style.strokeDasharray=it.len;it.p.style.strokeDashoffset=it.len*(1-ease(k));it.p.style.opacity=k<=0?0:1;}}
+ // mid product (19.6-21.1, left) + end
+ let pv=0,px=0,py=0,pw=0;
+ if(t>=28.96&&t<30.96){pv=Math.min(cl((t-28.96)/.2),1-cl((t-30.76)/.2));pw=125;px=12;py=290;}
+ if(t>=42.94){pv=cl((t-42.94)/.35);const k=ease((t-42.94)/.6);pw=320+30*k+5*Math.sin(t*2);px=270-pw/2;py=262+(1-k)*30;pw*=.92;px=270-pw/2;}
+ prod.style.opacity=pv;prod.style.width=pw+'px';prod.style.left=px+'px';prod.style.top=py+'px';
+ cta.style.opacity=cl((t-46.78)/.3);
+ ringp.style.strokeDashoffset=ringL*(1-ease((t-47.2)/.8));ringp.style.opacity=t>=47.2?1:0;
+ // subtitles
+ let ci=-1;for(let i=0;i<CH.length;i++)if(t>=W[CH[i][0]].t-.05)ci=i;
+ const show=ci>=0&&t<46.78;sub.style.opacity=show?1:0;
+ if(show){const html=CH[ci].map(i=>`<span class="${(t>=W[i].t-.03&&(i+1>=W.length||t<W[i+1].t-.03))?'on':''}">${W[i].w}</span>`).join(' ');if(html!==sub._h){sub.innerHTML=html;sub._h=html;}}
+}
+render(0);
+</script></body></html>
