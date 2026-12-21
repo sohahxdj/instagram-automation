@@ -9,3 +9,9 @@
 1 n9 n9-shahwa-v2 2026-12-19
 2 n9 n9-s2-bard 2026-12-19
 3 n9 n9-s3-buka 2026-12-19
+text-batch4/01-ex | مازال يفكر بالإكس؟
+text-batch4/02-khiyana | يخونك وهو جالس قدامك؟
+text-batch4/03-ma-yitzawaj | يحبك.. بس ما يبي يتزوجك
+text-batch4/04-ghair | «إنتي غير عن كل البنات»
+text-batch4/05-ba3d-alza3al | بعد الزعل.. لا ترسلين هالرسائل
+text-batch4/06-yiqarnich | يقارنك بغيرك؟

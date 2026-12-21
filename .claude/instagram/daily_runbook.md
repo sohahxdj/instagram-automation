@@ -72,3 +72,8 @@ Recipe (copy neon-02-ghumud folder → reels/neon-NN-<slug>):
 ## 2026-12-21 — USER: «ارسل الفيديوهات هنا اجدولهم بنفسي لا تعمل على متريكول»
 - Do NOT use Metricool for anything (no create/update/draft). Send TikTok videos to the user via SendUserFile with time, title and caption; she posts herself.
 - NOTE: posts created earlier are still scheduled in Metricool (text reels Dec21–26 10:00/15:00, neon Dec21 12:00/18:00). Left untouched per user.
+
+## 2026-12-21 — IG = TEXT REELS ONLY (user), daily auto task
+- Task trig_01EnRPwm7zeWxMgqyk49BHKR fires 12:00 Algeria daily: write+build 5 new text reels for tomorrow and schedule on Buffer (Dr. Maha IG channel only) WITHOUT asking.
+- Slots (Algeria / Gulf): 10:00/12:00, 14:00/16:00, 17:00/19:00, 20:00/22:00, 23:00/01:00. Skip slots within 1h of an existing post; respect Buffer cap 10.
+- No realistic/neon on IG for now. No Metricool.

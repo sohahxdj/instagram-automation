@@ -60,3 +60,13 @@ IG 14:15 wave (Dec19): Dec20 06:00 N5 6b2683817424fca923dd9827 | 08:00 ghira 6b2
 2026-12-20 07:46Z: Dec20 18:00 n9-s3-buka 6b2787deba690c34a12c0f20 (asset 6b2787ce7d05501a253c05ec; dark clips 4708/4422 replaced by 4700/48854) | 22:00 04-dala3 6b2787ee544619e160f051a7. Next wave send_later 14:20 Algeria (trig_016iyX1eW8rAJN1HJQCR22GQ) for 05,06,07.
 2026-12-20 08:54 Algeria peak test: IG 10:00 n9-shahwa-v2 | 18:00 n9-s2-bard | 20:00 n9-s3-buka; mahwoos 10->14:00, 03-tajahul 20->16:00. 12:00 rasail and 22:00 04-dala3 unchanged.
 2026-12-20 13:21Z wave: Dec21 00:00 05-3ashiqa 6b27d637c7a6e541bd39e1b7 | 02:00 06-layl 6b27d63ac7a6e541bd39e37b | 04:00 07-kizba 6b27d63e544619e1600d7244. text-batch3 IG queue complete; no further wave.
+
+== 2026-12-21 IG text-batch4 (Buffer, Algeria +01:00 / Gulf +03:00) ==
+14:00 / 16:00  01-ex            post 6b291cb25697d6cc9218285e
+16:00 / 18:00  02-khiyana       post 6b291cb55697d6cc921828a6
+18:00 / 20:00  03-ma-yitzawaj   post 6b291cb95697d6cc92182ad9
+20:00 / 22:00  04-ghair         post 6b291cbca7e62a45ca767dd4
+22:00 / 00:00  05-ba3d-alza3al  post 6b291cc0a7e62a45ca767def
+Dec22 00:00 / 02:00  06-yiqarnich  post 6b291cc35697d6cc92182c30
+Dec23 16:00 cine23-shahwa (realistic) 6b26f418544619e160c0fb0d -> moved to DRAFT (IG = text only for now)
+Daily trigger trig_01EnRPwm7zeWxMgqyk49BHKR @12:00 Algeria: builds 5 text reels for tomorrow, slots 10/14/17/20/23 Algeria.
