@@ -1,0 +1,107 @@
+{
+ "total": 41.26,
+ "segs": [
+  {
+   "i": 0,
+   "t0": 0.3,
+   "t1": 1.46,
+   "say": "He left you on read."
+  },
+  {
+   "i": 1,
+   "t0": 1.68,
+   "t1": 3.7800000000000002,
+   "say": "And now your brain won't let it go."
+  },
+  {
+   "i": 2,
+   "t0": 4.0,
+   "t1": 4.74,
+   "say": "That's not love."
+  },
+  {
+   "i": 3,
+   "t0": 4.96,
+   "t1": 5.51,
+   "say": "It's a loop."
+  },
+  {
+   "i": 4,
+   "t0": 5.96,
+   "t1": 8.39,
+   "say": "Psychologists call it the Zeigarnik effect."
+  },
+  {
+   "i": 5,
+   "t0": 8.61,
+   "t1": 11.469999999999999,
+   "say": "Your mind keeps replaying anything left unfinished."
+  },
+  {
+   "i": 6,
+   "t0": 11.69,
+   "t1": 15.87,
+   "say": "And an unanswered text is the most unfinished thing there is."
+  },
+  {
+   "i": 7,
+   "t0": 16.09,
+   "t1": 17.11,
+   "say": "So here's the move."
+  },
+  {
+   "i": 8,
+   "t0": 17.56,
+   "t1": 19.99,
+   "say": "Don't reply for seventy-two hours."
+  },
+  {
+   "i": 9,
+   "t0": 20.21,
+   "t1": 21.96,
+   "say": "Day one, the urge peaks."
+  },
+  {
+   "i": 10,
+   "t0": 22.18,
+   "t1": 23.96,
+   "say": "Day two, the fog clears."
+  },
+  {
+   "i": 11,
+   "t0": 24.18,
+   "t1": 26.06,
+   "say": "Day three, you're the one choosing."
+  },
+  {
+   "i": 12,
+   "t0": 26.28,
+   "t1": 28.650000000000002,
+   "say": "But the pause is only half the secret."
+  },
+  {
+   "i": 13,
+   "t0": 29.1,
+   "t1": 31.55,
+   "say": "The other half is what you send on day three."
+  },
+  {
+   "i": 14,
+   "t0": 31.770000000000003,
+   "t1": 34.32,
+   "say": "I wrote a hundred and twenty of those texts."
+  },
+  {
+   "i": 15,
+   "t0": 34.540000000000006,
+   "t1": 37.27,
+   "say": "Calm. Short. Impossible to ignore."
+  },
+  {
+   "i": 16,
+   "t0": 37.49000000000001,
+   "t1": 41.040000000000006,
+   "say": "It's called the Cold Reply Kit. The link is in my bio."
+  }
+ ]
+}
