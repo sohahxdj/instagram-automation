@@ -77,3 +77,11 @@ Recipe (copy neon-02-ghumud folder → reels/neon-NN-<slug>):
 - Task trig_01EnRPwm7zeWxMgqyk49BHKR fires 12:00 Algeria daily: write+build 5 new text reels for tomorrow and schedule on Buffer (Dr. Maha IG channel only) WITHOUT asking.
 - Slots (Algeria / Gulf): 10:00/12:00, 14:00/16:00, 17:00/19:00, 20:00/22:00, 23:00/01:00. Skip slots within 1h of an existing post; respect Buffer cap 10.
 - No realistic/neon on IG for now. No Metricool.
+
+## TEXT REEL STRUCTURES (user 2026-12-21: «ليس فقط هيكل ❌✅ بل أيضاً مثل المثال»)
+Same engine (studio/text_reel.py, maroon bg, white pill title). Rotate structures; daily 5 = 
+- 2 × NUMBERED LONG (best performer: 02-la-tuqadmin 275.8K, 04-yilahiqha 45.6K on TikTok): title ending ":" or "!!", intro line, ١- ٢- ٣- each with 2–3 explanation lines, end "والطريقة الرابعة السرية... بكتابي «سيكولوجية السيطرة»". Templates: reels/text-batch2/04-yilahiqha.txt, 02-la-tuqadmin.txt
+- 1 × STORY/ANALOGY → «الإجابة:» (text-batch2/03-yikhtafi-yirja3.txt) or CONTRAST (text-batch2/05-al-aghniya.txt)
+- 1 × SHORT COUPLETS, no emoji (text-batch1/08-yitmana-radhak.txt — the example the user sent)
+- 1 × ❌×3 / ✅×3 (text-batch4/01-ex.txt)
+Never two of the same structure back-to-back in the schedule.
