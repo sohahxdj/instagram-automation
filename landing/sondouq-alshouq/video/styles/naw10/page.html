@@ -1,5 +1,5 @@
 <!doctype html><html dir="rtl"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600;700&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600;700&family=Aref+Ruqaa:wght@700&display=block" rel="stylesheet">
 <style>
 html,body{margin:0;width:540px;height:960px;overflow:hidden;background:#000;font-family:'IBM Plex Sans Arabic',sans-serif}
 #bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.42) saturate(.85) sepia(.15);transform-origin:50% 45%}
@@ -11,15 +11,34 @@ html,body{margin:0;width:540px;height:960px;overflow:hidden;background:#000;font
 #txt span{display:inline-block;white-space:pre}
 #num{font-size:24px;width:44px;height:44px;line-height:45px}
 #h{position:absolute;bottom:34px;left:0;right:0;text-align:center;color:rgba(255,255,255,.55);font:600 10px 'IBM Plex Sans Arabic';letter-spacing:.5px;direction:ltr}
+
+#brand{position:absolute;top:44px;left:0;right:0;text-align:center;font:700 21px 'Aref Ruqaa',serif;color:#E9C98B;letter-spacing:.5px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+#brand:before,#brand:after{content:'';display:inline-block;width:26px;height:1px;background:linear-gradient(90deg,transparent,#E9C98B);vertical-align:middle;margin:0 9px}
+#brand:after{background:linear-gradient(270deg,transparent,#E9C98B)}
+#stage{position:absolute;left:0;right:0;top:500px;height:360px;perspective:900px;display:flex;justify-content:center;opacity:0}
+#ipad{position:relative;width:236px;height:312px;border-radius:22px;background:linear-gradient(145deg,#3a3a40,#101013 55%,#26262b);padding:9px;box-sizing:border-box;transform-style:preserve-3d;
+ box-shadow:0 0 0 1.2px #8e8e96 inset,0 0 0 2px #1c1c20,0 30px 45px -12px rgba(0,0,0,.85),0 0 60px rgba(233,201,139,.18)}
+#ipad .scr{width:100%;height:100%;border-radius:12px;overflow:hidden;position:relative;background:#000}
+#ipad .scr img{width:100%;height:100%;object-fit:cover;display:block}
+#ipad .gl{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.28) 45%,rgba(255,255,255,0) 60%);background-size:300% 100%}
+#ipad .cam{position:absolute;top:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#2c3a4a;box-shadow:0 0 0 1px #111}
+#ipad .edge{position:absolute;top:2%;bottom:2%;right:-5px;width:6px;border-radius:0 6px 6px 0;background:linear-gradient(90deg,#55555c,#1a1a1d);transform:rotateY(90deg);transform-origin:left}
+#shadow{position:absolute;bottom:6px;left:50%;width:200px;height:20px;margin-left:-100px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.55),rgba(0,0,0,0) 70%)}
 </style></head><body><div id="bg"></div><div id="vig"></div>
-<div id="box"><div id="num"></div><div id="txt"></div></div><div id="h">@sandouq.alshouq</div>
+<div id="box"><div id="num"></div><div id="txt"></div></div><div id="brand">صندوق الشوق</div><div id="stage"><div id="ipad"><div class="edge"></div><div class="scr"><img src="product.png"><div class="gl"></div></div><div class="cam"></div></div><div id="shadow"></div></div><div id="h">@sandouq.alshouq</div>
 <script>
 const Q=new URLSearchParams(location.search); let C,W;
 const AR='٠١٢٣٤٥٦٧٨٩';
 async function init(){C=await (await fetch(Q.get('c'))).json(); window.TOTAL=C.duration+0.6;
- document.getElementById('bg').style.backgroundImage=`url(${Q.get('bg')})`;}
+ document.getElementById('bg').style.backgroundImage=`url(${Q.get('bg')})`;
+ window.CTA=TOTAL+9; for(const c of C.chunks) for(const w of c.w) if(w.s.includes('صندوق')&&CTA>TOTAL){CTA=w.t-0.25}}
 const cl=x=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-x,3);
 window.render=function(t){
+ const st=document.getElementById('stage'),ip=document.getElementById('ipad'),gl=ip.querySelector('.gl'),u=t-CTA;
+ if(u<0){st.style.opacity=0}else{const p=ease(cl(u/1.1)), f=u>1.1?Math.sin((u-1.1)*1.6):0;
+  st.style.opacity=p; st.style.transform=`translateY(${(1-p)*70}px) scale(${0.82+0.18*p})`;
+  ip.style.transform=`rotateX(${10-4*p+2*f}deg) rotateY(${-38*(1-p)-10+7*f}deg) rotateZ(${(1-p)*-6}deg) translateY(${-5*Math.sin(u*2)}px)`;
+  gl.style.backgroundPosition=`${100-cl((u-0.6)/1.4)*200}% 0`}
  document.getElementById('bg').style.transform=`scale(${1+0.06*t/TOTAL})`;
  const N=document.getElementById('num'),X=document.getElementById('txt');
  let i=-1; C.chunks.forEach((c,k)=>{if(c.t0<=t+0.12)i=k}); const ch=C.chunks[i];
