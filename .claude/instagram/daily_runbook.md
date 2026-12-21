@@ -89,3 +89,8 @@ Never two of the same structure back-to-back. UPDATE: user wants strict ALTERNAT
 ## RE-POSTS of winners (user 2026-12-21)
 - reels/winners.txt = top text reels. One repost/day at 17:00 Algeria (19:00 Gulf), >=7 days gap.
 - NEVER the same video: redesign = reworded title + light line edits + new skin via `TR_THEME=black|navy|plum|emerald python3 studio/text_reel.py ...` (default maroon = original look). Rotate skins; save the edited txt under reels/reposts/.
+
+## 2026-12-21 — IG DAILY PROGRAM (user): carousel → text reel A → carousel → text reel B
+- Slots Algeria/Gulf: 10:00/12:00 C, 14:00/16:00 A (❌✅), 18:00/20:00 C, 21:00/23:00 B (example-style).
+- Carousels: studio/carousel_tpl2.py (clone of the user's «لا تلاحقين الرجل البارد» carousel). New sets via reels/carousel-<slug>/set.json. Buffer: images in order, instagram type "post".
+- Hooks from the user go to reels/carousel-hooks.txt (used first). No invented client names/numbers.

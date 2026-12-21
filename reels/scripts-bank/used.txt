@@ -18,3 +18,4 @@ text-batch4/06-yiqarnich | يقارنك بغيرك؟
 text-batch5/01-la-tqulinha | ٣ أشياء لا تقولينها للرجل أبداً..
 text-batch5/02-yikhaf-yikhsarich | كيف تخلين الرجل يخاف يخسرك..
 text-batch5/03-ahtaj-waqt | لو قال لك «أحتاج وقت أفكر»..
+text-batch5/04-yibni-mustaqbal | الرجل اللي ناوي يتزوجك..

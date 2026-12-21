@@ -153,7 +153,9 @@ SETS = {
 }
 
 if __name__ == "__main__":
-    out = sys.argv[1]; os.makedirs(out, exist_ok=True); C = SETS[os.path.basename(out.rstrip("/")).replace("carousel-", "")]
+    out = sys.argv[1]; os.makedirs(out, exist_ok=True); key = os.path.basename(out.rstrip("/")).replace("carousel-", "")
+    import json
+    C = json.load(open(f"{out}/set.json", encoding="utf-8")) if os.path.exists(f"{out}/set.json") else SETS[key]   # new sets: set.json {cover:[white,red], cy3, slides:[[...]], prod}
     T = TOTAL = len(C["slides"]) + 2
     S = [cover(*C["cover"])]
     for i, paras in enumerate(C["slides"]):

@@ -1,0 +1,1 @@
+# Carousel hooks sent by the user — the daily task uses these first and marks used ones with [USED]

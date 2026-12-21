@@ -76,3 +76,10 @@ Daily trigger trig_01EnRPwm7zeWxMgqyk49BHKR @12:00 Algeria: builds 5 text reels 
 00:00 Alg 6b291cc3… -> text-batch5/03-ahtaj-waqt (B story)
 Today order: A 01-ex, B, A 03-ma-yitzawaj, B, A 05-ba3d-alza3al, B.  => Dec22 starts with A.
 Backlog A (unscheduled): text-batch4/02-khiyana, 04-ghair, 06-yiqarnich
+
+== 2026-12-22 NEW PROGRAM (user): carousel / reel A / carousel / reel B ==
+10:00 Alg / 12:00 Gulf  C carousel-tihibni          post 6b2968137a792a6c599d6cfd
+14:00 / 16:00           A text-batch4/02-khiyana    post 6b29681cbed1ad5fc9f7a127
+18:00 / 20:00           C carousel-rad-saree        post 6b29682541d6af49db6ac190
+21:00 / 23:00           B text-batch5/04-yibni-mustaqbal post 6b29684ebed1ad5fc9f7c741
+Backlog: carousel-aghlat-zaal (C), text-batch4/04-ghair, 06-yiqarnich (A)
