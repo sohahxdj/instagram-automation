@@ -85,3 +85,7 @@ Same engine (studio/text_reel.py, maroon bg, white pill title). Rotate structure
 - 1 × SHORT COUPLETS, no emoji (text-batch1/08-yitmana-radhak.txt — the example the user sent)
 - 1 × ❌×3 / ✅×3 (text-batch4/01-ex.txt)
 Never two of the same structure back-to-back. UPDATE: user wants strict ALTERNATION A (❌✅) / B (example-style: numbered, story, couplets).
+
+## RE-POSTS of winners (user 2026-12-21)
+- reels/winners.txt = top text reels. One repost/day at 17:00 Algeria (19:00 Gulf), >=7 days gap.
+- NEVER the same video: redesign = reworded title + light line edits + new skin via `TR_THEME=black|navy|plum|emerald python3 studio/text_reel.py ...` (default maroon = original look). Rotate skins; save the edited txt under reels/reposts/.
