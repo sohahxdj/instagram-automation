@@ -1,0 +1,11 @@
+# Top text reels to RE-POST (user 2026-12-21: «أعيد نشر الريلزات النصية اللي حققت مشاهدات عالية كل مرة»)
+# Rule: >=7 days since last post (data: «خذيه على قد عقله» 15.6K on 12-18 but only 4.8K when reposted 12-20).
+# Re-render from the .txt (fresh file), same text; new caption hook line. Update last_posted after scheduling.
+# path | IG views | TikTok views | last_posted (IG)
+text-batch1/01-yit3allaq      | 54739 |        | 2026-12-18
+text-batch2/01-ala-qad-aqla   | 15609 |        | 2026-12-20
+text-batch2/02-la-tuqadmin    | 13113 | 275800 | 2026-12-19
+text-batch2/04-yilahiqha      | 12806 | 45600  | 2026-12-19
+text-batch1/11-yishtaq        | 10324 |        | 2026-12-19
+text-batch3/05-3ashiqa        |  9440 |        | 2026-12-20
+text-batch2/03-yikhtafi-yirja3|  7716 | 13100  | 2026-12-19
