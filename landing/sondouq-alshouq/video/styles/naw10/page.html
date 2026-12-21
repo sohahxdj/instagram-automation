@@ -4,10 +4,12 @@
 html,body{margin:0;width:540px;height:960px;overflow:hidden;background:#000;font-family:'IBM Plex Sans Arabic',sans-serif}
 #bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.42) saturate(.85) sepia(.15);transform-origin:50% 45%}
 #vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(0,0,0,0) 35%,rgba(0,0,0,.55) 100%)}
-#box{position:absolute;left:40px;right:40px;top:50%;transform:translateY(-50%);text-align:center}
+#box{position:absolute;left:40px;right:40px;top:43%;transform:translateY(-50%);text-align:center}
 #num{display:none;margin:0 auto 10px;width:40px;height:40px;border-radius:50%;background:#F6CF45;color:#2a2116;font-weight:700;font-size:22px;line-height:41px}
-#txt{color:#fff;font-weight:700;font-size:22px;line-height:1.55;text-shadow:0 1px 6px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.6)}
+#txt{color:#fff;font-weight:700;font-size:25px;line-height:1.6;text-shadow:0 1px 6px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.6)}
 #txt .y{color:#F6CF45}
+#txt span{display:inline-block;white-space:pre}
+#num{font-size:24px;width:44px;height:44px;line-height:45px}
 #h{position:absolute;bottom:34px;left:0;right:0;text-align:center;color:rgba(255,255,255,.55);font:600 10px 'IBM Plex Sans Arabic';letter-spacing:.5px;direction:ltr}
 </style></head><body><div id="bg"></div><div id="vig"></div>
 <div id="box"><div id="num"></div><div id="txt"></div></div><div id="h">@sandouq.alshouq</div>
@@ -16,12 +18,19 @@ const Q=new URLSearchParams(location.search); let C,W;
 const AR='٠١٢٣٤٥٦٧٨٩';
 async function init(){C=await (await fetch(Q.get('c'))).json(); window.TOTAL=C.duration+0.6;
  document.getElementById('bg').style.backgroundImage=`url(${Q.get('bg')})`;}
+const cl=x=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-x,3);
 window.render=function(t){
  document.getElementById('bg').style.transform=`scale(${1+0.06*t/TOTAL})`;
- let ch=C.chunks.filter(c=>c.t0<=t+0.05).pop(); const N=document.getElementById('num'),X=document.getElementById('txt');
+ const N=document.getElementById('num'),X=document.getElementById('txt');
+ let i=-1; C.chunks.forEach((c,k)=>{if(c.t0<=t+0.12)i=k}); const ch=C.chunks[i];
  if(!ch){X.innerHTML='';N.style.display='none';return}
- N.style.display=ch.n?'block':'none'; if(ch.n)N.textContent=AR[ch.n];
- X.innerHTML=ch.w.filter(w=>w.t<=t+0.05).map(w=>w.y?`<span class="y">${w.s}</span>`:w.s).join(' ');
+ const nx=C.chunks[i+1], end=nx?nx.t0-0.12:TOTAL+1, out=cl((t-(end-0.22))/0.22);
+ X.style.opacity=1-out; X.style.transform=`translateY(${-8*ease(out)}px)`;
+ const sameN=i>0&&C.chunks[i-1].n===ch.n&&ch.n;
+ if(ch.n){N.style.display='block';N.textContent=AR[ch.n];const p=sameN?1:ease(cl((t-ch.t0+0.12)/0.35));
+  N.style.opacity=p*(nx&&nx.n===ch.n?1:1-out);N.style.transform=`scale(${0.6+0.4*p})`}else N.style.display='none';
+ X.innerHTML=ch.w.map(w=>{const p=ease(cl((t-w.t+0.12)/0.38));
+  return `<span class="${w.y?'y':''}" style="opacity:${p};transform:translateY(${(1-p)*10}px);filter:blur(${(1-p)*4}px)">${w.s}</span>`}).join(' ');
 };
 window.READY=init();
 </script></body></html>
