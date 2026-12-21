@@ -7,7 +7,7 @@ const settle = (t, k = 4.2) => Math.exp(-k * Math.max(0, t)); // 1 -> 0, long ex
 const stage = document.getElementById('stage'), scenes = [];
 // scene: {a,b,bg,cam(t)->{x,y,s,r},build(S)}
 function scene(o) {
-  const el = $('div', 'scene', stage); const S = { ...o, el, layers: [], items: [] };
+  const el = $('div', 'scene', stage); const S = { ...o, el, layers: [], items: [], hooks: [] };
   if (o.bg) { S.bgEl = $('div', 'bg', el); S.bgEl.style.backgroundImage = `url(img/${o.bg}.jpg)`; }
   S.layer = z => { const l = $('div', 'lay', el); const L = { el: l, z }; S.layers.push(L); return L; };
   const reg = (L, e, fn, base) => { S.items.push({ e, fn, base }); return e; };
@@ -34,7 +34,7 @@ function draw(S, t) {
   const f = S.fx ? S.fx(t) : {}; let b = f.b || 0;
   if (S.pulseOut !== 0) b = Math.max(b, 12 * ei((t - (S.b - .1)) / .1)); if (S.pulseIn !== 0) b = Math.max(b, 12 * (1 - cl((t - S.a) / .12)));
   S.el.style.filter = b > .4 ? `blur(${b.toFixed(1)}px)` : ''; S.el.style.opacity = f.o ?? 1; S.el.style.clipPath = f.clip || '';
-  S.update && S.update(t);
+  S.update && S.update(t); S.hooks.forEach(h => h(t));
 }
 // liquid iris: wobbly polygon + glowing blurred rim
 function iris(t, t0, d, cx = 540, cy = 960) { const p = cl((t - t0) / d); if (p >= 1) return {}; const R = 1300 * p ** 1.6; const pts = [];
@@ -59,3 +59,13 @@ const zig = (n, c) => `<path d="M0 0 ${Array.from({ length: n }, (_, i) => `l22 
 const stripes = (r, c) => `<clipPath id="sc${r}"><circle r="${r}"/></clipPath><g clip-path="url(#sc${r})">${Array.from({ length: Math.ceil(r / 7) }, (_, i) => `<rect x="${-r + i * 14}" y="${-r}" width="5" height="${2 * r}" fill="${c}"/>`).join('')}</g>`;
 // shrink any word wider than its safe width (call once fonts are ready)
 function fitWords() { document.querySelectorAll('.w[data-fit]').forEach(d => { const w = d.offsetWidth; if (w > +d.dataset.fit) d.style.fontSize = parseFloat(d.style.fontSize) * d.dataset.fit / w + 'px'; }); }
+const shardsBurst = (S, L, x, y, t0, n = 14, col = i => i % 4 ? ['#e9e9ea', '#9a9a9d', '#55555a'][i % 3] : '#a10a1a') => { for (let i = 0; i < n; i++) { const a = i / n * 6.283 + .3 * (i % 3), v = 700 + (i * 137) % 700, z = 40 + (i * 53) % 90; S.svg(L, x, y, 10, 10, `<path d="M0 ${-z} L${z * .5} ${z * .3} L${-z * .35} ${z * .6}Z" fill="${col(i)}"/>`, t => { const u = t - t0; return { o: u > 0 && u < 1.6 ? 1 : 0, x: Math.cos(a) * v * eo(u / 1.1) * .9, y: Math.sin(a) * v * eo(u / 1.1) * .9 + 500 * u * u, r: 260 * u * (i % 2 ? 1 : -1), s: 1.1 }; }); } };
+const cracks = (R, c = '#111') => Array.from({ length: 11 }, (_, i) => { const a = i * .571 + (i % 2) * .16; let x = 0, y = 0, d = 'M0 0'; for (let k = 1; k <= 4; k++) { const q = a + (k % 2 ? .16 : -.13) * ((i % 3) - 1 || 1); x = Math.cos(q) * R * k / 4; y = Math.sin(q) * R * 1.5 * k / 4; d += `L${x.toFixed(0)} ${y.toFixed(0)}`; } return `<path d="${d}" stroke="${c}" stroke-width="${5 - (i % 3)}" fill="none"/>`; }).join('') + `<path d="M-40 -60 L30 -80 L70 -10 L40 60 L-50 50Z" fill="none" stroke="${c}" stroke-width="3"/>`;
+const scribble = (w, h, c, sw = 10) => `<path class="ds" pathLength="1" d="M${w * .52} ${-h * .1} C${w * .55} ${-h * .62} ${-w * .5} ${-h * .66} ${-w * .53} 0 C${-w * .55} ${h * .6} ${w * .5} ${h * .62} ${w * .54} ${-h * .04} C${w * .5} ${-h * .5} ${-w * .2} ${-h * .58} ${-w * .46} ${-h * .3}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="1"/>`;
+// hand-drawn circle that draws itself at t0
+const circ = (S, L, x, y, w, h, t0, c = '#ff2433', t1 = 1e9, sw = 11) => { const e = S.svg(L, x, y, 10, 10, scribble(w, h, c, sw), t => ({ o: t > t0 && t < t1 ? 1 : 0, r: 1.5 * Math.sin(t * 5) })); const p = e.querySelector('.ds'); S.hooks.push(t => p.style.strokeDashoffset = 1 - eio((t - t0) / .42)); return e; };
+const product = (S, L, x, y, w, t0) => { const sh = $('div'); sh.style.cssText = `width:${w * .88}px;height:${w * .14}px;border-radius:50%;background:rgba(0,0,0,.5);filter:blur(34px)`; S.add(L, sh, { x: x + 10, y: y + w * .41 }, t => ({ o: cl((t - t0) / .3) })); const p = $('img'); p.src = 'img/product.png'; p.style.width = w + 'px'; return S.add(L, p, { x, y }, t => ({ s: .7 + .3 * back((t - t0) / .55), o: cl((t - t0) / .12), r: 1.3 * Math.sin(t * 1.8), y: 9 * Math.sin(t * 1.9) })); };
+const tagBox = (S, L, tx, x, y, size, t0, bg = '#8f0716', fg = '#fff', r = -2, t1 = 1e9) => { const d = $('div', 'w'); d.innerHTML = tx; d.style.cssText = `font-size:${size}px;background:${bg};color:${fg};padding:4px ${size * .5}px ${size * .16}px`; return S.add(L, d, { x, y, r }, t => ({ s: back((t - t0) / .3), o: cl((t - t0) / .06) * (1 - cl((t - t1) / .1)) })); };
+const smoke = (S, L, w = 1800) => { const s = $('img'); s.src = 'img/smoke.png'; s.style.width = w + 'px'; S.add(L, s, { x: 0, y: 0 }, t => ({ r: 4 * t, x: 40 * Math.sin(t) })); };
+const swing = (t, a, f, p = 0) => a * Math.sin(t * f + p);
+const start = () => document.fonts.load('700 100px M', 'سيكولوجية').then(() => { fitWords(); render(0); });

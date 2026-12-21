@@ -15,12 +15,17 @@ t = T(.5); kick = np.sin(2 * np.pi * (46 * t + 9 * (1 - np.exp(-t * 28)))) * np.
 t = T(.22); clap = flt(rng.standard_normal(len(t)), [900, 5200], 'band') * (np.exp(-t * 26) + .6 * np.exp(-np.abs(t - .012) * 300))
 t = T(.05); hat = flt(rng.standard_normal(len(t)), 7500, 'high') * np.exp(-t * 90)
 t = T(.03); tick = np.sin(2 * np.pi * 2300 * t) * np.exp(-t * 220) + .4 * np.sin(2 * np.pi * 3900 * t) * np.exp(-t * 300)
-bpm = 104; b = 60 / bpm; roots = [38, 38, 34, 36]  # D D Bb C minor mood
+soft = ev.get('mood') == 'soft'; bpm = 72 if soft else 104; b = 60 / bpm; roots = [38, 38, 34, 36]  # D D Bb C minor mood
 drop = ev.get('drop', [])
 quiet = lambda s: any(a <= s < z for a, z in drop)
 for i in range(int(dur / b * 4)):
     s = i * b / 4; st = i % 16; bar = (i // 16) % 4
     if quiet(s): continue
+    if soft:
+        if st in (0, 1): add(mus, s, kick, .3 if st == 0 else .17)
+        if st % 4 == 0 or st == 14:  # felt piano
+            m = roots[bar] + 24 + {0: 12, 4: 7, 8: 15, 12: 10, 14: 14}[st]; t = T(2.6); x = sum(np.sin(2 * np.pi * f(m) * k * t) * np.exp(-t * (1.3 + k * .9)) / k ** 1.7 for k in range(1, 8)) * np.minimum(1, t / .006); add(mus, s, flt(x, 2600), .13, .25 if st % 8 else -.25)
+        continue
     if st in (0, 6, 10): add(mus, s, kick, .55)
     if st in (4, 12): add(mus, s, clap, .2)
     if st % 2 == 0: add(mus, s, hat, .07, .3 if st % 4 else -.3)

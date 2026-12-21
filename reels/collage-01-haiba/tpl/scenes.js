@@ -1,5 +1,5 @@
 const TOTAL = 33.0, K = '#19191c', D = '#8f0716';
-const swing = (t, a, f, p = 0) => a * Math.sin(t * f + p);
+
 // A 0-1.06: three small words on black, red -> white, whip out left
 scene({ a: 0, b: 1.08, bg: 'dark', pulseIn: 0, pulseOut: 0, cam: t => ({ s: 1.06 - .05 * t }), mv: t => t > .9 ? 9000 : 0, build(S) {
   const f = S.layer(0), fl = $('div'); fl.style.cssText = 'width:1500px;height:2300px;background:radial-gradient(ellipse at 50% 45%,#b1000f,#3a0005 60%,#000)'; S.add(f, fl, { x: 0, y: 0 }, t => ({ o: Math.max(.95 * (1 - eo(t / .45)), 0) + .22 + .05 * Math.sin(t * 9) }));
