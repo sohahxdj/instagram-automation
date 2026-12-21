@@ -75,6 +75,8 @@ C:i=>({b:'k',i:IM(i,270,900,500,'b',0),s:[S.ring(270,690,230,'#E0315A88'),S.tri(
 D:i=>({b:'w',i:IM(i,280,920,600,'r',3),s:[S.circ(270,620,170,'#ffffff33'),S.arr(110,300,GD)],z:'t'}),
 E:i=>({b:'c',i:IM(i,280,920,560,'l',-2),s:[S.circ(270,640,180,RD),S.heart(450,330,110,RD),S.zig(120,330,150,INK)],z:'t',tr:'wipe'}),
 F:i=>({b:'k',i:IM(i,280,910,560,'r',-3),s:[S.zig(270,300,320,R),S.ring(280,640,220,'#ffffff44')],z:'t',fx:'glitch'}),
+P:i=>({b:'k',p:i,s:[S.ring(270,560,235,'#E0315A99'),S.arr(110,300,'#F2E6D8')],z:'m'}),
+P2:i=>({b:'k',p:i,s:[S.circ(270,520,170,'#E0315A30')],z:'b',fx:'glitch'}),
 T1:()=>({b:'k',s:[S.speed('#ffffff22'),S.zig(400,360,200,R),S.hatch(110,760,80,'#ffffff44')],z:'m',fx:'glitch'}),
 T2:()=>({b:'w',s:[S.hex(110,230,120,GD),S.hex(440,760,150,GD),S.ring(270,480,230,'#ffffff55'),S.arr(400,250,GD)],z:'m',tr:'wipe'}),
 TA:()=>({b:'k',s:[S.rays(270,330,300,'#D4AF7255'),S.tab()],z:'b',tr:'wipe'}),
@@ -99,6 +101,7 @@ const gc=document.getElementById('gr').getContext('2d');const GR=[];for(let k=0;
 const L=document.getElementById('L');
 SC.forEach((s,k)=>{const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;display:none';
  let h=s.s?s.s.join(''):'';
+ if(s.p)h=`<div class="ph" style="position:absolute;inset:-5%;background:url(../${s.p}.jpg) center/cover;filter:contrast(1.18) saturate(.7) brightness(.6)"></div><div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,rgba(0,0,0,.05) 25%,rgba(0,0,0,.8))"></div>`+h;
  if(s.i)h+=`<div class="im" style="height:${s.i.h}px;left:${s.i.x}px;top:${s.i.y-s.i.h}px"><img src="../${s.i.src}.png"></div>`;
  d.innerHTML=h;L.appendChild(d);s.el=d;s.shs=[...d.querySelectorAll('.sh')];s.im=d.querySelector('.im');
  if(s.im){const img=s.im.querySelector('img');img.onload=()=>{s.im.style.marginLeft=(-img.naturalWidth*s.i.h/img.naturalHeight/2)+'px'}}
@@ -108,7 +111,7 @@ const tx=document.getElementById('tx'),tp=document.getElementById('tp'),bg=docum
 let lastCh=-1,lastSc=-1,wEls=[];
 function swash(c){return `<svg viewBox="0 0 100 22" preserveAspectRatio="none"><path class="sw" d="M100 8 Q70 20 40 12 T0 14" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`}
 window.render=function(t){
- let si=SC.findIndex(s=>t>=s.t&&t<s.e);if(si<0)si=SC.length-1;const s=SC[si],lt=t-s.t;
+ let si=SC.findIndex(s=>t>=s.t&&t<s.e);if(si<0)si=SC.length-1;const s=SC[si],lt=t-s.t;{const ph=s.el.querySelector('.ph');if(ph)ph.style.transform=`scale(${1.02+lt*.03}) translateX(${(si%2?-1:1)*lt*4}px)`;}
  const dark=s.b=='k'||s.b=='w';
  if(si!=lastSc){SC.forEach((q,k)=>q.el.style.display=k==si?'block':'none');bg.className='bg '+({k:'bk',w:'bw',g:'bg_',c:'bc'}[s.b]);
   win.style.opacity={k:.35,w:.5,g:.95,c:.55}[s.b];tp.innerHTML=s.tp?`<div class="tape">${s.tp}</div>`:'';ftr.style.color=dark?CR:INK;lastSc=si;lastCh=-1}

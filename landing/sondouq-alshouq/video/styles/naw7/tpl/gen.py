@@ -12,12 +12,15 @@ hits=[i for i in key if re.match(NUM,cl(WT[i]))][:10]
 PAIN=['img2/stress','cut/x42237','img2/suit_phone','img/anx','img2/w_phone','cut/x3193','img2/think_w','cut/x42975','img2/man_glasses','img/phone','img/eye']
 POS=['img2/smile_w','cut/x42264','cut/x42508','cut/x42251','cut/x42516','cut/x3199']
 LS=['A','B','C','D','F','E'];off=int(k)*3
+PH=['ph/1038','ph/44305','ph/2846','ph/35426','ph/3645','ph/18308','ph/44315','ph/28096','ph/40938','ph/17536','ph/47442','ph/25589','ph/44293','ph/3925','ph/45584','ph/1960','ph/28901','ph/48004','ph/42048','ph/44314'];pn=0
 st=[0];last=0
 for i in range(1,cta):
   if re.search(r'[.؟!:،]$',WT[i-1]) and W[i]-W[last]>=2.0 and W[cta]-W[i]>1.5: st.append(i);last=i
 sc=[];n=0
 for j,w in enumerate(st):
-  if j%4==3: sc.append({'w':w,'l':'T1' if j%8==3 else 'T2'});continue
+  if j%5==4: sc.append({'w':w,'l':'T1' if j%10==4 else 'T2'});continue
+  if j==0 or j%2==0:
+    sc.append({'w':w,'l':'P' if j%4==0 else 'P2','i':'ph/1038' if j==0 else PH[(pn+off)%len(PH)]});pn+=1;continue
   pool=PAIN if W[w]<0.65*W[cta] else POS
   sc.append({'w':w,'l':LS[(n+off)%len(LS)],'i':pool[(n+off)%len(pool)]});n+=1
 sc[0]['tp']=H[k]
