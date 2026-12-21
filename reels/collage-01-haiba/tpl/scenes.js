@@ -13,7 +13,7 @@ scene({ a: 1.08, b: 3.0, bg: 'black', pulseIn: 0, pulseOut: 0, mv: t => t < 1.75
   for (let i = 3; i > 0; i--) { big(-300 * i + 0, .42 / i, 'n', 5 * i, .05 * i); big(300 * i, .42 / i, 'n', 5 * i, .05 * i); }
   big(0, 1, 'ice', 0, 0); S.word(L, 'عليــــك', 0, 285, 150, 2.12, 'l', { dx: -90, dy: 0 }); } });
 // C: grey wall + man on chair
-scene({ a: 3.0, b: 4.56, bg: 'grey', pulseIn: 0, cam: t => { const u = t - 3, q = settle(u, 3.6); return { s: 1.0 + .55 * q - .02 * u, r: -7 * q + .6 * u, y: 30 + 500 * settle(u, 9) }; }, build(S) {
+scene({ a: 3.0, b: 4.56, bg: 'grey', pulseIn: 0, cam: t => { const u = t - 3, q = settle(u, 3.6); return { s: 1.0 + .4 * q - .02 * u, r: -7 * q + .6 * u, y: 10 + 160 * settle(u, 9) }; }, build(S) {
   const a = S.layer(.55), b = S.layer(.8), L = S.layer(1), f = S.layer(1.25);
   S.svg(a, -40, 130, 900, 900, poly(6, 400, `fill="${K}"`) + `<g transform="rotate(14)">${poly(6, 470, `fill="none" stroke="${K}" stroke-width="4"`)}</g>`, t => ({ r: 9 * (t - 3), s: back((t - 3.02) / .5) }));
   S.svg(a, 270, -130, 420, 420, `<rect x="-170" y="-170" width="340" height="340" fill="${D}"/><rect x="-140" y="-200" width="340" height="340" fill="none" stroke="${K}" stroke-width="4"/>`, t => ({ r: -8 * (t - 3) + 12, s: back((t - 3.14) / .5) }));
@@ -22,7 +22,7 @@ scene({ a: 3.0, b: 4.56, bg: 'grey', pulseIn: 0, cam: t => { const u = t - 3, q 
   S.word(f, 'وما أحــد', 190, -620, 128, 3.0, '', {}); S.word(f, 'نبّهــــك', -60, -470, 215, 3.5, 'r', {}); S.word(f, 'عليـــه', -285, -335, 110, 3.88, '', { dx: -60, dy: 0 });
   S.svg(f, 330, 640, 100, 40, arrows(K), t => ({ x: 26 * (t - 3), o: cl((t - 3.4) / .2) })); S.svg(f, -430, 560, 10, 10, zig(7, K), t => ({ o: cl((t - 3.5) / .2) })); } });
 // D: red, roses multiplying
-scene({ a: 4.56, b: 5.9, bg: 'red', pulseOut: 0, cam: t => { const u = t - 4.56, q = settle(u, 4); return { s: 1 + .5 * q + .05 * u, r: 6 * q - 1.2 * u }; }, build(S) {
+scene({ a: 4.56, b: 6.08, bg: 'red', pulseOut: 0, cam: t => { const u = t - 4.56, q = settle(u, 4); return { s: 1 + .5 * q + .05 * u, r: 6 * q - 1.2 * u }; }, build(S) {
   const a = S.layer(.5), L = S.layer(1), f = S.layer(1.2);
   S.svg(a, 0, 60, 900, 900, `<circle r="410" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><circle r="440" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 16" opacity=".8"/>`, t => ({ r: 22 * (t - 4.56), s: .6 + .4 * eo((t - 4.56) / .6) }));
   [[-370, 700, 660, -20, 5.3], [400, 700, 660, 18, 5.38], [-560, 900, 640, -34, 5.46], [600, 900, 640, 32, 5.54]].forEach(([x, y, w, r, t0]) => S.img(L, 'rose', x, y, w, t => { const p = back((t - t0) / .32); return { y: 700 * (1 - p), r: r * p, o: cl((t - t0) / .06) }; }, [26, 40, .55]));
@@ -45,7 +45,7 @@ scene({ a: 7.1, b: 10.12, bg: 'grey2', cam: t => { const u = t - 7.1, q = settle
   S.img(L, 'wrose', X + 30, Y + 380, 800, t => ({ r: -4 + swing(t, 2, 2.1) }), [50, 60, .5]);
   S.word(f, 'ممكن تكونين', X * 1.12 + 40, Y * 1.12 - 640, 100, 8.66, '', { r: -8 }); S.word(f, 'حنــــــونة', X * 1.12 + 10, Y * 1.12 - 460, 235, 9.36, 'r', { r: -8, dx: 70, dy: 0 }); } });
 // G: magnifier + eye with spinning spikes
-scene({ a: 10.12, b: 13.42, bg: 'grey', cam: t => { const u = t - 10.12, q = settle(u, 2.6), e = eio((t - 12.9) / .52); return { s: 1 + .55 * q + .015 * u + .5 * e, r: 2 * q - 14 * e, y: 70 * q }; }, build(S) {
+scene({ a: 10.12, b: 13.42, bg: 'grey', cam: t => { const u = t - 10.12, q = settle(u, 3.8), e = eio((t - 12.9) / .52); return { s: 1 + .55 * q + .015 * u + .5 * e, r: 2 * q - 14 * e, y: 70 * q }; }, build(S) {
   const a = S.layer(.7), L = S.layer(1), f = S.layer(1.15);
   S.svg(a, -120, -40, 10, 10, spikes(4, 980, 46, D, '#5b000b') + `<g transform="rotate(45)">${spikes(4, 640, 34, K, '#000')}</g>`, t => ({ r: 34 * (t - 10.12), s: back((t - 10.1) / .55) }));
   S.img(L, 'mag', 135, 350, 920, t => ({ x: swing(t, 16, 1.7), y: swing(t, 12, 2.3), r: swing(t, 1.5, 1.4) }), [60, 60, .5]);
@@ -98,7 +98,7 @@ scene({ a: 23.92, b: 27.78, bg: 'grey', cam: t => { const u = t - 23.92, q = set
   S.img(L, 'bust', X + 10, 490, 580, t => ({ r: swing(t, 1.5, 2) }), [40, 50, .5]);
   S.word(f, 'وهو اللي', X * 1.1 + 120, -750, 125, 26.2, '', {}); S.word(f, 'يــــدوّر عليــك', X * 1.1 - 10, -575, 178, 26.76, 'r', { dx: 70, dy: 0, fit: 820 }); } });
 // N: cream, red head on column, highlighter behind the huge black word, message bubbles falling
-scene({ a: 27.78, b: 30.8, bg: 'cream', pulseOut: 0, cam: t => { const u = t - 27.78, q = settle(u, 2.7), e = eio((t - 29.0) / .6); return { s: 1 + .75 * q + .03 * u - .06 * e, r: 34 * q - .8 * u, y: 40 * e }; }, build(S) {
+scene({ a: 27.78, b: 30.98, bg: 'cream', pulseOut: 0, cam: t => { const u = t - 27.78, q = settle(u, 3.6), e = eio((t - 29.0) / .6); return { s: 1 + .42 * q + .03 * u - .06 * e, r: 30 * q - .8 * u, y: 40 * e }; }, build(S) {
   const a = S.layer(.7), L = S.layer(1), m = S.layer(1.06), f = S.layer(1.1);
   S.svg(a, 0, 330, 10, 10, spikes(5, 900, 70, K, '#2c2c30'), t => ({ r: 14 * t, s: .5 + .5 * back((t - 27.9) / .6) }));
   S.img(L, 'column', 0, 990, 800, null, [60, 30, .5]); S.img(L, 'headred', 0, 235, 700, t => ({ y: -90 * settle(t - 27.78, 7), r: swing(t, .8, 2) }), [50, 50, .55]);
@@ -110,7 +110,7 @@ scene({ a: 27.78, b: 30.8, bg: 'cream', pulseOut: 0, cam: t => { const u = t - 2
   for (let i = 0; i < 16; i++) { const x = ((i * 397) % 1100) - 550, t0 = 29.2 + (i * .071), w = 170 + (i * 53) % 130, red = i % 4 == 0; S.svg(i % 3 ? m : a, x, 0, 10, 10, `<path d="M${-w / 2} -46 h${w} a26 26 0 0 1 26 26 v40 a26 26 0 0 1 -26 26 h${-w + 40} l-34 34 v-34 h-6 a26 26 0 0 1 -26 -26 v-40 a26 26 0 0 1 26 -26Z" fill="${red ? D : '#fff'}" stroke="${K}" stroke-width="${red ? 0 : 4}"/>${[0, 1, 2].map(j => `<circle cx="${-34 + j * 34}" cy="0" r="9" fill="${red ? '#fff' : K}"/>`).join('')}`, t => { const u = t - t0; return { y: -1150 + 950 * u + 900 * u * u, r: -20 + i * 7 + 60 * u * (i % 2 ? 1 : -1), o: u > 0 ? 1 : 0 }; }); }
   const cap = $('div', 'w'); cap.innerHTML = 'أقوى من <span style="color:#fff;background:#8f0716;padding:0 22px 10px">ألــف رسالــة</span>'; cap.style.cssText = 'font-size:94px;background:#fff;padding:12px 30px 20px'; S.add(f, cap, { x: 0, y: 720, r: -2 }, t => { const p = eo((t - 29.1) / .35); return { o: cl((t - 29.1) / .1), y: 90 * (1 - p), b: 12 * (1 - p) }; }); } });
 // O: end card
-scene({ a: 30.62, b: 33.1, bg: 'black', pulseIn: 0, pulseOut: 0, iris: .34, fx: t => ({ ...iris(t, 30.62, .34) }), cam: t => { const u = t - 30.62, q = settle(u, 3.4); return { s: 1 + .5 * q + .02 * u, r: -7 * q }; }, build(S) {
+scene({ a: 30.62, b: 33.1, bg: 'black', pulseIn: 0, pulseOut: 0, iris: .34, fx: t => ({ ...iris(t, 30.62, .34) }), cam: t => { const u = t - 30.62, q = settle(u, 3.4); return { s: 1 + .28 * q + .02 * u, r: -7 * q }; }, build(S) {
   const g = S.layer(.4), a = S.layer(.7), L = S.layer(1), f = S.layer(1.1); const sm = $('img'); sm.src = 'img/smoke.png'; sm.style.width = '1800px'; S.add(g, sm, { x: 0, y: 0 }, t => ({ r: 5 * t }));
   S.svg(a, 0, 130, 10, 10, spikes(10, 820, 40, '#b90a1b', '#5b000b') + `<circle r="395" fill="#0a0506"/><g fill="none"><circle r="400" stroke="#ff1f30" stroke-width="34" opacity=".35" style="filter:blur(14px)"/><circle r="400" stroke="#ff4a55" stroke-width="8"/></g>`, t => ({ r: 16 * t, s: back((t - 30.75) / .55) }));
   const pr = $('img'); pr.src = 'img/product.png'; pr.style.width = '820px'; S.add(L, pr, { x: 0, y: 150 }, t => ({ s: .75 + .25 * back((t - 30.8) / .5), y: swing(t, 9, 2), r: swing(t, 1.2, 1.8) }));
