@@ -84,4 +84,4 @@ Same engine (studio/text_reel.py, maroon bg, white pill title). Rotate structure
 - 1 × STORY/ANALOGY → «الإجابة:» (text-batch2/03-yikhtafi-yirja3.txt) or CONTRAST (text-batch2/05-al-aghniya.txt)
 - 1 × SHORT COUPLETS, no emoji (text-batch1/08-yitmana-radhak.txt — the example the user sent)
 - 1 × ❌×3 / ✅×3 (text-batch4/01-ex.txt)
-Never two of the same structure back-to-back in the schedule.
+Never two of the same structure back-to-back. UPDATE: user wants strict ALTERNATION A (❌✅) / B (example-style: numbered, story, couplets).

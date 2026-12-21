@@ -15,3 +15,6 @@ text-batch4/03-ma-yitzawaj | يحبك.. بس ما يبي يتزوجك
 text-batch4/04-ghair | «إنتي غير عن كل البنات»
 text-batch4/05-ba3d-alza3al | بعد الزعل.. لا ترسلين هالرسائل
 text-batch4/06-yiqarnich | يقارنك بغيرك؟
+text-batch5/01-la-tqulinha | ٣ أشياء لا تقولينها للرجل أبداً..
+text-batch5/02-yikhaf-yikhsarich | كيف تخلين الرجل يخاف يخسرك..
+text-batch5/03-ahtaj-waqt | لو قال لك «أحتاج وقت أفكر»..

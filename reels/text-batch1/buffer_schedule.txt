@@ -70,3 +70,9 @@ IG 14:15 wave (Dec19): Dec20 06:00 N5 6b2683817424fca923dd9827 | 08:00 ghira 6b2
 Dec22 00:00 / 02:00  06-yiqarnich  post 6b291cc35697d6cc92182c30
 Dec23 16:00 cine23-shahwa (realistic) 6b26f418544619e160c0fb0d -> moved to DRAFT (IG = text only for now)
 Daily trigger trig_01EnRPwm7zeWxMgqyk49BHKR @12:00 Algeria: builds 5 text reels for tomorrow, slots 10/14/17/20/23 Algeria.
+-- 2026-12-21 13:46 user: alternate both structures. Swapped in place (same post IDs):
+16:00 Alg 6b291cb5… -> text-batch5/01-la-tqulinha (B numbered)
+20:00 Alg 6b291cbc… -> text-batch5/02-yikhaf-yikhsarich (B couplets)
+00:00 Alg 6b291cc3… -> text-batch5/03-ahtaj-waqt (B story)
+Today order: A 01-ex, B, A 03-ma-yitzawaj, B, A 05-ba3d-alza3al, B.  => Dec22 starts with A.
+Backlog A (unscheduled): text-batch4/02-khiyana, 04-ghair, 06-yiqarnich
