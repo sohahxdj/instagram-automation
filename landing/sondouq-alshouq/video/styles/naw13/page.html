@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;700&family=Lalezar&family=Aref+Ruqaa:wght@700&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:540px;height:960px;overflow:hidden;background:transparent;font-family:'IBM Plex Sans Arabic',sans-serif}
+#brand{position:absolute;top:40px;left:0;right:0;text-align:center;font:700 19px 'Aref Ruqaa';color:#E9C98B;text-shadow:0 1px 8px #000}
+#hook{position:absolute;top:120px;left:20px;right:20px;text-align:center;color:#fff}
+#hook .l1{font:400 46px/1.25 Lalezar;text-shadow:0 3px 18px rgba(0,0,0,.7)}
+#hook .x{position:relative;display:inline-block;color:#ffd9de}
+#hook .x i{position:absolute;left:-4%;top:52%;height:6px;width:0;background:#ff2d55;border-radius:4px;box-shadow:0 0 12px #ff2d55}
+#hook .l2{margin-top:12px;font:700 26px 'IBM Plex Sans Arabic';color:#F6CF45;text-shadow:0 2px 10px #000}
+#phone{position:absolute;left:62px;top:250px;width:416px;height:640px;border-radius:46px;background:#0b0b0d;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 2px #2c2c30 inset}
+#scr{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:linear-gradient(180deg,#1b1417,#120d10)}
+#scr:before{content:'';position:absolute;inset:0;opacity:.07;background:radial-gradient(circle at 20% 30%,#fff 1px,transparent 2px) 0 0/26px 26px}
+#hd{position:relative;height:72px;background:rgba(40,30,34,.95);display:flex;align-items:center;gap:10px;padding:18px 16px 0}
+#av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#c9a26a,#7a4b2a);display:flex;align-items:center;justify-content:center;font-size:19px}
+#nm{color:#fff;font-weight:700;font-size:16px}#st{color:#7fe39a;font-size:11px}
+#bars{position:absolute;top:8px;left:16px;right:16px;display:flex;gap:5px}
+#bars b{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
+#bars b i{display:block;height:100%;width:0;background:#F6CF45}
+#cnt{position:absolute;top:84px;left:50%;transform:translateX(-50%);background:#F6CF45;color:#241018;font:700 13px 'IBM Plex Sans Arabic';padding:3px 12px;border-radius:20px;z-index:3}
+#msgs{position:absolute;left:12px;right:12px;bottom:66px;display:flex;flex-direction:column;gap:9px}
+.m{align-self:flex-start;max-width:82%;background:#7a1f3d;color:#fff;font-size:17.5px;line-height:1.55;font-weight:500;padding:9px 14px 7px;border-radius:18px 18px 4px 18px;box-shadow:0 4px 14px rgba(0,0,0,.35);transform-origin:100% 100%}
+.m small{display:block;text-align:left;font-size:10px;color:#ffd2dc;opacity:.8;direction:ltr}
+.m.best{background:linear-gradient(135deg,#b8862f,#e7c46a);color:#241018}
+.m.best small{color:#4a2c10}
+.r{align-self:flex-end;background:#2c2a2e;border-radius:18px 18px 18px 4px;transform-origin:0 100%}
+.ty{align-self:flex-start;background:#7a1f3d;border-radius:18px;padding:12px 16px;display:flex;gap:5px}
+.ty.r2{align-self:flex-end;background:#2c2a2e}
+.ty span{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.5}
+#inp{position:absolute;left:12px;right:12px;bottom:12px;height:42px;border-radius:21px;background:#2a2326;color:#8d8387;font-size:13px;display:flex;align-items:center;padding:0 16px}
+#ban{position:absolute;top:150px;left:0;right:0;text-align:center;font:400 34px Lalezar;color:#fff;text-shadow:0 0 18px #ff2d55,0 3px 10px #000;opacity:0}
+#cta{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,rgba(60,10,25,.92),rgba(10,4,7,.97))}
+#big{font:400 96px/1 Lalezar;color:#F6CF45;text-shadow:0 0 30px rgba(246,207,69,.5)}
+#c1{font:700 26px 'IBM Plex Sans Arabic';color:#fff;margin-top:4px}
+#ipad{margin:22px 0 18px;width:230px;height:300px;border-radius:22px;padding:10px;background:linear-gradient(145deg,#3a3236,#0b0809);box-shadow:0 24px 60px rgba(0,0,0,.7),0 0 0 2px #5a5056 inset}
+#ipad div{width:100%;height:100%;border-radius:14px;background:url(../naw10/product.png) center/cover}
+#c2{font:700 18px 'IBM Plex Sans Arabic';color:#E9C98B}
+#c3{margin-top:12px;font:400 30px Lalezar;color:#fff;background:#ff2d55;padding:4px 22px;border-radius:30px;box-shadow:0 0 24px rgba(255,45,85,.6)}
+#h{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:rgba(255,255,255,.55);font:700 10px 'IBM Plex Sans Arabic';direction:ltr}
+</style></head><body>
+<div id="brand">صندوق الشوق</div>
+<div id="hook"><div class="l1"></div><div class="l2"></div></div>
+<div id="ban"></div>
+<div id="phone"><div id="scr"><div id="bars"></div><div id="hd"><div id="av">🤍</div><div><div id="nm">حبيبي</div><div id="st">متصل الآن</div></div></div><div id="cnt"></div><div id="msgs"></div><div id="inp">اكتبي رسالة...</div></div></div>
+<div id="cta"><div id="big">0</div><div id="c1">رسالة جاهزة مثلها</div><div id="ipad"><div></div></div><div id="c2">+ ٦٠ تحدي • ٦٠ سؤال • خطة ٣٠ يوم</div><div id="c3">الرابط في البايو</div></div>
+<div id="h">@sandouq.alshouq</div>
+<script>
+const Q=new URLSearchParams(location.search);let C;const AR='٠١٢٣٤٥٦٧٨٩',ar=n=>String(n).replace(/\d/g,d=>AR[d]);
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-x,3),back=x=>{const c=1.7;x=cl(x);return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+let T={};window.EV=[];
+async function init(){C=await (await fetch(Q.get('c'))).json();
+ document.querySelector('#hook .l1').innerHTML=C.pre+' «<span class="x">'+C.strike+'<i></i></span>»';
+ document.querySelector('#hook .l2').textContent=C.post;
+ const n=C.msgs.length;document.getElementById('bars').innerHTML='<b><i></i></b>'.repeat(n);
+ T.ph=2.3;T.m=[];let t=3.3;C.msgs.forEach((m,i)=>{if(i==n-1)t+=1.2;T.m.push(t);t+=Math.max(2.4,0.9+m.length*0.055)});
+ T.ban=T.m[n-1]-1.25;T.rep=t+0.4;T.cta=T.rep+2.2;window.TOTAL=T.cta+4.2;
+ EV=[[0.15,'whoosh'],[1.0,'pop'],[T.ph,'whoosh']];T.m.forEach(x=>EV.push([x,'send']));EV.push([T.ban,'riser'],[T.rep,'pop'],[T.cta,'whoosh'],[T.cta+1.6,'ding']);}
+window.render=function(t){if(!C)return;
+ const x=document.querySelector('#hook .x i');x.style.width=(108*eo(cl((t-0.9)/0.35)))+'%';
+ const hk=document.getElementById('hook');const hp=eo(cl(t/0.45));hk.style.opacity=hp;hk.style.transform=`translateY(${(1-hp)*-30}px) scale(${1+0.04*Math.sin(t*3)*cl(1-t/3)})`;
+ const ph=document.getElementById('phone');const pp=back((t-T.ph)/0.6);ph.style.transform=`translateY(${(1-pp)*700}px) rotate(${(1-pp)*6}deg)`;
+ if(t>T.ph+0.6){const z=1+0.035*Math.sin((t-T.ph)*0.9);ph.style.transform+=` scale(${z})`}
+ const box=document.getElementById('msgs');let h='';const n=C.msgs.length;let shown=0;
+ C.msgs.forEach((m,i)=>{const t0=T.m[i];if(t>=t0-0.7&&t<t0)h+=`<div class="ty">${dots(t)}</div>`;
+  if(t>=t0){shown=i+1;const q=back((t-t0)/0.35);h+=`<div class="m${i==n-1?' best':''}" style="transform:scale(${q});opacity:${cl((t-t0)/0.12)}">${m}<small>${'١٢:٤'+ar(i)} ✓✓</small></div>`}});
+ if(t>=T.rep-0.8&&t<T.rep)h+=`<div class="ty r2">${dots(t)}</div>`;
+ if(t>=T.rep){const q=back((t-T.rep)/0.35);h+=`<div class="m r" style="transform:scale(${q})">${C.reply}</div>`}
+ box.innerHTML=h;
+ document.querySelectorAll('#bars b i').forEach((e,i)=>{e.style.width=(cl((t-T.m[i]+0.7)/0.7)*100)+'%'});
+ const c=document.getElementById('cnt');c.textContent=shown?`رسالة ${ar(shown)} من ${ar(n)}`:`${ar(n)} رسايل جاهزة`;c.style.opacity=t>T.ph+0.4?1:0;
+ const bn=document.getElementById('ban');bn.textContent=C.best;const bp=cl((t-T.ban)/0.3)*cl((T.m[n-1]+0.6-t)/0.3);bn.style.opacity=bp;bn.style.transform=`scale(${0.7+0.3*back((t-T.ban)/0.4)})`;hk.style.opacity=hp*(1-bp);
+ const ct=document.getElementById('cta');const cp=cl((t-T.cta)/0.4);ct.style.opacity=cp;
+ document.getElementById('big').textContent=ar(Math.round(100*eo(cl((t-T.cta-0.2)/1.3))));
+ const ip=document.getElementById('ipad');const iq=back((t-T.cta-0.5)/0.6);ip.style.transform=`perspective(700px) rotateY(${(1-iq)*-40+Math.sin(t*1.5)*6}deg) translateY(${(1-iq)*120+Math.sin(t*2)*5}px)`;
+ document.getElementById('c3').style.transform=`scale(${1+0.06*Math.sin((t-T.cta)*6)*cl((t-T.cta-1.6)/0.2)})`;
+ hk.style.display=t>T.cta?'none':'block'};
+function dots(t){let s='';for(let k=0;k<3;k++)s+=`<span style="opacity:${0.35+0.65*Math.max(0,Math.sin(t*9-k*0.9))}"></span>`;return s}
+init().then(()=>render(0));
+</script></body></html>
