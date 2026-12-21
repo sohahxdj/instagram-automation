@@ -98,3 +98,12 @@ Never two of the same structure back-to-back. UPDATE: user wants strict ALTERNAT
 ## قائمة أنواع المونتاج (2026-12-21)
 - `brand/design-catalog/build.py` builds the numbered menu (20 types) the client picks from; when the user says a number or name, use that type. Names and source folders are in build.py.
 - Style 15 (WhatsApp chat): do not invent client names in new ones.
+
+## النوع 21: «كولاج سينمائي» (reference khyoot.studioo style — our own images/script)
+Status: sample reels/collage-01-haiba sent to user, waiting for approval. User will send scripts → voice Leda → this style.
+1. Images: WebSearch with allowed_domains pexels.com → photo id → https://images.pexels.com/photos/ID/pexels-photo-ID.jpeg?w=1600. Prefer statues, hands, objects (no recognisable model shown in a negative role). Make a contact sheet and look before choosing. Pinterest = not allowed (host blocked + other people's copyright).
+2. Cut: `MODEL_CHECKSUM_DISABLED=1 CUT_MODEL=birefnet-general-lite python3 studio/collage/cutout.py outdir *.jpg` (pip install rembg; model BiRefNet-general-bb_swin_v1_tiny-epoch_232.onnx from rembg releases saved as ~/.u2net/birefnet-general-lite.onnx. The full birefnet runs out of memory).
+3. Grade: studio/collage/grade.py (B&W high contrast / red duotone / baked shadows / backgrounds) — edit the asset list per reel.
+4. Voice: fast TTS_STYLE "confident, magnetic female narrator of a fast-cut cinematic ad. Fast pace, no long pauses…"; target ~2.3 words/s. Align with al.py.
+5. Page: copy reels/collage-01-haiba/tpl (p.html, scenes.js) + studio/collage/engine.js; one scene per phrase (1–3 s), S.word times = voice times. For whip-pans put item x,y = camera target × layer z. Font Marhey 700 with tatweel; big words auto-fit to 900px.
+6. Audio: events.json (whoosh/boom/riser/tick/drop) → studio/collage/mix.py. Render: shoot.js ×4 in parallel (adaptive sub-frame motion blur) → blend.py.
