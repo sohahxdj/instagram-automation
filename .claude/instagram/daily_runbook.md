@@ -68,3 +68,7 @@ Recipe (copy neon-02-ghumud folder → reels/neon-NN-<slug>):
 4. Preview stills (scratch still.js) → fix overlaps → render 3 parallel renderT.js → tools/neonmix.py work/a.wav TOTAL voice2/v.wav <scene cuts> <hits> → ffmpeg crf17 + loudnorm -14.
 5. Upload via Buffer upload_asset (file) + PUT → public S3 URL → Metricool createScheduledPost tiktok with fixed caption, title = hook line, isAigc true, videoCoverMilliseconds 1500.
 6. Commit (git add -f final.mp4 voice2/v.wav), log in reels/text-batch1/tiktok_metricool_schedule.txt, push.
+
+## 2026-12-21 — USER: «ارسل الفيديوهات هنا اجدولهم بنفسي لا تعمل على متريكول»
+- Do NOT use Metricool for anything (no create/update/draft). Send TikTok videos to the user via SendUserFile with time, title and caption; she posts herself.
+- NOTE: posts created earlier are still scheduled in Metricool (text reels Dec21–26 10:00/15:00, neon Dec21 12:00/18:00). Left untouched per user.
