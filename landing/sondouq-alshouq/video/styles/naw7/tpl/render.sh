@@ -7,6 +7,6 @@ for k in "$@"; do
  for j in 0 1 2; do node $R "$U" $F $((j*S)) $(((j+1)*S)) >/dev/null 2>&1 & done; wait
  BED=pulse python3 tools/sfx.py /tmp/neonwork/x7_$k.wav $TT /tmp/neonwork/ev7_$k.json /tmp/neonwork/n10/f$k.wav >/dev/null
  m=$(( k % 3 + 1 )); python3 naw10/mix.py /tmp/neonwork/x7_$k.wav naw10/music/m$m.mp3 /tmp/neonwork/a7_$k.wav $TT
- ffmpeg -y -loglevel error -framerate 30 -i $F/%05d.png -i /tmp/neonwork/a7_$k.wav -vf "scale=1080:1920,format=yuv420p" -c:v libx264 -crf 20 -af loudnorm=I=-14:TP=-2 -c:a aac -shortest naw7/out/c$k.mp4
+ ffmpeg -y -loglevel error -framerate 30 -i $F/%05d.png -i /tmp/neonwork/a7_$k.wav -vf "scale=1080:1920,format=yuv420p" -c:v libx264 -crf 24 -maxrate 6M -bufsize 12M -af loudnorm=I=-14:TP=-2 -c:a aac -shortest naw7/out/c$k.mp4
  rm -rf $F; echo done $k $(ffprobe -v error -show_entries format=duration -of csv=p=0 naw7/out/c$k.mp4)
 done
