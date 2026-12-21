@@ -11,10 +11,9 @@ Steps per video: if the file is >30MB, compress first (`ffmpeg -i in -c:v libx26
 Buffer free plan = 10 scheduled per channel. Never touch channel 6b239244b77058c040f6bef6.
 
 ## Remaining stock (use in this order)
-text: 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
-chat: s2 s3 s4 s5 s6 s7 s8 s9 s10
-collage: c22 c23 c24 c25 c26 c27 c28 c29 c30
-(text 7 and 8 are already uploaded to Buffer: assets 6b291b209fe2108b75460883 and 6b291b21d3c08b9d92a29065)
+text: 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
+chat: s3 s4 s5 s6 s7 s8 s9 s10
+collage: c23 c24 c25 c26 c27 c28 c29 c30
 
 When a list has fewer than 3 days left: make more (text: write t/N.json like the others and run make.js + reel.sh; chat: naw13/sN.json + naw13/render.sh; collage: new script in naw7/c + voice.sh + naw7/tpl/render.sh).
 
