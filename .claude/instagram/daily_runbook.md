@@ -122,3 +122,8 @@ Status: sample reels/collage-01-haiba sent to user, waiting for approval. User w
 - **الغلاف إلزامي لكل فيديو** (طلب المستخدم): غلاف صادم مدموج بأول 5 فريمات. أضف مدخل باسم المجلد في `studio/collage/lib/covers.js` ثم `studio/collage/cover.sh <مجلد>` (آخر خطوة بعد remux). للنصي: `reels/tiktok-ready/t-<اسم>/final.mp4` + مدخل `t-<اسم>`.
 - الصوت: إذا خلصت حصة TTS جرب موديل ثاني (`TTS_MODEL=gemini-3.8-flash-lite-tts`) بنفس Leda. **افحص بالتفريغ** لأن lite أحياناً ينطق تعليمات النبرة الإنجليزية (صار في 07 و09): قص الجزء من raw.wav بـ aselect وأعد voice.sh + falign.
 - معاينة المشاهد: `node studio/collage/stills.js file://.../p.html <outdir> auto`. مساعدات المحرك الجديدة: ttl, pcam, rays, sun, ringBg, finger, spiral, plaster, bars, clock, ac, tick؛ والأشرطة والفقاعات تنضبط تلقائياً داخل الشاشة.
+
+## 2026-12-22 — TYPE 21 IMAGES (user): صور جديدة كل دفعة، جريئة، غامضة، درامية
+- Every new batch of type-21 reels gets a NEW cast of images (Pexels, licence ids into credits.txt). Never reuse the marble `head`/`man2` busts or the previous batch's plates as the lead image. Look: noir, faces hidden (veil, blindfold, hat, shadow), silhouettes, animals (raven), full-bleed dark plates + red.
+- Batch 13-18 cast: `studio/collage/assets_noir.py` (lace, raven, dial, veilst, listen, noface, tux, plates p_*). Helpers `full`, `low`, `moon`, `fly`, `ring` in engine.js.
+- Voice quota out → `studio/collage/voices.sh dirs…` (tries each Leda model once), then `studio/collage/batch.sh dirs…` finishes everything. Resets 08:00 UTC.

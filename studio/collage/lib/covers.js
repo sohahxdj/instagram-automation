@@ -1,7 +1,7 @@
 // Scroll-stopping covers, one per reel: cover.html#key.  Burned into the first frames so TikTok/IG auto-publishing picks them.  Key text stays inside the 3:4 grid crop (|y| < 700).
 const D = '#8f0716', K = '#19191c', id = decodeURIComponent(location.hash.slice(1));
 const cov = (bg, l1, l2, art, o = {}) => scene({ a: -10, b: 99, bg, pulseIn: 0, pulseOut: 0, cam: () => ({ x: 0, y: 0, s: 1, r: 0 }), build(S) {
-  const a = S.layer(1), L = S.layer(1), f = S.layer(1), g = $('div'); art(S, a, L); g.style.cssText = 'width:1200px;height:1100px;background:linear-gradient(transparent,rgba(8,0,1,.82) 42%,rgba(8,0,1,.97))'; S.add(f, g, { x: 0, y: 560 }, null);
+  const a = S.layer(1), L = S.layer(1), g = $('div'); art(S, a, L); const f = S.layer(1); g.style.cssText = 'width:1200px;height:1100px;background:linear-gradient(transparent,rgba(8,0,1,.82) 42%,rgba(8,0,1,.97))'; S.add(f, g, { x: 0, y: 560 }, null);
   tagBox(S, f, l1, 0, 285, o.z1 || 150, -5, '#fff', D, -3); const w = $('div', 'w'); w.innerHTML = l2; w.dataset.fit = 1000; w.style.cssText = `font-size:${o.z2 || 330}px;color:#fff;text-shadow:0 0 44px rgba(255,30,45,.95),0 10px 0 #7a0412,0 0 120px rgba(255,0,20,.8)`; S.add(f, w, { x: 0, y: 510, r: -3 }, null);
   tagBox(S, f, 'د. مهــا أحمــد', 0, 690, 50, -5, D, '#fff', 0); } });
 const glowEyes = (S, L, pts, r = 26) => pts.forEach(([x, y]) => { const d = $('div'); d.style.cssText = `width:${r * 2}px;height:${r * 1.3}px;border-radius:50%;background:#fff;box-shadow:0 0 30px 16px #ff1c30,0 0 90px 40px rgba(255,0,25,.75)`; S.add(L, d, { x, y }, null); });
@@ -18,6 +18,13 @@ const C = {
   '10-altawla': () => cov('red', 'زعلتــي منــه', 'واعتذرتــي؟!', (S, a, L) => { rays(S, a, 0, -250); S.img(L, 'head', 0, -270, 760, () => ({ r: 180 }), [40, 50, .6]); [[205, 0], [335, 0], [165, 0], [15, 0], [245, 0], [295, 0]].forEach(([g]) => finger(S, L, 0, -200, g, 270, 300, -5)); }),
   '11-zawaj': () => cov('red', 'متزوّجيــن..', 'بــدون حــب!', (S, a, L) => { rays(S, a, 0, -200); S.img(L, 'man2', 330, -110, 880, () => ({ sx: -1 }), [36, 46, .6]); S.img(L, 'head', -320, -90, 720, null, [36, 46, .6]); S.svg(L, 0, -250, 10, 10, '<path d="M20 -900 L-70 -560 L60 -320 L-80 -40 L70 220 L-40 700 L160 700 L170 240 L50 -20 L180 -300 L50 -540 L140 -900Z" fill="#080001" stroke="#ff2a38" stroke-width="7"/>', null); }),
   '12-samahti': () => cov('red', 'سامحتيــه؟', 'لا.. تكذبيــن!', (S, a, L) => { rays(S, a, 0, -200); S.img(L, 'head', 0, 210, 1330, null, [50, 60, .7]); S.svg(L, 60, -330, 10, 10, cracks(420), null); plaster(S, L, 'سامحتــك', 0, -105, 700, null, -7); }),
+  // --- batch 13-18 (noir cast) ---
+  '13-hadiya': () => cov('red', 'جملــة حرمتــك', 'مــن الهدايــا!', (S, a, L) => { full(S, 'p_lips', () => ({ y: -250 })); plaster(S, S.layer(1), 'مــا أبــي شــي', 0, -230, 940, null, -7, .36); }),
+  '14-3eed-milad': () => cov('black', 'نســى يومــك..', 'وانتي ساكتــة؟!', (S, a, L) => { moon(S, a, 0, -330, 520, -10); S.img(L, 'raven', -170, -420, 900, null, 0); S.img(L, 'cake', 0, 110, 760, null, 0); }),
+  '15-yishtaq': () => cov('black', 'عطيــه فرصــة', 'يفقــدك!', (S, a, L) => { full(S, 'p_mistred', () => ({ y: -120 })); }),
+  '16-karim': () => cov('red', 'بخيــل معــك', 'انتــي بــس؟!', (S, a, L) => { rays(S, a, 0, -250); S.img(L, 'noface', 0, 40, 860, null, [50, 60, .6]); S.img(L, 'wallet', 20, 50, 520, () => ({ r: -8 }), [40, 50, .6]); }),
+  '17-yitghazzal': () => cov('black', 'مــن اللــي قتــل', 'الغــزل؟!', (S, a, L) => { full(S, 'p_shard', () => ({ y: -260, s: 1.2 })); }),
+  '18-yikhtarik': () => cov('black', 'ليــش مــو انتــي', 'رقــم 1؟!', (S, a, L) => { full(S, 'p_hands', () => ({ y: -140, s: 1.05 })); }),
   // --- covers for text reels ---
   't-la-tbadlin': () => cov('red', 'لا تبدّليــن', 'الأدوار!', (S, a, L) => { rays(S, a, 0, -200); S.img(L, 'queen', 0, -240, 1000, null, [50, 60, .7]); }, { z2: 260 }),
   't-tajahul': () => cov('black', 'يتجاهلــك؟', 'لا تلاحقينــه!', (S, a, L) => { S.svg(a, 0, -200, 10, 10, petals(12, 850, 110, D), null); S.img(L, 'phone_off', 60, -90, 1150, null, [50, 60, .6]); bub(S, L, 'وينــك؟', -120, -420, 100, -5, { r: -14 }); bub(S, L, 'رد علــي..', -80, -240, 100, -5, { r: -14 }); bub(S, L, '؟؟؟', -40, -60, 100, -5, { r: -14 }); }),

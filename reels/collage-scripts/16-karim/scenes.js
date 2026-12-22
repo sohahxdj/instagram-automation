@@ -1,0 +1,25 @@
+const K = '#19191c', D = '#8f0716', W = i => WT[i] - .05, X = i => WT[i] - .13, TOTAL = +(WT[72] + 2.1).toFixed(2);
+// money rain
+const cash = (S, L, t0, n = 9) => { for (let i = 0; i < n; i++) { const x = (i * 271) % 1000 - 500; S.img(L, 'money', x, 0, 300 + (i * 61) % 160, t => { const u = t - t0 - i * .12; return { o: u > 0 ? 1 : 0, y: -1300 + 1500 * u, r: 90 * u * (i % 2 ? 1 : -1) + i * 40 }; }, 0); } };
+// 1 HOOK: faceless man, wallet in hand
+scene({ a: 0, b: X(8), bg: 'red', pulseIn: 0, cam: t => { const p = eio(t / 1.2), k = t > W(4) ? settle(t - W(4), 5) : 0; return { s: 1.6 - .6 * p + .015 * t + .17 * k, r: 5 * (1 - p) + 1.4 * k * Math.sin(t * 50), y: -200 * (1 - p) }; }, build(S) { const a = S.layer(.55), L = S.layer(1), f = S.layer(0); rays(S, a, 0, 100); S.img(L, 'noface', 0, 330, 900, t => ({ r: swing(t, .8, 1.6) }), [50, 60, .6]); S.img(L, 'wallet', 30, 520, 560, t => ({ r: -8 + swing(t, 2, 2) }), [40, 50, .6]); tagBox(S, f, 'هــو مــو بخيــل..', 0, -770, 150, -1, '#fff', D, -2); tagBox(S, f, 'بخيــل معــك انتــي بــس', 0, 800, 140, W(3), D, '#fff', -3); } });
+// 2 pays for everyone
+scene({ a: X(8), b: X(13), bg: 'black', cam: pcam(X(8), { r: -5, k: [W(10)] }), build(S) { full(S, 'p_hands', low); cash(S, S.layer(1.1), W(10)); const f = S.layer(0); ttl(S, f, 'يعــزم ربعــه', -790, 210, W(8), 'l'); ttl(S, f, 'ويدفــع عــن الكــل', -570, 210, W(10), 'l', 1e9, 1); } });
+// 3 when it's your turn
+scene({ a: X(13), b: X(18), bg: 'black', cam: pcam(X(13), { r: 4, z: .45, g: .025, k: [W(17)], sh: 1 }), build(S) { full(S, 'p_hat', low); const f = S.layer(0); ttl(S, f, 'وإذا جــا دورك..', -790, 200, W(13), 'l'); bub(S, f, 'بعديــن', 0, 640, 260, W(17), { red: 1, r: -4 }); } });
+// 4 I'll manage
+scene({ a: X(18), b: X(24), bg: 'grey', cam: pcam(X(18), { r: -5, k: [W(21)] }), build(S) { const a = S.layer(.7), L = S.layer(1), f = S.layer(0); ringBg(S, a, 0, 420, 460, X(18)); S.img(L, 'lace', 0, 520, 1040, t => ({ r: swing(t, .8, 1.5) }), [50, 60, .55]); ttl(S, f, 'وانتــي تقوليــن:', -800, 160, W(18)); bub(S, f, 'عــادي..', -230, -580, 170, W(20), { r: -3 }); bub(S, f, 'أنــا أدبّــر نفســي', 60, -310, 160, W(21), { left: 1, r: 2 }); } });
+// 5 the dream
+scene({ a: X(24), b: X(34), bg: 'red', cam: pcam(X(24), { r: 5, k: [W(27), W(30)] }), build(S) { const a = S.layer(.55), L = S.layer(1), f = S.layer(0); rays(S, a, 0, 300); S.img(L, 'tux', 0, 540, 540, t => ({ r: swing(t, .8, 1.6) }), [44, 54, .6]); ttl(S, f, 'تخيّلــي يقــول لــك:', -800, 165, W(24), 'l'); bub(S, f, 'لا تشيليــن هــم', 0, -600, 160, W(27), { r: -2 }); bub(S, f, 'هــذا علــي', 0, -350, 180, W(30), { red: 1, left: 1, r: 2 }); tagBox(S, f, 'مــن نفســه!', 0, 830, 150, W(32), '#fff', D, -3); } });
+// 6 one sentence
+scene({ a: X(34), b: X(44), bg: 'cream', cam: pcam(X(34), { r: -5, k: [W(37), W(42)] }), build(S) { const a = S.layer(.7), L = S.layer(1), f = S.layer(0); sun(S, a, 0, 460, 760, X(34)); S.img(L, 'veilst', 0, 600, 960, t => ({ r: swing(t, .8, 1.5) }), [50, 60, .55]); ttl(S, f, 'ابــدي بجملــة وحــدة:', -810, 150, W(34)); bub(S, f, 'لمــا تهتــم باحتياجاتــي', 0, -590, 140, W(37), { r: -2 }); bub(S, f, 'أحــس إنــي غاليــة عنــدك', 0, -330, 140, W(40), { red: 1, left: 1, r: 2 }); } });
+// 7 no comparison, no old blame
+scene({ a: X(44), b: X(49), bg: 'black', cam: pcam(X(44), { r: 5, k: [W(45), W(47)] }), build(S) { const a = S.layer(.6), L = S.layer(1), f = S.layer(0); moon(S, a, 0, 260, 460, X(44)); smoke(S, a); S.img(L, 'raven', -160, 420, 900, t => ({ r: swing(t, 1.4, 2.2) }), 0); tagBox(S, f, 'بــدون مقارنــة', 0, -740, 170, W(44), '#fff', D, -3); tagBox(S, f, 'وبــدون عتــاب قديــم', 0, -470, 150, W(46), D, '#fff', 2); } });
+// 8 specific
+scene({ a: X(49), b: X(54), bg: 'grey', cam: pcam(X(49), { r: -5, k: [W(51), W(53)] }), build(S) { const a = S.layer(.7), L = S.layer(1), f = S.layer(0); sun(S, a, 0, 420, 760, X(49)); S.img(L, 'gift', -190, 330, 640, t => ({ r: -5 + swing(t, 1, 2) }), [40, 50, .5]); clock(S, L, 230, 560, 270, t => 200 * (t - X(49))); ttl(S, f, 'واطلبــي', -810, 160, W(49)); ttl(S, f, 'شــي محــدد', -620, 220, W(50), 'r', 1e9, 1); ttl(S, f, 'بوقــت محــدد', -390, 200, W(52)); } });
+// 9 vague gets lost
+scene({ a: X(54), b: X(59), bg: 'black', cam: pcam(X(54), { r: 4, z: .4, g: .02, k: [W(58)] }), build(S) { full(S, 'p_mirror', low); const f = S.layer(0); S.word(f, 'الكــلام العــام يضيــع', 0, -780, 180, W(54), 'l', { fn: t => ({ b: 9 * eio((t - W(56) - .25) / .7), o: cl((t - W(54)) / .1) * (1 - .4 * eio((t - W(56) - .25) / .7)) }) }); tagBox(S, f, 'والواضــح ينسمــع', 0, 760, 165, W(57), '#fff', D, -3); } });
+bundle(X(59), X(66), { name: W(59), name2: W(60), book: W(62), book2: W(63), link: W(64) });
+// 11 don't shrink your ask
+scene({ a: X(66), b: TOTAL + .1, bg: 'black', pulseOut: 0, cam: pcam(X(66), { r: -4, z: .5, g: .03, k: [W(72)] }), build(S) { full(S, 'p_shard'); const f = S.layer(0); ttl(S, f, 'لا تصغّريــن طلبــك..', -780, 190, W(66), 'l'); tagBox(S, f, 'عشــان تكبريــن فــي عينــه', 0, 760, 135, W(69), D, '#fff', -3); } });
+start();
