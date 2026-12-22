@@ -45,9 +45,10 @@ def video(out):
     p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1920x1080", "-r", str(FPS), "-i", "-", "-i", f"{TMP}/mix.wav", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     for k in range(int(DUR*FPS)):
         im = Image.open(f"{F}/f_{k:04d}.png").convert("RGB").resize((1920, 1080), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 60, 2)); t = k/FPS
-        for (a, b, *_), w in zip(WORDS, ims):
+        for (a, b, txt, _), w in zip(WORDS, ims):
             if a <= t < b:
-                u = t - a; s = max(.05, 1 - math.exp(-u*22) + .22*math.exp(-u*8)*math.sin(u*24))*min(1, (b - t)/.1 + .05); q = w.resize((max(1, int(w.width*s)), max(1, int(w.height*s))), Image.BICUBIC); im.paste(q, (960 - q.width//2, 150 - q.height//2), q)
+                u = t - a; s = max(.05, 1 - math.exp(-u*22) + .22*math.exp(-u*8)*math.sin(u*24))*min(1, (b - t)/.1 + .05); q = w.resize((max(1, int(w.width*s)), max(1, int(w.height*s))), Image.BICUBIC); im.paste(q, (960 - q.width//2, (960 if "JUMP" in txt or "YOU" in txt else 150) - q.height//2  # low, so it never hides the face in mid-air
+                         ), q)
         p.stdin.write(im.tobytes())
     p.stdin.close(); assert p.wait() == 0
 if __name__ == "__main__": audio() if sys.argv[1] == "audio" else video(sys.argv[2])
