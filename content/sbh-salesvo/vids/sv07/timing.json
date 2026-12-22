@@ -1,0 +1,89 @@
+{
+ "total": 35.35,
+ "segs": [
+  {
+   "i": 0,
+   "t0": 0.3,
+   "t1": 2.51,
+   "say": "He texts at eleven p.m."
+  },
+  {
+   "i": 1,
+   "t0": 2.73,
+   "t1": 3.11,
+   "say": "wyd."
+  },
+  {
+   "i": 2,
+   "t0": 3.56,
+   "t1": 5.84,
+   "say": "Three letters. Zero effort."
+  },
+  {
+   "i": 3,
+   "t0": 6.0600000000000005,
+   "t1": 8.350000000000001,
+   "say": "That's not him thinking about you."
+  },
+  {
+   "i": 4,
+   "t0": 8.57,
+   "t1": 10.71,
+   "say": "That's him checking who's available."
+  },
+  {
+   "i": 5,
+   "t0": 10.93,
+   "t1": 12.84,
+   "say": "Men plan what they value."
+  },
+  {
+   "i": 6,
+   "t0": 13.29,
+   "t1": 16.869999999999997,
+   "say": "A real invite has a day, a time, and a place."
+  },
+  {
+   "i": 7,
+   "t0": 17.09,
+   "t1": 18.16,
+   "say": "So here's the move."
+  },
+  {
+   "i": 8,
+   "t0": 18.61,
+   "t1": 19.91,
+   "say": "Don't answer tonight."
+  },
+  {
+   "i": 9,
+   "t0": 20.13,
+   "t1": 23.33,
+   "say": "Reply tomorrow, in daylight, on your schedule."
+  },
+  {
+   "i": 10,
+   "t0": 23.55,
+   "t1": 25.54,
+   "say": "If he wants you, he'll make a plan."
+  },
+  {
+   "i": 11,
+   "t0": 25.76,
+   "t1": 28.240000000000002,
+   "say": "If he doesn't, you just saved months."
+  },
+  {
+   "i": 12,
+   "t0": 28.46,
+   "t1": 30.96,
+   "say": "I wrote replies for every late-night text."
+  },
+  {
+   "i": 13,
+   "t0": 31.18,
+   "t1": 35.13,
+   "say": "A hundred and twenty. The Cold Reply Kit. Link in my bio."
+  }
+ ]
+}

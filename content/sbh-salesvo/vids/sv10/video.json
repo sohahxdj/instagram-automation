@@ -1,0 +1,173 @@
+{
+ "id": "sv10",
+ "voice": "Kore",
+ "music": "Five_Armies",
+ "hook": "Mixed signals are a clear answer.",
+ "caption": "Hot on Monday. Cold by Wednesday. And you're up at night decoding him.\n\nThe truth nobody tells you: mixed signals ARE the answer. Interested men are boringly consistent. The confusion is the message.\n\nStop decoding, start deciding. One question: would I accept this from a friend? If not, you already know.\n\nAnd when he's hot again, you don't have to melt. You need the right cold reply. 120 of them in The Cold Reply Kit, link in bio.",
+ "tags": "#mixedsignals #hotandcold #datingadvice #selfrespect #situationship #knowyourworth #highvaluewoman #relationshipadvice",
+ "scenes": [
+  {
+   "say": "Hot on Monday. Cold by Wednesday.",
+   "cap": "Hot on Monday. *Cold* by Wednesday.",
+   "clip": "mk44555",
+   "fx": {
+    "type": "vs",
+    "a": "HOT",
+    "b": "COLD"
+   },
+   "punch": true
+  },
+  {
+   "say": "And you're up at night decoding him.",
+   "cap": "And you're up at night *decoding him.*",
+   "clip": "mk39789",
+   "fx": {
+    "type": "chat",
+    "msgs": [
+     {
+      "t": "what does 'we'll see' even mean??",
+      "me": true
+     },
+     {
+      "t": "is he mad at me",
+      "me": true
+     }
+    ]
+   }
+  },
+  {
+   "say": "Here's the truth nobody tells you.",
+   "cap": "Here's the truth *nobody tells you.*",
+   "clip": "mk18308",
+   "fx": {
+    "type": "word",
+    "text": "THE|[TRUTH]",
+    "size": 250
+   },
+   "pause": true
+  },
+  {
+   "say": "Mixed signals are a clear answer.",
+   "cap": "Mixed signals are a *clear answer.*",
+   "clip": "mk47948",
+   "fx": {
+    "type": "word",
+    "text": "CLEAR|[ANSWER]",
+    "size": 230
+   },
+   "punch": true
+  },
+  {
+   "say": "Interested men are boringly consistent.",
+   "cap": "Interested men are *boringly consistent.*",
+   "clip": "mk32623",
+   "fx": {
+    "type": "list",
+    "items": [
+     "He calls",
+     "He plans",
+     "He shows up"
+    ],
+    "label": "REAL INTEREST"
+   }
+  },
+  {
+   "say": "The confusion is the message.",
+   "cap": "The confusion *is* the message.",
+   "clip": "mk24380",
+   "fx": {
+    "type": "ring",
+    "text": "MAYBE"
+   },
+   "pause": true
+  },
+  {
+   "say": "So stop decoding. Start deciding.",
+   "cap": "Stop *decoding.* Start *deciding.*",
+   "clip": "mk2716",
+   "fx": {
+    "type": "vs",
+    "a": "DECODE",
+    "b": "DECIDE"
+   },
+   "punch": true
+  },
+  {
+   "say": "Ask yourself one question.",
+   "cap": "Ask yourself *one question.*",
+   "clip": "mk2450",
+   "fx": {
+    "type": "counter",
+    "to": 1,
+    "size": 420,
+    "label": "QUESTION"
+   }
+  },
+  {
+   "say": "Would I accept this from a friend?",
+   "cap": "Would I accept this from a *friend?*",
+   "clip": "mk43884",
+   "fx": {
+    "type": "word",
+    "text": "FROM A|[FRIEND?]",
+    "size": 220
+   },
+   "pause": true
+  },
+  {
+   "say": "If not, you already know.",
+   "cap": "If not, you *already know.*",
+   "clip": "mk37021",
+   "fx": {
+    "type": "word",
+    "text": "YOU|[KNOW]",
+    "size": 280
+   },
+   "punch": true
+  },
+  {
+   "say": "And when he's hot again, you don't have to melt.",
+   "cap": "When he's hot again, you *don't have to melt.*",
+   "clip": "mk35987",
+   "fx": {
+    "type": "chat",
+    "msgs": [
+     {
+      "t": "been thinking about you a lot \ud83e\udd7a"
+     }
+    ]
+   }
+  },
+  {
+   "say": "You just need the right cold reply.",
+   "cap": "You just need the right *cold reply.*",
+   "clip": "mk25145",
+   "fx": {
+    "type": "lock",
+    "label": "THE COLD REPLY",
+    "text": "That's nice to hear. I'm looking for consistency though."
+   }
+  },
+  {
+   "say": "I wrote a hundred and twenty.",
+   "cap": "I wrote *120.*",
+   "clip": "mk52039",
+   "fx": {
+    "type": "product",
+    "to": 120
+   },
+   "color": true
+  },
+  {
+   "say": "The Cold Reply Kit. Link in my bio.",
+   "cap": "The *Cold Reply Kit.* Link in bio.",
+   "clip": "mk4629",
+   "fx": {
+    "type": "cover",
+    "pill": "LINK IN BIO \u2197"
+   },
+   "punch": true,
+   "color": true
+  }
+ ]
+}

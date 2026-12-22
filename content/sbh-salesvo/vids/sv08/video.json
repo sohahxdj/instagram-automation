@@ -1,0 +1,189 @@
+{
+ "id": "sv08",
+ "voice": "Kore",
+ "music": "Crossing_the_Chasm",
+ "hook": "He said 'you're overreacting'.",
+ "caption": "\"You're overreacting.\" \"You're too sensitive.\" \"That never happened.\"\n\nIf you hear these on repeat, pay attention. That's how you slowly start doubting your own memory. And arguing back only feeds it.\n\nWhat works instead:\n\u2192 Don't defend your feelings\n\u2192 State them once, then stop\n\u2192 \"I remember it differently, and I'm not debating my feelings.\"\n\nCalm is the one thing a gaslighter can't argue with. 120 replies that hold the line: The Cold Reply Kit, link in bio.",
+ "tags": "#gaslighting #redflags #toxicrelationships #selfrespect #narcissisticabuse #healingjourney #relationshipadvice #boundaries",
+ "scenes": [
+  {
+   "say": "You're overreacting.",
+   "cap": "You're *overreacting.*",
+   "clip": "mk44542",
+   "fx": {
+    "type": "chat",
+    "msgs": [
+     {
+      "t": "you're overreacting"
+     }
+    ],
+    "status": ""
+   },
+   "punch": true
+  },
+  {
+   "say": "You're too sensitive.",
+   "cap": "You're too *sensitive.*",
+   "clip": "mk18308",
+   "fx": {
+    "type": "chat",
+    "msgs": [
+     {
+      "t": "you're overreacting"
+     },
+     {
+      "t": "you're too sensitive"
+     }
+    ]
+   }
+  },
+  {
+   "say": "That never happened.",
+   "cap": "That *never happened.*",
+   "clip": "mk47948",
+   "fx": {
+    "type": "chat",
+    "msgs": [
+     {
+      "t": "you're overreacting"
+     },
+     {
+      "t": "you're too sensitive"
+     },
+     {
+      "t": "that never happened"
+     }
+    ]
+   },
+   "punch": true
+  },
+  {
+   "say": "If you hear these on repeat, pay attention.",
+   "cap": "If you hear these *on repeat,* pay attention.",
+   "clip": "mk39773",
+   "fx": {
+    "type": "ring",
+    "text": "REPEAT"
+   },
+   "pause": true
+  },
+  {
+   "say": "This is how you start doubting your own memory.",
+   "cap": "This is how you start *doubting your memory.*",
+   "clip": "mk2450",
+   "fx": {
+    "type": "bar",
+    "label": "SELF-TRUST",
+    "to": 12
+   }
+  },
+  {
+   "say": "It's called gaslighting.",
+   "cap": "It's called *gaslighting.*",
+   "clip": "mk24679",
+   "fx": {
+    "type": "card",
+    "label": "MANIPULATION TACTIC",
+    "title": "Gaslighting",
+    "body": "Making you question your own perception of reality.",
+    "stamp": "RED FLAG"
+   },
+   "punch": true
+  },
+  {
+   "say": "And arguing back only feeds it.",
+   "cap": "Arguing back only *feeds it.*",
+   "clip": "mk44548",
+   "fx": {
+    "type": "word",
+    "text": "ARGUING",
+    "strike": true,
+    "outline": true,
+    "size": 220
+   }
+  },
+  {
+   "say": "Here's what works instead.",
+   "cap": "Here's what *works instead.*",
+   "clip": "mk2716",
+   "fx": {
+    "type": "word",
+    "text": "WHAT|[WORKS]",
+    "size": 240
+   },
+   "pause": true
+  },
+  {
+   "say": "Don't defend your feelings.",
+   "cap": "Don't *defend* your feelings.",
+   "clip": "mk43884",
+   "fx": {
+    "type": "list",
+    "items": [
+     "x Proving",
+     "x Screenshots",
+     "x Explaining"
+    ]
+   }
+  },
+  {
+   "say": "State them once. Then stop.",
+   "cap": "State them *once.* Then *stop.*",
+   "clip": "mk35987",
+   "fx": {
+    "type": "counter",
+    "to": 1,
+    "size": 420,
+    "label": "TIMES YOU SAY IT"
+   }
+  },
+  {
+   "say": "I remember it differently, and I'm not debating my feelings.",
+   "cap": "*I remember it differently,* and I'm not debating my feelings.",
+   "clip": "mk1116",
+   "fx": {
+    "type": "chat",
+    "msgs": [
+     {
+      "t": "I remember it differently, and I'm not debating my feelings.",
+      "me": true
+     }
+    ],
+    "status": "Read"
+   },
+   "punch": true
+  },
+  {
+   "say": "Calm is the one thing a gaslighter can't argue with.",
+   "cap": "Calm is the one thing he *can't argue with.*",
+   "clip": "mk37021",
+   "fx": {
+    "type": "word",
+    "text": "[CALM]",
+    "size": 330
+   },
+   "pause": true
+  },
+  {
+   "say": "I wrote a hundred and twenty replies that hold the line.",
+   "cap": "I wrote *120* replies that *hold the line.*",
+   "clip": "mk52039",
+   "fx": {
+    "type": "product",
+    "to": 120
+   },
+   "color": true
+  },
+  {
+   "say": "The Cold Reply Kit. Link in my bio.",
+   "cap": "The *Cold Reply Kit.* Link in bio.",
+   "clip": "mk4629",
+   "fx": {
+    "type": "cover",
+    "pill": "LINK IN BIO \u2197"
+   },
+   "punch": true,
+   "color": true
+  }
+ ]
+}

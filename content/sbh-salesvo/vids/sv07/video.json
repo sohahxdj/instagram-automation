@@ -1,0 +1,183 @@
+{
+ "id": "sv07",
+ "voice": "Kore",
+ "music": "Strength_of_the_Titans",
+ "hook": "'wyd' at 11pm is not interest.",
+ "caption": "\"wyd\" at 11pm is not interest. It's a roll call.\n\nThree letters, zero effort. Men plan what they value: a real invite has a day, a time and a place.\n\nThe move:\n\u2192 Don't answer tonight\n\u2192 Reply tomorrow, in daylight, on your schedule\n\u2192 If he wants you, he'll make a plan. If not, you just saved months.\n\nReplies for every late-night text are in The Cold Reply Kit. Link in bio.\n\nTag the friend who needs to stop answering at midnight.",
+ "tags": "#wyd #datingadvice #lowefforttexts #selfrespect #highvaluewoman #datingtips #relationshipadvice #knowyourworth",
+ "scenes": [
+  {
+   "say": "He texts at eleven p.m.",
+   "cap": "He texts at *11 PM.*",
+   "clip": "mk40747",
+   "fx": {
+    "type": "word",
+    "text": "11:04|[PM]",
+    "size": 250
+   },
+   "punch": true
+  },
+  {
+   "say": "wyd.",
+   "cap": "*wyd.*",
+   "clip": "mk14669",
+   "fx": {
+    "type": "chat",
+    "msgs": [
+     {
+      "t": "wyd"
+     }
+    ],
+    "status": ""
+   },
+   "punch": true,
+   "pause": true
+  },
+  {
+   "say": "Three letters. Zero effort.",
+   "cap": "Three letters. *Zero effort.*",
+   "clip": "mk18308",
+   "fx": {
+    "type": "counter",
+    "label": "EFFORT LEVEL",
+    "to": 0,
+    "from": 100,
+    "suffix": "%",
+    "size": 260
+   }
+  },
+  {
+   "say": "That's not him thinking about you.",
+   "cap": "That's not him *thinking about you.*",
+   "clip": "mk39789",
+   "fx": {
+    "type": "word",
+    "text": "THINKING|OF YOU",
+    "strike": true,
+    "outline": true,
+    "size": 180
+   }
+  },
+  {
+   "say": "That's him checking who's available.",
+   "cap": "That's him checking who's *available.*",
+   "clip": "mk44548",
+   "fx": {
+    "type": "list",
+    "items": [
+     "Her",
+     "Her",
+     "You"
+    ],
+    "label": "HIS LIST TONIGHT"
+   },
+   "punch": true
+  },
+  {
+   "say": "Men plan what they value.",
+   "cap": "Men *plan* what they value.",
+   "clip": "mk32623",
+   "fx": {
+    "type": "vs",
+    "a": "PLANS",
+    "b": "WYD"
+   },
+   "pause": true
+  },
+  {
+   "say": "A real invite has a day, a time, and a place.",
+   "cap": "A real invite has a *day,* a *time,* and a *place.*",
+   "clip": "mk43884",
+   "fx": {
+    "type": "list",
+    "items": [
+     "A day",
+     "A time",
+     "A place"
+    ],
+    "label": "REAL INTEREST"
+   }
+  },
+  {
+   "say": "So here's the move.",
+   "cap": "So here's *the move.*",
+   "clip": "mk2716",
+   "fx": {
+    "type": "word",
+    "text": "THE|[MOVE]",
+    "size": 250
+   },
+   "pause": true
+  },
+  {
+   "say": "Don't answer tonight.",
+   "cap": "Don't answer *tonight.*",
+   "clip": "mk40654",
+   "fx": {
+    "type": "icon",
+    "emoji": "\ud83c\udf19",
+    "text": "[SLEEP]"
+   }
+  },
+  {
+   "say": "Reply tomorrow, in daylight, on your schedule.",
+   "cap": "Reply *tomorrow,* in daylight, on *your* schedule.",
+   "clip": "mk1116",
+   "fx": {
+    "type": "chat",
+    "msgs": [
+     {
+      "t": "wyd"
+     },
+     {
+      "t": "Just saw this. Busy week, what did you have in mind?",
+      "me": true
+     }
+    ]
+   }
+  },
+  {
+   "say": "If he wants you, he'll make a plan.",
+   "cap": "If he wants you, he'll *make a plan.*",
+   "clip": "mk35987",
+   "fx": {
+    "type": "word",
+    "text": "MAKE A|[PLAN]",
+    "size": 230
+   },
+   "punch": true
+  },
+  {
+   "say": "If he doesn't, you just saved months.",
+   "cap": "If he doesn't, you just *saved months.*",
+   "clip": "mk37021",
+   "fx": {
+    "type": "counter",
+    "label": "MONTHS SAVED",
+    "to": 6,
+    "size": 320
+   }
+  },
+  {
+   "say": "I wrote replies for every late-night text.",
+   "cap": "I wrote replies for every *late-night text.*",
+   "clip": "mk52039",
+   "fx": {
+    "type": "product",
+    "to": 120
+   },
+   "color": true
+  },
+  {
+   "say": "A hundred and twenty. The Cold Reply Kit. Link in my bio.",
+   "cap": "*120.* The *Cold Reply Kit.* Link in bio.",
+   "clip": "mk4629",
+   "fx": {
+    "type": "cover",
+    "pill": "LINK IN BIO \u2197"
+   },
+   "punch": true,
+   "color": true
+  }
+ ]
+}

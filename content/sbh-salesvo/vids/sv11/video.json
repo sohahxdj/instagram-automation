@@ -1,0 +1,167 @@
+{
+ "id": "sv11",
+ "voice": "Kore",
+ "music": "Heroic_Age",
+ "hook": "The last text you'll ever need to send.",
+ "caption": "Some men don't deserve closure. But you do.\n\nWaiting for his apology keeps you tied to him. Closure is something you create, not something you're given.\n\nWrite the ending:\n\u2715 No blame\n\u2715 No questions\n\u2715 No door left open\nSend it. Mute him. The peace after IS the closure.\n\nThe hardest part is the words. They're in the Vanish chapter of The Cold Reply Kit. Link in bio.",
+ "tags": "#closure #movingon #healingjourney #selfrespect #nocontact #breakuprecovery #highvaluewoman #letgo",
+ "scenes": [
+  {
+   "say": "Some men don't deserve closure.",
+   "cap": "Some men don't deserve *closure.*",
+   "clip": "mk44542",
+   "fx": {
+    "type": "word",
+    "text": "CLOSURE",
+    "strike": true,
+    "outline": true,
+    "size": 230
+   },
+   "punch": true
+  },
+  {
+   "say": "But you do.",
+   "cap": "But *you* do.",
+   "clip": "mk43884",
+   "fx": {
+    "type": "word",
+    "text": "[YOU] DO",
+    "size": 280
+   },
+   "punch": true,
+   "pause": true
+  },
+  {
+   "say": "Waiting for his apology keeps you tied to him.",
+   "cap": "Waiting for his apology keeps you *tied to him.*",
+   "clip": "mk39773",
+   "fx": {
+    "type": "timer",
+    "label": "WAITING FOR SORRY",
+    "hours": 999
+   }
+  },
+  {
+   "say": "Psychologists say closure is something you create, not something you're given.",
+   "cap": "Closure is something you *create,* not something you're given.",
+   "clip": "mk24679",
+   "fx": {
+    "type": "card",
+    "label": "HEALING",
+    "title": "Closure Is|a Choice",
+    "body": "You don't need his answers to end the story.",
+    "stamp": "TRUTH"
+   }
+  },
+  {
+   "say": "So you write the ending.",
+   "cap": "So *you* write the ending.",
+   "clip": "mk2716",
+   "fx": {
+    "type": "word",
+    "text": "THE|[ENDING]",
+    "size": 250
+   },
+   "pause": true
+  },
+  {
+   "say": "Here's how.",
+   "cap": "Here's *how.*",
+   "clip": "mk40654",
+   "fx": {
+    "type": "icon",
+    "emoji": "\u270d\ufe0f"
+   }
+  },
+  {
+   "say": "No blame.",
+   "cap": "No *blame.*",
+   "clip": "mk1711",
+   "fx": {
+    "type": "list",
+    "items": [
+     "x Blame"
+    ]
+   }
+  },
+  {
+   "say": "No questions.",
+   "cap": "No *questions.*",
+   "clip": "mk35987",
+   "fx": {
+    "type": "list",
+    "items": [
+     "x Blame",
+     "x Questions"
+    ]
+   }
+  },
+  {
+   "say": "No door left open.",
+   "cap": "No *door* left open.",
+   "clip": "mk32623",
+   "fx": {
+    "type": "list",
+    "items": [
+     "x Blame",
+     "x Questions",
+     "x Open doors"
+    ]
+   }
+  },
+  {
+   "say": "Then you send it, and you mute him.",
+   "cap": "Send it. Then *mute him.*",
+   "clip": "mk4915",
+   "fx": {
+    "type": "icon",
+    "emoji": "\ud83d\udd15",
+    "text": "[MUTED]"
+   },
+   "punch": true
+  },
+  {
+   "say": "The peace that comes after is the closure.",
+   "cap": "The peace after *is* the closure.",
+   "clip": "mk37021",
+   "fx": {
+    "type": "word",
+    "text": "[PEACE]",
+    "size": 330
+   },
+   "pause": true
+  },
+  {
+   "say": "The hardest part is the words.",
+   "cap": "The hardest part is *the words.*",
+   "clip": "mk25145",
+   "fx": {
+    "type": "lock",
+    "label": "THE FINAL TEXT",
+    "text": "I wish you well. I'm closing this chapter for good."
+   }
+  },
+  {
+   "say": "I wrote them in the Vanish chapter of my kit.",
+   "cap": "I wrote them in the *Vanish* chapter.",
+   "clip": "mk52039",
+   "fx": {
+    "type": "product",
+    "to": 120,
+    "a": "vault-07.png"
+   },
+   "color": true
+  },
+  {
+   "say": "The Cold Reply Kit. Link in my bio.",
+   "cap": "The *Cold Reply Kit.* Link in bio.",
+   "clip": "mk4629",
+   "fx": {
+    "type": "cover",
+    "pill": "LINK IN BIO \u2197"
+   },
+   "punch": true,
+   "color": true
+  }
+ ]
+}

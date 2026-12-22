@@ -1,0 +1,197 @@
+{
+ "id": "sv03",
+ "voice": "Kore",
+ "music": "Volatile_Reaction",
+ "hook": "He came back with 'hey stranger'.",
+ "caption": "Six weeks of silence. Then: \"hey stranger.\"\n\nThat's not him missing you. It's a hoover: he's checking if the door is still open. Your first reply decides everything.\n\nToo warm = back at the start.\nToo angry = he knows he still matters.\nThe right reply is calm and bored.\n\nSoft for closure. Queen for respect. Vanish if you're done.\nThe Cold Reply Kit has replies for all three. Link in bio.\n\nComment COLD and I'll send you a free one.",
+ "tags": "#heystranger #hoovering #nocontact #datingadvice #selfrespect #exboyfriend #highvaluewoman #relationshipadvice",
+ "scenes": [
+  {
+   "say": "Six weeks of silence.",
+   "cap": "Six weeks of *silence.*",
+   "clip": "mk24380",
+   "fx": {
+    "type": "counter",
+    "label": "DAYS OF SILENCE",
+    "to": 42
+   },
+   "punch": true
+  },
+  {
+   "say": "Then: hey stranger.",
+   "cap": "Then: *hey stranger.*",
+   "clip": "mk14669",
+   "fx": {
+    "type": "chat",
+    "msgs": [
+     {
+      "t": "hey stranger \ud83d\udc40"
+     }
+    ],
+    "status": ""
+   },
+   "punch": true,
+   "pause": true
+  },
+  {
+   "say": "That's not him missing you.",
+   "cap": "That's not him *missing you.*",
+   "clip": "mk18308",
+   "fx": {
+    "type": "word",
+    "text": "MISSING YOU",
+    "strike": true,
+    "outline": true,
+    "size": 170
+   }
+  },
+  {
+   "say": "It's a hoover.",
+   "cap": "It's a *hoover.*",
+   "clip": "mk47948",
+   "fx": {
+    "type": "icon",
+    "emoji": "\ud83e\uddf2"
+   },
+   "punch": true
+  },
+  {
+   "say": "He's checking if the door is still open.",
+   "cap": "He's checking if the door is *still open.*",
+   "clip": "mk24679",
+   "fx": {
+    "type": "word",
+    "text": "TESTING|THE [DOOR]",
+    "size": 190
+   }
+  },
+  {
+   "say": "The first reply decides everything.",
+   "cap": "The first reply decides *everything.*",
+   "clip": "mk40654",
+   "fx": {
+    "type": "half",
+    "text": "1 TEXT"
+   },
+   "pause": true
+  },
+  {
+   "say": "Too warm, and you're back at the start.",
+   "cap": "Too warm, and you're *back at the start.*",
+   "clip": "mk39789",
+   "fx": {
+    "type": "chat",
+    "msgs": [
+     {
+      "t": "omg hiii!! how have you been??",
+      "me": true
+     }
+    ],
+    "status": "Read"
+   }
+  },
+  {
+   "say": "Too angry, and he knows he still matters.",
+   "cap": "Too angry, and he knows he *still matters.*",
+   "clip": "mk44542",
+   "fx": {
+    "type": "chat",
+    "msgs": [
+     {
+      "t": "are you serious right now?? after everything??",
+      "me": true
+     }
+    ],
+    "status": "Read"
+   }
+  },
+  {
+   "say": "The right reply is calm and bored.",
+   "cap": "The right reply is *calm and bored.*",
+   "clip": "mk2716",
+   "fx": {
+    "type": "list",
+    "items": [
+     "x Excited",
+     "x Angry",
+     "Calm",
+     "Unbothered"
+    ]
+   },
+   "punch": true
+  },
+  {
+   "say": "Three tones work.",
+   "cap": "Three tones *work.*",
+   "clip": "mk32623",
+   "fx": {
+    "type": "stamps",
+    "items": [
+     "SOFT",
+     "QUEEN",
+     "VANISH"
+    ]
+   }
+  },
+  {
+   "say": "Soft, if you want closure.",
+   "cap": "*Soft,* if you want closure.",
+   "clip": "mk1116",
+   "fx": {
+    "type": "chat",
+    "msgs": [
+     {
+      "t": "Hope you're doing well. Take care.",
+      "me": true
+     }
+    ]
+   }
+  },
+  {
+   "say": "Queen, if you want respect.",
+   "cap": "*Queen,* if you want respect.",
+   "clip": "mk35987",
+   "fx": {
+    "type": "chat",
+    "msgs": [
+     {
+      "t": "I'm good. I don't need to catch up though.",
+      "me": true
+     }
+    ]
+   }
+  },
+  {
+   "say": "Vanish, if you're done.",
+   "cap": "*Vanish,* if you're done.",
+   "clip": "mk4629",
+   "fx": {
+    "type": "word",
+    "text": "[SEEN]",
+    "size": 300
+   },
+   "punch": true
+  },
+  {
+   "say": "I wrote forty replies for every tone.",
+   "cap": "I wrote *40* replies for every tone.",
+   "clip": "mk52039",
+   "fx": {
+    "type": "product",
+    "to": 120
+   },
+   "color": true
+  },
+  {
+   "say": "A hundred and twenty in total. The Cold Reply Kit. Link in my bio.",
+   "cap": "*120* replies. The *Cold Reply Kit.* Link in bio.",
+   "clip": "mk49513",
+   "fx": {
+    "type": "cover",
+    "pill": "LINK IN BIO \u2197"
+   },
+   "punch": true,
+   "color": true
+  }
+ ]
+}

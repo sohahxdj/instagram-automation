@@ -1,0 +1,179 @@
+{
+ "id": "sv06",
+ "voice": "Kore",
+ "music": "Heroic_Age",
+ "hook": "The 90-second rule.",
+ "caption": "That urge to text him back right now? It lasts about 90 seconds.\n\nNeuroscientist Jill Bolte Taylor describes the 90-second rule: an emotion's chemical surge flushes out of the body in about a minute and a half. After that, we're replaying it.\n\nTry this tonight:\n1. Phone face down\n2. Name the feeling out loud (labeling calms the brain's alarm)\n3. Wait 90 seconds\n4. Ask: what would the calm me send?\n\nMost nights: nothing. When it's something, it's short. 120 of those are in The Cold Reply Kit. Link in bio.",
+ "tags": "#90secondrule #emotionalregulation #nocontact #anxiousattachment #selfrespect #healingjourney #mentalhealthmatters #relationshipadvice",
+ "scenes": [
+  {
+   "say": "That urge to text him back right now?",
+   "cap": "That urge to *text him* right now?",
+   "clip": "mk4915",
+   "fx": {
+    "type": "chat",
+    "msgs": [
+     {
+      "t": "you up?"
+     }
+    ],
+    "typing": true
+   },
+   "punch": true
+  },
+  {
+   "say": "It only lasts ninety seconds.",
+   "cap": "It only lasts *90 seconds.*",
+   "clip": "mk40654",
+   "fx": {
+    "type": "counter",
+    "to": 90,
+    "suffix": "s",
+    "size": 320
+   },
+   "punch": true,
+   "pause": true
+  },
+  {
+   "say": "Neuroscientist Jill Bolte Taylor calls it the ninety-second rule.",
+   "cap": "Neuroscientist *Jill Bolte Taylor* calls it the *90-second rule.*",
+   "clip": "mk24679",
+   "fx": {
+    "type": "card",
+    "label": "NEUROSCIENCE",
+    "title": "The 90-Second|Rule",
+    "body": "An emotion's chemical surge flushes out of the body in about 90 seconds.",
+    "stamp": "SCIENCE"
+   }
+  },
+  {
+   "say": "The chemical surge of an emotion flushes out in about ninety seconds.",
+   "cap": "The chemical surge *flushes out* in about 90 seconds.",
+   "clip": "mk48004",
+   "fx": {
+    "type": "meter",
+    "title": "THE [SURGE]",
+    "label": "EMOTION CHEMISTRY",
+    "from": 100,
+    "to": 5
+   }
+  },
+  {
+   "say": "Anything after that, you're choosing to replay.",
+   "cap": "Anything after that, you're *choosing to replay.*",
+   "clip": "mk39789",
+   "fx": {
+    "type": "ring",
+    "text": "REPLAY"
+   }
+  },
+  {
+   "say": "So here's what you do.",
+   "cap": "So here's *what you do.*",
+   "clip": "mk2716",
+   "fx": {
+    "type": "word",
+    "text": "WHAT|YOU [DO]",
+    "size": 220
+   },
+   "pause": true
+  },
+  {
+   "say": "Put the phone face down.",
+   "cap": "Put the phone *face down.*",
+   "clip": "mk1711",
+   "fx": {
+    "type": "icon",
+    "emoji": "\ud83d\udcf5"
+   },
+   "punch": true
+  },
+  {
+   "say": "Name the feeling out loud.",
+   "cap": "*Name* the feeling out loud.",
+   "clip": "mk2450",
+   "fx": {
+    "type": "list",
+    "items": [
+     "Rejected",
+     "Anxious",
+     "Lonely"
+    ],
+    "label": "NAME IT"
+   }
+  },
+  {
+   "say": "Studies show labeling an emotion calms the brain's alarm system.",
+   "cap": "Labeling an emotion *calms the alarm* in your brain.",
+   "clip": "mk47948",
+   "fx": {
+    "type": "bar",
+    "label": "AMYGDALA ALARM",
+    "to": 20
+   }
+  },
+  {
+   "say": "Wait it out.",
+   "cap": "*Wait* it out.",
+   "clip": "mk22729",
+   "fx": {
+    "type": "timer",
+    "label": "RIDE THE WAVE",
+    "hours": 0.025
+   }
+  },
+  {
+   "say": "Then ask: what would the calm version of me send?",
+   "cap": "Ask: what would the *calm version of me* send?",
+   "clip": "mk37021",
+   "fx": {
+    "type": "vs",
+    "a": "PANIC",
+    "b": "PEACE"
+   },
+   "pause": true
+  },
+  {
+   "say": "Most nights the answer is nothing.",
+   "cap": "Most nights the answer is *nothing.*",
+   "clip": "mk24380",
+   "fx": {
+    "type": "word",
+    "text": "[NOTHING]",
+    "size": 230
+   },
+   "punch": true
+  },
+  {
+   "say": "And when it's something, it's short and calm.",
+   "cap": "When it's something, it's *short and calm.*",
+   "clip": "mk1116",
+   "fx": {
+    "type": "lock",
+    "label": "WHAT SHE SENT",
+    "text": "I'm going to sleep. Talk tomorrow."
+   }
+  },
+  {
+   "say": "I wrote a hundred and twenty of those for the nights it's hard.",
+   "cap": "I wrote *120* of those for the hard nights.",
+   "clip": "mk52039",
+   "fx": {
+    "type": "product",
+    "to": 120
+   },
+   "color": true
+  },
+  {
+   "say": "The Cold Reply Kit. Link in my bio.",
+   "cap": "The *Cold Reply Kit.* Link in bio.",
+   "clip": "mk4629",
+   "fx": {
+    "type": "cover",
+    "pill": "LINK IN BIO \u2197"
+   },
+   "punch": true,
+   "color": true
+  }
+ ]
+}

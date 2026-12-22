@@ -1,0 +1,89 @@
+{
+ "total": 35.27,
+ "segs": [
+  {
+   "i": 0,
+   "t0": 0.3,
+   "t1": 1.8900000000000001,
+   "say": "You're overreacting."
+  },
+  {
+   "i": 1,
+   "t0": 2.11,
+   "t1": 3.2399999999999998,
+   "say": "You're too sensitive."
+  },
+  {
+   "i": 2,
+   "t0": 3.46,
+   "t1": 4.6899999999999995,
+   "say": "That never happened."
+  },
+  {
+   "i": 3,
+   "t0": 4.91,
+   "t1": 8.17,
+   "say": "If you hear these on repeat, pay attention."
+  },
+  {
+   "i": 4,
+   "t0": 8.620000000000001,
+   "t1": 11.450000000000001,
+   "say": "This is how you start doubting your own memory."
+  },
+  {
+   "i": 5,
+   "t0": 11.670000000000002,
+   "t1": 13.110000000000001,
+   "say": "It's called gaslighting."
+  },
+  {
+   "i": 6,
+   "t0": 13.330000000000002,
+   "t1": 15.790000000000003,
+   "say": "And arguing back only feeds it."
+  },
+  {
+   "i": 7,
+   "t0": 16.01,
+   "t1": 17.400000000000002,
+   "say": "Here's what works instead."
+  },
+  {
+   "i": 8,
+   "t0": 17.85,
+   "t1": 19.59,
+   "say": "Don't defend your feelings."
+  },
+  {
+   "i": 9,
+   "t0": 19.810000000000002,
+   "t1": 20.92,
+   "say": "State them once. Then stop."
+  },
+  {
+   "i": 10,
+   "t0": 21.14,
+   "t1": 25.03,
+   "say": "I remember it differently, and I'm not debating my feelings."
+  },
+  {
+   "i": 11,
+   "t0": 25.25,
+   "t1": 28.84,
+   "say": "Calm is the one thing a gaslighter can't argue with."
+  },
+  {
+   "i": 12,
+   "t0": 29.29,
+   "t1": 32.269999999999996,
+   "say": "I wrote a hundred and twenty replies that hold the line."
+  },
+  {
+   "i": 13,
+   "t0": 32.49,
+   "t1": 35.050000000000004,
+   "say": "The Cold Reply Kit. Link in my bio."
+  }
+ ]
+}

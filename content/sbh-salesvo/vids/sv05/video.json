@@ -1,0 +1,188 @@
+{
+ "id": "sv05",
+ "voice": "Kore",
+ "music": "Five_Armies",
+ "hook": "Stop explaining yourself.",
+ "caption": "You don't owe him a paragraph.\n\nOver-explaining is often a fawn response: calming the other person down so you can feel safe. Every extra sentence quietly says \"please don't leave.\"\n\nThe rule: one sentence. No apology for having feelings. No question at the end.\n\nBefore: \"I'm so sorry, I didn't mean it like that \ud83d\ude2d are we ok??\"\nAfter: \"That didn't sit right with me.\"\n\nI wrote 120 sentences like that one. The Cold Reply Kit, link in bio.",
+ "tags": "#peoplepleaser #fawnresponse #boundaries #selfrespect #healingjourney #relationshipadvice #highvaluewoman #selfworth",
+ "scenes": [
+  {
+   "say": "You don't owe him a paragraph.",
+   "cap": "You don't owe him a *paragraph.*",
+   "clip": "mk1711",
+   "fx": {
+    "type": "chat",
+    "msgs": [
+     {
+      "t": "I'm so sorry, I didn't mean it like that, I just felt like maybe, and I know you're busy but...",
+      "me": true
+     }
+    ]
+   },
+   "punch": true
+  },
+  {
+   "say": "Over-explaining is a trauma response.",
+   "cap": "Over-explaining is a *trauma response.*",
+   "clip": "mk39773",
+   "fx": {
+    "type": "word",
+    "text": "TRAUMA|[RESPONSE]",
+    "size": 190
+   }
+  },
+  {
+   "say": "Therapists call it fawning.",
+   "cap": "Therapists call it *fawning.*",
+   "clip": "mk24679",
+   "fx": {
+    "type": "card",
+    "label": "STRESS RESPONSES",
+    "title": "Fight. Flight.|Freeze. Fawn.",
+    "body": "Fawning: calming the other person to feel safe.",
+    "stamp": "FAWN"
+   },
+   "punch": true
+  },
+  {
+   "say": "You calm him down so you can feel safe.",
+   "cap": "You calm *him* down so *you* feel safe.",
+   "clip": "mk2450",
+   "fx": {
+    "type": "bar",
+    "label": "PEOPLE PLEASING",
+    "to": 94
+   }
+  },
+  {
+   "say": "Every extra sentence says: please don't leave.",
+   "cap": "Every extra sentence says: *please don't leave.*",
+   "clip": "mk24380",
+   "fx": {
+    "type": "word",
+    "text": "PLEASE|DON'T [LEAVE]",
+    "size": 190
+   },
+   "pause": true
+  },
+  {
+   "say": "Here's the rule.",
+   "cap": "Here's *the rule.*",
+   "clip": "mk2716",
+   "fx": {
+    "type": "word",
+    "text": "THE|[RULE]",
+    "size": 250
+   },
+   "punch": true
+  },
+  {
+   "say": "One sentence.",
+   "cap": "*One* sentence.",
+   "clip": "mk35987",
+   "fx": {
+    "type": "counter",
+    "to": 1,
+    "size": 420
+   }
+  },
+  {
+   "say": "No apology for having feelings.",
+   "cap": "No apology for having *feelings.*",
+   "clip": "mk43884",
+   "fx": {
+    "type": "word",
+    "text": "SORRY",
+    "strike": true,
+    "outline": true,
+    "size": 250
+   }
+  },
+  {
+   "say": "No question at the end.",
+   "cap": "No *question* at the end.",
+   "clip": "mk32623",
+   "fx": {
+    "type": "word",
+    "text": "?",
+    "strike": true,
+    "size": 420
+   }
+  },
+  {
+   "say": "Before: I'm so sorry, I didn't mean it like that.",
+   "cap": "Before: *I'm so sorry,* I didn't mean...",
+   "clip": "mk44785",
+   "fx": {
+    "type": "chat",
+    "msgs": [
+     {
+      "t": "I'm so sorry, I didn't mean it like that \ud83d\ude2d are we ok??",
+      "me": true
+     }
+    ]
+   }
+  },
+  {
+   "say": "After: That didn't sit right with me.",
+   "cap": "After: *That didn't sit right with me.*",
+   "clip": "mk1116",
+   "fx": {
+    "type": "chat",
+    "msgs": [
+     {
+      "t": "That didn't sit right with me.",
+      "me": true
+     }
+    ],
+    "status": "Read"
+   },
+   "punch": true
+  },
+  {
+   "say": "Feel the difference?",
+   "cap": "Feel the *difference?*",
+   "clip": "mk37021",
+   "fx": {
+    "type": "vs",
+    "a": "BEGGING",
+    "b": "BOUNDARY"
+   },
+   "pause": true
+  },
+  {
+   "say": "I wrote a hundred and twenty sentences like that one.",
+   "cap": "I wrote *120* sentences like that.",
+   "clip": "mk52039",
+   "fx": {
+    "type": "product",
+    "to": 120
+   },
+   "color": true
+  },
+  {
+   "say": "For every situation that makes you over-explain.",
+   "cap": "For every situation that makes you *over-explain.*",
+   "clip": "mk49513",
+   "fx": {
+    "type": "stamps",
+    "items": [
+     "NO ESSAYS",
+     "NO BEGGING"
+    ]
+   },
+   "color": true
+  },
+  {
+   "say": "The Cold Reply Kit. Link in my bio.",
+   "cap": "The *Cold Reply Kit.* Link in bio.",
+   "clip": "mk4629",
+   "fx": {
+    "type": "cover",
+    "pill": "LINK IN BIO \u2197"
+   },
+   "punch": true,
+   "color": true
+  }
+ ]
+}

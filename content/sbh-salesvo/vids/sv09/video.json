@@ -1,0 +1,176 @@
+{
+ "id": "sv09",
+ "voice": "Kore",
+ "music": "Impact_Prelude",
+ "hook": "Mirror his energy.",
+ "caption": "You send paragraphs. He sends \"k.\" And you keep trying harder.\n\nReciprocity: people value what they have to match. Overgiving quietly teaches him he doesn't have to try.\n\nSo mirror him:\n\u2192 Match his length\n\u2192 Match his timing\n\u2192 Match his effort\n\nIf he steps up, great. If he fades, he was already gone.\n\nEasy to say, hard to type. 120 replies for it in The Cold Reply Kit. Link in bio.",
+ "tags": "#mirrorhisenergy #matchenergy #datingadvice #selfrespect #highvaluewoman #knowyourworth #relationshipadvice #datingtips",
+ "scenes": [
+  {
+   "say": "You send paragraphs. He sends k.",
+   "cap": "You send paragraphs. He sends *k.*",
+   "clip": "mk4915",
+   "fx": {
+    "type": "chat",
+    "msgs": [
+     {
+      "t": "I had the craziest day, so first my boss called me in and...",
+      "me": true
+     },
+     {
+      "t": "k"
+     }
+    ]
+   },
+   "punch": true
+  },
+  {
+   "say": "And you keep trying harder.",
+   "cap": "And you keep trying *harder.*",
+   "clip": "mk39773",
+   "fx": {
+    "type": "bar",
+    "label": "YOUR EFFORT",
+    "to": 100
+   }
+  },
+  {
+   "say": "Psychologists call it the reciprocity principle.",
+   "cap": "It's the *reciprocity principle.*",
+   "clip": "mk24679",
+   "fx": {
+    "type": "card",
+    "label": "SOCIAL PSYCHOLOGY",
+    "title": "Reciprocity",
+    "body": "We value what we have to give back to, not what's handed to us free.",
+    "stamp": "KEY"
+   }
+  },
+  {
+   "say": "People value what they have to match.",
+   "cap": "People value what they have to *match.*",
+   "clip": "mk32623",
+   "fx": {
+    "type": "vs",
+    "a": "GIVEN",
+    "b": "EARNED"
+   }
+  },
+  {
+   "say": "Overgiving teaches him he doesn't have to try.",
+   "cap": "Overgiving teaches him he *doesn't have to try.*",
+   "clip": "mk24380",
+   "fx": {
+    "type": "meter",
+    "title": "HIS [EFFORT]",
+    "label": "WHILE YOU OVERGIVE",
+    "from": 40,
+    "to": 3
+   },
+   "pause": true
+  },
+  {
+   "say": "So mirror him.",
+   "cap": "So *mirror* him.",
+   "clip": "mk2716",
+   "fx": {
+    "type": "word",
+    "text": "[MIRROR]",
+    "size": 270
+   },
+   "punch": true,
+   "pause": true
+  },
+  {
+   "say": "Match his length.",
+   "cap": "Match his *length.*",
+   "clip": "mk1711",
+   "fx": {
+    "type": "chat",
+    "msgs": [
+     {
+      "t": "k"
+     },
+     {
+      "t": "cool",
+      "me": true
+     }
+    ]
+   }
+  },
+  {
+   "say": "Match his timing.",
+   "cap": "Match his *timing.*",
+   "clip": "mk40654",
+   "fx": {
+    "type": "word",
+    "text": "6 HRS \u2192 [6 HRS]",
+    "size": 170
+   }
+  },
+  {
+   "say": "Match his effort.",
+   "cap": "Match his *effort.*",
+   "clip": "mk35987",
+   "fx": {
+    "type": "half",
+    "text": "50/50"
+   },
+   "punch": true
+  },
+  {
+   "say": "If he steps up, great.",
+   "cap": "If he steps up, *great.*",
+   "clip": "mk1116",
+   "fx": {
+    "type": "meter",
+    "title": "HIS [EFFORT]",
+    "label": "WHEN YOU MIRROR",
+    "from": 10,
+    "to": 80
+   }
+  },
+  {
+   "say": "If he fades, he was already gone.",
+   "cap": "If he fades, he was *already gone.*",
+   "clip": "mk4629",
+   "fx": {
+    "type": "word",
+    "text": "ALREADY|[GONE]",
+    "size": 220
+   },
+   "pause": true
+  },
+  {
+   "say": "Mirroring is easy to say and hard to type.",
+   "cap": "Easy to say. *Hard to type.*",
+   "clip": "mk25145",
+   "fx": {
+    "type": "lock",
+    "label": "WHAT TO SEND",
+    "text": "Sounds good. Let me know."
+   }
+  },
+  {
+   "say": "So I wrote a hundred and twenty replies for it.",
+   "cap": "So I wrote *120* replies for it.",
+   "clip": "mk52039",
+   "fx": {
+    "type": "product",
+    "to": 120
+   },
+   "color": true
+  },
+  {
+   "say": "The Cold Reply Kit. Link in my bio.",
+   "cap": "The *Cold Reply Kit.* Link in bio.",
+   "clip": "mk49513",
+   "fx": {
+    "type": "cover",
+    "pill": "LINK IN BIO \u2197"
+   },
+   "punch": true,
+   "color": true
+  }
+ ]
+}

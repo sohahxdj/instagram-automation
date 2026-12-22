@@ -1,0 +1,89 @@
+{
+ "total": 37.49,
+ "segs": [
+  {
+   "i": 0,
+   "t0": 0.3,
+   "t1": 4.19,
+   "say": "You lose the argument the second your heart starts racing."
+  },
+  {
+   "i": 1,
+   "t0": 4.41,
+   "t1": 5.93,
+   "say": "Researchers call it flooding."
+  },
+  {
+   "i": 2,
+   "t0": 6.15,
+   "t1": 8.16,
+   "say": "Your body goes into fight or flight."
+  },
+  {
+   "i": 3,
+   "t0": 8.38,
+   "t1": 11.32,
+   "say": "And you say the thing you can't take back."
+  },
+  {
+   "i": 4,
+   "t0": 11.540000000000001,
+   "t1": 13.16,
+   "say": "Calm isn't weakness."
+  },
+  {
+   "i": 5,
+   "t0": 13.38,
+   "t1": 14.72,
+   "say": "Calm is control."
+  },
+  {
+   "i": 6,
+   "t0": 15.170000000000002,
+   "t1": 15.760000000000002,
+   "say": "Here's the move."
+  },
+  {
+   "i": 7,
+   "t0": 16.21,
+   "t1": 18.880000000000003,
+   "say": "Step away for at least twenty minutes."
+  },
+  {
+   "i": 8,
+   "t0": 19.1,
+   "t1": 21.830000000000002,
+   "say": "That's how long your body needs to come back down."
+  },
+  {
+   "i": 9,
+   "t0": 22.05,
+   "t1": 24.830000000000002,
+   "say": "Then reply in one sentence. No essay."
+  },
+  {
+   "i": 10,
+   "t0": 25.05,
+   "t1": 28.69,
+   "say": "Short replies feel like strength. Long ones feel like panic."
+  },
+  {
+   "i": 11,
+   "t0": 28.91,
+   "t1": 31.98,
+   "say": "The hard part is knowing what that one sentence is."
+  },
+  {
+   "i": 12,
+   "t0": 32.43,
+   "t1": 34.78,
+   "say": "So I wrote them for you. A hundred and twenty."
+  },
+  {
+   "i": 13,
+   "t0": 35.0,
+   "t1": 37.27,
+   "say": "The Cold Reply Kit. Link in my bio."
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+{
+ "id": "sv02",
+ "voice": "Kore",
+ "music": "Crossing_the_Chasm",
+ "hook": "He texts just enough to keep you.",
+ "caption": "He texts just enough to keep you hooked. Then disappears.\n\nThat's intermittent reinforcement: random rewards build the strongest attachment. Every crumb resets the clock.\n\nHow to break it:\n1. Stop rewarding the crumbs\n2. Match the effort, not the hope\n3. When he pops back up, don't chase\n\nThe real power is the one reply that ends the game. I wrote 120 of them in The Cold Reply Kit. Link in bio.\n\nSend this to the friend who keeps waiting on his texts.",
+ "tags": "#breadcrumbing #datingadvice #selfrespect #nocontact #relationshipadvice #highvaluewoman #attachmentstyle #toxicrelationships",
+ "scenes": [
+  {
+   "say": "He texts you just enough to keep you hooked.",
+   "cap": "He texts *just enough* to keep you hooked.",
+   "clip": "mk14669",
+   "fx": {
+    "type": "chat",
+    "msgs": [
+     {
+      "t": "hey you \ud83d\ude0a"
+     }
+    ],
+    "status": ""
+   },
+   "punch": true
+  },
+  {
+   "say": "Then disappears for days.",
+   "cap": "Then *disappears* for days.",
+   "clip": "mk24380",
+   "fx": {
+    "type": "word",
+    "text": "3 DAYS|[SILENCE]",
+    "size": 200
+   }
+  },
+  {
+   "say": "That's not confusion.",
+   "cap": "That's not *confusion.*",
+   "clip": "mk18308",
+   "fx": {
+    "type": "word",
+    "text": "CONFUSION",
+    "strike": true,
+    "outline": true,
+    "size": 190
+   },
+   "punch": true
+  },
+  {
+   "say": "It's a slot machine.",
+   "cap": "It's a *slot machine.*",
+   "clip": "mk47948",
+   "fx": {
+    "type": "icon",
+    "emoji": "\ud83c\udfb0"
+   },
+   "punch": true,
+   "pause": true
+  },
+  {
+   "say": "Psychologists call it intermittent reinforcement.",
+   "cap": "Psychologists call it *intermittent reinforcement.*",
+   "clip": "mk24679",
+   "fx": {
+    "type": "card",
+    "label": "BEHAVIORAL PSYCHOLOGY",
+    "title": "Intermittent|Reinforcement",
+    "body": "Unpredictable rewards create the strongest habits.",
+    "stamp": "PROVEN"
+   }
+  },
+  {
+   "say": "Random rewards create the strongest addiction.",
+   "cap": "Random rewards create the *strongest* addiction.",
+   "clip": "mk51562",
+   "fx": {
+    "type": "bar",
+    "label": "ATTACHMENT LEVEL",
+    "to": 97
+   }
+  },
+  {
+   "say": "Every crumb resets the clock.",
+   "cap": "Every crumb *resets* the clock.",
+   "clip": "mk4915",
+   "fx": {
+    "type": "ring",
+    "text": "RESET"
+   }
+  },
+  {
+   "say": "So here's how you break it.",
+   "cap": "So here's how you *break it.*",
+   "clip": "mk2716",
+   "fx": {
+    "type": "word",
+    "text": "BREAK|[IT]",
+    "size": 250
+   },
+   "punch": true,
+   "pause": true
+  },
+  {
+   "say": "Stop rewarding the crumbs.",
+   "cap": "Stop rewarding the *crumbs.*",
+   "clip": "mk1711",
+   "fx": {
+    "type": "list",
+    "items": [
+     "x Instant replies",
+     "x Long paragraphs",
+     "x Asking where he went"
+    ]
+   }
+  },
+  {
+   "say": "Match the effort, not the hope.",
+   "cap": "Match the *effort,* not the hope.",
+   "clip": "mk32623",
+   "fx": {
+    "type": "vs",
+    "a": "EFFORT",
+    "b": "HOPE"
+   }
+  },
+  {
+   "say": "And when he pops back up, don't chase.",
+   "cap": "When he pops back up, *don't chase.*",
+   "clip": "mk35987",
+   "fx": {
+    "type": "chat",
+    "msgs": [
+     {
+      "t": "miss me? \ud83d\ude0f"
+     }
+    ],
+    "typing": false
+   }
+  },
+  {
+   "say": "But the real power is the one reply that ends the game.",
+   "cap": "The real power is the one reply that *ends the game.*",
+   "clip": "mk25145",
+   "fx": {
+    "type": "lock",
+    "label": "THE GAME-ENDING REPLY",
+    "text": "Glad you're good. I've moved on from this."
+   },
+   "pause": true
+  },
+  {
+   "say": "I wrote a hundred and twenty replies like that.",
+   "cap": "I wrote *120* replies like that.",
+   "clip": "mk52039",
+   "fx": {
+    "type": "product",
+    "to": 120
+   },
+   "punch": true,
+   "color": true
+  },
+  {
+   "say": "Calm. Short. Final.",
+   "cap": "*Calm.* *Short.* *Final.*",
+   "clip": "mk49513",
+   "fx": {
+    "type": "stamps",
+    "items": [
+     "CALM",
+     "SHORT",
+     "FINAL"
+    ]
+   },
+   "color": true
+  },
+  {
+   "say": "The Cold Reply Kit. Link in my bio.",
+   "cap": "The *Cold Reply Kit.* Link in bio.",
+   "clip": "mk4629",
+   "fx": {
+    "type": "cover",
+    "pill": "LINK IN BIO \u2197"
+   },
+   "punch": true,
+   "color": true
+  }
+ ]
+}
