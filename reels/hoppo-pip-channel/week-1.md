@@ -21,6 +21,8 @@ Can you do it again?
 Grown-ups: clear some space and play along together.
 
 #FloorIsLava #KidsGames #HoppoAndPip
+
+More games: youtube.com/@HoppoAndPip
 ```
 
 **2**
@@ -31,6 +33,8 @@ Dance with Hoppo and Pip, then FREEZE! Look closely... who moved? 👀
 Grown-ups: play it together and see who spots it first.
 
 #FreezeDance #KidsGames #HoppoAndPip
+
+More games: youtube.com/@HoppoAndPip
 ```
 
 **3**
@@ -39,6 +43,8 @@ Grown-ups: play it together and see who spots it first.
 Uh oh, one rock is wobbly! Point to the safe one and save Hoppo from the lava. Left or right?
 
 #LeftOrRight #KidsGames #HoppoAndPip
+
+More games: youtube.com/@HoppoAndPip
 ```
 
 **4**
@@ -49,6 +55,8 @@ Count Hoppo's jumps out loud: 1, 2, 3, 4, 5! Can you help him reach the star? �
 Grown-ups: clear some space and jump along together.
 
 #CountTo5 #LearnToCount #HoppoAndPip
+
+More games: youtube.com/@HoppoAndPip
 ```
 
 **5**
@@ -57,4 +65,6 @@ Grown-ups: clear some space and jump along together.
 Hoppo really wants that star. One jump... two jumps... SUPER jump! Oops! Good thing Pip is a great friend. 💛
 
 #FunnyCartoon #KidsCartoon #HoppoAndPip
+
+More games: youtube.com/@HoppoAndPip
 ```

@@ -10,13 +10,9 @@
 Hoppo & Pip
 ```
 
-**المعرّف (Handle)**: جرّبها بالترتيب حتى تجد المتاح.
+**المعرّف (Handle)**: `@HoppoAndPip`
 
-```
-@HoppoAndPip
-@HoppoPip
-@HoppoAndPipKids
-```
+**الرابط:** https://www.youtube.com/@HoppoAndPip
 
 **الوصف**
 
@@ -73,7 +69,7 @@ Grown-ups: clear some space and play along together.
 #FloorIsLava #KidsGames #HoppoAndPip
 ```
 
-**الموعد المقترح:** الأحد 7 فبراير 2027، الساعة 15:00 بتوقيت الجزائر، أي 9 صباحًا في نيويورك. هذا موعد للتجربة، ونغيّره حسب نتائج القناة.
+نُشر في 22 ديسمبر 2026. بقية المواعيد في `week-1.md`.
 
 ## 4. الترتيب
 
