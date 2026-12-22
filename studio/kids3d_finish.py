@@ -1,6 +1,7 @@
 """Voice + music + on-screen words for the kids3d clip.
   TMP=dir FRAMES=dir python kids3d_finish.py audio | video OUT.mp4   (needs edge-tts, numpy, Pillow, ffmpeg)
-  VERT=1 makes the 1080x1920 Short: words on screen from frame 0 and an "Again!" that leads back into the loop."""
+  VERT=1 makes the 1080x1920 Short: words on screen from frame 0 and an "Again!" that leads back into the loop.
+  EP=freeze|leftright|count|oops (with VERT=1) takes its timing from kids3d_eps.py."""
 import os, sys, math, asyncio, ssl, subprocess, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -12,6 +13,10 @@ VERT = os.environ.get("VERT") == "1"
 if VERT:
     LINES[-1:] = [(10.55, "You did it!", "+10%"), (12.0, "Again!", "+10%")]
     WORDS[0] = (-.5, 2.3, "THE FLOOR\nIS LAVA!", "FFD02E"); WORDS[-1:] = [(10.6, 11.85, "YOU DID IT!", "FFD02E"), (11.95, 13.5, "AGAIN!", "FFFFFF")]
+GAPS, FAN, TR, SFX = [(6.4, 8.25)], 10.4, 0, HOPS
+if os.environ.get("EP"):
+    from kids3d_eps import EPS
+    _e = EPS[os.environ["EP"]]; DUR, LINES, WORDS, GAPS, FAN, TR = _e["dur"], _e["lines"], _e["words"], _e["gaps"], _e["fan"], _e["tr"]; SFX = _e.get("sfx") or [h[0] for h in _e["hops"] if h[0] > 0]
 CW, CH = (1080, 1920) if VERT else (1920, 1080)
 def audio():
     import edge_tts, edge_tts.communicate as C
@@ -23,21 +28,21 @@ def audio():
     for i, (t, s, _) in enumerate(LINES):
         x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f"{TMP}/v{i}.mp3", "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout, np.int16)/32768
         ix = np.nonzero(np.abs(x) > .012)[0]; x = x[ix[0]:ix[-1] + 2000]; x = x/(np.sqrt(np.mean(x[np.abs(x) > .02]**2)))*.19; add(v, t, x, 1); print(s, round(len(x)/SR, 2), "s")
-    tt = lambda d: np.arange(int(d*SR))/SR; f = lambda n: 440*2**((n - 69)/12); rng = np.random.default_rng(2)
+    tt = lambda d: np.arange(int(d*SR))/SR; f = lambda n: 440*2**((n + TR - 69)/12); rng = np.random.default_rng(2)
     pl = lambda n, d=.35: sum(np.sin(2*np.pi*f(n)*k*tt(d))*np.exp(-(7 + 3*k)*tt(d))/k for k in (1, 2, 3))
     kick = np.sin(2*np.pi*(48*tt(.25) + 70/18*(1 - np.exp(-18*tt(.25)))))*np.exp(-14*tt(.25)); hat = np.diff(rng.normal(size=int(.05*SR) + 1))*np.exp(-90*tt(.05)); clap = rng.normal(size=int(.12*SR))*np.exp(-32*tt(.12))
     ch = [(48, (64, 67, 72)), (53, (65, 69, 72)), (55, (62, 67, 71)), (48, (64, 67, 72))]; tune = [72, 76, 79, 76, 77, 81, 77, 72, 74, 79, 83, 79, 84, 79, 76, 72]
     for e in range(int(DUR/.25)):
         t = e*.25; b, c3 = ch[(e//8) % 4]
-        if 6.4 <= t < 8.25:
+        if any(a <= t < z for a, z in GAPS):
             if e % 2 == 0: add(m, t, pl(84 + (e//2) % 2, .12), .22)
             continue
         if e % 2 == 0: add(m, t, kick, .55); add(m, t, pl(b if e % 4 == 0 else b + 7, .4), .5); add(m, t, pl(tune[(e//2) % 16]), .3)
         else: add(m, t, hat, .12); [add(m, t, pl(n - 0, .2), .13) for n in c3]
         if e % 4 == 2: add(m, t, clap, .16)
     sw = lambda a, b, d: np.sin(2*np.pi*np.cumsum(np.linspace(a, b, int(d*SR)))/SR)*np.sin(np.linspace(0, np.pi, int(d*SR)))
-    for h in HOPS: add(fx, h, sw(260, 820, .3), .22); add(fx, h + HD, sw(190, 80, .16), .4)
-    add(fx, 6.35, sw(1500, 500, .3), .16); [add(fx, 10.4 + k*.07, pl(n, .8), .3) for k, n in enumerate((72, 76, 79, 84, 88, 91))]
+    for h in SFX: add(fx, h, sw(260, 820, .3), .22); add(fx, h + HD, sw(190, 80, .16), .4)
+    [add(fx, g[0] - .05, sw(1500, 500, .3), .16) for g in GAPS]; [add(fx, FAN + k*.07, pl(n, .8), .3) for k, n in enumerate((72, 76, 79, 84, 88, 91))]
     e = np.convolve(np.abs(v), np.ones(6000)/6000, "same"); m = m[:N]*(1 - .45*np.clip(e/.05, 0, 1)); m[-int(.6*SR):] *= np.linspace(1, 0, int(.6*SR))
     x = np.clip(v + m*.32 + fx[:N]*.6, -1, 1)
     with wave.open(f"{TMP}/m0.wav", "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype(np.int16).tobytes())
@@ -49,11 +54,12 @@ def word(txt, c):
     a, d = ImageDraw.Draw(sh), ImageDraw.Draw(im); K = (60, 10, 40, 170)
     for (x, y), (l, _) in zip(at, L): a.text((x, y + 12), l, font=ft, fill=K, stroke_width=18, stroke_fill=K); d.text((x, y), l, font=ft, fill=(90, 24, 110), stroke_width=18, stroke_fill=(90, 24, 110))
     for (x, y), (l, _) in zip(at, L): d.text((x, y), l, font=ft, fill="#" + c)
-    sh = sh.filter(ImageFilter.GaussianBlur(7)); sh.alpha_composite(im); return sh
+    sh = sh.filter(ImageFilter.GaussianBlur(7)); sh.alpha_composite(im); g = min(1, 980/sh.width) if VERT else 1      # keep a margin on phones
+    return sh.resize((int(sh.width*g), int(sh.height*g)), Image.LANCZOS) if g < 1 else sh
 def video(out):
     F = os.environ["FRAMES"]; ims = [word(w[2], w[3]) for w in WORDS]
     p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{CW}x{CH}", "-r", str(FPS), "-i", "-", "-i", f"{TMP}/mix.wav", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
-    for k in range(int(DUR*FPS)):
+    for k in range(round(DUR*FPS)):
         im = Image.open(f"{F}/f_{k:04d}.png").convert("RGB").resize((CW, CH), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 60, 2)); t = k/FPS
         for (a, b, txt, _), w in zip(WORDS, ims):
             if a <= t < b:
