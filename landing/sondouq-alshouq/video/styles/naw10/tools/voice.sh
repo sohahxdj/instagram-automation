@@ -1,5 +1,5 @@
 W=${W:-/tmp/neonwork/n10}; cd $W; export GEMINI_KEY_FILE=/tmp/claude-0/-home-user-instagram-automation/a41df7ae-fbed-5611-96fa-f5ec93ba7d36/scratchpad/.gk; T=/home/user/instagram-automation/landing/sondouq-alshouq/video/styles/naw9/engine/tools; D=/home/user/instagram-automation/landing/sondouq-alshouq/video/styles/naw10
-for k in "$@"; do for a in 1 2 3; do timeout 280 python3 $T/gtts.py s$k.txt raw$k.wav Sulafat >/dev/null 2>e$k.txt && break; sleep 30; done
+for k in "$@"; do for M in gemini-3.8-flash-tts gemini-3.8-flash-lite-tts gemini-2.5-flash-preview-tts; do timeout 280 python3 $T/gtts.py s$k.txt raw$k.wav Sulafat $M >/dev/null 2>e$k.txt && break; sleep 10; done
 ffmpeg -y -loglevel error -i raw$k.wav -af "highpass=f=60,lowpass=f=12000,silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.5:stop_threshold=-45dB:stop_silence=0.35,atempo=1.04,afade=t=in:d=0.02" -ar 44100 v$k.wav && python3 $T/al.py s$k.txt v$k.wav t$k.json >/dev/null && python3 $D/chunks.py d$k.txt t$k.json c$k.json
 ffmpeg -y -loglevel error -i v$k.wav -af atempo=1.07 f$k.wav
 python3 -c "

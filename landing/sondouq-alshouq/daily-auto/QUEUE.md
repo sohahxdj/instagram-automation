@@ -14,7 +14,6 @@ Buffer free plan = 10 scheduled per channel. Never touch channel 6b239244b77058c
 text: 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
 chat: s3 s4 s5 s6 s7 s8 s9 s10
 collage: c27 c24 c30 c25 c29 c26 c23 c28
-(c23 and c28: use only after their new voice is re-rendered; check that naw7/out/c23.mp4 and c28.mp4 are newer than 2026-12-22 00:20)
 
 When a list has fewer than 3 days left: make more (text: write t/N.json like the others and run make.js + reel.sh; chat: naw13/sN.json + naw13/render.sh; collage: new script in naw7/c + voice.sh + naw7/tpl/render.sh).
 
