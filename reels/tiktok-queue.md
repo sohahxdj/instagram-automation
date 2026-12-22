@@ -5,7 +5,7 @@
 
 | التاريخ | 10:00 (21) | 12:00 (نصي) | 18:00 (21) | 20:00 (نصي) | الحالة |
 |---|---|---|---|---|---|
-| 23 ديسمبر | 01-almuqarana | t-la-tbadlin | 10-altawla | t-tajahul | |
+| 23 ديسمبر | 01-almuqarana | t-la-tbadlin | 10-altawla | t-tajahul | [SENT] |
 | 24 ديسمبر | 02-alfutat | t-raghabat | 08-latif | t-dala3 | |
 | 25 ديسمبر | 03-aqwa-wahda | t-3ashiqa | 11-zawaj | t-layl | |
 | 26 ديسمبر | 05-alnuskha | t-kizba | 12-samahti | t-yiqarnich | |
