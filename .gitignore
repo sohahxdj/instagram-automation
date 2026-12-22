@@ -47,3 +47,7 @@ stories/promo/*/m_*.png
 reels/drama-*/voice_f.wav
 reels/chat-*/tts/
 reels/chat-*/tts_old/
+
+# paid product: never commit
+brand/unnice/product/src/
+brand/unnice/product/The-Nice-Girl-Autopsy.pdf
