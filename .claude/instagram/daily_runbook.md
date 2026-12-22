@@ -131,3 +131,5 @@ Status: sample reels/collage-01-haiba sent to user, waiting for approval. User w
 ## 2026-12-22 — IG = SAME PROGRAM AS TIKTOK (user) — supersedes the carousel program
 - 4 reels/day: 10:00 type 21 · 12:00 text · 18:00 type 21 · 20:00 text (Algeria; Gulf +2). Type 21 = same row as `reels/tiktok-queue.md`. Carousels stopped (hooks kept in reels/carousel-hooks.txt).
 - Text slot: TikTok's text reel unless it ran on IG in the last 7 days → use another one. Every reel has a burned cover; Buffer thumbnailOffset 100.
+
+## 2026-12-22 — MOVED (user): Dr. Maha work now lives in the private repo `sohahxdj/dr-maha-studio` (main). Do not add new Dr. Maha files here.
