@@ -1,0 +1,9 @@
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path');const [,,out,i1,i5,only]=process.argv;
+const F=path.join(__dirname,'../../src/fonts'),b64=(p,m)=>`data:${m};base64,${fs.readFileSync(p).toString('base64')}`;
+const N=708,K=4;(async()=>{const b=await chromium.launch();
+const w=await b.newPage({viewport:{width:2600,height:3400}});await w.setContent('<body style="margin:0;background:transparent"><div style="width:2600px;height:3400px;filter:blur(24px);background:repeating-linear-gradient(0deg,#000 0 60px,transparent 60px 480px),repeating-linear-gradient(90deg,#000 0 50px,transparent 50px 420px)"></div>');const win='data:image/png;base64,'+(await w.screenshot({omitBackground:true})).toString('base64');await w.close();
+const js=fs.readFileSync(path.join(__dirname,'scene.js'),'utf8').replace('url(WIN)','url('+win+')').replace('IMG5',b64(i5,'image/png')).replace('IMG1',b64(i1,'image/png'));
+const list=only?only.split(',').map(x=>Math.round(x*30)):[...Array(N).keys()];
+await Promise.all([...Array(K).keys()].map(async k=>{const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>{console.error(e.message);process.exit(1)});
+await p.setContent(`<style>@font-face{font-family:A;src:url(${b64(F+'/anton-latin-400-normal.woff2','font/woff2')})}@font-face{font-family:T;src:url(${b64(F+'/special-elite-latin-400-normal.woff2','font/woff2')})}*{margin:0}body{overflow:hidden;background:#000}</style><p style="font-family:A">a</p><p style="font-family:T">a</p><div id="s" style="position:absolute;inset:0;overflow:hidden"></div><script>${js}</script>`);await p.evaluate(()=>document.fonts.ready);
+for(let i=k;i<list.length;i+=K){await p.evaluate(t=>draw(t),list[i]/30);await p.screenshot({path:`${out}/${String(only?i:list[i]).padStart(4,'0')}.jpg`,type:'jpeg',quality:93})}}));await b.close()})();
