@@ -83,3 +83,12 @@ Backlog A (unscheduled): text-batch4/02-khiyana, 04-ghair, 06-yiqarnich
 18:00 / 20:00           C carousel-rad-saree        post 6b29682541d6af49db6ac190
 21:00 / 23:00           B text-batch5/04-yibni-mustaqbal post 6b29684ebed1ad5fc9f7c741
 Backlog: carousel-aghlat-zaal (C), text-batch4/04-ghair, 06-yiqarnich (A)
+
+== 2026-12-22 — IG = SAME PROGRAM AS TIKTOK (user): 21 / text / 21 / text at 10:00, 12:00, 18:00, 20:00 Algeria. Carousels stopped. ==
+Dec23 10:00 [21] 01-almuqarana  6b29c7c757f52dcb11e85686
+Dec23 12:00 [text] t-shahwa     6b26f41bcdca2b4c2a3c3272 (covered version swapped in)
+Dec23 18:00 [21] 10-altawla     6b29c7d08ce2727aa10b8eb2
+Dec23 20:00 [text] t-ikhtibarat 6b26f41f544619e160c0fbc2 (moved from 14:00, covered version)
+Dec24 10:00 [21] 02-alfutat     6b29c7d357f52dcb11e8570a
+Dec24 18:00 [21] 08-latif       6b29c7d6b3fbd43a639fb1be
+PENDING (cap 10/10, next daily run): Dec24 12:00 t-ghair asset 6b29c7af5ef6850642fc7112 | Dec24 20:00 t-yiqarnich asset 6b29c7b233cc44e38a99067d

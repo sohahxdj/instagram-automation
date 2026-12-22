@@ -127,3 +127,7 @@ Status: sample reels/collage-01-haiba sent to user, waiting for approval. User w
 - Every new batch of type-21 reels gets a NEW cast of images (Pexels, licence ids into credits.txt). Never reuse the marble `head`/`man2` busts or the previous batch's plates as the lead image. Look: noir, faces hidden (veil, blindfold, hat, shadow), silhouettes, animals (raven), full-bleed dark plates + red.
 - Batch 13-18 cast: `studio/collage/assets_noir.py` (lace, raven, dial, veilst, listen, noface, tux, plates p_*). Helpers `full`, `low`, `moon`, `fly`, `ring` in engine.js.
 - Voice quota out → `studio/collage/voices.sh dirs…` (tries each Leda model once), then `studio/collage/batch.sh dirs…` finishes everything. Resets 08:00 UTC.
+
+## 2026-12-22 — IG = SAME PROGRAM AS TIKTOK (user) — supersedes the carousel program
+- 4 reels/day: 10:00 type 21 · 12:00 text · 18:00 type 21 · 20:00 text (Algeria; Gulf +2). Type 21 = same row as `reels/tiktok-queue.md`. Carousels stopped (hooks kept in reels/carousel-hooks.txt).
+- Text slot: TikTok's text reel unless it ran on IG in the last 7 days → use another one. Every reel has a burned cover; Buffer thumbnailOffset 100.
