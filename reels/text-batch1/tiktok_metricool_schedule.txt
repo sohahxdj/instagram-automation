@@ -64,3 +64,4 @@ NOTE: Metricool publishing currently blocked: "You have reached your Metricool a
  17:00 Gulf / 15:00 Alg  text-batch3/02-ikhtibarat «قبل ما تتعلقين فيه.. 5 اختبارات»
  20:00 Gulf / 18:00 Alg  neon-04-istithmar «الرجل يتمسك.. باللي تعب عليها!»
 2026-12-22 11:45 Alg: today's 4 re-sent with covers, order: 12:30 neon-03-samt, 15:00 t-ikhtibarat, 18:00 neon-04-istithmar, 20:00 t-shahwa
+== 2026-12-22 11:48 Alg — user: remove TikTok posts from Metricool. No delete tool → all 8 pending Dr. Maha TikTok text posts (Dec22 15:00 → Dec26 10:00) set to DRAFT. Dec22 10:00 shahwa had failed ("account limit"). Siham IG posts untouched. No more Metricool. ==
