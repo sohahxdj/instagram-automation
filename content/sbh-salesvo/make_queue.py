@@ -8,5 +8,5 @@ for vid in sorted(os.listdir(f"{D}/vids")):
     if not os.path.exists(p): continue
     v = json.load(open(p)); m = v["music"].replace("_", " ")
     cap = f'{v["caption"]}\n\n{v["tags"]}\n\nMusic: "{m}" by Kevin MacLeod (incompetech.com), CC BY 4.0'
-    items.append(old.get(vid, {"id": vid, "video_url": f"https://she-became-her-kit.vercel.app/m/{vid}.mp4", "caption": cap, "status": "pending"}))
+    items.append(old.get(vid, {"id": vid, "video_url": f"https://she-became-her-kit.vercel.app/m/{vid}.mp4", "cover_url": f"https://she-became-her-kit.vercel.app/m/{vid}_cover.jpg", "caption": cap, "status": "pending"}))
 json.dump(items, open(Q, "w"), indent=1, ensure_ascii=False); print(len(items), "items,", sum(i["status"] == "pending" for i in items), "pending")

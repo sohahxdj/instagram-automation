@@ -1,0 +1,14 @@
+{
+ "order": [
+  "text",
+  "vo",
+  "carousel"
+ ],
+ "next": "text",
+ "queues": {
+  "text": "content/sbh-textreels/queue.json",
+  "vo": "content/sbh-salesvo/queue.json",
+  "carousel": "content/sbh-carousels/queue.json"
+ },
+ "log": []
+}
