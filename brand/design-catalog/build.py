@@ -38,9 +38,9 @@ body{{direction:rtl;font-family:T;font-weight:500;color:#1b1214;font-size:29px;l
 .p{{width:1080px;height:1620px;padding:56px 60px;background:#fff;page-break-after:always;overflow:hidden}}.p:last-child{{page-break-after:auto}}
 h1,h2,b{{font-family:R;font-weight:700;line-height:1.3}}h1{{font-size:58px}}
 .s{{color:#6d5a5e;font-size:30px;margin:6px 0 26px}}
-.m{{display:grid;grid-template-columns:repeat(5,1fr);gap:22px 18px}}
+.m{{display:grid;grid-template-columns:repeat(5,1fr);gap:14px 18px}}
 .m div{{text-align:center;font-family:R;font-size:21px;font-weight:600;line-height:1.35}}
-.m i{{display:block;height:218px;border-radius:12px;background:#f3eeee center/cover no-repeat;margin-bottom:8px}}
+.m i{{display:block;height:176px;border-radius:12px;background:#f3eeee center/cover no-repeat;margin-bottom:8px}}
 .m em{{font-style:normal;color:#a50e1c;font-size:28px;font-weight:700;display:block}}
 .t{{height:740px}}.t+.t{{margin-top:28px;border-top:3px solid #eadfe0;padding-top:28px}}
 .h{{display:flex;align-items:center;gap:20px}}.no{{font-family:R;font-weight:700;font-size:40px;color:#fff;background:#a50e1c;border-radius:16px;min-width:76px;height:76px;display:flex;align-items:center;justify-content:center;padding-top:2px}}
