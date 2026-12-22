@@ -10,8 +10,8 @@ EPS = {
     words=[(-.5, 2.5, "WHICH ROCK\nIS SAFE?", Y), (2.7, 4.5, "LEFT OR\nRIGHT?", W), (4.6, 5.8, "RIGHT!", Y), (6.7, 8.5, "LEFT OR\nRIGHT?", W), (8.6, 9.8, "LEFT!", Y), (10.1, 12.0, "YOU SAVED\nHOPPO!", B), (12.1, 14, "AGAIN!", W)]),
  "count": dict(dur=13.0, tr=5, fan=10.0, hops=[(-9, 0, 1), (2.6, 1, 2), (3.9, 2, 3), (5.2, 3, 4), (6.5, 4, 5), (7.8, 5, 6)], gaps=[], sky=("FFE3A0", "3FB6E8"),
     lines=[(.1, "Count my jumps with me!", "+12%"), (2.55, "One!", "+10%"), (3.85, "Two!", "+10%"), (5.15, "Three!", "+10%"), (6.45, "Four!", "+10%"), (7.75, "Five!", "+10%"), (9.4, "We got the star! Hooray!", "+10%"), (11.9, "Again!", "+10%")],
-    words=[(-.5, 2.3, "COUNT\nTO 5!", Y), *[(2.55 + 1.3*i, 3.7 + 1.3*i, str(i + 1), W) for i in range(5)], (9.4, 11.7, "WE GOT\nTHE STAR!", Y), (11.8, 14, "AGAIN!", W)]),
+    words=[(-.5, 2.3, "COUNT\nTO 5!", Y), *[(2.55 + 1.3*i, 3.7 + 1.3*i, str(i + 1), Y) for i in range(5)], (9.4, 11.7, "WE GOT\nTHE STAR!", Y), (11.8, 14, "AGAIN!", W)]),
  "oops": dict(dur=14.5, tr=0, fan=11.3, hops=[(-9, 0, 6)], sfx=[2.6, 4.7, 6.9], gaps=[(8.3, 9.4)], sky=("D8F5E8", "35B8C8"),
-    lines=[(.1, "Ooh! I want that star!", "+8%"), (2.4, "Jump!", "+20%"), (3.4, "Oops!", "+0%"), (4.5, "Bigger jump!", "+10%"), (5.7, "Oops!", "+0%"), (6.7, "Super jump!", "+10%"), (8.2, "Oh no.", "-10%"), (10.9, "Thank you, Pip!", "+5%"), (12.9, "Again!", "+10%")],
-    words=[(-.5, 2.2, "I WANT\nTHAT STAR!", Y), (2.4, 3.3, "JUMP!", W), (3.4, 4.4, "OOPS!", B), (4.5, 5.6, "BIGGER!", W), (5.7, 6.6, "OOPS!", B), (6.7, 8.0, "SUPER\nJUMP!", W), (8.2, 9.4, "OH NO...", B), (10.8, 12.7, "THANK YOU,\nPIP!", Y), (12.8, 15, "AGAIN!", W)]),
+    lines=[(.1, "Ooh! I want that star!", "+8%"), (2.4, "Jump!", "+20%"), (3.4, "Oops!", "+0%"), (4.5, "Bigger jump!", "+10%"), (5.7, "Oops!", "+0%"), (6.25, "Super jump!", "+15%"), (8.2, "Oh no.", "-10%"), (10.9, "Thank you, Pip!", "+5%"), (12.9, "Again!", "+10%")],
+    words=[(-.5, 2.2, "I WANT\nTHAT STAR!", Y), (2.4, 3.3, "JUMP!", W), (3.4, 4.4, "OOPS!", B), (4.5, 5.6, "BIGGER!", W), (5.7, 6.2, "OOPS!", B), (6.25, 6.95, "SUPER\nJUMP!", W), (8.2, 9.4, "OH NO...", B), (10.8, 12.7, "THANK YOU,\nPIP!", Y), (12.8, 15, "AGAIN!", W)]),
 }

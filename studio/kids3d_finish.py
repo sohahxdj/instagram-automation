@@ -48,7 +48,7 @@ def audio():
     with wave.open(f"{TMP}/m0.wav", "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype(np.int16).tobytes())
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f"{TMP}/m0.wav", "-af", "loudnorm=I=-15:TP=-1.5", "-ar", str(SR), "-ac", "2", f"{TMP}/mix.wav"], check=True)
 def word(txt, c):
-    ft = ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts/BalooBhaijaan2.ttf"), 176 if VERT else 190); ft.set_variation_by_axes([800])
+    ft = ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts/BalooBhaijaan2.ttf"), 300 if txt.isdigit() else 176 if VERT else 190); ft.set_variation_by_axes([800])
     L = [(l, ft.getbbox(l, stroke_width=18)) for l in txt.split("\n")]; LH = 138; W = max(b[2] - b[0] for _, b in L) + 60; y0 = 30 - L[0][1][1]
     im = Image.new("RGBA", (int(W), int(y0 + LH*(len(L) - 1) + L[-1][1][3] + 30))); sh = im.copy(); at = [((W - (b[2] - b[0]))/2 - b[0], y0 + LH*i) for i, (_, b) in enumerate(L)]
     a, d = ImageDraw.Draw(sh), ImageDraw.Draw(im); K = (60, 10, 40, 170)
