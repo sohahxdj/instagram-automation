@@ -9,7 +9,7 @@ const COV = {
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   for (const dir of process.argv.slice(2)) {
-    const D = path.resolve(dir), id = path.basename(D), [h, sub, tag] = COV[id]; const T = JSON.parse(fs.readFileSync(D + '/timing.json'));
+    const D = path.resolve(dir), id = path.basename(D), [h, sub, tag] = COV[id] || JSON.parse(fs.readFileSync(D + '/video.json')).cover; const T = JSON.parse(fs.readFileSync(D + '/timing.json'));
     const PICK = {sv02:'mk39789',sv03:'mk43570',sv04:'mk43884',sv05:'mk25145',sv06:'mk52039',sv07:'mk44785',sv08:'mk24380',sv09:'mk32623',sv10:'mk37021',sv11:'mk1116'};
     const clip = path.join(__dirname, '../../sbh-reels/clips', (PICK[id] || 'mk52039') + '.mp4'), bgjpg = D + '/_cover_bg.jpg';
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', '2', '-i', clip, '-frames:v', '1', '-vf', 'scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,hue=s=0,eq=contrast=1.35:brightness=-0.02,colorbalance=rs=0.08:bs=0.03', '-q:v', '2', bgjpg]);

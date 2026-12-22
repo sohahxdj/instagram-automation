@@ -7,3 +7,4 @@ for try in 1 2 3; do
   cat "$V/split.log" | tail -2; rm -f "$V/voice_raw.wav"; [ $try = 3 ] && exit 1
 done
 python3 "$E/bg.py" "$V"; python3 "$E/mix.py" "$V"; node "$E/overlay.js" "$V"
+node "$E/cover.js" "$V"
