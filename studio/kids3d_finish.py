@@ -1,5 +1,6 @@
 """Voice + music + on-screen words for the kids3d clip.
-  TMP=dir FRAMES=dir python kids3d_finish.py audio | video OUT.mp4   (needs edge-tts, numpy, Pillow, ffmpeg)"""
+  TMP=dir FRAMES=dir python kids3d_finish.py audio | video OUT.mp4   (needs edge-tts, numpy, Pillow, ffmpeg)
+  VERT=1 makes the 1080x1920 Short: words on screen from frame 0 and an "Again!" that leads back into the loop."""
 import os, sys, math, asyncio, ssl, subprocess, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -7,6 +8,11 @@ TMP = os.environ["TMP3"]; SR = 48000; DUR = 13.0; FPS = 24; HD = .62
 HOPS = [2.5, 3.5, 4.5, 5.5, 8.5, 9.5]
 LINES = [(.12, "The floor is lava! Ready?", "+12%"), (2.38, "Jump!", "+20%"), (3.38, "Jump!", "+20%"), (4.38, "Jump!", "+20%"), (5.38, "Jump!", "+20%"), (6.4, "Freeze!", "+5%"), (8.38, "Jump!", "+20%"), (9.38, "Big jump!", "+20%"), (10.6, "You did it! Woo hoo!", "+10%")]
 WORDS = [(.2, 2.3, "THE FLOOR IS LAVA!", "FFD02E"), *[(h - .1, h + .75, "JUMP!", "FFFFFF") for h in HOPS[:4]], (6.4, 8.15, "FREEZE!", "8FE9FF"), (8.4, 9.25, "JUMP!", "FFFFFF"), (9.4, 10.3, "BIG JUMP!", "FFFFFF"), (10.6, 12.9, "YOU DID IT!", "FFD02E")]
+VERT = os.environ.get("VERT") == "1"
+if VERT:
+    LINES[-1:] = [(10.55, "You did it!", "+10%"), (12.0, "Again!", "+10%")]
+    WORDS[0] = (-.5, 2.3, "THE FLOOR\nIS LAVA!", "FFD02E"); WORDS[-1:] = [(10.6, 11.85, "YOU DID IT!", "FFD02E"), (11.95, 13.5, "AGAIN!", "FFFFFF")]
+CW, CH = (1080, 1920) if VERT else (1920, 1080)
 def audio():
     import edge_tts, edge_tts.communicate as C
     ca = "/root/.ccr/ca-bundle.crt"
@@ -37,17 +43,21 @@ def audio():
     with wave.open(f"{TMP}/m0.wav", "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype(np.int16).tobytes())
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f"{TMP}/m0.wav", "-af", "loudnorm=I=-15:TP=-1.5", "-ar", str(SR), "-ac", "2", f"{TMP}/mix.wav"], check=True)
 def word(txt, c):
-    ft = ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts/BalooBhaijaan2.ttf"), 190); ft.set_variation_by_axes([800]); b = ft.getbbox(txt, stroke_width=18); im = Image.new("RGBA", (b[2] - b[0] + 60, b[3] - b[1] + 60)); at = (30 - b[0], 30 - b[1]); sh = im.copy()
-    ImageDraw.Draw(sh).text((at[0], at[1] + 12), txt, font=ft, fill=(60, 10, 40, 170), stroke_width=18, stroke_fill=(60, 10, 40, 170)); sh = sh.filter(ImageFilter.GaussianBlur(7)); d = ImageDraw.Draw(im)
-    d.text(at, txt, font=ft, fill=(90, 24, 110), stroke_width=18, stroke_fill=(90, 24, 110)); d.text(at, txt, font=ft, fill="#" + c); sh.alpha_composite(im); return sh
+    ft = ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts/BalooBhaijaan2.ttf"), 176 if VERT else 190); ft.set_variation_by_axes([800])
+    L = [(l, ft.getbbox(l, stroke_width=18)) for l in txt.split("\n")]; LH = 138; W = max(b[2] - b[0] for _, b in L) + 60; y0 = 30 - L[0][1][1]
+    im = Image.new("RGBA", (int(W), int(y0 + LH*(len(L) - 1) + L[-1][1][3] + 30))); sh = im.copy(); at = [((W - (b[2] - b[0]))/2 - b[0], y0 + LH*i) for i, (_, b) in enumerate(L)]
+    a, d = ImageDraw.Draw(sh), ImageDraw.Draw(im); K = (60, 10, 40, 170)
+    for (x, y), (l, _) in zip(at, L): a.text((x, y + 12), l, font=ft, fill=K, stroke_width=18, stroke_fill=K); d.text((x, y), l, font=ft, fill=(90, 24, 110), stroke_width=18, stroke_fill=(90, 24, 110))
+    for (x, y), (l, _) in zip(at, L): d.text((x, y), l, font=ft, fill="#" + c)
+    sh = sh.filter(ImageFilter.GaussianBlur(7)); sh.alpha_composite(im); return sh
 def video(out):
     F = os.environ["FRAMES"]; ims = [word(w[2], w[3]) for w in WORDS]
-    p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1920x1080", "-r", str(FPS), "-i", "-", "-i", f"{TMP}/mix.wav", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{CW}x{CH}", "-r", str(FPS), "-i", "-", "-i", f"{TMP}/mix.wav", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     for k in range(int(DUR*FPS)):
-        im = Image.open(f"{F}/f_{k:04d}.png").convert("RGB").resize((1920, 1080), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 60, 2)); t = k/FPS
+        im = Image.open(f"{F}/f_{k:04d}.png").convert("RGB").resize((CW, CH), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 60, 2)); t = k/FPS
         for (a, b, txt, _), w in zip(WORDS, ims):
             if a <= t < b:
-                u = t - a; s = max(.05, 1 - math.exp(-u*22) + .22*math.exp(-u*8)*math.sin(u*24))*min(1, (b - t)/.1 + .05); q = w.resize((max(1, int(w.width*s)), max(1, int(w.height*s))), Image.BICUBIC); im.paste(q, (960 - q.width//2, (960 if "JUMP" in txt or "YOU" in txt else 150) - q.height//2  # low, so it never hides the face in mid-air
+                u = t - a; s = max(.05, 1 - math.exp(-u*22) + .22*math.exp(-u*8)*math.sin(u*24))*min(1, (b - t)/.1 + .05); q = w.resize((max(1, int(w.width*s)), max(1, int(w.height*s))), Image.BICUBIC); im.paste(q, (CW//2 - q.width//2, (330 if VERT else 960 if "JUMP" in txt or "YOU" in txt else 150) - q.height//2  # low, so it never hides the face in mid-air
                          ), q)
         p.stdin.write(im.tobytes())
     p.stdin.close(); assert p.wait() == 0

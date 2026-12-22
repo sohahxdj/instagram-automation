@@ -1,10 +1,12 @@
 """3D kids "move-along" engine: Blender (bpy, Cycles CPU).  Pogo hops over lava with Pip the chick.
   OUT=dir python kids3d.py still T...            render single frames at times T (s)
-  OUT=dir python kids3d.py part K N              render every N-th frame starting at K (resumable)"""
+  OUT=dir python kids3d.py part K N              render every N-th frame starting at K (resumable)
+  RW=540 RH=960 gives the vertical Shorts framing."""
 import bpy, math, os, sys, random
 from mathutils import Vector
 OUT = os.environ["OUT"]; os.makedirs(OUT, exist_ok=True)
 FPS, DUR = 24, 13.0; W, H = int(os.environ.get("RW", 1280)), int(os.environ.get("RH", 720)); SPP = int(os.environ.get("SPP", 20))
+VERT = H > W
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene
 def lin(h):
     return tuple(((v/12.92) if v <= .04045 else ((v + .055)/1.055)**2.4) for v in (int(h[i:i+2], 16)/255 for i in (0, 2, 4))) + (1,)
@@ -129,7 +131,7 @@ def pose(t):
     for p in pupils: p.location.x = .05*(air > 0) + (.07*math.sin(t*7) if fz else 0)
     mth.scale = ((.55, 1, .45) if fz else (1.1, 1, 1.15) if (win or air) else (1, 1, .55 + .5*talk*(t < 2.4) + .15))
     for d, h in zip((-1, 1), horns): h.rotation_euler = (0, d*(.38 + .22*air + .05*math.sin(t*8)), 0)
-    pip.location = (x*1. - 1.55 + (.5*math.sin(t*1.7)), -.35, 2.0 + .16*math.sin(t*5) + z*.35); pip.rotation_euler = (0, 0, .35)
+    pip.location = (x - 1.05 + .15*math.sin(t*1.7), .1, 2.75 + .14*math.sin(t*5) + z*.75) if VERT else (x*1. - 1.55 + (.5*math.sin(t*1.7)), -.35, 2.0 + .16*math.sin(t*5) + z*.35); pip.rotation_euler = (0, 0, .35)
     for d, wn in zip((-1, 1), wings): wn.rotation_euler = (0, d*.9*math.sin(t*34 if not fz else t*20), 0)
     for i, e in enumerate(rocks):
         dip = .16*math.exp(-land*5)*math.cos(land*13) if abs(x - RX[i]) < .01 and land < 1.2 else 0; e.location.z = -dip + .03*math.sin(t*1.8 + i)
@@ -146,7 +148,8 @@ def pose(t):
     cx = 0.
     ts = [t - .28 + .07*k for k in range(9)]; cx = sum(px(q) for q in ts)/9; zoom = sm(t/2.2)*sm((2.6 - t)/.5 + 0) if t < 2.6 else 0
     d = 9.3 - 1.9*sm(1 - t/2.2) - 1.7*(sm((t - FREEZE[0])/.4)*sm((FREEZE[1] + .3 - t)/.4)) - .5*sm((t - WIN)/.6)
-    cam.location = (cx + .25, -d, 2.55 + .1*(d - 7)); tgt = Vector((cx + .25, 0, 1.62)); cam.rotation_euler = (tgt - cam.location).to_track_quat("-Z", "Y").to_euler(); key.location.x = cx - 2
+    if VERT: d = d*.92 + .3
+    cam.location = (cx + .25, -d, 2.55 + .1*(d - 7) + .5*VERT); tgt = Vector((cx + .25, 0, 1.62 - .1*VERT)); cam.rotation_euler = (tgt - cam.location).to_track_quat("-Z", "Y").to_euler(); key.location.x = cx - 2
 def px(t):
     x = 0.
     for a, i, j in HOPS:
