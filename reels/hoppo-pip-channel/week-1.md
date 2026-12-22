@@ -4,11 +4,11 @@
 
 | # | الموعد | الملف | العنوان |
 |---|---|---|---|
-| 1 | الأحد 7 فبراير 2027، 15:00 | `hoppo-pip-01-floor-is-lava` | The floor is LAVA! 🌋 Can you jump? #shorts |
-| 2 | الاثنين 8 فبراير، 15:00 | `hoppo-pip-02-freeze` | FREEZE! Who moved? 👀 #shorts |
-| 3 | الأربعاء 10 فبراير، 15:00 | `hoppo-pip-03-left-or-right` | Left or right? Save Hoppo! 🪨 #shorts |
-| 4 | الجمعة 12 فبراير، 15:00 | `hoppo-pip-04-count-to-5` | Count to 5 and get the STAR! ⭐ #shorts |
-| 5 | السبت 13 فبراير، 15:00 | `hoppo-pip-05-big-oops` | Hoppo's BIG oops! 😂 #shorts |
+| 1 | نُشر في 22 ديسمبر 2026 | `hoppo-pip-01-floor-is-lava` | The floor is LAVA! 🌋 Can you jump? #shorts |
+| 2 | الأربعاء 23 ديسمبر، 15:00 | `hoppo-pip-02-freeze` | FREEZE! Who moved? 👀 #shorts |
+| 3 | الجمعة 25 ديسمبر، 15:00 | `hoppo-pip-03-left-or-right` | Left or right? Save Hoppo! 🪨 #shorts |
+| 4 | السبت 26 ديسمبر، 15:00 | `hoppo-pip-04-count-to-5` | Count to 5 and get the STAR! ⭐ #shorts |
+| 5 | الاثنين 28 ديسمبر، 15:00 | `hoppo-pip-05-big-oops` | Hoppo's BIG oops! 😂 #shorts |
 
 ## الأوصاف
 
