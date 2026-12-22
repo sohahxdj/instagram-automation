@@ -4,11 +4,17 @@
   "vo",
   "carousel"
  ],
- "next": "text",
+ "next": "vo",
  "queues": {
   "text": "content/sbh-textreels/queue.json",
   "vo": "content/sbh-salesvo/queue.json",
   "carousel": "content/sbh-carousels/queue.json"
  },
- "log": []
+ "log": [
+  {
+   "type": "text",
+   "id": "tr18",
+   "at": "2026-12-22T02:10:46Z"
+  }
+ ]
 }
