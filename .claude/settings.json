@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "mcp__Windsor_ai__execute_action"
+      "mcp__Windsor_ai__execute_action",
+      "mcp__Windsor_ai__get_action_history"
     ]
   }
 }
