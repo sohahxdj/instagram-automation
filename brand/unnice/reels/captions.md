@@ -1,6 +1,6 @@
 # UNNICE reels 02-04: post copy
 
-Turn on the AI label when posting (Instagram: "AI info", TikTok: "AI-generated content").
+Post the -v2 files. The voice is AI generated, so turn on the AI label when posting (Instagram: "AI info", TikTok: "AI-generated content").
 
 ## 02 She's Not Fine
 Goal: DM sends

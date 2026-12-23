@@ -1,0 +1,8 @@
+import os
+from g import tts
+from concurrent.futures import ThreadPoolExecutor as T
+R={"02":"[softly, intimate, like a painful secret] She said she's fine. [pause] She's not. [pause] She texts back in two seconds. She remembers your birthday. She asks about your mom. [sadly] Nobody asks about her. [pause] Last night, [voice breaking] she cried in the car. [quietly] Fixed her face. And walked in smiling. [pause] You didn't notice. She made sure you wouldn't. [pause] [serious] So don't ask if she's okay. She'll say yes. [warmly] Ask her who she's tired of being nice to. [pause] Send her this. No caption.",
+"03":"[low, mysterious, like a true crime story] Nobody tells you what killed her. [pause] She was nice. [pause] It took years. First, her opinion. [lightly] Whatever you want is fine. [low] Then, her sleep. Then, her anger. She laughed, so nobody felt bad. [pause] No weapon. No suspects. Just one witness. [long pause] [whispering] You. [pause] But look closer. [softly, hopeful] She's still breathing. [pause] [warmly] What was the last thing you said was fine, that wasn't?",
+"04":"[softly, tender, sad] She's six. [pause] They broke her toy. She said sorry. [pause] She's hungry. She says she's not. So nobody has to get up. She's sad. So she smiles. For them. [pause] [warmly] You'd pick her up. You'd say, baby, you don't have to do that. [pause] [quietly, serious] So why do you? [pause] [voice breaking] That little girl was you. [pause] And you're still saying sorry for the toy. [pause] [gently] You can stop now. [pause] Send this to the girl who always says it first."}
+with T(1) as e:
+    for r in e.map(lambda k:tts(R[k],'Aoede',f'r{k}.wav','gemini-3.1-flash-tts-preview'),[k for k in R if not os.path.exists(f'r{k}.wav')]):print(r)

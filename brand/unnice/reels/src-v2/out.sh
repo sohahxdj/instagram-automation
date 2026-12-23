@@ -1,0 +1,2 @@
+n=$1; O=/home/user/instagram-automation/brand/unnice/reels
+rm -rf fr-$n; node render.js $n fr-$n && ffmpeg -v error -y -framerate 30 -i fr-$n/%04d.jpg -i $n-mix.wav -vf "noise=alls=7:allf=t,format=yuv420p" -af "loudnorm=I=-14:TP=-1.5" -ar 48000 -c:v libx264 -preset veryfast -crf 20 -maxrate 9M -bufsize 16M -c:a aac -b:a 192k -movflags +faststart -shortest $O/unnice-reel-$n-v2.mp4 && ls -la $O/unnice-reel-$n-v2.mp4
