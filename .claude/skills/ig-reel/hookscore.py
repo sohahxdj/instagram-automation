@@ -85,7 +85,7 @@ AR_STAKES = {
     "كذب", "بدون", "بس", "أبد", "ابد", "ممنوع", "انتبهي", "يتركك", "ينساك", "يدمر", "فخ", "صدمة", "قبل",
     "إلا", "الا", "فقط", "يفضح", "يكشف", "ضعف", "تندمين", "ندم", "يخاف", "يغار", "تحذير", "أبداً",
 }
-AR_NUMBERS = {"ثلاث", "ثلاثة", "اثنين", "ثنتين", "أربع", "خمس", "ست", "سبع", "ثمان", "تسع", "عشر",
+AR_NUMBERS = {"واحد", "وحدة", "واحدة", "حدة", "احد", "احدة", "ثلاث", "ثلاثة", "اثنين", "ثنتين", "أربع", "خمس", "ست", "سبع", "ثمان", "تسع", "عشر",
               "عشرين", "مية", "مئة", "ألف", "آلاف", "نص", "تسعين"}
 AR_WEAK_OPENERS = ["طيب", "يعني", "اليوم", "مرحبا", "هلا", "السلام", "في هذا", "في هالفيديو", "حبيت"]
 AR_RE = re.compile(r"[\u0600-\u06FF]")
@@ -95,7 +95,7 @@ def ar_norm(w):
 def ar_addresses_her(words_):
     """2nd person feminine: تـ...ين verbs, ـك / ـكِ suffix, أنتِ / انتي, feminine imperatives."""
     for w in map(ar_norm, words_):
-        if w in ("أنتِ", "انتي", "أنت", "انتِ") or w.endswith(("ك", "كِ")) and len(w) > 2:
+        if w.strip("«».,،؟?!:") in ("أنتِ", "انتي", "أنت", "انتِ", "إنتِ", "إنتي", "إنت") or w.endswith(("ك", "كِ")) and len(w) >= 2:
             return True
         if w.startswith("ت") and w.endswith("ين") and len(w) > 4:
             return True
@@ -164,6 +164,7 @@ def check_specificity(text):
     propers = set(PROPER_RE.findall(text))
     low = [w.lower().strip("'’") for w in words(text)]
     spoken = [w for w in low if w in SPOKEN_NUMBERS or w in MONEY_WORDS or ar_norm(w) in AR_NUMBERS]
+    if not nums: nums = [w for w in low if re.search(r"[\u0660-\u0669]", w)]   # Arabic digits glued to a prefix (هالـ٣)
     hits = len(nums) + len(propers) + len(spoken)
     score = 15.0 if hits == 0 else clamp(45 + hits * 30)
     found = ", ".join(nums[:2] + sorted(propers)[:2] + spoken[:2])

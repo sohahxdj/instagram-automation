@@ -1,0 +1,21 @@
+1 cartoon cine23-shahwa 2026-12-19
+1 text text-batch3/01-shahwa 2026-12-19
+4 text text-batch3/02-ikhtibarat 2026-12-19
+6 text text-batch3/03-tajahul 2026-12-19
+7 text text-batch3/04-dala3 2026-12-19
+25 text text-batch3/05-3ashiqa 2026-12-19
+26 text text-batch3/06-layl 2026-12-19
+28 text text-batch3/07-kizba 2026-12-19
+1 n9 n9-shahwa-v2 2026-12-19
+2 n9 n9-s2-bard 2026-12-19
+3 n9 n9-s3-buka 2026-12-19
+text-batch4/01-ex | مازال يفكر بالإكس؟
+text-batch4/02-khiyana | يخونك وهو جالس قدامك؟
+text-batch4/03-ma-yitzawaj | يحبك.. بس ما يبي يتزوجك
+text-batch4/04-ghair | «إنتي غير عن كل البنات»
+text-batch4/05-ba3d-alza3al | بعد الزعل.. لا ترسلين هالرسائل
+text-batch4/06-yiqarnich | يقارنك بغيرك؟
+text-batch5/01-la-tqulinha | ٣ أشياء لا تقولينها للرجل أبداً..
+text-batch5/02-yikhaf-yikhsarich | كيف تخلين الرجل يخاف يخسرك..
+text-batch5/03-ahtaj-waqt | لو قال لك «أحتاج وقت أفكر»..
+text-batch5/04-yibni-mustaqbal | الرجل اللي ناوي يتزوجك..

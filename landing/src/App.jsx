@@ -35,7 +35,7 @@ const FAQ = [
 
 function Cta({ big, label = BUY_LABEL }) {
   return (
-    <a className={"cta" + (big ? " cta--big" : "")} href={BUY_URL} target="_blank" rel="noopener">
+    <a className={"cta" + (big ? " cta--big" : "")} href={BUY_URL} target="_blank" rel="noopener" onClick={() => { try { window.clarity && window.clarity("event", "buy_click"); window.va && window.va("event", { name: "buy_click" }); } catch (e) {} }}>
       <span>{label}</span>
       <span className="cta__arrow">←</span>
     </a>

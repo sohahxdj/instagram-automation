@@ -1,0 +1,95 @@
+IG dr.maha_psychology - alternating plan (Algeria time). T = dark text reel, C = light cartoon reel.
+Dec18 00:00 C الطلعة            6b23ad65087dd18807102e34
+Dec18 02:00 T 01-yit3allaq      6b2461d651188606e6f7f769
+Dec18 04:00 C غالي              6b23ad69087dd18807102e84
+Dec18 06:00 T 02-yi3tathir      6b2461db1944729d888f6bce
+Dec18 08:00 C الشكر الغلط        6b23ad6b391948b0d006d11f
+Dec18 10:00 T 03-samt           6b2461dd9ad967ec1ed44d60
+Dec18 12:00 C cine19-yisrif2     6b247894fe56bf747cd66c6e
+Dec18 14:00 T 04-la-tuqadmin    6b2461e0c0c7ba1de15c83cf
+Dec18 16:00 C [cine19-ikhtafa approved, asset 6b24785ab6b411fed2f8d21f, waiting for free slot]
+Dec18 18:00 T 05-ma-yitghayar   6b2461e31944729d888f6c8f
+Dec18 20:00 C [cine19-qarank approved, asset 6b24785dd0b93e2dd25f3911, waiting for free slot]
+Dec18 22:00 T 06-mahwoos        6b2461e6fe56bf747cce7216
+Dec19 00:00 C [cine19-ahlah approved, asset 6b24785f14537338687fa57a, waiting for free slot]
+Dec19 02:00 T 07-mutala3ib      6b2461f04487d8c96904a8a2
+Then T 08..12 alternating with new C reels. Buffer free plan caps at 10 scheduled.
+Text reels in Buffer now carry Kalimat music (reels/text-batch1/music/).
+
+== Wave Dec18 09:25 (Algeria) — 10/10 slots full ==
+Dec18 16:00  C cine19-ikhtafa   post 6b24ed45b91efb231723d0c5
+Dec18 20:00  C cine19-qarank    post 6b24ed8a53ff05cb2911359d
+Dec19 00:00  C cine19-ahlah     post 6b24ed9193eccca857c232db
+Dec19 04:00  C cine20-yirsil    post 6b24ee4c93eccca857c26cd1
+cine20 assets uploaded: yirsil 6b24ee2b2d8efe94b5d80fae, tayba 6b24ee2e4f30c6289965a387,
+  ghira 6b24ee31eb332c57fdb4ab21, munasaba 6b24ee345d71b0e2a8f75de9
+Next (reminder 14:15): Dec19 06 T08, 08 tayba, 10 T09, 12 ghira, 14 T10, 16 munasaba, 18 T11, 20 new cartoon, 22 T12
+
+== Wave Dec18 12:10 (Algeria) ==
+Sent so far: 00 C الطلعة, 02 T01, 04 C غالي, 06 T02, 08 C الشكر, 10 T03, 12 C yisrif2
+Dec19 06:00  T 08-yitmana-radhak  post 6b251485a069ac2a2a361bf2
+Dec19 08:00  C cine20-tayba       post 6b2514923f1fe6e600fe2dc2
+Dec19 10:00  T09 -> cap hit (10/10), goes in the 14:15 reminder wave
+
+== Dec18 12:50 — all scheduled captions rewritten CTA-first (user rule). Sent ones can't be edited via Buffer; file captions_sent_dec18_fix.txt given to user.
+== Wave Dec18 15:38 ==
+Dec19 10:00  T 09-la-tbadlin  post 6b25455202443b01c3e89d5c   (10/10 full)
+Next reminder 22:15: Dec19 12 ghira, 14 T10, 16 munasaba, 18 T11, 20 cine21 (new), 22 T12
+cine21-zi3il buffer asset 6b25466430ccb24173482fd4 (IG Dec19 20:00 + TikTok)
+
+== Dec 18 ~17:00 — swapped to text-batch2 (user's new texts), CTA-first captions ==
+Dec18 18:00 N1 خذيه على قد عقله   asset 6b2557f36cfe235932e3b45e  post 6b2461e31944729d888f6c8f
+Dec18 22:00 N5 الأغنياء/الفقراء    asset 6b25581a85aea7c220d4b36f  post 6b2461e6fe56bf747cce7216
+Dec19 06:00 N3 يختفي ويرجع (v2 expanded) asset 6b25593b6cfe235932e3b698 post 6b251485a069ac2a2a361bf2
+Dec19 10:00 N2 لا تقدّمين          asset 6b2557fcffe1c98335d3f713  post 6b25455202443b01c3e89d5c
+Dec19 14:00 N4 يلاحقها (v2 expanded) asset 6b25594714d4a6769935c23e post 6b2461f04487d8c96904a8a2 (moved from Dec19 02:00)
+Dec19 02:00 T10 (old text, user OK'd old ones for remaining slots) asset 6b247994eecd35674980d880 post 6b25642a968b653692b8540f
+
+== cine22 cartoon reels (Kalimat music 0.42), 2026-12-18 20:32 Algeria ==
+Buffer assets: tadhiya-b 6b25899b26749507214cab9e | yirja3 6b2589a451b2a5af4370ee38 | ma-yisrif 6b2589acad2d1a26d000610d | ahibbak-awwal 6b2589b12a116fb28300a3f9 | tayba-zyada 6b2589b4ad2d1a26d0006115 | yatazawwaj 6b2589f826749507214cac11 | la-ta3tadhrin 6b2589fa51b2a5af4370ee9b | yitrok 6b2589fcb37108f3578e733d | ghira 6b258a00ad2d1a26d0006173 | rasail 6b258a0a727630b1dd851a41
+IG (old cartoons replaced via edit_post): Dec19 00:00 tadhiya-b (6b24ed91...232db), 04:00 yirja3 (6b24ee4c...6cd1), 08:00 ma-yisrif (6b251492...2dc2)
+IG new: Dec19 12:00 ahibbak-awwal 6b258a51582f23ac1b01ddfe, 16:00 tayba-zyada 6b258a542b182f5020c1e14a
+IG pending (reminder 22:15): Dec19 18 T11, 20 yatazawwaj, 22 T12, Dec20 00 la-ta3tadhrin, 04 yitrok, 08 ghira, 12 rasail
+IG 22:15 wave: Dec19 18:00 T11 post 6b25a583a59049041a61727b (cap 10/10). Next wave reminder Dec19 06:15 Algeria.
+IG 06:15 wave (Dec19): 20:00 yatazawwaj 6b261f14d0c4ec9f2a3e5d9e | 22:00 T12 6b261f2526775268ff2e7500 | Dec20 00:00 la-ta3tadhrin 6b261f29d0c4ec9f2a3e618f | Dec20 02:00 N1 (reuse) 6b261f2c87352906be039518. Cap 10/10. Next wave Dec19 14:15.
+IG queued for 14:15 wave: Dec20 14:00 cine23-shahwa (Buffer asset 6b262f096543c7db530ef8e4, caption reels/cine23-shahwa/caption_ig.txt) | Dec20 16:00 text3 01-shahwa (asset 6b2632e8443dbef9c09ab178 v2, caption reels/text-batch3/01-shahwa_caption_ig.txt)
+IG Dec19 08:40: Dec20 04:00 cine22-yitrok 6b2634804d1fecd24a941025 (cap 10/10). Wave reminder 14:15 continues from Dec20 06:00.
+IG 14:15 wave (Dec19): Dec20 06:00 N5 6b2683817424fca923dd9827 | 08:00 ghira 6b268384f5ecdd771cc60e39 | 10:00 T06 mahwoos 6b268387f5ecdd771cc60f74 (asset 6b268376812d70011ee0c82f). Cap 10/10. Next wave Dec19 22:15 (rasail, shahwa x2, text3 02-07).
+2026-12-19 21:16Z wave: Dec20 12:00 rasail 6b26f4148853afb10be9dcec | 14:00 cine23-shahwa 6b26f418544619e160c0fb0d | 16:00 01-shahwa 6b26f41bcdca2b4c2a3c3272 | 18:00 02-ikhtibarat 6b26f41f544619e160c0fbc2 (cap 10/10). Next wave send_later Dec20 06:20 Algeria for 03..07.
+2026-12-20 05:23Z wave: type-9 replaced Dec20 slots: 14:00 n9-shahwa-v2 6b2766578853afb10b0c4ed1 (asset 6b2766383bc763acbf47f1c3) | 16:00 n9-s2-bard 6b27665b425e7504c481cea7 (asset 6b276638cbd811272167b859) | 20:00 03-tajahul 6b27665ec7a6e541bd110634. 18:00 reserved for n9-s3-buka. Moved to Wed Dec23: 01-shahwa 12:00, 02-ikhtibarat 14:00, cine23-shahwa 16:00. Remaining: 04-dala3, 05-3ashiqa, 06-layl, 07-kizba.
+2026-12-20 07:46Z: Dec20 18:00 n9-s3-buka 6b2787deba690c34a12c0f20 (asset 6b2787ce7d05501a253c05ec; dark clips 4708/4422 replaced by 4700/48854) | 22:00 04-dala3 6b2787ee544619e160f051a7. Next wave send_later 14:20 Algeria (trig_016iyX1eW8rAJN1HJQCR22GQ) for 05,06,07.
+2026-12-20 08:54 Algeria peak test: IG 10:00 n9-shahwa-v2 | 18:00 n9-s2-bard | 20:00 n9-s3-buka; mahwoos 10->14:00, 03-tajahul 20->16:00. 12:00 rasail and 22:00 04-dala3 unchanged.
+2026-12-20 13:21Z wave: Dec21 00:00 05-3ashiqa 6b27d637c7a6e541bd39e1b7 | 02:00 06-layl 6b27d63ac7a6e541bd39e37b | 04:00 07-kizba 6b27d63e544619e1600d7244. text-batch3 IG queue complete; no further wave.
+
+== 2026-12-21 IG text-batch4 (Buffer, Algeria +01:00 / Gulf +03:00) ==
+14:00 / 16:00  01-ex            post 6b291cb25697d6cc9218285e
+16:00 / 18:00  02-khiyana       post 6b291cb55697d6cc921828a6
+18:00 / 20:00  03-ma-yitzawaj   post 6b291cb95697d6cc92182ad9
+20:00 / 22:00  04-ghair         post 6b291cbca7e62a45ca767dd4
+22:00 / 00:00  05-ba3d-alza3al  post 6b291cc0a7e62a45ca767def
+Dec22 00:00 / 02:00  06-yiqarnich  post 6b291cc35697d6cc92182c30
+Dec23 16:00 cine23-shahwa (realistic) 6b26f418544619e160c0fb0d -> moved to DRAFT (IG = text only for now)
+Daily trigger trig_01EnRPwm7zeWxMgqyk49BHKR @12:00 Algeria: builds 5 text reels for tomorrow, slots 10/14/17/20/23 Algeria.
+-- 2026-12-21 13:46 user: alternate both structures. Swapped in place (same post IDs):
+16:00 Alg 6b291cb5… -> text-batch5/01-la-tqulinha (B numbered)
+20:00 Alg 6b291cbc… -> text-batch5/02-yikhaf-yikhsarich (B couplets)
+00:00 Alg 6b291cc3… -> text-batch5/03-ahtaj-waqt (B story)
+Today order: A 01-ex, B, A 03-ma-yitzawaj, B, A 05-ba3d-alza3al, B.  => Dec22 starts with A.
+Backlog A (unscheduled): text-batch4/02-khiyana, 04-ghair, 06-yiqarnich
+
+== 2026-12-22 NEW PROGRAM (user): carousel / reel A / carousel / reel B ==
+10:00 Alg / 12:00 Gulf  C carousel-tihibni          post 6b2968137a792a6c599d6cfd
+14:00 / 16:00           A text-batch4/02-khiyana    post 6b29681cbed1ad5fc9f7a127
+18:00 / 20:00           C carousel-rad-saree        post 6b29682541d6af49db6ac190
+21:00 / 23:00           B text-batch5/04-yibni-mustaqbal post 6b29684ebed1ad5fc9f7c741
+Backlog: carousel-aghlat-zaal (C), text-batch4/04-ghair, 06-yiqarnich (A)
+
+== 2026-12-22 — IG = SAME PROGRAM AS TIKTOK (user): 21 / text / 21 / text at 10:00, 12:00, 18:00, 20:00 Algeria. Carousels stopped. ==
+Dec23 10:00 [21] 01-almuqarana  6b29c7c757f52dcb11e85686
+Dec23 12:00 [text] t-shahwa     6b26f41bcdca2b4c2a3c3272 (covered version swapped in)
+Dec23 18:00 [21] 10-altawla     6b29c7d08ce2727aa10b8eb2
+Dec23 20:00 [text] t-ikhtibarat 6b26f41f544619e160c0fbc2 (moved from 14:00, covered version)
+Dec24 10:00 [21] 02-alfutat     6b29c7d357f52dcb11e8570a
+Dec24 18:00 [21] 08-latif       6b29c7d6b3fbd43a639fb1be
+Dec24 12:00 [text] t-ghair      6b2a588ec25139f5a6e9ef28
+PENDING (cap 10/10 → Dec23 noon run): Dec24 20:00 t-yiqarnich asset 6b29c7b233cc44e38a99067d

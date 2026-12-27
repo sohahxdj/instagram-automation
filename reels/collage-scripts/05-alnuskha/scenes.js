@@ -1,0 +1,50 @@
+const TOTAL = 47.4, K = '#19191c', D = '#8f0716', W = i => WT[i] - .05;
+const wall = (S, L, w, fn, tint) => { const d = $('div'); d.style.cssText = `width:${w}px;height:${w * 1.333}px;background:url(img/masks.jpg) center/100%`; if (tint) d.innerHTML = `<div style="position:absolute;inset:0;background:${tint};mix-blend-mode:multiply"></div>`; return S.add(L, d, { x: 0, y: 0 }, fn || null); };
+const OV = 'ellipse(28.5% 28% at 42.5% 32.2%)';
+// 1 HOOK: a mask pushed into the lens, red eyes, over a wall of masks
+scene({ a: 0, b: 4.12, bg: 'black', pulseIn: 0, pulseOut: 0, mv: t => t > 3.88 ? 4200 : 0, cam: t => { const p = eo(t / 1.0), k = t > W(8) ? settle(t - W(8), 5) : 0, z = ei((t - 3.84) / .28); return { s: 1.75 - .75 * p + .03 * t + .16 * k + 3 * z, r: -7 * (1 - p) + 2 * k * Math.sin(t * 62), x: -120 * (1 - p) - 90 * z, y: -90 * (1 - p) - 120 * z }; }, build(S) {
+  const g = S.layer(.5), L = S.layer(1), f = S.layer(0); wall(S, g, 1900, t => ({ r: 3 * t - 4, s: 1 + .03 * t }), '#a30a1c'); const M = t => ({ r: swing(t, 1.6, 2.1), y: 8 * Math.sin(t * 2.6) }); S.img(L, 'mask', 90, 330, 1130, M, [40, 60, .8]);
+  S.svg(L, 90, 330, 10, 10, `<defs><radialGradient id="eg"><stop offset="0" stop-color="#ff5a50"/><stop offset=".35" stop-color="#ff1426"/><stop offset="1" stop-color="#ff1426" stop-opacity="0"/></radialGradient></defs><ellipse cx="-243" cy="-222" rx="120" ry="70" fill="url(#eg)"/><ellipse cx="8" cy="-286" rx="120" ry="74" fill="url(#eg)"/>`, t => ({ o: .55 + .4 * Math.sin(t * 7) * .5 + (t > W(8) ? .3 : 0), ...M(t) }));
+  tagBox(S, f, 'هــو يحبــك انتي؟', 0, -745, 122, -1, '#fff', D, -2, W(3) - .05); tagBox(S, f, 'ولا يحــب النسخــة', 0, -745, 130, W(3), D, '#fff', 2); tagBox(S, f, 'اللي مــا تزعــل؟', 0, 700, 150, W(6), '#fff', D, -4); } });
+// 2a laughs while upset
+scene({ a: 4.12, b: 6.4, bg: 'grey', cam: t => { const u = t - 4.12, q = settle(u, 4.5), p = eio((t - W(11)) / .4); return { s: 1 + .4 * q + .16 * p + .02 * u, r: 5 * q - 3 * p }; }, build(S) {
+  const a = S.layer(.7), L = S.layer(1), f = S.layer(0); S.svg(a, 0, 130, 10, 10, `<circle r="440" fill="${D}"/><circle r="490" fill="none" stroke="${K}" stroke-width="4"/>`, t => ({ s: back((t - 4.15) / .45) })); S.img(L, 'head', 0, 470, 860, t => ({ r: swing(t, .8, 1.8) }), [44, 50, .55]);
+  const e = S.svg(L, 5, 270, 10, 10, `<path class="sm" d="M-150 -50 C-90 85 95 85 155 -58" fill="none" stroke="#ff1f33" stroke-width="24" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/><path class="te" d="M118 -190 C126 -130 108 -70 122 0 C130 60 114 110 124 170" fill="none" stroke="#19191c" stroke-width="13" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/>`, t => ({ r: swing(t, .8, 1.8) })); S.hooks.push(t => { e.querySelector('.sm').style.strokeDashoffset = 1 - eio((t - W(10)) / .4); const q = e.querySelector('.te'); q.style.strokeDashoffset = 1 - eo((t - W(12)) / .8); q.style.opacity = t > W(12) ? 1 : 0; });
+  S.word(f, 'اللي تضحــك', 0, -760, 170, W(9), '', {}); S.word(f, 'وهــي متضايقــة', 0, -580, 190, W(11), 'r', { s0: 1.3, dy: 0 }); } });
+// 2b agrees while not wanting
+scene({ a: 6.4, b: 8.36, bg: 'cream', cam: t => { const u = t - 6.4, q = settle(u, 5); return { s: 1 + .4 * q + .03 * u, r: -7 * q }; }, build(S) {
+  const a = S.layer(.7), L = S.layer(1), f = S.layer(0); S.svg(a, 0, 150, 10, 10, petals(11, 520, 80, D), t => ({ r: 20 * t, s: back((t - 6.42) / .5) })); S.img(L, 'phone_off', 50, 370, 1080, t => ({ r: swing(t, 1.3, 2.3) }), [50, 60, .6]);
+  bub(S, L, 'تمــام، مثل مــا تبي', -10, 40, 74, W(13) + .05, { red: 1, r: -9 }); const n = bub(S, L, 'مــا أبي', -20, 260, 92, W(15), { r: -9 }); strike(S, L, -20, 262, 330, W(16) + .25, '#e0182a', 14);
+  S.word(f, 'وتــوافق', 0, -760, 170, W(13), '', {}); S.word(f, 'وهــي مــا تبي', 0, -580, 200, W(14), 'r', { s0: 1.3, dy: 0 }); } });
+// 3 "it's fine" while breaking
+scene({ a: 8.36, b: 12.25, bg: 'red', cam: t => { const u = t - 8.36, q = settle(u, 4), k = t > W(20) ? settle(t - W(20), 4) : 0; return { s: 1 + .35 * q + .22 * k + .012 * u, r: 5 * q + 2.4 * k * Math.sin(t * 62), x: 16 * k * Math.sin(t * 90) }; }, build(S) {
+  const a = S.layer(.6), L = S.layer(1), f = S.layer(0); S.svg(a, 0, 120, 10, 10, spikes(10, 1100, 50, '#ff2a38', '#3a0005'), t => ({ r: 14 * t })); const h = t => eo((t - W(20)) / .5), j = 'polygon(0 0,52% 0,47% 14%,56% 27%,46% 40%,55% 53%,45% 66%,54% 80%,48% 100%,0 100%)', j2 = 'polygon(100% 0,52% 0,47% 14%,56% 27%,46% 40%,55% 53%,45% 66%,54% 80%,48% 100%,100% 100%)';
+  const A = S.img(L, 'head', 0, 470, 840, t => ({ x: -95 * h(t), r: -9 * h(t), y: 40 * h(t) }), 0), B = S.img(L, 'head', 0, 470, 840, t => ({ x: 95 * h(t), r: 10 * h(t), y: 70 * h(t) }), 0); A.style.clipPath = j; B.style.clipPath = j2; shardsBurst(S, L, 0, 260, W(20), 22);
+  S.word(f, 'وتقــول:', 0, -810, 130, W(17), 'l', {}); bub(S, f, 'عــادي', 0, -545, 180, W(18), { r: -3, fn: t => ({ o: cl((t - W(18)) / .06) * (1 - cl((t - W(19) + .1) / .1)) }) }); S.word(f, 'وهــي تنكســر', 0, -570, 230, W(19), 'l', { s0: 1.4, dy: 0 }); } });
+// 4 acting every day, afraid he finds out
+scene({ a: 12.25, b: 17.62, bg: 'black', cam: t => { const u = t - 12.25, q = settle(u, 4); return { s: 1.1 + .3 * q + .02 * u, r: 4 * q }; }, build(S) {
+  const g = S.layer(1), f = S.layer(0); wall(S, g, 2300, t => ({ x: 420 - 150 * (t - 12.25), y: 260 - 90 * (t - 12.25), r: -4 + 1.2 * (t - 12.25) })); const d = $('div'); d.style.cssText = 'width:3400px;height:4600px;background:radial-gradient(circle at center,rgba(120,0,14,.05) 0,rgba(60,0,8,.25) 420px,rgba(8,0,2,.93) 640px)';
+  S.add(f, d, { x: 0, y: 130 }, t => { const u = t - 12.25, p = eio((t - W(28)) / .5); return { x: 210 * Math.sin(u * 1.7) * (1 - p), y: 90 * Math.sin(u * 2.6) * (1 - p), s: 1 - .1 * p + .04 * Math.sin(t * 6) * p }; });
+  S.word(f, 'كــل يوم تمثّليــن', 0, -760, 140, W(21), 'l', { fn: until(W(21), W(25) - .1) }); S.word(f, 'هــالدور', 0, -580, 230, W(24), 'l', { s0: 1.35, dy: 0, fn: until(W(24), W(25) - .1) }); S.word(f, 'وكــل يوم تخــافين', 0, -760, 140, W(25), 'l', {}); S.word(f, 'يكتشــف الحقيقــة', 0, -590, 180, W(28), 'n', { s0: 1.35, dy: 0 }); } });
+// 5 the truth: mask falls, she is human
+scene({ a: 17.62, b: 24.3, bg: 'cream', cam: t => { const u = t - 17.62, q = settle(u, 3.6), k = t > W(32) ? settle(t - W(32), 4) : 0; return { s: 1 + .4 * q + .12 * k + .01 * u, r: -6 * q }; }, build(S) {
+  const a = S.layer(.7), L = S.layer(1), f = S.layer(0); S.svg(a, 0, 150, 10, 10, petals(12, 640, 90, D), t => ({ r: 14 * t, s: back((t - W(32)) / .6), o: t > W(32) ? 1 : 0 })); S.img(L, 'head', 0, 500, 900, t => ({ r: swing(t, 1, 1.8) }), [44, 50, .5]);
+  const m = S.img(L, 'mask', 78, 480, 1130, t => { const p = ei((t - W(31)) / .75); return { y: 2000 * p, r: -8 + 55 * p, x: 260 * p }; }, 0); m.style.clipPath = OV;
+  S.word(f, 'والحقيقــة؟', 0, -690, 210, W(30), '', { fn: until(W(30), W(31) - .1) }); S.word(f, 'إنــك', 0, -790, 130, W(31), '', {}); S.word(f, 'إنســانة', 0, -600, 270, W(32), 'r', { s0: 1.45, dy: 0 });
+  tagBox(S, f, 'تزعليــن', 265, -60, 110, W(33), D, '#fff', 5); tagBox(S, f, 'وتتعبيــن', -260, 260, 110, W(34), '#fff', D, -5); tagBox(S, f, 'وتحتــاجين', 0, 660, 140, W(35), D, '#fff', 2); } });
+// 6 who loves you must know you first
+scene({ a: 24.3, b: 28.0, bg: 'grey', cam: t => { const u = t - 24.3, q = settle(u, 3.6), p = eio((t - W(39)) / .6); return { s: 1 + .35 * q + .14 * p + .01 * u, r: 5 * q }; }, build(S) {
+  const a = S.layer(.7), L = S.layer(1), f = S.layer(0); S.svg(a, 0, 180, 10, 10, `<g transform="scale(1.7)">${heart(D)}</g>`, t => ({ s: back((t - 24.35) / .5) * (1 + .03 * Math.sin(t * 7)) })); S.img(L, 'head', 0, 500, 760, t => ({ r: swing(t, 1, 1.8) }), [44, 50, .5]);
+  S.img(L, 'mag', 130, 420, 780, t => { const p = eo((t - W(38)) / .7); return { x: 900 * (1 - p) + 14 * Math.sin(t * 2), y: 300 * (1 - p), r: 14 * (1 - p) }; }, [44, 56, .5]);
+  S.word(f, 'اللي يحبــك', 0, -770, 180, W(36), '', {}); S.word(f, 'لازم يعرفــك أول', 0, -585, 200, W(38), 'r', { s0: 1.3, dy: 0 }); } });
+// 7 show a little, calmly
+scene({ a: 28.0, b: 32.72, bg: 'black', cam: t => { const u = t - 28, q = settle(u, 4), p = eio((t - W(44)) / 2.4); return { s: 1.05 + .3 * q + .1 * p, y: 20 * p }; }, build(S) {
+  const g = S.layer(1), L = S.layer(1), f = S.layer(0); S.svg(g, 0, 130, 10, 10, '<defs><radialGradient id="lg"><stop offset="0" stop-color="#ff6a5a" stop-opacity=".9"/><stop offset="1" stop-color="#c0000f" stop-opacity="0"/></radialGradient></defs><ellipse rx="560" ry="760" fill="url(#lg)"/>', t => ({ o: .35 + .65 * eio((t - W(43)) / 2.6), s: .8 + .3 * eio((t - W(43)) / 2.6) })); S.img(L, 'lightdoor', -235, 320, 2150, null, 0);
+  S.word(f, 'ورّيــه', 0, -780, 160, W(41), 'l', {}); S.word(f, 'شــوي منــك', 0, -600, 220, W(42), 'l', { s0: 1.3, dy: 0 }); tagBox(S, f, 'بهــدوء', 215, 560, 120, W(44), '#fff', D, -3); tagBox(S, f, 'وبدون خــوف', -170, 720, 120, W(45), D, '#fff', 3); } });
+bundle(32.72, 41.1, { book: W(56), book2: W(57), name: W(52), name2: W(53), link: W(58) });
+// 9 the most tiring thing: being loved, but not as you
+scene({ a: 41.1, b: 47.5, bg: 'cream', pulseOut: 0, cam: t => { const u = t - 41.1, q = settle(u, 2.4); return { s: 1.03 + .35 * q + .016 * u, r: 8 * q - .4 * u }; }, build(S) {
+  const a = S.layer(.7), L = S.layer(1), f = S.layer(0), v = t => eio((t - W(65) + .1) / .8); S.svg(a, 0, 200, 10, 10, `<g transform="scale(1.75)">${heart(D)}</g>`, t => ({ s: back((t - W(63)) / .55) * (1 + .03 * Math.sin(t * 6.5)), x: -330 * v(t) * .9, o: t > W(63) ? 1 : 0 }));
+  S.img(L, 'head', 0, 520, 780, t => ({ o: v(t), x: 210, r: swing(t, 1, 1.6), b: 10 * (1 - v(t)) }), 0); const m = S.img(L, 'mask', 78, 500, 1100, t => ({ x: -300 * v(t), y: -40 * v(t), r: -8 - 10 * v(t) + swing(t, 1.2, 1.7), s: 1 - .12 * v(t) }), 0); m.style.clipPath = OV;
+  S.word(f, 'أتعــب شي في الدنيــا', 0, -780, 130, W(59), '', { d: .5 }); S.word(f, 'إنــك تنحبيــن', 0, -600, 200, W(63), 'r', { d: .5, dy: 20 }); tagBox(S, f, 'ومــو انتــي', 0, 720, 190, W(65), D, '#fff', -3); } });
+start();

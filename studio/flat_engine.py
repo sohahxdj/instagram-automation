@@ -5,7 +5,7 @@ import os, sys, math, functools, random, subprocess, wave
 import numpy as np
 import cairocffi as cairo
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-import flat, flat_bg
+import flat, flat_bg, flat_rig
 
 VID = os.environ.get("VID", "f01"); W, H, FPS = 1080, 1920, 30
 SPEC = {}; exec(open(f"{VID}/spec.py", encoding="utf-8").read(), SPEC)
@@ -21,7 +21,14 @@ def back(t):  # overshoot pop 0->1.15->1
 @functools.lru_cache(None)
 def font(n, s): return ImageFont.truetype(FD + n, s, layout_engine=ImageFont.Layout.RAQM)
 
-BG = Image.fromarray(flat_bg.make_bg()).convert("RGBA")
+THEME = SPEC.get("THEME")   # "book": the book-cover identity (white studio bg, blood red, black)
+if THEME == "book":
+    flat.C.update(hijab=(22, 20, 20), abaya=(30, 28, 28), inner=(150, 14, 22), cream=(232, 226, 222), top=(205, 200, 196),
+                  collar=(150, 14, 22), pants=(34, 32, 34), screen=(170, 20, 28), phone_w=(60, 56, 56))
+    BG = Image.fromarray(flat_bg.make_bg_book(base_rgb=tuple(SPEC.get("BGTINT", (250, 248, 247))))).convert("RGBA")   # BGTINT: per-reel studio colour
+else:
+    BG = Image.fromarray(flat_bg.make_bg()).convert("RGBA")
+GLOW = (168, 16, 24) if THEME == "book" else (200, 40, 30)
 
 # ---------------------------------------------------------------- sprites
 def cairo_img(w, h, draw):
@@ -103,10 +110,92 @@ def _safe(img, im, x, y):
     l, t = max(0, -x), max(0, -y); r, b = min(im.width, W - x), min(im.height, H - y)
     if r > l and b > t: img.alpha_composite(im.crop((l, t, r, b)), (x + l, y + t))
 
+# ---------------------------------------------------------------- expressive actor (flat_rig)
+CONT = {"laugh": "bounce", "excited": "bounce", "cry": "sob", "angry": "tremble", "worry": "shiver", "shock": "", "happy": "sway"}
+SLUMP = {"sad": 0.975, "cry": 0.965, "down": 0.965, "hurt": 0.98}
+def actor_img(p, t, u):
+    acts = p["acts"]; i = max([j for j, a in enumerate(acts) if a[0] <= t] or [0]); t0, mood, pose, o = acts[i]
+    v = clamp((t - t0) / 0.26)
+    L1, R1, pr, eb = flat_rig.hand_targets(p["k"], pose)
+    if i > 0 and v < 1:
+        L0, R0, pr0, _ = flat_rig.hand_targets(p["k"], acts[i - 1][2]); k = eo(v)
+        L1 = (L0[0] + (L1[0] - L0[0]) * k, L0[1] + (L1[1] - L0[1]) * k); R1 = (R0[0] + (R1[0] - R0[0]) * k, R0[1] + (R1[1] - R0[1]) * k)
+        if v < 0.5: pr = (None, None)
+    L1, R1 = list(L1), list(R1)
+    if pose == "wave": R1[0] += 12 * math.sin(t * 13)
+    if pose == "fists": L1[1] += 3 * math.sin(t * 31); R1[1] += 3 * math.sin(t * 29)
+    if pose == "wipe": R1[0] += 4 * math.sin(t * 9)
+    if pose == "count": R1[1] += 3 * math.sin(t * 6)
+    if pose == "point": R1[0] += 4 * math.sin(t * 7)
+    if pose == "head": L1[0] += 2 * math.sin(t * 8); R1[0] -= 2 * math.sin(t * 8)
+    # x / walk
+    x = p["x"]; walking = False
+    for j in range(i + 1):
+        tj, _, _, oj = acts[j]
+        if "x" in oj:
+            d = oj.get("d", 0.6); w_ = clamp((t - tj) / d); x = x + (oj["x"] - x) * eo(w_)
+            if j == i and 0 < w_ < 1: walking = True
+    flip = p.get("flip", False)
+    for j in range(i + 1):
+        if "flip" in acts[j][3]: flip = acts[j][3]["flip"]
+    sx = sy = 1.0; dy = 0; rot = 0.0; dx = 0
+    # idle life
+    sy *= 1 + 0.008 * math.sin(t * 2.1 + p["x"]); rot += 0.006 * math.sin(t * 1.3 + p["x"])
+    c_ = CONT.get(mood, "")
+    if c_ == "bounce": dy -= abs(math.sin(t * 9)) * 9
+    elif c_ == "sob": dy += 2 * math.sin(t * 22); sy *= 1 + 0.012 * math.sin(t * 11)
+    elif c_ == "tremble": dx += 2.5 * math.sin(t * 37)
+    elif c_ == "shiver": dx += 1.5 * math.sin(t * 29)
+    elif c_ == "sway": rot += 0.025 * math.sin(t * 3)
+    sl = SLUMP.get(mood, 1.0); sy *= 1 - (1 - sl) * eo(v)
+    if walking:
+        dy -= abs(math.sin(t * 12)) * 10; L1[0] += 10 * math.sin(t * 12); R1[0] -= 10 * math.sin(t * 12)
+    fx = o.get("fx", ""); tau = t - t0
+    if "jump" in fx and tau < 0.5: dy -= 70 * math.sin(math.pi * tau / 0.5); sy *= 1 + 0.06 * math.sin(math.pi * tau / 0.5)
+    if "shake" in fx and tau < 0.6: dx += 14 * math.sin(tau * 42) * (1 - tau / 0.6)
+    if "nod" in fx and tau < 0.6: dy += 6 * abs(math.sin(tau * 16)) * (1 - tau / 0.6)
+    if "recoil" in fx: k_ = clamp(tau / 0.18); rot += -0.12 * (1 - k_) * (1 if not flip else -1) if tau < 0.5 else 0; dx += -24 * math.sin(math.pi * clamp(tau / 0.5))
+    if "spin" in fx and tau < 0.4: sx *= math.cos(tau / 0.4 * 2 * math.pi)
+    if "flip" in o and tau < 0.22: sx *= abs(math.cos(tau / 0.22 * math.pi)) * 0.9 + 0.1
+    rot += math.radians(o.get("lean", 0)) * eo(tau / 0.4)
+    if mood != acts[i - 1][1] if i > 0 else True: pop = 1 + 0.05 * math.sin(math.pi * clamp(tau / 0.25))
+    else: pop = 1
+    blink = ((t + p["x"] * 0.01) % 3.1) < 0.11
+    k = 1.875 * p.get("s", 1.0) * pop; w, h = int(300 * k), int(360 * k)
+    gz = o.get("gaze", (0, 0))
+    def d(c):
+        c.translate(w / 2, h - 4); c.rotate(rot); c.scale(k * sx * (-1 if flip else 1), k * sy)
+        flat_rig.draw(c, p["k"], mood, tuple(L1), tuple(R1), pr, eb, t, blink, gz)
+    return cairo_img(w, h, d), x + dx, dy
+
 def draw_el(img, t, t0, kind, p, st):
     u = t - t0
     if u < 0: return
-    if kind == "person":
+    if kind == "actor":
+        im, x, dy = actor_img(p, t, u); a = eo(u / 0.2) if p.get("fade", True) else 1
+        out = p.get("out"); a *= 1 - eo((t - out) / 0.25) if out and t > out else 1
+        paste(img, im, x, p["y"] + dy + 18 * (1 - eo(u / 0.3)), a, anchor="b")
+    elif kind == "burst":   # emojis exploding out of a point (opening shock)
+        r = random.Random(p.get("seed", 7))
+        for i in range(p.get("n", 14)):
+            ang = r.uniform(0, 2 * math.pi); sp = r.uniform(700, 1500); v = u - i * 0.015
+            if v <= 0 or v > 1.6: continue
+            x = p["x"] + math.cos(ang) * sp * v; y = p["y"] + math.sin(ang) * sp * v + 900 * v * v
+            im = emoji(p["chs"][i % len(p["chs"])], r.choice((70, 90, 110))).rotate(r.uniform(-200, 200) * v, expand=True)
+            paste(img, im, x, y, 1 - clamp((v - 1.1) / 0.5), back(v / 0.2))
+    elif kind == "crack":   # red screen-crack from an impact point
+        if u > p.get("d", 99): return
+        r = random.Random(p.get("seed", 3)); lay = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(lay)
+        k = eo(u / 0.08); a = int(255 * (1 - clamp((u - p.get("d", 99) + 0.3) / 0.3)))
+        for i in range(p.get("n", 11)):
+            ang = i / p.get("n", 11) * 2 * math.pi + r.uniform(-0.2, 0.2); x, y = p["x"], p["y"]; L = r.uniform(300, 900) * k
+            pts = [(x, y)]
+            for j in range(6):
+                ang += r.uniform(-0.45, 0.45); x += math.cos(ang) * L / 6; y += math.sin(ang) * L / 6; pts.append((x, y))
+            d.line(pts, fill=(160, 14, 22, a), width=max(2, 9 - i % 4 * 2), joint="curve")
+        d.ellipse((p["x"] - 40, p["y"] - 40, p["x"] + 40, p["y"] + 40), outline=(160, 14, 22, a), width=6)
+        img.alpha_composite(lay)
+    elif kind == "person":
         sc = p.get("s", 1.0); sp = person(p["k"], sc); a = eo(u / 0.18) if p.get("fade", True) else 1
         x, y = p["x"], p["y"]
         if p.get("orbit"):
@@ -155,13 +244,15 @@ def draw_el(img, t, t0, kind, p, st):
             x = x0 + (x1 - x0) * eo(v); y = y0 + (y1 - y0) * eo(v) - math.sin(v * math.pi) * 110
             paste(img, emoji("❤️", 58), x, y + math.sin(t * 3 + i) * 6, 1, back(v / 0.4))
     elif kind == "halo":
-        g = Image.new("RGBA", (520, 520)); ImageDraw.Draw(g).ellipse((60, 60, 460, 460), fill=(200, 40, 30, int(120 * eo(u / 0.4))))
+        g = Image.new("RGBA", (520, 520)); ImageDraw.Draw(g).ellipse((60, 60, 460, 460), fill=GLOW + (int((70 if THEME == "book" else 120) * eo(u / 0.4)),))
         paste(img, g.filter(ImageFilter.GaussianBlur(40)), p["x"], p["y"])
     elif kind == "product":
-        k = eo(u / 0.5); gl = Image.new("RGBA", (900, 900)); ImageDraw.Draw(gl).ellipse((120, 120, 780, 780), fill=(200, 60, 50, int(110 * k)))
+        k = eo(u / 0.5); gl = Image.new("RGBA", (900, 900)); ImageDraw.Draw(gl).ellipse((120, 120, 780, 780), fill=((120, 110, 110) if THEME == "book" else (200, 60, 50)) + (int((60 if THEME == "book" else 110) * k),))
         paste(img, gl.filter(ImageFilter.GaussianBlur(90)), 540, 1150)
         paste(img, BOOK, 400, 1170 + 40 * (1 - k), k, 0.8 + 0.2 * k); paste(img, APP, 720, 1170 + 40 * (1 - k), k, 0.8 + 0.2 * k)
         if p.get("tag"): paste(img, pill(p["tag"], 38, bg=(120, 24, 26), fg=(240, 214, 180)), 540, 1560, eo((u - 0.6) / 0.3), back((u - 0.6) / 0.35))
+    elif kind in ("word", "vs", "bars", "gauge", "icons", "checks", "arrow", "flashword"):
+        import flat_gfx; flat_gfx.DARKBG = tuple(SPEC.get("TXT", (0, 0, 0)))[0] > 200; flat_gfx.draw(img, t, u, kind, p, paste, emoji)
     elif kind == "progress":
         k = clamp(u / p.get("d", 1.2)); bar = Image.new("RGBA", (260, 26)); d = ImageDraw.Draw(bar)
         d.rounded_rectangle((0, 0, 259, 25), 12, fill=(70, 30, 24, 255)); d.rounded_rectangle((0, 0, max(26, int(259 * k)), 25), 12, fill=SALMON + (255,))
@@ -203,7 +294,9 @@ def sfx_times():
     for s in SC:
         for t0, kind, p in s.get("els", []):
             if kind in ("emoji", "bubble", "pill", "hearts", "qcards"): ev.append((t0, "pop"))
-            if kind == "stamp": ev.append((t0, "thud"))
+            if kind in ("stamp", "word"): ev.append((t0, "thud"))
+            if kind in ("vs", "icons", "checks", "bars", "gauge"): ev.append((t0, "pop"))
+            if kind == "flashword": ev.append((t0, "whoosh"))
             if kind == "product": ev.append((t0, "ting"))
             if kind == "door": ev.append((p["open"], "creak"))
             if kind == "qcards":

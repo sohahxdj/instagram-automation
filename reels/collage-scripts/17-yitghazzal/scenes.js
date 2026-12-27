@@ -1,0 +1,23 @@
+const K = '#19191c', D = '#8f0716', W = i => WT[i] - .05, X = i => WT[i] - .13, TOTAL = +(WT[74] + 2.1).toFixed(2);
+// 1 HOOK: an eye in the mirror shard
+scene({ a: 0, b: X(7), bg: 'black', pulseIn: 0, cam: t => { const p = eio(t / 1.3), k = t > W(5) ? settle(t - W(5), 5) : 0; return { s: 1.7 - .65 * p + .02 * t + .15 * k, r: 6 * (1 - p) }; }, build(S) { full(S, 'p_shard'); const f = S.layer(0); tagBox(S, f, 'متــى آخــر مــرة قــال لــك:', 0, -770, 120, -1, '#fff', D, -2); bub(S, f, 'وش هالزيــن؟', 0, 660, 230, W(5), { red: 1, r: -4 }); } });
+// 2 we're too old for that
+scene({ a: X(7), b: X(16), bg: 'grey', cam: pcam(X(7), { r: 5, k: [W(9), W(14)] }), build(S) { const a = S.layer(.7), L = S.layer(1), f = S.layer(0), z = W(12) - .1; ringBg(S, a, 0, 420, 470, X(7)); S.img(L, 'lace', 0, 520, 1040, t => ({ r: swing(t, .8, 1.5) }), [50, 60, .55]); ttl(S, f, 'لا تقوليــن:', -800, 170, W(7), '', z); bub(S, f, 'كبرنــا علــى هالكــلام', 0, -540, 150, W(9), { r: -2, fn: t => ({ o: cl((t - W(9)) / .06) * (1 - eo((t - z) / .2)) }) }); strike(S, f, 0, -540, 880, W(11), '#ff1f33', 34, z); ttl(S, f, 'الكــلام الحلــو', -800, 190, W(12)); ttl(S, f, 'مــا يكبــر', -580, 280, W(14), 'r', 1e9, 1); } });
+// 3 you pass in front of him
+scene({ a: X(16), b: X(22), bg: 'black', cam: pcam(X(16), { r: -4, k: [W(20)] }), build(S) { full(S, 'p_mistred'); const f = S.layer(0), L = S.layer(1.1); ttl(S, f, 'تخيّلــي تمرّيــن مــن قدامــه', -790, 150, W(16), 'l'); S.img(L, 'phone_off', 290, 60, 440, t => { const u = Math.max(0, t - W(21)); return { y: 1500 * u * u, r: 120 * u, o: t > W(20) - .2 ? 1 : 0 }; }, 0); tagBox(S, f, 'ويتــرك جوالــه', 0, 790, 160, W(20), '#fff', D, -3); } });
+// 4 come let me see you
+scene({ a: X(22), b: X(26), bg: 'black', cam: pcam(X(22), { r: 4, z: .5, g: .03, k: [W(24)] }), build(S) { full(S, 'p_eyes'); const f = S.layer(0); bub(S, f, 'تعالــي..', -200, -700, 210, W(23), { r: -4 }); bub(S, f, 'خلينــي أشوفــك', 0, 620, 190, W(24), { red: 1, left: 1, r: 2 }); } });
+// 5 what kills it
+scene({ a: X(26), b: X(31), bg: 'red', cam: pcam(X(26), { r: -6, k: [W(29)], sh: 1 }), build(S) { const a = S.layer(.55), L = S.layer(1), f = S.layer(0); rays(S, a, 0, 300); S.img(L, 'raven', -160, 330, 900, t => ({ r: swing(t, 1.5, 2.4) }), [50, 60, .6]); S.img(L, 'rose', 250, 640, 660, t => ({ sx: -1, r: -60 + swing(t, 2, 2) }), [30, 40, .5]); ttl(S, f, 'تبيــن تعرفيــن', -810, 160, W(26), 'l'); ttl(S, f, 'وش يقتــل الغــزل؟', -600, 230, W(28), 'l', 1e9, 1); } });
+// 6 no, I look tired
+scene({ a: X(31), b: X(39), bg: 'red', cam: pcam(X(31), { r: 4, z: .4, g: .02, k: [W(35)] }), build(S) { full(S, 'p_lips'); const f = S.layer(0); ttl(S, f, 'إذا مدحــك.. قلتــي:', -790, 170, W(32), 'l'); bub(S, f, 'لا واللــه', -200, -470, 180, W(35), { r: -3 }); bub(S, f, 'شكلــي تعبــان', 60, 640, 200, W(37), { left: 1, r: 3 }); } });
+// 7 taught him silence
+scene({ a: X(39), b: X(44), bg: 'black', cam: pcam(X(39), { r: -3, z: .5, g: .025, k: [W(43)], sh: 1 }), build(S) { full(S, 'p_hat', low); const f = S.layer(0); ttl(S, f, 'كــل مدحــة رديتيهــا', -790, 180, W(39), 'l'); tagBox(S, f, 'علّمتــه يسكــت', 0, 740, 190, W(42), D, '#fff', -3); } });
+// 8 next time
+scene({ a: X(44), b: X(51), bg: 'cream', cam: pcam(X(44), { r: 5, k: [W(46), W(47), W(50)] }), build(S) { const a = S.layer(.7), L = S.layer(1), f = S.layer(0), z = W(49) - .1; sun(S, a, 0, 440, 780, X(44)); S.img(L, 'listen', -95, 560, 1000, t => ({ r: swing(t, 1, 1.6) }), 0); ttl(S, f, 'المــرة الجايــة', -810, 160, W(44)); tagBox(S, f, 'ابتسمــي', -230, -590, 170, W(46), D, '#fff', -4, z); tagBox(S, f, 'وناظــري عيونــه', 130, -350, 150, W(47), K, '#fff', 3, z); bub(S, f, 'عيدهــا 😉', 0, -480, 280, W(50), { red: 1, r: -3 }); } });
+// 9 try it tonight
+scene({ a: X(51), b: X(55), bg: 'black', cam: pcam(X(51), { r: -5, z: .45, g: .03 }), build(S) { full(S, 'p_hood'); const f = S.layer(0); ttl(S, f, 'جرّبيهــا الليلــة', -790, 220, W(51), 'n', 1e9, 1); tagBox(S, f, 'وشوفــي وجهــه', 0, 740, 165, W(53), '#fff', D, -3); } });
+bundle(X(55), X(66), { name: W(56), name2: W(57), book: W(59), book2: W(62), link: W(65) });
+// 11 praise is a guest
+scene({ a: X(66), b: TOTAL + .1, bg: 'red', pulseOut: 0, cam: pcam(X(66), { r: 5, z: .4, g: .015, k: [W(74)] }), build(S) { const a = S.layer(.55), L = S.layer(1), f = S.layer(0), q = t => eio((t - W(72)) / 1.3); rays(S, a, 0, 250); S.img(L, 'tux', 0, 330, 520, t => ({ x: 760 * q(t), s: 1 - .35 * q(t), y: 6 * Math.sin(t * 9) }), [44, 54, .6]); ttl(S, f, 'المــدح مثــل الضيــف', -800, 190, W(66), 'l'); tagBox(S, f, 'إذا مــا رحّبتــي فيــه', 0, -560, 130, W(69), '#fff', D, -2); tagBox(S, f, 'مــا يرجــع', 0, 800, 190, W(73), D, '#fff', -3); } });
+start();

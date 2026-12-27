@@ -1,0 +1,67 @@
+TikTok @dr.maha.control via Metricool (brand 8996331, Africa/Algiers). Fixed TikTok caption, cover frame 100ms.
+Dec18 14:00 cine19-yisrif2   474272725
+Dec18 16:00 cine19-ikhtafa   474273082
+Dec18 22:00 cine19-qarank    474274394
+Dec19 14:00 cine19-ahlah     474274538
+Dec19 16:00 cine20-yirsil    474274669
+Dec19 22:00 cine20-tayba     474274793
+Dec20 14:00 cine20-ghira     474274944
+Dec20 16:00 cine20-munasaba  474275088
+NOTE: same brand already holds 13 Algerian-dialect posts (siham.psychology content) also targeting TikTok dr.maha.control
+(Dec18 10/12/18/20, Dec19 10/12/18/20, Dec20 10/12/18/20, Dec21 10). Not created by this session; flagged to user.
+cine18 (user confirmed never posted on TikTok):
+Dec19 08:00 cine18-yitla3ik      474279149
+Dec20 08:00 cine18-ghali         474279662
+Dec20 22:00 cine18-shukr         474279842
+Dec21 14:00 cine18-hadiya        474280037
+Dec21 16:00 cine18-ma-indi-flous 474280176
+
+Siham posts: user removed TikTok from them (verified Dec18 12:05; only Dec18 10:00 one had already gone to TikTok).
+Text reels (Kalimat music) on TikTok:
+Dec18 18:00 T01 474283235 | Dec18 20:00 T02 474283321
+Dec19 10:00 T03 474283400 | Dec19 12:00 T04 474283505 | Dec19 18:00 T05 474283580 | Dec19 20:00 T06 474283825
+Dec20 10:00 T07 474284013 | Dec20 12:00 T08 474285526 | Dec20 18:00 T09 474285603 | Dec20 20:00 T10 474285693
+Dec21 10:00 T11 474285831 | Dec21 12:00 T12 474286042
+Dec21 18:00 cine21-zi3il     474589731
+
+== Dec 18 17:43 — text slots swapped to text-batch2 ==
+Dec18 18:00 N1 خذيه على قد عقله  (id 474775379)
+Dec18 20:00 N5 الأغنياء/الفقراء   (id 474775808)
+Dec19 10:00 N3 يختفي ويرجع v2    (id 474775896)
+Dec19 12:00 N2 لا تقدّمين         (id 474776038)
+Dec19 18:00 N4 يلاحقها v2        (id 474776129)
+Dec19 20:00 T06 unchanged (474283825)
+
+== cine22 cartoon reels (isAigc true), created 2026-12-18 ==
+Dec21 08:00 tadhiya-b 475012685 | Dec21 20:00 yirja3 475012950 | Dec21 22:00 ma-yisrif 475013246
+Dec22 08:00 ahibbak-awwal 475013536 | 10:00 tayba-zyada 475013866 | 12:00 yatazawwaj 475014249 | 14:00 la-ta3tadhrin 475014550 | 16:00 yitrok 475014836 | 18:00 ghira 475015164 | 20:00 rasail 475015477
+
+== cine23 directed style, created 2026-12-19 ==
+Dec22 06:00 text3 01-shahwa 475579657 (v2 circled book name) (isAigc false) | Dec22 22:00 cine23-shahwa 475569856 (isAigc true). Dec23 is free for the daily task.
+Text-batch3 (circled book name): Dec23 10 02-ikhtibarat 475581738 | 14 03-tajahul 475581769 | 18 04-dala3 475581797 | 22 05-3ashiqa 475581816 | Dec24 02 06-layl 475581836 | 06 07-kizba 475581874. Cartoon slots reserved: Dec23 08/12/16/20, Dec24 00/04.
+2026-12-19 user: stop TikTok scheduling (covered to Tue Dec22), no production until Tue Dec22 09:17 (one-shot task builds 6 cartoons for Wed Dec23 only), IG waves continue with existing videos. NOTE Dec23 = Wednesday.
+2026-12-19/20 type-9 realistic approved. Dec20 slots replaced: 16:00 n9-shahwa-v2 476647020 | 18:00 n9-s2-bard 476647045 | 20:00 n9-s3-buka 476724068. Displaced Dec20 posts moved to Wed Dec23: 08:00 476395953 (اذا نسى مناسبتكم) | 12:00 476396002 (لا تبدلين الأدوار) | 16:00 476396079 (رغبات الرجل العميقة).
+2026-12-20 08:54 Algeria: user asked to test type-9 at peak times today. TikTok (Metricool best-time peaks 10/12/18): 10:00 n9-shahwa-v2 476728106 | 12:00 n9-s2-bard 476728161 | 18:00 n9-s3-buka 476728234; displaced 10:00 (المتلاعب) -> 16:00 476728134, 12:00 (يتمنى رضاك) -> 20:00 476728189.
+2026-12-20 12:03: TikTok 10:00 n9-shahwa-v2 FAILED (Metricool 'account limit'); rescheduled to 19:00 (id 476865137).
+
+== 2026-12-20 21:13 Algeria — TikTok restructure (user: 4/day alternating text/neon; realistic+cartoon dropped) ==
+DRAFTED (kept, not deleted): 16 cartoon/other TikTok posts Dec20 22:00 → Dec23 08:00 (new ids 477448099..477449091)
+TEXT reels moved to 10:00 / 15:00 Algeria (12:00 / 17:00 Gulf):
+ Dec21 10 الرجل يشتاق أكثر (477450605) | 15 أسرار نجاح العلاقة (477450677)
+ Dec22 10 يبيك شهوة (477450735) | 15 5 اختبارات (477450794)
+ Dec23 10 لا تبدّلين الأدوار (477450854) | 15 لما يتجاهلك (477450907)
+ Dec24 10 رغبات الرجل (477450956) | 15 الدلع الكثير (477451018)
+ Dec25 10 العشيقة (477451082) | 15 يرسل لك بس بالليل (477451155)
+ Dec26 10 تجاهليه بيرجع (477451221)
+NEON slots 12:00 / 18:00 Algeria (14:00 / 20:00 Gulf): empty until neon sample approved.
+NOTE: Metricool publishing currently blocked: "You have reached your Metricool account limit."
+== 2026-12-21 NEON approved ==
+ Dec21 12:00 neon-01-masafa «إنتي اللي تخلّينه يهرب منك!» (478132964, uuid -6507500838444577542; media re-rendered w/ glow-clip fix)
+ Dec21 18:00 neon-02-ghumud «كل ما عرف عنك أكثر.. يملّ منك!» (478133034, uuid 3101837824698370301)
+== 2026-12-22 TikTok (sent to client, she posts herself) ==
+ 12:00 Gulf / 10:00 Alg  text-batch3/01-shahwa «يبيك شهوة ولا يحبك صدق؟»
+ 14:00 Gulf / 12:00 Alg  neon-03-samt «سكوتك يوجعه.. أكثر من كلامك!»
+ 17:00 Gulf / 15:00 Alg  text-batch3/02-ikhtibarat «قبل ما تتعلقين فيه.. 5 اختبارات»
+ 20:00 Gulf / 18:00 Alg  neon-04-istithmar «الرجل يتمسك.. باللي تعب عليها!»
+2026-12-22 11:45 Alg: today's 4 re-sent with covers, order: 12:30 neon-03-samt, 15:00 t-ikhtibarat, 18:00 neon-04-istithmar, 20:00 t-shahwa
+== 2026-12-22 11:48 Alg — user: remove TikTok posts from Metricool. No delete tool → all 8 pending Dr. Maha TikTok text posts (Dec22 15:00 → Dec26 10:00) set to DRAFT. Dec22 10:00 shahwa had failed ("account limit"). Siham IG posts untouched. No more Metricool. ==

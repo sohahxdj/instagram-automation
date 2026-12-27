@@ -12,6 +12,12 @@ import flat_engine as FE
 VID, W, H, FPS = FE.VID, FE.W, FE.H, FE.FPS
 SC, DUR = FE.SC, FE.DUR
 CREAM, SALMON, RED, GOLD = (240, 220, 196), (240, 140, 108), (210, 40, 36), (226, 182, 98)
+BOOK = FE.THEME == "book"
+if BOOK: CREAM, SALMON, RED = (18, 16, 16), (160, 14, 22), (160, 14, 22)   # main text black, sub text + pill blood red
+HTXT = (255, 255, 255) if BOOK else (44, 10, 8)
+if FE.SPEC.get("TXT"): CREAM = tuple(FE.SPEC["TXT"])   # main caption colour for dark/colour backgrounds
+SHC, SHK = ((150, 140, 140), 0.45) if BOOK else ((8, 0, 0), 0.8)
+if FE.SPEC.get("TXT"): SHC, SHK = (0, 0, 0), 0.7
 clamp, eo, back, paste, font = FE.clamp, FE.eo, FE.back, FE.paste, FE.font
 
 # ---------------------------------------------------------------- text (bigger, clearer)
@@ -29,7 +35,7 @@ def text_img(txt, kind):
     while len(lines) > 1 and size > 112: size -= 4; f = font(TF, size); lines = wrap(txt, f)
     while len(lines) > 2 and size > 90: size -= 6; f = font(TF, size); lines = wrap(txt, f)
     lh = int(size * 0.98); tw = int(max(f.getlength(l, direction="rtl") for l in lines)); w, h = tw + 90, lh * len(lines) + 70
-    col = SALMON if kind == "s" else (CREAM if kind == "c" else (44, 10, 8))
+    col = SALMON if kind == "s" else (CREAM if kind == "c" else HTXT)
     t = Image.new("RGBA", (w, h)); d = ImageDraw.Draw(t)
     if kind == "h":
         for j, l in enumerate(lines):
@@ -37,49 +43,60 @@ def text_img(txt, kind):
             d.rounded_rectangle((w / 2 - lw_ / 2, y0 + 8, w / 2 + lw_ / 2, y0 + lh + 4), 14, fill=SALMON + (255,))
     for j, l in enumerate(lines):
         d.text((w / 2, 35 + j * lh + lh / 2), l, font=f, fill=col + (255,), anchor="mm", direction="rtl", stroke_width=2, stroke_fill=col + (255,))
-    sh = Image.new("RGBA", (w, h), (8, 0, 0, 0)); a = t.getchannel("A").filter(ImageFilter.GaussianBlur(12)).point(lambda v: int(v * 0.8))
+    sh = Image.new("RGBA", (w, h), SHC + (0,)); a = t.getchannel("A").filter(ImageFilter.GaussianBlur(12)).point(lambda v: int(v * SHK))
     sh.putalpha(a); sh.alpha_composite(t); return sh
 @functools.lru_cache(None)
 @functools.lru_cache(None)
 def big_bubble(txt):
     f = font("Tajawal-Bold.ttf", 46); w = int(f.getlength(txt, direction="rtl")) + 70; h = 92
-    im = Image.new("RGBA", (w, h)); d = ImageDraw.Draw(im); d.rounded_rectangle((0, 0, w - 1, h - 1), 28, fill=(236, 212, 182, 255))
-    d.text((w / 2, h / 2 + 2), txt, font=f, fill=(70, 32, 22, 255), anchor="mm", direction="rtl"); return im
+    im = Image.new("RGBA", (w, h)); d = ImageDraw.Draw(im)
+    if BOOK: d.rounded_rectangle((0, 0, w - 1, h - 1), 28, fill=(255, 255, 255, 255), outline=RED + (255,), width=4)
+    else: d.rounded_rectangle((0, 0, w - 1, h - 1), 28, fill=(236, 212, 182, 255))
+    d.text((w / 2, h / 2 + 2), txt, font=f, fill=(18, 16, 16, 255) if BOOK else (70, 32, 22, 255), anchor="mm", direction="rtl"); return im
 FE.bubble = big_bubble
 @functools.lru_cache(None)
 def numeral(n):
     S = 420; c = S // 2; im = Image.new("RGBA", (S, S)); d = ImageDraw.Draw(im)
     d.ellipse((c - 120, c - 120, c + 120, c + 120), outline=RED + (255,), width=14); g = im.filter(ImageFilter.GaussianBlur(22))
     out = Image.new("RGBA", (S, S)); out.alpha_composite(g); out.alpha_composite(g); d = ImageDraw.Draw(out)
-    d.ellipse((c - 112, c - 112, c + 112, c + 112), fill=(40, 6, 6, 200), outline=(255, 120, 100, 255), width=5)
-    d.text((c, c + 10), n, font=font("Tajawal-ExtraBold.ttf", 170), fill=CREAM + (255,), anchor="mm"); return out
+    d.ellipse((c - 112, c - 112, c + 112, c + 112), fill=(160, 14, 22, 255) if BOOK else (40, 6, 6, 200), outline=(110, 8, 14, 255) if BOOK else (255, 120, 100, 255), width=5)
+    d.text((c, c + 10), n, font=font("Tajawal-ExtraBold.ttf", 170), fill=(255, 255, 255, 255) if BOOK else CREAM + (255,), anchor="mm"); return out
 
 # ---------------------------------------------------------------- cinematic post
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-VIG = (1 - 0.62 * np.clip(np.sqrt(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H * 0.47) / (H * 0.6)) ** 2) - 0.35, 0, 1) ** 1.6)[..., None]
+VIG = (1 - (0.18 if BOOK else 0.62) * np.clip(np.sqrt(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H * 0.47) / (H * 0.6)) ** 2) - 0.35, 0, 1) ** 1.6)[..., None]
 GR = np.random.default_rng(5).normal(0, 1, (8, H // 2, W // 2)).astype(np.float32)
 DUST = [(random.Random(i).uniform(0, W), random.Random(i + 99).uniform(0, H), random.Random(i + 7).uniform(1.5, 4.5), random.Random(i + 3).uniform(8, 30)) for i in range(38)]
 @functools.lru_cache(None)
 def dot(r):
-    s = int(r * 6); im = Image.new("RGBA", (s, s)); ImageDraw.Draw(im).ellipse((s / 2 - r, s / 2 - r, s / 2 + r, s / 2 + r), fill=(255, 210, 170, 200))
+    s = int(r * 6); im = Image.new("RGBA", (s, s)); ImageDraw.Draw(im).ellipse((s / 2 - r, s / 2 - r, s / 2 + r, s / 2 + r), fill=(160, 14, 22, 70) if BOOK else (255, 210, 170, 200))
     return im.filter(ImageFilter.GaussianBlur(r * 0.8))
 
 def scene_idx(t): return max([j for j, s in enumerate(SC) if s["t"] <= t] or [0])
+@functools.lru_cache(None)
+def badge_img(txt):
+    p = FE.pill(txt, 34, bg=(160, 14, 22), fg=(255, 240, 230)); bk = FE.BOOK.resize((max(1, FE.BOOK.width * 92 // FE.BOOK.height), 92))
+    im = Image.new("RGBA", (p.width + bk.width + 14, max(p.height, bk.height))); im.alpha_composite(p, (0, (im.height - p.height) // 2)); im.alpha_composite(bk, (p.width + 14, 0)); return im
 def draw_scene(i, t):
     s = SC[i]; u = t - s["t"]; img = FE.BG.copy(); st = {}
     if s.get("chap"):
         n, _ = s["chap"]; k = eo(u / 0.35) * (1 - eo((u - 1.6) / 0.6)); paste(img, numeral(n), 540, 1120, k, back(u / 0.45) * (1 - 0.35 * eo((u - 1.3) / 0.5)))
-    for t0, kind, p in s.get("els", []): FE.draw_el(img, t, t0, kind, p, st)
+    many = sum(text_img(x_, k_).height - 22 for _, x_, k_ in s.get("lines", [])) > 380   # 3 text lines -> shrink actors so heads stay clear of the text
+    for t0, kind, p in s.get("els", []):
+        if many and kind == "actor" and p.get("s", 1) < 2: p = dict(p, s=p.get("s", 1) * 0.84)
+        FE.draw_el(img, t, t0, kind, p, st)
     for x, y, r, sp in DUST:   # floating dust
         yy_ = (y - sp * t) % H; xx_ = x + math.sin(t * 0.7 + r) * 20; paste(img, dot(round(r)), xx_, yy_, 0.35 + 0.3 * math.sin(t * 1.3 + x))
     y = s.get("ty", 420)
     for t0, txt, kind in s.get("lines", []):
         im = text_img(txt, kind); uu = t - t0
         if uu >= 0:
-            k = eo(uu / 0.35); im2 = im if k > 0.98 else im.filter(ImageFilter.GaussianBlur(6 * (1 - k)))
+            k = 1.0 if (t0 < 0.01 and FE.SPEC.get("XF") is not None) else eo(uu / 0.35); im2 = im if k > 0.98 else im.filter(ImageFilter.GaussianBlur(6 * (1 - k)))
             paste(img, im2, W / 2, y + im.height / 2 + 14 * (1 - k), k, 1.06 - 0.06 * k)
         y += im.height - 22
-    ImageDraw.Draw(img).text((W // 2, 1600), "د. مها أحمد", font=font("Tajawal-Bold.ttf", 32), fill=(170, 128, 104, 255), anchor="mm", direction="rtl")
+    if FE.SPEC.get("BADGE") and not any(e[1] == "product" for e in s.get("els", [])):   # persistent book badge (top)
+        paste(img, badge_img(FE.SPEC["BADGE"]), W / 2, 268, min(1, max(0, (t - 0.5) / 0.3)))
+    ImageDraw.Draw(img).text((W // 2, 1600), "د. مها أحمد", font=font("Tajawal-Bold.ttf", 32), fill=(160, 14, 22, 255) if BOOK else (170, 128, 104, 255), anchor="mm", direction="rtl")
     out = img.convert("RGB")
     z = 1 + s.get("zoom", 0.045) * eo(u / max(0.1, s["e"] - s["t"])); dx = dy = 0
     if s.get("shake") and u < 0.5:
@@ -98,7 +115,7 @@ def tv_off(out, k):
     if sy < 0.05: bg = Image.fromarray(np.maximum(np.asarray(bg), 0).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))
     return bg
 if OFF:   # next scene appears (with a bright wash) 0.25s before speech resumes; black before that
-    _j = min(j for j, s_ in enumerate(SC) if s_["t"] >= OFF[0]); _ns = SC[_j]["t"]; WS = max(OFF[0] + 0.25, _ns - 0.25)
+    _j = min(j for j, s_ in enumerate(SC) if s_["t"] >= OFF[0] - 0.05 and j > 0); _ns = SC[_j]["t"]; WS = max(OFF[0] + 0.25, _ns - 0.25)
     SC[_j]["t"] = WS; SC[_j - 1]["e"] = WS
     SC[_j]["lines"] = [(WS if abs(t0 - _ns) < 0.02 else t0, x, k) for t0, x, k in SC[_j].get("lines", [])]
     SC[_j]["els"] = [(WS if abs(e[0] - _ns) < 0.02 else e[0],) + tuple(e[1:]) for e in SC[_j].get("els", [])]
@@ -117,13 +134,13 @@ def render(t):
     return out
 def render_core(t):
     i = scene_idx(t); s = SC[i]; u = t - s["t"]; out = draw_scene(i, t)
-    XF = 0 if (OFF and abs(s["t"] - WS) < 1e-6) else 0.32
+    XF = 0 if (OFF and abs(s["t"] - WS) < 1e-6) else FE.SPEC.get("XF", 0.32)
     if i and u < XF: out = Image.blend(draw_scene(i - 1, t), out, eo(u / XF))
     a = np.asarray(out).astype(np.float32)
     if (s.get("chap") or s.get("leak")) and u < 0.9:   # warm light leak sweep
         v = u / 0.9; k = math.sin(v * math.pi); cx = W * (1.2 - 1.4 * v)
         d = np.sqrt(((xx - cx) / 650.0) ** 2 + ((yy - H * 0.38) / 1000.0) ** 2); g = np.clip(1 - d, 0, 1)[..., None] ** 1.6 * k
-        a = a + g * np.array([255, 150, 100]) * 0.9
+        a = a * (1 - 0.18 * g) + g * np.array([160, 14, 22]) * 0.18 if BOOK else a + g * np.array([255, 150, 100]) * 0.9
     if s.get("flash") and u < 0.25: a = a + (1 - u / 0.25) ** 2 * 140
     a = a * VIG
     g = np.repeat(np.repeat(GR[int(t * 24) % 8], 2, 0), 2, 1)[:H, :W, None]; a = a + g * 7
@@ -185,7 +202,7 @@ def audio():
     mu *= np.minimum(1, tt / 2.0) * np.minimum(1, np.maximum(0, DUR + 0.8 - tt) / 2.0); mu *= 0.8 / np.abs(mu).max()
     if FE.SPEC.get("MUSIC") == "piano": mu = piano_dm(n, tt)
     gate = np.ones(n)
-    if OFF:   # full silence (music + sfx) through the switch-off pause
+    if OFF and FE.SPEC.get("OFF_MUTE", True):   # full silence (music + sfx) through the switch-off pause (OFF_MUTE=False keeps the bed)
         a_, b_ = int(OFF[0] * SR), int((OFF[0] + OFF[1]) * SR); f_ = int(0.03 * SR)
         gate[a_:b_] = 0; gate[a_ - f_:a_] = np.linspace(1, 0, f_); gate[b_:b_ + f_] = np.linspace(0, 1, f_)
     mu *= gate
@@ -207,9 +224,17 @@ def audio():
         if kd == "pop": m = M(.09); f = 700 + 500 * np.exp(-m * 40); add(t0, 0.14 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-m * 45))
         elif kd == "ting": m = M(1.4); add(t0, 0.12 * (np.sin(2 * np.pi * 1760 * m) + 0.5 * np.sin(2 * np.pi * 2640 * m)) * np.exp(-m * 3.5))
         elif kd == "thud": m = M(.35); add(t0, 0.35 * np.sin(2 * np.pi * (90 - 40 * m) * m) * np.exp(-m * 12))
+        elif kd == "whoosh": whoosh(t0, 0.45, 0.4)
         elif kd == "glitch":
             m = M(.45); g = rng.normal(0, 1, len(m)); g = np.repeat(g[::40], 40)[:len(m)]; add(t0, 0.14 * g * (np.sin(m * 70) > 0))
-    sx *= 0.85 / max(1e-6, np.abs(sx).max()); sx *= gate; wr(f"{VID}/sfx.wav", sx)
+    sx *= 0.85 / max(1e-6, np.abs(sx).max()); sx *= gate
+    if OFF:   # CRT switch-off sound: falling whine + static zap + low thump, synced to the collapse
+        t0 = OFF[0] - 0.1; sd = FE.SPEC.get("OFF_SFXD", 0.45); k_ = 0.45 / sd; m = M(sd); f = 200 + 2600 * np.exp(-m * 14 * k_)
+        z = 0.5 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-m * 9 * k_)
+        z += 0.45 * np.convolve(rng.normal(0, 1, len(m)), np.ones(6) / 6, "same") * np.exp(-m * 30 * k_)
+        z += 0.6 * np.sin(2 * np.pi * (70 - 30 * m) * m) * np.exp(-m * 14 * k_)
+        add(t0, 0.75 * z / np.abs(z).max())
+    wr(f"{VID}/sfx.wav", sx)
 
 if __name__ == "__main__":
     a = sys.argv[1]
