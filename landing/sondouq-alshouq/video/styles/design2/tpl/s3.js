@@ -1,0 +1,20 @@
+// جديد 1: ٣ جمل تخليه يرجع البيت بدري
+window.VIDEO={shots:[
+ {ch:'couple',min:5.6,tvoff:1,lines:[['t','٣ جمل بسيطة'],['t','تخلي زوجك'],['h','يستعجل يرجع البيت'],['p','والثالثة أخطرهم']]},
+ {ring:1,ch:{w:'point',f:'Explaining'},lines:[['t','١. رسالة'],['h','نص الدوام']],icon:['phone',430,420]},
+ {ch:{m:'walk',f:'Tired'},lines:[['t','إذا يومه زحمة']],wrong:['متى بترجع؟','شكوى'],wtop:170},
+ {ch:{w:'ease',f:'LoveGrinTeeth',h:520},card:{l:'أرسلي له',q:['تذكرتك فجأة وابتسمت']},ctop:150},
+ {ch:{m:'rest',f:'SmileTeeth'},lines:[['t','رسالة بدون طلب'],['h','تريح قلبه']],icon:['letter',420,420]},
+ {bg:'rose',ch:'couple',lines:[['t','يصير البيت عنده'],['h','مكان أحد ينتظره بحب']],icon:['heart',440,330]},
+ {ring:1,ch:{w:'shirt',f:'Cheeky'},lines:[['t','٢. وعد صغير'],['t','قبل يطلع الصبح']]},
+ {ch:{w:'ease',f:'Cheeky',h:520},card:{l:'قولي له',q:['عندي لك شي الليلة','ما بقول وش هو']},ctop:150},
+ {ch:{m:'cross',f:'Suspicious'},lines:[['t','الفضول'],['h','يشتغل طول اليوم']],icon:['hourglass',430,420]},
+ {bg:'cream',ch:'gift',lines:[['t','وتصير الليلة عنده'],['h','شي ينتظره']]},
+ {ring:1,bg:'gold',ch:{w:'point',f:'BigSmile'},lines:[['t','٣. أخطرهم'],['h','أول ما يدخل الباب']],icon:['unlock',430,400]},
+ {ch:{w:'shirt',f:'Calm'},wrong:['قائمة طلبات','الجوال بيدك'],wtop:170,lines:[['t','لا تستقبلينه بـ']]},
+ {ch:{w:'ease',f:'LoveGrinTeeth',h:520},card:{l:'قولي له',q:['اشتقت لك','كأنك غايب أسبوع']},ctop:150},
+ {bg:'rose',ch:{heads:1,wf:'LoveGrinTeeth',mf:'SmileTeeth'},lines:[['t','أول ثلاث دقايق'],['h','ترسم الليلة كلها']],icon:['heart',270,430]},
+ {bg:'dark',lines:[['t','الإنسان يرجع'],['t','للمكان اللي يحس فيه'],['h','إنه مرغوب']],top:300},
+ {ch:'sofa',lines:[['t','جملة صغيرة بس بوقتها'],['h','تغير جو البيت كله']]},
+ {bg:'gold',lines:[['t','وجمعت لك 100 رسالة'],['t','جاهزة لكل وقت'],['h','في صندوق الشوق']],top:80,product:230,hold:3.2},
+]};

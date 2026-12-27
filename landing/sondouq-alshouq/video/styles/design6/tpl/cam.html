@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&family=Lalezar&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:540px;height:960px;overflow:hidden;background:#1a0b14}
+#sv{position:absolute;inset:0;width:540px;height:960px}
+#cap{position:absolute;top:118px;left:26px;right:26px;text-align:center;z-index:5}
+#cap .bx{display:inline;background:rgba(24,8,16,.82);color:#fff;font:900 30px/1.62 'Tajawal';padding:4px 12px;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:10px}
+#cap.big .bx{font-size:38px;line-height:1.55;background:#fff;color:#1d0a13}
+#cap .w{display:inline-block;white-space:pre}
+#cap .hl{color:#FF8FB8}
+#cap.big .hl{color:#C2185B}
+#cap .hl2{color:#FFD27A}
+#cap.big .hl2{color:#B8860B}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(10,2,8,.55));pointer-events:none;z-index:4}
+#pill{position:absolute;bottom:150px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#D4AF72,#EFD3A0);color:#2a0f1c;font:900 24px 'Tajawal';padding:12px 34px;border-radius:100px;z-index:6;display:none;box-shadow:0 8px 30px rgba(212,175,114,.5);white-space:nowrap}
+#wm{position:absolute;bottom:52px;left:0;right:0;text-align:center;color:rgba(255,255,255,.55);font:800 15px 'Tajawal';z-index:6;direction:ltr}
+#prog{position:absolute;top:0;right:0;height:5px;background:#F2B8C9;z-index:7}
+</style></head><body>
+<svg id="sv" viewBox="0 0 540 960"><defs>
+<radialGradient id="lampG"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".55"/><stop offset="1" stop-color="#FFD9A0" stop-opacity="0"/></radialGradient>
+<radialGradient id="spot"><stop offset="0" stop-color="#FFE7C2" stop-opacity=".5"/><stop offset="1" stop-color="#FFE7C2" stop-opacity="0"/></radialGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1530"/><stop offset="1" stop-color="#3A2150"/></linearGradient>
+<linearGradient id="velv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3A0D1E"/><stop offset=".5" stop-color="#6B1D38"/><stop offset="1" stop-color="#3A0D1E"/></linearGradient>
+</defs><g id="world"></g></svg>
+<div id="vig"></div><div id="cap"></div><div id="pill">🔗 الرابط في البايو</div><div id="wm">@sandouq.alshouq · صندوق الشوق</div><div id="prog"></div>
+<script>
+const FL=760; // floor y
+const ec=x=>{x=Math.max(0,Math.min(1,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const eo=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
+// ---------------- ROOMS ----------------
+function room(x0,wall,trim){return `<rect x="${x0}" y="0" width="700" height="${FL}" fill="${wall}"/><rect x="${x0}" y="${FL}" width="700" height="240" fill="${trim}"/><rect x="${x0}" y="${FL}" width="700" height="10" fill="rgba(0,0,0,.25)"/>`}
+function pillar(x){return `<rect x="${x-14}" y="0" width="28" height="1000" fill="#1F0C17"/>`}
+function frame(x,y,w,h,inner){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#D4AF72"/><rect x="${x+6}" y="${y+6}" width="${w-12}" height="${h-12}" fill="${inner}"/>`}
+function plant(x,y){return `<path d="M${x-22},${y} L${x-16},${y-46} H${x+16} L${x+22},${y} Z" fill="#B0456F"/><path d="M${x},${y-46} Q${x-40},${y-90} ${x-30},${y-130} Q${x-6},${y-96} ${x},${y-46} Q${x+8},${y-110} ${x+30},${y-140} Q${x+34},${y-90} ${x},${y-46} Q${x-14},${y-150} ${x+2},${y-170} Q${x+16},${y-120} ${x},${y-46}" fill="#3F7D5C"/>`}
+function lamp(x,y){return `<circle cx="${x}" cy="${y-30}" r="120" fill="url(#lampG)"/><rect x="${x-3}" y="${y-30}" width="6" height="40" fill="#D4AF72"/><path d="M${x-26},${y-30} L${x-16},${y-66} H${x+16} L${x+26},${y-30} Z" fill="#F7DDB0"/><rect x="${x-16}" y="${y+8}" width="32" height="6" rx="3" fill="#D4AF72"/>`}
+function bedroom(){const x=0;return room(x,'#4A2538','#2B1220')+
+ `<rect x="430" y="150" width="190" height="220" rx="8" fill="url(#sky)" stroke="#D4AF72" stroke-width="8"/><path d="M525,150 V370 M430,260 H620" stroke="#D4AF72" stroke-width="6"/><circle cx="585" cy="200" r="22" fill="#FFF3D6"/><circle cx="575" cy="194" r="20" fill="#1A2042" opacity="0"/>`+
+ frame(140,190,150,110,'#F2B8C9')+`<path d="M175,270 Q215,215 255,270" fill="none" stroke="#B0456F" stroke-width="6"/>`+
+ `<rect x="150" y="520" width="400" height="120" rx="20" fill="#6B2E4A"/><rect x="140" y="630" width="420" height="80" rx="10" fill="#F6E7EC"/><rect x="150" y="700" width="16" height="60" fill="#3A1A2A"/><rect x="534" y="700" width="16" height="60" fill="#3A1A2A"/>`+
+ `<rect x="40" y="600" width="80" height="160" rx="6" fill="#6B2E4A"/>`+lamp(80,600)+`<rect x="580" y="600" width="80" height="160" rx="6" fill="#6B2E4A"/>`+lamp(620,600)}
+function bedCover(mode){ // drawn over heads
+ return `<path d="M140,650 Q250,630 350,650 Q450,630 560,650 V712 H140 Z" fill="#D98BA0"/><path d="M140,650 Q250,630 350,650 Q450,630 560,650" fill="none" stroke="#B0456F" stroke-width="4"/><path d="M180,690 H520" stroke="#C26A88" stroke-width="3" stroke-dasharray="8 10"/>`}
+function living(){const x=700;return room(x,'#3F2033','#2B1220')+frame(880,170,220,150,'#2F5D6E')+`<circle cx="960" cy="230" r="26" fill="#EFD3A0" opacity=".85"/><path d="M890,310 L960,250 L1010,290 L1050,260 L1092,310 Z" fill="#1E3B47"/>`+
+ `<rect x="1240" y="300" width="130" height="80" rx="6" fill="#141018" stroke="#2E2230" stroke-width="6"/>`+
+ `<rect x="800" y="560" width="400" height="120" rx="28" fill="#8C3B5E"/><rect x="780" y="610" width="440" height="110" rx="26" fill="#A34A70"/><rect x="760" y="590" width="50" height="140" rx="22" fill="#8C3B5E"/><rect x="1190" y="590" width="50" height="140" rx="22" fill="#8C3B5E"/><rect x="800" y="730" width="14" height="30" fill="#2a0f1c"/><rect x="1186" y="730" width="14" height="30" fill="#2a0f1c"/>`+
+ `<rect x="860" y="600" width="70" height="50" rx="16" fill="#F2B8C9"/><rect x="1080" y="600" width="70" height="50" rx="16" fill="#EFD3A0"/>`+
+ `<ellipse cx="1000" cy="800" rx="300" ry="34" fill="#5A2B45"/><rect x="1260" y="690" width="110" height="70" rx="8" fill="#6B2E4A"/>`+plant(1330,690)}
+function kitchen(){const x=1400;return room(x,'#F3E3E7','#C9A6B4')+
+ `<rect x="1430" y="120" width="420" height="150" rx="6" fill="#E7C9D3"/>${[0,1,2,3].map(i=>`<rect x="${1440+i*104}" y="130" width="96" height="130" rx="6" fill="#F7EDF0" stroke="#D9B5C2" stroke-width="3"/><rect x="${1480+i*104}" y="230" width="16" height="6" rx="3" fill="#B0456F"/>`).join('')}`+
+ `<rect x="1430" y="560" width="520" height="200" rx="6" fill="#E7C9D3"/><rect x="1420" y="545" width="540" height="24" rx="6" fill="#B0456F"/>${[0,1,2,3].map(i=>`<rect x="${1440+i*128}" y="585" width="118" height="160" rx="6" fill="#F7EDF0" stroke="#D9B5C2" stroke-width="3"/>`).join('')}`+
+ `<rect x="1880" y="300" width="170" height="460" rx="14" fill="#DCE3EA" stroke="#B9C4CF" stroke-width="4"/><path d="M1880,450 H2050" stroke="#B9C4CF" stroke-width="4"/><rect x="1890" y="350" width="8" height="70" rx="4" fill="#8A97A6"/><rect x="1890" y="480" width="8" height="90" rx="4" fill="#8A97A6"/>`+
+ `<rect x="1560" y="520" width="90" height="26" rx="6" fill="#3A3A44"/><circle cx="1580" cy="512" r="12" fill="#5a5a66"/><path d="M1650,520 Q1690,470 1720,520 Z" fill="#D98BA0"/>`+
+ `<rect x="1640" y="320" width="150" height="150" rx="8" fill="#FBEFF2" stroke="#D4AF72" stroke-width="6"/><path d="M1660,350 H1770 M1660,380 H1760 M1660,410 H1770 M1660,440 H1740" stroke="#B0456F" stroke-width="5" stroke-linecap="round"/>`}
+function entrance(){const x=2100;return room(x,'#4A2538','#2B1220')+
+ `<rect x="2330" y="300" width="200" height="460" rx="8" fill="#6B2E4A" stroke="#D4AF72" stroke-width="8"/><rect x="2360" y="330" width="140" height="180" rx="6" fill="#7E3756"/><rect x="2360" y="540" width="140" height="190" rx="6" fill="#7E3756"/><circle cx="2500" cy="540" r="9" fill="#EFD3A0"/>`+
+ `<circle cx="2215" cy="250" r="56" fill="#FBEFF2" stroke="#D4AF72" stroke-width="8"/><g id="clockH"></g>`+
+ `<rect x="2150" y="660" width="140" height="100" rx="8" fill="#5A2B45"/><rect x="2580" y="380" width="80" height="140" rx="40" fill="#C9A6B4" stroke="#D4AF72" stroke-width="6"/>`}
+function balcony(){const x=2800;return `<rect x="2800" y="0" width="700" height="1000" fill="url(#sky)"/>`+[...Array(30)].map((_,i)=>`<circle cx="${2810+((i*97)%680)}" cy="${30+((i*53)%330)}" r="${1+(i%3)}" fill="#fff" opacity=".8"/>`).join('')+`<circle cx="3360" cy="150" r="46" fill="#FFF3D6"/><circle cx="3345" cy="140" r="42" fill="#1A1E3E"/>`+
+ [...Array(9)].map((_,i)=>{const w=60+((i*37)%50),h=180+((i*71)%220),bx=2800+i*80;return `<rect x="${bx}" y="${FL-h}" width="${w}" height="${h}" fill="#1B1430"/>`+[...Array(6)].map((_,j)=>`<rect x="${bx+10+(j%2)*24}" y="${FL-h+20+Math.floor(j/2)*40}" width="10" height="14" fill="#FFD27A" opacity="${(i+j)%3?0.85:0.25}"/>`).join('')}).join('')+
+ `<rect x="2800" y="${FL}" width="700" height="240" fill="#2B1220"/><path d="M2800,600 H3500" stroke="#D4AF72" stroke-width="8"/>${[...Array(15)].map((_,i)=>`<rect x="${2810+i*46}" y="600" width="6" height="160" fill="#D4AF72"/>`).join('')}`+
+ `<path d="M2810,90 Q3150,170 3490,90" fill="none" stroke="#EFD3A0" stroke-width="2"/>${[...Array(14)].map((_,i)=>{const px=2830+i*48,py=90+Math.sin((i+1)/15*Math.PI)*46;return `<circle cx="${px}" cy="${py}" r="6" fill="#FFE29A"/><circle cx="${px}" cy="${py}" r="16" fill="#FFE29A" opacity=".18"/>`}).join('')}`}
+function stage(t){return `<rect x="3500" y="0" width="700" height="1000" fill="url(#velv)"/>${[...Array(9)].map((_,i)=>`<path d="M${3500+i*80},0 Q${3540+i*80},500 ${3500+i*80},1000" stroke="rgba(0,0,0,.25)" stroke-width="16" fill="none"/>`).join('')}<ellipse cx="3850" cy="520" rx="320" ry="420" fill="url(#spot)"/><ellipse cx="3850" cy="790" rx="190" ry="30" fill="rgba(0,0,0,.45)"/><rect x="3700" y="700" width="300" height="90" rx="10" fill="#2a0f1c"/><rect x="3690" y="690" width="320" height="22" rx="8" fill="#D4AF72"/>`+
+ `<g transform="translate(3850,${520+Math.sin(t*1.6)*8}) rotate(${Math.sin(t*.9)*3})"><rect x="-112" y="-150" width="224" height="300" rx="20" fill="#18181b"/><image href="product.png" x="-100" y="-138" width="200" height="276" preserveAspectRatio="xMidYMid slice"/><rect x="-100" y="-138" width="200" height="276" rx="10" fill="none" stroke="rgba(255,255,255,.15)"/></g>`+
+ [...Array(8)].map((_,i)=>{const a=t*0.6+i,px=3850+Math.cos(a*1.3+i)*220,py=500-((t*40+i*90)%520)+200;return `<path transform="translate(${px},${py}) scale(.9)" d="M0,10 C-16,-2 -12,-16 0,-8 C12,-16 16,-2 0,10Z" fill="${i%2?'#F2B8C9':'#EFD3A0'}" opacity=".8"/>`}).join('')}
+// ---------------- CHARACTERS ----------------
+const SK_W='#EDBE9C',SK_M='#D7A07C',HAIR_W='#2B1A1E',HAIR_M='#1E1416';
+function face(k,dx,hy){const y=hy;let m='';
+ if(k==='smile')m=`<path d="M${dx-6},${y+13} Q${dx},${y+19} ${dx+6},${y+13}" fill="none" stroke="#7A2B3A" stroke-width="2.6" stroke-linecap="round"/>`;
+ else if(k==='laugh')m=`<path d="M${dx-7},${y+12} Q${dx},${y+23} ${dx+7},${y+12} Z" fill="#8A2A3A"/>`;
+ else if(k==='sad')m=`<path d="M${dx-6},${y+17} Q${dx},${y+12} ${dx+6},${y+17}" fill="none" stroke="#7A2B3A" stroke-width="2.6" stroke-linecap="round"/><path d="M${dx-12},${y-9} L${dx-4},${y-7} M${dx+12},${y-9} L${dx+4},${y-7}" stroke="#2B1A1E" stroke-width="2"/>`;
+ else if(k==='shock')m=`<ellipse cx="${dx}" cy="${y+15}" rx="3.5" ry="5" fill="#7A2B3A"/><path d="M${dx-12},${y-11} L${dx-4},${y-9} M${dx+12},${y-11} L${dx+4},${y-9}" stroke="#2B1A1E" stroke-width="2"/>`;
+ else if(k==='angry')m=`<path d="M${dx-5},${y+15} H${dx+5}" stroke="#7A2B3A" stroke-width="2.6" stroke-linecap="round"/><path d="M${dx-12},${y-10} L${dx-3},${y-6} M${dx+12},${y-10} L${dx+3},${y-6}" stroke="#2B1A1E" stroke-width="2.4"/>`;
+ else if(k==='bored')m=`<path d="M${dx-5},${y+15} H${dx+5}" stroke="#7A2B3A" stroke-width="2.6" stroke-linecap="round"/><path d="M${dx-11},${y-3} H${dx-4} M${dx+4},${y-3} H${dx+11}" stroke="#2B1A1E" stroke-width="2"/>`;
+ else m=`<path d="M${dx-4},${y+14} Q${dx},${y+16} ${dx+4},${y+14}" fill="none" stroke="#7A2B3A" stroke-width="2.4" stroke-linecap="round"/>`;
+ const eyes=k==='bored'?'':(k==='laugh'?`<path d="M${dx-11},${y} Q${dx-8},${y-4} ${dx-5},${y} M${dx+5},${y} Q${dx+8},${y-4} ${dx+11},${y}" fill="none" stroke="#2B1A1E" stroke-width="2.4"/>`:`<circle cx="${dx-8}" cy="${y}" r="2.6" fill="#2B1A1E"/><circle cx="${dx+8}" cy="${y}" r="2.6" fill="#2B1A1E"/>`);
+ return eyes+`<circle cx="${dx-13}" cy="${y+9}" r="4.5" fill="#F29AAE" opacity=".45"/><circle cx="${dx+13}" cy="${y+9}" r="4.5" fill="#F29AAE" opacity=".45"/>`+m;}
+function phoneSVG(x,y,scr,t){return `<g transform="translate(${x},${y})"><rect x="-8" y="-14" width="16" height="28" rx="3" fill="#141018"/><g transform="translate(-6.5,-12) scale(0.13)">${screen(scr,t)}</g></g>`}
+function screen(s,t){ // 100x184 local
+ let o=`<rect x="0" y="0" width="100" height="184" rx="6" fill="${s&&s.bg||'#FBEFF2'}"/>`;if(!s)return o;
+ if(s.k==='chat'){o+=`<rect x="0" y="0" width="100" height="22" fill="#B0456F"/><circle cx="88" cy="11" r="7" fill="#F2B8C9"/><text x="76" y="15" font-family="Tajawal" font-weight="800" font-size="9" fill="#fff" text-anchor="end">${s.name||''}</text>`;
+  let yy=32;s.m.forEach((m,i)=>{if(s.at&&t<s.at[i])return;const me=m[0]==='me';const w=Math.min(84,m[1].length*4.6+14);const bx=me?96-w:4;o+=`<rect x="${bx}" y="${yy}" width="${w}" height="18" rx="7" fill="${me?'#D98BA0':'#fff'}" stroke="#E7C9D3" stroke-width=".8"/><text x="${bx+w/2}" y="${yy+12.5}" font-family="Tajawal" font-weight="700" font-size="8" fill="${me?'#fff':'#2a0f1c'}" text-anchor="middle">${m[1]}</text>`;yy+=24;});}
+ if(s.k==='feed'){o=`<rect x="0" y="0" width="100" height="184" rx="6" fill="#141018"/>`;const sc=(t*14)%60;o+=`<g transform="translate(0,${-sc})">`+[0,1,2,3,4].map(i=>`<rect x="6" y="${8+i*60}" width="88" height="52" rx="5" fill="${['#3F7D5C','#B0456F','#2F5D6E','#D4AF72','#6B2E4A'][i]}"/><text x="50" y="${42+i*60}" font-size="24" text-anchor="middle">${['😂','⚽','🤣','🚗','😆'][i]}</text>`).join('')+`</g>`;}
+ if(s.k==='list'){o+=`<text x="50" y="22" font-family="Tajawal" font-weight="900" font-size="11" fill="#B0456F" text-anchor="middle">${s.title}</text>`+s.items.map((it,i)=>`<text x="92" y="${44+i*20}" font-family="Tajawal" font-weight="700" font-size="9" fill="#2a0f1c" text-anchor="end">• ${it}</text>`).join('');}
+ return o;}
+function woman(a,t){const s=a.s||1,top=a.top||'#D98BA0',pants=a.pants||'#3D4A6E';const sit=a.pose&&a.pose.startsWith('sit');const up=sit?44:0;const p=a.pose||'stand';
+ const bob=Math.sin(t*2.2+a.x)*1.2;
+ let g=`<g transform="translate(${a.x},${a.y||FL}) scale(${(a.flip?-1:1)*s},${s})">`;
+ g+=`<ellipse cx="0" cy="0" rx="34" ry="7" fill="rgba(0,0,0,.25)"/>`;
+ if(sit){g+=`<rect x="-14" y="-76" width="62" height="18" rx="9" fill="${pants}"/><rect x="34" y="-72" width="15" height="70" rx="7" fill="${pants}"/><ellipse cx="46" cy="-3" rx="12" ry="5" fill="#F4E9EC"/>`;}
+ else g+=`<rect x="-16" y="-114" width="15" height="108" rx="7" fill="${pants}"/><rect x="1" y="-114" width="15" height="108" rx="7" fill="${pants}"/><ellipse cx="-9" cy="-4" rx="11" ry="5" fill="#F4E9EC"/><ellipse cx="9" cy="-4" rx="11" ry="5" fill="#F4E9EC"/>`;
+ g+=`<g transform="translate(0,${up+bob})">`;
+ g+=`<path d="M-31,-236 Q-36,-176 -27,-148 H27 Q36,-176 31,-236 Z" fill="${HAIR_W}"/>`;
+ g+=`<path d="M-25,-198 Q-27,-118 -23,-108 H23 Q27,-118 25,-198 Q0,-208 -25,-198 Z" fill="${top}"/>`;
+ g+=`<rect x="-6" y="-212" width="12" height="16" fill="${SK_W}"/><ellipse cx="0" cy="-230" rx="22" ry="25" fill="${SK_W}"/>`;
+ if(p!=='back'){g+=`<path d="M-24,-234 Q-22,-260 0,-258 Q24,-260 25,-232 Q12,-248 -4,-241 Q-14,-236 -24,-226 Z" fill="${HAIR_W}"/>`+face(a.face||'neutral',4,-232);}
+ else g+=`<path d="M-24,-232 Q-24,-260 0,-258 Q24,-260 24,-232 Q24,-210 0,-205 Q-24,-210 -24,-232Z" fill="${HAIR_W}"/>`;
+ const arm=(d)=>`<path d="${d}" fill="none" stroke="${top}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const hand=(x,y)=>`<circle cx="${x}" cy="${y}" r="6.5" fill="${SK_W}"/>`;
+ if(p==='phone'||p==='sitphone')g+=arm('M-22,-190 L-24,-145 L4,-150')+arm('M22,-190 L30,-146 L14,-154')+hand(8,-152)+phoneSVG(12,-166,a.scr,t);
+ else if(p==='arms')g+=arm('M-22,-190 L-27,-152 L18,-150')+arm('M22,-190 L27,-152 L-16,-158')+hand(18,-150)+hand(-16,-158);
+ else if(p==='wave')g+=arm('M-22,-190 L-27,-114')+hand(-27,-110)+arm(`M22,-190 L42,-226 L${46+Math.sin(t*9)*5},-252`)+hand(46+Math.sin(t*9)*5,-256);
+ else if(p==='hips')g+=arm('M-22,-190 L-40,-152 L-22,-126')+arm('M22,-190 L40,-152 L22,-126')+hand(-22,-124)+hand(22,-124);
+ else if(p==='talk')g+=arm('M-22,-190 L-27,-114')+hand(-27,-110)+arm(`M22,-190 L30,-146 L${54},${-160+Math.sin(t*6)*5}`)+hand(57,-161+Math.sin(t*6)*5);
+ else if(p==='face')g+=arm('M-22,-190 L-26,-150 L-12,-214')+arm('M22,-190 L26,-150 L12,-214')+hand(-12,-216)+hand(12,-216);
+ else if(p==='heart')g+=arm('M-22,-190 L-18,-150 L-4,-160')+arm('M22,-190 L18,-150 L4,-160')+`<path transform="translate(0,-166) scale(1.2)" d="M0,10 C-16,-2 -12,-16 0,-8 C12,-16 16,-2 0,10Z" fill="#E0457B"/>`;
+ else g+=arm('M-22,-190 L-27,-114')+arm('M22,-190 L27,-114')+hand(-27,-110)+hand(27,-110);
+ return g+`</g></g>`;}
+function man(a,t){const s=a.s||1,top=a.top||'#4A6FA5',pants=a.pants||'#2E3440';const sit=a.pose&&a.pose.startsWith('sit');const up=sit?46:0;const p=a.pose||'stand';const bob=Math.sin(t*2+a.x)*1.2;
+ let g=`<g transform="translate(${a.x},${a.y||FL}) scale(${(a.flip?-1:1)*s},${s})">`;
+ g+=`<ellipse cx="0" cy="0" rx="38" ry="7" fill="rgba(0,0,0,.25)"/>`;
+ if(sit)g+=`<rect x="-16" y="-80" width="68" height="20" rx="10" fill="${pants}"/><rect x="36" y="-76" width="17" height="74" rx="8" fill="${pants}"/><ellipse cx="50" cy="-3" rx="13" ry="5" fill="#EDEDED"/>`;
+ else g+=`<rect x="-19" y="-118" width="17" height="112" rx="8" fill="${pants}"/><rect x="2" y="-118" width="17" height="112" rx="8" fill="${pants}"/><ellipse cx="-10" cy="-4" rx="12" ry="5" fill="#EDEDED"/><ellipse cx="10" cy="-4" rx="12" ry="5" fill="#EDEDED"/>`;
+ g+=`<g transform="translate(0,${up+bob})">`;
+ g+=`<path d="M-30,-204 Q-32,-122 -28,-112 H28 Q32,-122 30,-204 Q0,-216 -30,-204 Z" fill="${top}"/><path d="M-10,-206 L0,-192 L10,-206" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="3"/>`;
+ g+=`<rect x="-7" y="-220" width="14" height="18" fill="${SK_M}"/><ellipse cx="0" cy="-238" rx="23" ry="26" fill="${SK_M}"/>`;
+ if(p!=='back'&&p!=='sitback'){g+=`<path d="M-23,-240 Q-22,-268 0,-268 Q25,-268 23,-238 Q16,-254 0,-252 Q-14,-252 -23,-238Z" fill="${HAIR_M}"/><path d="M-22,-232 Q-21,-206 0,-204 Q21,-206 22,-232 Q15,-216 0,-215 Q-15,-216 -22,-232Z" fill="${HAIR_M}" opacity=".92"/>`+face(a.face||'neutral',4,-240).replace(/#F29AAE/g,'#E59A8A');}
+ else g+=`<path d="M-23,-240 Q-23,-268 0,-268 Q23,-268 23,-240 Q23,-218 0,-214 Q-23,-218 -23,-240Z" fill="${HAIR_M}"/>`;
+ const arm=(d)=>`<path d="${d}" fill="none" stroke="${top}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`;const hand=(x,y)=>`<circle cx="${x}" cy="${y}" r="7.5" fill="${SK_M}"/>`;
+ if(p==='phone'||p==='sitphone')g+=arm('M-26,-196 L-28,-150 L4,-156')+arm('M26,-196 L34,-150 L16,-160')+hand(10,-158)+phoneSVG(14,-174,a.scr,t);
+ else if(p==='arms')g+=arm('M-26,-196 L-31,-156 L20,-154')+arm('M26,-196 L31,-156 L-18,-162')+hand(20,-154)+hand(-18,-162);
+ else if(p==='laughphone')g+=arm('M-26,-196 L-28,-150 L4,-156')+arm('M26,-196 L34,-150 L16,-160')+hand(10,-158)+phoneSVG(14,-174,a.scr,t);
+ else if(p==='wave')g+=arm('M-26,-196 L-31,-118')+hand(-31,-114)+arm(`M26,-196 L46,-232 L${50+Math.sin(t*9)*5},-258`)+hand(50+Math.sin(t*9)*5,-262);
+ else if(p==='gift')g+=arm('M-26,-196 L-20,-150 L10,-150')+arm('M26,-196 L30,-150 L40,-150')+`<rect x="14" y="-176" width="44" height="40" rx="4" fill="#D98BA0"/><rect x="32" y="-176" width="8" height="40" fill="#EFD3A0"/><rect x="14" y="-162" width="44" height="7" fill="#EFD3A0"/>`;
+ else if(p==='talk')g+=arm('M-26,-196 L-31,-118')+hand(-31,-114)+arm(`M26,-196 L34,-150 L58,${-164+Math.sin(t*6)*5}`)+hand(61,-165+Math.sin(t*6)*5);
+ else if(p==='hug')g+=arm('M-26,-196 L-10,-160 L30,-170')+arm('M26,-196 L40,-170 L60,-176');
+ else g+=arm('M-26,-196 L-31,-118')+arm('M26,-196 L31,-118')+hand(-31,-114)+hand(31,-114);
+ return g+`</g></g>`;}
+function bedHeads(a,t){ // front-view heads on pillows
+ let g=`<ellipse cx="260" cy="636" rx="62" ry="22" fill="#FFFFFF"/><ellipse cx="440" cy="636" rx="62" ry="22" fill="#FFFFFF"/>`;
+ // woman left
+ g+=`<g transform="translate(262,628)"><path d="M-30,-6 Q-34,24 -20,34 H20 Q34,24 30,-6Z" fill="${HAIR_W}"/><ellipse cx="0" cy="-2" rx="22" ry="25" fill="${SK_W}"/><path d="M-24,-6 Q-22,-32 0,-30 Q24,-32 25,-4 Q12,-20 -4,-13 Q-14,-8 -24,2 Z" fill="${HAIR_W}"/>${face(a.wf||'sad',6,-4)}</g>`;
+ if(a.m==='back')g+=`<g transform="translate(442,626)"><ellipse cx="0" cy="0" rx="24" ry="26" fill="${SK_M}"/><path d="M-24,-2 Q-24,-30 0,-30 Q24,-30 24,-2 Q24,20 2,26 Q-20,22 -24,-2Z" fill="${HAIR_M}"/><rect x="-6" y="18" width="12" height="10" fill="${SK_M}"/></g>`;
+ else g+=`<g transform="translate(440,626)"><ellipse cx="0" cy="0" rx="23" ry="26" fill="${SK_M}"/><path d="M-23,-2 Q-22,-30 0,-30 Q25,-30 23,0 Q16,-16 0,-14 Q-14,-14 -23,0Z" fill="${HAIR_M}"/><path d="M-22,6 Q-21,32 0,34 Q21,32 22,6 Q15,22 0,23 Q-15,22 -22,6Z" fill="${HAIR_M}" opacity=".92"/>${face(a.mf||'smile',-6,-2).replace(/#F29AAE/g,'#E59A8A')}</g>`;
+ return g+bedCover();}
+// props
+const P={
+ heart:(o,t)=>`<path transform="translate(${o.x},${o.y+Math.sin(t*3)*4}) scale(${(o.s||1)*(1+.08*Math.sin(t*6))})" d="M0,10 C-16,-2 -12,-16 0,-8 C12,-16 16,-2 0,10Z" fill="${o.c||'#E0457B'}"/>`,
+ broken:(o,t)=>`<g transform="translate(${o.x},${o.y}) scale(${o.s||1})"><path transform="translate(-4,0) rotate(-8)" d="M0,10 C-16,-2 -12,-16 0,-8 L-3,0 L2,4 Z" fill="#E0457B"/><path transform="translate(4,0) rotate(8)" d="M0,-8 C12,-16 16,-2 0,10 L2,4 L-3,0Z" fill="#E0457B"/></g>`,
+ bubble:(o,t)=>{const w=o.w||Math.max(90,o.txt.length*15+30);return `<g transform="translate(${o.x},${o.y}) scale(${o.s||1})"><rect x="${-w/2}" y="-30" width="${w}" height="50" rx="22" fill="${o.bg||'#fff'}"/><path d="M${o.tail||-10},18 L${(o.tail||-10)-12},36 L${(o.tail||-10)+10},18Z" fill="${o.bg||'#fff'}"/><text x="0" y="3" font-family="Tajawal" font-weight="900" font-size="22" fill="${o.fg||'#2a0f1c'}" text-anchor="middle" dominant-baseline="middle">${o.txt}</text></g>`},
+ think:(o,t)=>`<g transform="translate(${o.x},${o.y}) scale(${o.s||1})"><circle cx="-40" cy="44" r="6" fill="#fff"/><circle cx="-28" cy="30" r="9" fill="#fff"/><ellipse cx="0" cy="0" rx="70" ry="34" fill="#fff"/><text x="0" y="4" font-family="Tajawal" font-weight="900" font-size="22" fill="#2a0f1c" text-anchor="middle" dominant-baseline="middle">${o.txt}</text></g>`,
+ zz:(o,t)=>`<g transform="translate(${o.x},${o.y})" font-family="Tajawal" font-weight="900" fill="#EFD3A0">${[0,1,2].map(i=>{const q=((t*.8+i/3)%1);return `<text x="${i*14+q*10}" y="${-q*50}" font-size="${16+i*6}" opacity="${1-q}">z</text>`}).join('')}</g>`,
+ tears:(o,t)=>`<g transform="translate(${o.x},${o.y})">${[0,1].map(i=>{const q=(t*1.2+i*.5)%1;return `<path transform="translate(${i?14:-14},${q*24})" d="M0,-6 Q5,2 0,6 Q-5,2 0,-6Z" fill="#8FD3FF" opacity="${1-q}"/>`}).join('')}</g>`,
+ notes:(o,t)=>`<g transform="translate(${o.x},${o.y})">${(o.list||['فواتير','أغراض','المدرسة']).map((s,i)=>{const q=eo((t-(o.t0||0)-i*.25)/.4);return `<g transform="translate(${(i-1)*70},${-i*8-q*30}) rotate(${(i-1)*8})" opacity="${q}"><rect x="-34" y="-20" width="68" height="40" rx="6" fill="#FFF3B0"/><text x="0" y="5" font-family="Tajawal" font-weight="800" font-size="15" fill="#5a3b00" text-anchor="middle">${s}</text></g>`}).join('')}</g>`,
+ emoji:(o,t)=>`<text x="${o.x}" y="${o.y+Math.sin(t*3)*4}" font-size="${o.fs||40}" text-anchor="middle">${o.e}</text>`,
+ wall:(o,t)=>{const lt=t-(o.t0||0)-(o.at||0);let g='';for(let r=0;r<8;r++){const q=eo((lt-r*.18)/.3);if(q<=0)continue;for(let c=0;c<2;c++){const off=r%2?-18:0;g+=`<rect x="${-36+off+c*36}" y="${150-(r+1)*36-(1-q)*40}" width="34" height="34" rx="3" fill="${(r+c)%2?'#8A5A6E':'#9E6A80'}" stroke="#4a2636" stroke-width="2" opacity="${q}"/>`}}return `<g transform="translate(${o.x},${o.y})">${g}</g>`},
+ ring:(o,t)=>`<circle cx="${o.x}" cy="${o.y}" r="${o.r||60}" fill="none" stroke="${o.c||'#F2B8C9'}" stroke-width="5" opacity="${.5+.5*Math.sin(t*5)}"/>`,
+ txt:(o,t)=>`<text x="${o.x}" y="${o.y}" font-family="Tajawal" font-weight="900" font-size="${o.fs||26}" fill="${o.c||'#fff'}" text-anchor="middle">${o.txt}</text>`,
+};
+// ---------------- ENGINE ----------------
+window.PH=(a,z)=>{const s=a.s||1,sit=(a.pose||'').startsWith('sit');const lx=a.k==='m'?14:12,ly=a.k==='m'?(-174+(sit?46:0)):(-166+(sit?44:0));return {x:a.x+(a.flip?-1:1)*lx*s,y:(a.y||FL)+ly*s,z};};
+let V;function setup(v){V=v;let a=0;V.beats.forEach(b=>{b.t0=a;a+=b.d});window.TOTAL=a;}
+function camOf(b){return b.cam}
+function clockHands(t){const a=t*.5;return `<path d="M2215,250 L${2215+38*Math.sin(a)},${250-38*Math.cos(a)} M2215,250 L${2215+26*Math.sin(a/12)},${250-26*Math.cos(a/12)}" stroke="#2a0f1c" stroke-width="5" stroke-linecap="round"/>`}
+function drawActors(b,t,lt){let s='';(b.act||[]).forEach(a=>{if(a.at&&lt<a.at)return;const q=a.at?eo((lt-a.at)/.35):1;
+ let x=a.x;if(a.mv){const u=ec((lt-(a.mv.at||0))/(a.mv.d||1.2));x=a.x+(a.mv.x-a.x)*u;}
+ const A=Object.assign({},a,{x});
+ let g=a.k==='w'?woman(A,t):a.k==='m'?man(A,t):a.k==='bed'?bedHeads(A,t):P[a.k](Object.assign({},A,{t0:b.t0}),t);
+ s+=`<g opacity="${q}" transform="translate(0,${(1-q)*20})">${g}</g>`;});return s;}
+window.render=t=>{let bi=0;for(let i=0;i<V.beats.length;i++)if(t>=V.beats[i].t0)bi=i;const b=V.beats[bi],lt=t-b.t0,pb=V.beats[bi-1];
+ // camera
+ const c2=b.cam,c1=pb?pb.cam:c2;const tr=b.tr||1.1;const u=pb?Math.min(1,lt/tr):1;const e=ec(u);
+ const dist=Math.hypot(c2.x-c1.x,c2.y-c1.y);let x=c1.x+(c2.x-c1.x)*e,y=c1.y+(c2.y-c1.y)*e;
+ let z=Math.exp(Math.log(c1.z)+(Math.log(c2.z)-Math.log(c1.z))*e);if(dist>300&&u<1)z*=1-.22*Math.sin(Math.PI*u)*Math.min(1,dist/900);
+ const drift=u>=1?1+.03*Math.min(1,(lt-tr)/Math.max(1,b.d-tr)):1;z*=(u>=1?drift:1);
+ if(c2.shake&&lt<.4){x+=Math.sin(lt*90)*6;y+=Math.cos(lt*70)*6}
+ const blur=u<1?Math.min(2.2,Math.sin(Math.PI*u)*dist/400):0;
+ let w=bedroom()+living()+kitchen()+entrance()+balcony()+stage(t)+pillar(700)+pillar(1400)+pillar(2100)+pillar(2800)+pillar(3500)+clockHands(V.clock?V.clock(t):t);
+ w+=drawActors(b,t,lt);if(pb&&u<1&&dist>300)w=w.replace(/$/,'')+`<g opacity="${(1-e).toFixed(3)}">${drawActors(pb,t,pb.d+lt)}</g>`;
+ const W=document.getElementById('world');W.setAttribute('transform',`translate(270,480) scale(${z.toFixed(4)}) translate(${-x.toFixed(2)},${-y.toFixed(2)})`);W.innerHTML=w;W.style.filter=blur>.3?`blur(${blur.toFixed(2)}px)`:'none';
+ // caption
+ const cap=document.getElementById('cap');const ct=b.cap||'';const words=[];{let m='';ct.split(' ').forEach(w=>{let cls=m;let ww=w;const st=ww[0];if(st==='*'||st==='_'){m=st;cls=st;ww=ww.slice(1);}const en=ww.match(/[*_]([^*_]*)$/);if(en){ww=ww.replace(/[*_]([^*_]*)$/,'$1');words.push([ww,cls]);m='';}else words.push([ww,cls]);});}const k=Math.min(words.length,Math.floor((lt-.15)/.11)+1);
+ cap.className=b.big?'big':'';
+ const hl=w=>w.replace(/\*(.+?)\*/g,'<span class="hl">$1</span>').replace(/_(.+?)_/g,'<span class="hl2">$1</span>');
+ cap.innerHTML=ct?`<span class="bx">${words.map(([w,cl],i)=>`<span class="w${cl==='*'?' hl':cl==='_'?' hl2':''}" style="opacity:${i<k?1:0};transform:translateY(${i<k-1?0:(i<k?(1-eo((lt-.15-i*.11)/.12))*8:8)}px)">${w}</span>`).join(' ')}</span>`:'';
+ if(b.big&&lt<.45)cap.style.transform=`translate(${Math.sin(lt*70)*4}px,0) scale(${1.08-.08*eo(lt/.25)})`;else cap.style.transform='';
+ cap.style.top=(b.capY||118)+'px';
+ document.getElementById('pill').style.display=b.pill?'block':'none';
+ document.getElementById('prog').style.width=(540*t/TOTAL)+'px';};
+const R=new URLSearchParams(location.search).get('v')||'v1';document.write('<script src="'+R+'.js"><\/script>');
+</script></body></html>

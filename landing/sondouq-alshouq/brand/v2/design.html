@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&family=Marhey:wght@500;700&family=Lemonada:wght@600;700&family=Amiri:ital,wght@0,700;1,700&family=Reem+Kufi+Fun:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#3A1D2E;--wine:#5E1F33;--rose:#D98BA0;--blush:#F8DDE4;--gold:#D4AF72;--gold2:#F3DDB0;--cream:#FFF8F4;--ink:#3B2530;--muted:#8C6B78}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111;font-family:'Tajawal',sans-serif;color:var(--ink)}
+.art{position:relative;overflow:hidden;margin:0 0 40px}
+.story{width:1080px;height:1920px}
+.wide{width:1600px;height:1200px}
+.sq{width:1080px;height:1080px}
+
+/* خلفيات */
+.bg-pink{background:radial-gradient(900px 700px at 50% 45%,#FFF3F1 0%,#F7D9E0 55%,#EDB9C7 100%)}
+.bg-night{background:radial-gradient(1000px 900px at 50% 45%,#5B2741 0%,#2B1220 65%,#170910 100%);color:#fff}
+.bg-cream{background:linear-gradient(180deg,#FFF8F4 0%,#FBE9EC 100%)}
+.fx{position:absolute;inset:0;pointer-events:none}
+.heart{position:absolute;color:var(--gold);text-shadow:0 0 12px rgba(239,200,130,.8)}
+.spark{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,236,200,.95),rgba(255,236,200,0) 70%)}
+
+/* التابلت */
+.tablet{position:absolute;background:linear-gradient(145deg,#2c2a2f,#0d0c0f);border-radius:54px;padding:30px;
+  box-shadow:0 60px 120px rgba(58,29,46,.45),0 0 0 3px #4a4650 inset,0 0 0 1px #000}
+.tablet img{width:100%;height:100%;object-fit:cover;border-radius:20px;display:block}
+.tablet:after{content:'';position:absolute;inset:30px;border-radius:20px;background:linear-gradient(125deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 35%);pointer-events:none}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,215,160,.55),rgba(255,215,160,0) 65%)}
+
+/* خطوط */
+.kufi{font-family:'Reem Kufi Fun';font-weight:700}
+.marhey{font-family:'Marhey';font-weight:700}
+.lemon{font-family:'Lemonada';font-weight:700}
+.amiri{font-family:'Amiri';font-weight:700}
+.goldtxt{background:linear-gradient(180deg,#F7E3B5 0%,#D9B26E 45%,#B8894A 70%,#F0D39C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(90,40,20,.25))}
+.c{position:absolute;left:0;right:0;text-align:center}
+
+/* عناصر */
+.pill{display:inline-block;border-radius:100px;padding:12px 34px;font-weight:800}
+.p-dark{background:var(--night);color:#fff}
+.p-gold{background:linear-gradient(135deg,#C9A060,#F3DDB0 50%,#C9A060);color:var(--night)}
+.p-white{background:#fff;color:var(--night);box-shadow:0 14px 34px rgba(58,29,46,.15)}
+.bubble{position:absolute;background:#fff;color:var(--night);font-weight:800;border-radius:44px 44px 44px 10px;padding:22px 34px;box-shadow:0 20px 44px rgba(58,29,46,.2);white-space:nowrap}
+.bubble.me{background:var(--night);color:#fff;border-radius:44px 44px 10px 44px}
+.cta{position:absolute;left:100px;right:100px;height:140px;border-radius:100px;display:flex;align-items:center;justify-content:center;gap:16px;
+  font-size:50px;font-weight:900;color:var(--night);background:linear-gradient(135deg,#C9A060,#F6E2B8 50%,#C9A060);box-shadow:0 24px 50px rgba(201,160,96,.5)}
+.seal{position:absolute;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:linear-gradient(135deg,#B8894A,#F3DDB0 50%,#C39A58);color:var(--night);box-shadow:0 18px 40px rgba(0,0,0,.25);font-weight:900}
+.list{display:flex;flex-direction:column;gap:22px}
+.li{display:flex;align-items:center;gap:20px;background:#fff;border-radius:30px;padding:20px 28px;box-shadow:0 14px 30px rgba(58,29,46,.1);font-size:38px;font-weight:800;color:var(--night)}
+.li i{font-style:normal;width:70px;height:70px;border-radius:50%;background:var(--blush);display:flex;align-items:center;justify-content:center;font-size:36px;flex-shrink:0}
+.old{text-decoration:line-through;text-decoration-color:#C0392B;text-decoration-thickness:4px;opacity:.75}
+.lock{filter:blur(9px);user-select:none}
+</style></head><body>
+
+<!-- ================= STORY 1 : الهوك ================= -->
+<div id="s1" class="art story bg-pink" data-fx="pink">
+  <div class="c" style="top:200px"><span class="pill p-dark" style="font-size:36px">للمتزوجات فقط 🤫</span></div>
+  <div class="c marhey" style="top:300px;font-size:96px;line-height:1.3;color:var(--night)">يرجع من الدوام..</div>
+  <div class="c marhey" style="top:425px;font-size:96px;line-height:1.3;color:#B4476C">وعينه على الجوال؟ 📱</div>
+  <div class="c" style="top:600px;font-size:44px;font-weight:700;color:#6A3B50;line-height:1.5">خليه هو اللي <span class="kufi" style="font-size:60px;color:var(--wine)">يشتاق</span> لك ويدوّرك</div>
+  <div class="glow" style="width:900px;height:900px;left:90px;top:690px"></div>
+  <div class="tablet" data-tab style="left:250px;top:770px;width:580px;height:760px;transform:rotate(-3deg)"></div>
+  <div class="bubble" style="top:820px;left:40px;font-size:38px">"اشتقت لك 🥺"</div>
+  <div class="bubble me" style="top:1330px;right:30px;font-size:38px">"وش فيك متغيرة؟ 😍"</div>
+  <div class="cta" style="bottom:230px">ابدئي خطة الشوق الآن 💌</div>
+  <div class="c" style="bottom:160px;font-size:32px;font-weight:700;color:#6A3B50">🔒 الرابط في البايو • ضمان 14 يوم</div>
+</div>
+
+<!-- ================= STORY 2 : علامات إنه يشتاق ================= -->
+<div id="s2" class="art story bg-night" data-fx="night">
+  <div class="c" style="top:200px;font-size:44px;font-weight:800;color:var(--gold2)">لو لاحظتيها فيه.. اطمني 🤍</div>
+  <div class="c kufi goldtxt" style="top:270px;font-size:120px;line-height:1.35">علامات إنه<br>يشتاق لك</div>
+  <div style="position:absolute;top:600px;left:80px;right:80px" class="list">
+    <div class="li"><i>1</i>يرسل لك بدون سبب وهو في الدوام</div>
+    <div class="li"><i>2</i>يتذكر تفاصيل صغيرة قلتيها من زمان</div>
+    <div class="li"><i>🔒</i><span class="lock">يسوي شي ما يسويه إلا لما يحب</span></div>
+  </div>
+  <div class="c" style="top:1010px;font-size:46px;font-weight:800;color:#FFB9CB">والثالثة أخطرهم 😱🔥</div>
+  <div class="tablet" data-tab style="left:330px;top:1100px;width:420px;height:550px;transform:rotate(3deg)"></div>
+  <div class="c" style="bottom:190px;font-size:38px;font-weight:800">العلامة الثالثة داخل <span class="kufi goldtxt" style="font-size:52px">صندوق الشوق</span> 👆</div>
+</div>
+
+<!-- ================= STORY 3 : رسالة اليوم ================= -->
+<div id="s3" class="art story bg-cream" data-fx="pink">
+  <div class="c" style="top:200px"><span class="pill p-gold" style="font-size:36px">💌 رسالة اليوم</span></div>
+  <div class="c marhey" style="top:290px;font-size:84px;line-height:1.3;color:var(--night)">جملة وحدة..<br>تخليه يفكر فيك<br><span style="color:#B4476C">طول اليوم</span></div>
+  <div style="position:absolute;top:690px;left:90px;right:90px;background:#fff;border-radius:50px;padding:60px 56px;box-shadow:0 30px 70px rgba(58,29,46,.15);border:3px dashed var(--rose);text-align:center">
+    <div style="font-size:30px;font-weight:800;color:var(--muted)">انسخيها وأرسليها له الحين 👇</div>
+    <div class="amiri" style="font-size:66px;line-height:1.6;color:var(--wine);margin-top:20px">"البيت هادي بدونك..<br>وقلبي يعدّ الساعات لين ترجع 🤍"</div>
+    <div style="font-size:28px;color:var(--muted);margin-top:16px">رسالة رقم 12 من 100</div>
+  </div>
+  <div class="tablet" data-tab style="left:90px;top:1230px;width:340px;height:445px;transform:rotate(-5deg)"></div>
+  <div style="position:absolute;top:1300px;right:80px;width:540px;text-align:right">
+    <div class="lemon" style="font-size:52px;line-height:1.5;color:var(--night)">و 99 رسالة غيرها</div>
+    <div style="font-size:38px;font-weight:700;color:#6A3B50;line-height:1.5;margin-top:10px">للصبح، للدوام، وقبل النوم.. داخل <span class="kufi" style="color:var(--wine);font-size:46px">صندوق الشوق</span></div>
+  </div>
+  <div class="c" style="bottom:170px;font-size:36px;font-weight:800;color:var(--night)">🔗 الرابط في البايو</div>
+</div>
+
+<!-- ================= STORY 4 : العرض ================= -->
+<div id="s4" class="art story bg-night" data-fx="night">
+  <div class="c" style="top:190px"><span class="pill" style="background:#C0392B;color:#fff;font-size:36px">🔥 عرض الإطلاق</span></div>
+  <div class="c kufi goldtxt" style="top:270px;font-size:136px">صندوق الشوق</div>
+  <div class="c" style="top:470px;font-size:42px;font-weight:700;opacity:.9">خطة 30 يوم تخليه هو اللي يشتاق ويبادر</div>
+  <div class="glow" style="width:800px;height:800px;left:140px;top:500px"></div>
+  <div class="tablet" data-tab style="left:320px;top:560px;width:440px;height:576px"></div>
+  <div class="seal" style="width:200px;height:200px;top:560px;left:110px;transform:rotate(-12deg)"><span style="font-size:68px;line-height:1">78%</span><span style="font-size:30px">خصم</span></div>
+  <div style="position:absolute;top:1175px;left:90px;right:90px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px">
+    <span class="pill" style="font-size:32px;border:2px solid rgba(212,175,114,.6)">💌 100 رسالة</span>
+    <span class="pill" style="font-size:32px;border:2px solid rgba(212,175,114,.6)">🔥 60 تحدي</span>
+    <span class="pill" style="font-size:32px;border:2px solid rgba(212,175,114,.6)">💬 60 سؤال</span>
+  </div>
+  <div class="c" style="top:1330px"><span class="old" style="font-size:46px;font-weight:700">289 ريال</span></div>
+  <div class="c" style="top:1390px;font-size:130px;font-weight:900;line-height:1"><span class="goldtxt">16.99$</span> <span style="font-size:46px">فقط</span></div>
+  <div class="cta" style="bottom:220px">أبيه الآن 💝</div>
+</div>
+
+<!-- ================= STORY 5 : الضمان ================= -->
+<div id="s5" class="art story bg-pink" data-fx="pink">
+  <div class="c marhey" style="top:210px;font-size:90px;line-height:1.3;color:var(--night)">جربيه 14 يوم..</div>
+  <div class="c" style="top:340px;font-size:50px;font-weight:800;line-height:1.5;color:#6A3B50">وإذا ما حسيتي إنه رجع <span class="kufi" style="font-size:64px;color:var(--wine)">يشتاق</span><br>نرجّع لك فلوسك كاملة 🤍</div>
+  <div class="glow" style="width:900px;height:900px;left:90px;top:520px"></div>
+  <div class="tablet" data-tab style="left:270px;top:590px;width:540px;height:707px;transform:rotate(2deg)"></div>
+  <div class="seal" style="width:220px;height:220px;top:1110px;left:80px;transform:rotate(-10deg)"><span style="font-size:30px">ضمان</span><span style="font-size:70px;line-height:1">14</span><span style="font-size:30px">يوم</span></div>
+  <div style="position:absolute;top:1390px;left:0;right:0;display:flex;justify-content:center;gap:16px">
+    <span class="pill p-white" style="font-size:32px">⚡ وصول فوري</span>
+    <span class="pill p-white" style="font-size:32px">✅ حلال 100%</span>
+    <span class="pill p-white" style="font-size:32px">⏱️ 5 دقائق</span>
+  </div>
+  <div class="cta" style="bottom:240px">المخاطرة علينا.. جربيه 💌</div>
+  <div class="c" style="bottom:165px;font-size:34px;font-weight:800;color:var(--night)">🔗 الرابط في البايو</div>
+</div>
+
+<!-- ================= TABLET 1 : هيرو وردي (4:3) ================= -->
+<div id="t1" class="art wide bg-pink" data-fx="pink">
+  <div class="glow" style="width:1100px;height:1100px;left:250px;top:50px"></div>
+  <div class="tablet" data-tab style="left:530px;top:110px;width:540px;height:707px"></div>
+  <div style="position:absolute;left:500px;right:500px;top:845px;height:26px;border-radius:50%;background:radial-gradient(rgba(58,29,46,.35),transparent 70%)"></div>
+  <div class="c kufi" style="top:900px;font-size:96px;color:var(--wine)">صندوق الشوق</div>
+  <div class="c" style="top:1040px;font-size:40px;font-weight:700;color:#6A3B50">خطة 30 يوم تخليه هو اللي يشتاق لك 🤍</div>
+  <div class="seal" style="width:190px;height:190px;top:140px;left:300px;transform:rotate(-12deg)"><span style="font-size:64px;line-height:1">30</span><span style="font-size:28px">يوم</span></div>
+  <div class="seal" style="width:190px;height:190px;top:520px;left:1130px;transform:rotate(10deg)"><span style="font-size:28px">حلال</span><span style="font-size:52px;line-height:1">100%</span></div>
+  <div class="bubble" style="top:620px;left:160px;font-size:36px">"اشتقت لك 🥺"</div>
+  <div class="bubble me" style="top:210px;right:120px;font-size:36px">"وش فيك متغيرة؟ 😍"</div>
+</div>
+
+<!-- ================= TABLET 2 : فخم داكن (4:3) ================= -->
+<div id="t2" class="art wide bg-night" data-fx="night">
+  <div style="position:absolute;inset:36px;border:3px solid rgba(212,175,114,.55);border-radius:40px"></div>
+  <div style="position:absolute;inset:54px;border:1px solid rgba(212,175,114,.3);border-radius:30px"></div>
+  <div class="glow" style="width:900px;height:900px;left:70px;top:150px"></div>
+  <div class="tablet" data-tab style="left:250px;top:150px;width:560px;height:733px;transform:rotate(-4deg)"></div>
+  <div style="position:absolute;right:120px;top:200px;width:620px;text-align:right">
+    <div style="font-size:30px;font-weight:800;letter-spacing:6px;color:var(--gold2)">للمتزوجات فقط</div>
+    <div class="kufi goldtxt" style="font-size:118px;line-height:1.3;margin-top:10px">صندوق<br>الشوق</div>
+    <div class="amiri" style="font-size:50px;line-height:1.6;margin-top:20px;color:#FBE3EA">"خليه يشتاق لك..<br>بدون ما تلاحقينه"</div>
+    <div style="margin-top:40px;display:flex;gap:14px;flex-wrap:wrap">
+      <span class="pill" style="font-size:28px;border:2px solid rgba(212,175,114,.6)">30 يوم</span>
+      <span class="pill" style="font-size:28px;border:2px solid rgba(212,175,114,.6)">300+ فكرة</span>
+      <span class="pill" style="font-size:28px;border:2px solid rgba(212,175,114,.6)">حلال 100%</span>
+    </div>
+  </div>
+  <div class="c" style="bottom:110px;font-size:30px;color:var(--gold2);letter-spacing:3px">✦ منتج رقمي • وصول فوري على جوالك ✦</div>
+</div>
+
+<!-- ================= TABLET 3 : وش داخل الصندوق (4:3) ================= -->
+<div id="t3" class="art wide bg-cream" data-fx="pink">
+  <div class="glow" style="width:900px;height:900px;left:-60px;top:160px"></div>
+  <div class="tablet" data-tab style="left:120px;top:190px;width:560px;height:733px;transform:rotate(-3deg)"></div>
+  <div style="position:absolute;right:100px;top:110px;width:760px">
+    <div class="marhey" style="font-size:72px;color:var(--night);line-height:1.3">وش داخل <span class="kufi" style="color:var(--wine)">صندوق الشوق</span>؟</div>
+    <div class="list" style="margin-top:34px">
+      <div class="li"><i>📅</i>خطة 30 يوم.. مهمة وحدة كل يوم</div>
+      <div class="li"><i>💌</i>100 رسالة شوق جاهزة للنسخ</div>
+      <div class="li"><i>🔥</i>60 تحدي لهفة خفيف</div>
+      <div class="li"><i>💬</i>60 سؤال يفتح قلبه</div>
+      <div class="li"><i>🎁</i>40 كوبون دلع</div>
+      <div class="li"><i>🧠</i>دليل شفرة الرجل</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TABLET 4 : بوست مربع للعرض (1:1) ================= -->
+<div id="t4" class="art sq bg-pink" data-fx="pink">
+  <div class="c marhey" style="top:60px;font-size:64px;color:var(--night)">رجّعي <span class="kufi" style="font-size:80px;color:var(--wine)">الشوق</span> بينكم 🤍</div>
+  <div class="glow" style="width:800px;height:800px;left:140px;top:140px"></div>
+  <div class="tablet" data-tab style="left:345px;top:190px;width:390px;height:510px"></div>
+  <div class="seal" style="width:180px;height:180px;top:210px;left:130px;transform:rotate(-12deg)"><span style="font-size:58px;line-height:1">78%</span><span style="font-size:26px">خصم</span></div>
+  <div class="bubble me" style="top:470px;right:70px;font-size:30px">⚡ وصول فوري</div>
+  <div class="c" style="top:745px"><span class="old" style="font-size:40px;font-weight:700;color:var(--muted)">289 ريال</span>
+    <span style="font-size:96px;font-weight:900;color:var(--night);margin-right:20px">16.99$</span></div>
+  <div class="cta" style="bottom:70px;left:170px;right:170px;height:110px;font-size:42px">اطلبيه الآن 💝</div>
+</div>
+
+<!-- ================= TABLET 5 : محادثة الشوق (4:3) ================= -->
+<div id="t5" class="art wide" style="background:linear-gradient(135deg,#FBE3EA 0%,#F3C9D5 50%,#E8B3C2 100%)" data-fx="pink">
+  <div class="glow" style="width:1000px;height:1000px;left:620px;top:100px"></div>
+  <div class="tablet" data-tab style="left:860px;top:150px;width:560px;height:733px;transform:rotate(4deg)"></div>
+  <div style="position:absolute;left:110px;top:130px;width:700px">
+    <div class="marhey" style="font-size:62px;line-height:1.4;color:var(--night)">من أول أسبوع..</div>
+    <div class="marhey" style="font-size:62px;line-height:1.4;color:#B4476C">بيلاحظ الفرق 😍</div>
+  </div>
+  <div class="bubble me" style="top:420px;left:110px;font-size:38px">صباح الخير يا أحلى صدفة في عمري ☀️</div>
+  <div class="bubble" style="top:550px;left:250px;font-size:38px">وش فيك اليوم؟ متغيرة 😍</div>
+  <div class="bubble" style="top:680px;left:250px;font-size:38px">بطلع من الدوام بدري اليوم ❤️</div>
+  <div class="bubble me" style="top:810px;left:110px;font-size:38px">أنتظرك 🤍</div>
+  <div style="position:absolute;bottom:110px;left:110px;font-size:36px;font-weight:800;color:var(--night)">💌 الرسائل جاهزة داخل <span class="kufi" style="font-size:46px;color:var(--wine)">صندوق الشوق</span></div>
+</div>
+
+<script>
+// تابلت
+document.querySelectorAll('[data-tab]').forEach(t => { const i = document.createElement('img'); i.src = 'screen.png'; t.appendChild(i); });
+// قلوب ولمعات ذهبية بتوزيع ثابت
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+document.querySelectorAll('[data-fx]').forEach(a => {
+  const fx = document.createElement('div'); fx.className = 'fx';
+  const W = a.offsetWidth, H = a.offsetHeight, n = Math.round(W * H / 60000);
+  for (let k = 0; k < n; k++) {
+    const s = document.createElement('div'); const sz = 20 + rnd() * 90;
+    s.className = 'spark'; Object.assign(s.style, { width: sz + 'px', height: sz + 'px', left: rnd() * W + 'px', top: rnd() * H + 'px', opacity: .35 + rnd() * .5 });
+    fx.appendChild(s);
+  }
+  for (let k = 0; k < n / 2.2; k++) {
+    const h = document.createElement('div'); h.className = 'heart'; h.textContent = '♥';
+    Object.assign(h.style, { left: rnd() * W + 'px', top: rnd() * H + 'px', fontSize: 18 + rnd() * 34 + 'px', opacity: .5 + rnd() * .5, transform: `rotate(${rnd() * 50 - 25}deg)` });
+    fx.appendChild(h);
+  }
+  a.insertBefore(fx, a.firstChild);
+});
+</script>
+</body></html>

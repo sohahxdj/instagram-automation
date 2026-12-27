@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&family=Reem+Kufi+Fun:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:540px;height:960px;background:#000;overflow:hidden;font-family:'Tajawal',sans-serif}
+#stage{position:relative;width:540px;height:960px;background:#000;overflow:hidden}
+#flash{position:absolute;inset:0;opacity:0}
+#header{position:absolute;top:255px;left:30px;right:30px;text-align:center;color:#fff;font-weight:900;font-size:21px;line-height:1.45}
+#big{position:absolute;top:380px;left:0;right:0;text-align:center;font-weight:900;font-size:120px;opacity:0;white-space:nowrap}
+#icon{position:absolute;left:50%;top:480px;width:230px;height:200px;transform:translate(-50%,-50%)}
+#icon svg{width:100%;height:100%;overflow:visible}
+#word{position:absolute;top:620px;left:0;right:0;text-align:center;font-weight:800;font-size:30px;color:#fff}
+#cta{position:absolute;top:678px;left:50%;transform:translateX(-50%);border:2px solid #F3C969;color:#F3C969;border-radius:100px;padding:5px 26px;font-size:17px;font-weight:900;opacity:0;white-space:nowrap;box-shadow:0 0 12px rgba(243,201,105,.45)}
+#end{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#end .ring{width:170px;height:170px;border-radius:50%;padding:7px;position:relative}
+#end .logo{width:100%;height:100%;border-radius:50%;overflow:hidden;box-shadow:0 0 40px rgba(243,201,105,.6)}
+#end .logo img{width:100%;height:135%;object-fit:cover;object-position:top}
+#end h1{font-family:'Reem Kufi Fun';color:#F3DDB0;font-size:46px;margin-top:22px;text-shadow:0 0 18px rgba(243,201,105,.5)}
+#end p{color:#E9C7D2;font-size:17px;font-weight:700;margin-top:6px}
+#end .btn{margin-top:22px;border:2px solid #F3C969;color:#F3C969;border-radius:100px;padding:6px 28px;font-size:17px;font-weight:900}
+.neon{fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+<div id="stage">
+  <div id="flash"></div>
+  <div id="header">رسالة وحدة تخلي زوجك يشتاق لك..<br>وهو في الدوام 😱🔥</div>
+  <div id="big"></div>
+  <div id="icon"></div>
+  <div id="word"></div>
+  <div id="cta">الرابط في البايو</div>
+  <div id="end"><div class="ring" id="ring"><div class="logo"><img src="product.png"></div></div>
+    <h1>صندوق الشوق</h1><p>هديتك لنفسك.. خليه يشتاق لك من جديد</p><div class="btn">الرابط في البايو</div></div>
+</div>
+<script>
+// ======== أيقونات نيون (viewBox 0 0 230 200) ========
+const man = (x, c='#fff') => `<g transform="translate(${x},0)" stroke="${c}" stroke-width="5"><circle cx="0" cy="38" r="16"/><path d="M0 54 V130 M0 130 L-16 192 M0 130 L16 192 M0 70 L-26 118 M0 70 L26 118"/></g>`;
+const woman = (x, c='#fff', crown=false) => `<g transform="translate(${x},0)" stroke="${c}" stroke-width="5"><circle cx="0" cy="38" r="16"/><path d="M-16 40 Q-20 70 -12 80 M16 40 Q20 70 12 80"/><path d="M0 54 L-30 138 H30 Z M-12 138 V192 M12 138 V192 M-10 70 L-30 116 M10 70 L30 116"/>${crown?'<path d="M-12 18 L-8 4 L0 14 L8 4 L12 18 Z"/>':''}</g>`;
+const heartP = (x,y,s) => `M${x} ${y+s*.9} C${x-s*1.6} ${y-s*.2} ${x-s*.8} ${y-s*1.3} ${x} ${y-s*.45} C${x+s*.8} ${y-s*1.3} ${x+s*1.6} ${y-s*.2} ${x} ${y+s*.9}Z`;
+const bubble = (x,y,w,h) => `M${x} ${y} h${w} a14 14 0 0 1 14 14 v${h} a14 14 0 0 1 -14 14 h-${w-40} l-22 22 v-22 h-${18} a14 14 0 0 1 -14 -14 v-${h} a14 14 0 0 1 14 -14z`;
+const ICONS = {
+  msg: c => `<path stroke="${c}" stroke-width="5" d="${bubble(60,40,110,70)}"/><path stroke="${c}" stroke-width="4" d="M80 75 h70 M80 100 h45"/>`,
+  msgQ: c => `<path stroke="${c}" stroke-width="5" d="${bubble(60,40,110,70)}"/><text x="115" y="112" text-anchor="middle" font-size="70" font-weight="900" fill="${c}" stroke="none">?</text>`,
+  msgDots: c => `<path stroke="${c}" stroke-width="5" d="${bubble(60,40,110,70)}"/><circle cx="90" cy="90" r="7" fill="${c}"/><circle cx="115" cy="90" r="7" fill="${c}"/><circle cx="140" cy="90" r="7" fill="${c}" opacity=".4"/>`,
+  man: c => man(115, c),
+  couple: c => woman(70) + man(160, c) + `<path stroke="#FF6FA5" stroke-width="4" d="${heartP(115,40,14)}"/>`,
+  heart: c => `<path stroke="${c}" stroke-width="6" d="${heartP(115,100,62)}"/><path stroke="${c}" stroke-width="4" d="${heartP(178,40,16)}"/><path stroke="${c}" stroke-width="3" d="M60 30 l-10 -12 M115 18 v-14 M170 100 l14 4"/>`,
+  clock: c => `<circle cx="115" cy="100" r="78" stroke="${c}" stroke-width="6"/><path stroke="${c}" stroke-width="6" d="M115 100 V48 M115 100 L150 118"/>`,
+  sun: c => `<circle cx="115" cy="100" r="40" stroke="${c}" stroke-width="6"/>` + [...Array(12)].map((_,i)=>{const a=i*Math.PI/6;return `<path stroke="${c}" stroke-width="4" d="M${115+Math.cos(a)*55} ${100+Math.sin(a)*55} L${115+Math.cos(a)*75} ${100+Math.sin(a)*75}"/>`}).join('') + `<text x="115" y="114" text-anchor="middle" font-size="38" font-weight="900" fill="${c}" stroke="none">11</text>`,
+  brain: c => `<path stroke="${c}" stroke-width="5" d="M115 40 C95 22 60 30 62 58 C38 64 38 100 58 108 C46 130 70 156 92 146 C100 166 115 162 115 150 Z M115 40 C135 22 170 30 168 58 C192 64 192 100 172 108 C184 130 160 156 138 146 C130 166 115 162 115 150"/><path stroke="${c}" stroke-width="3" d="M85 70 q12 10 0 22 M145 70 q-12 10 0 22 M92 118 q14 -6 20 6 M138 118 q-14 -6 -20 6"/>` + [...Array(8)].map((_,i)=>{const a=i*Math.PI/4+.3;return `<path stroke="${c}" stroke-width="3" d="M${115+Math.cos(a)*92} ${95+Math.sin(a)*82} l${Math.cos(a)*14} ${Math.sin(a)*14}"/>`}).join(''),
+  cross: c => `<circle cx="115" cy="100" r="74" stroke="${c}" stroke-width="6"/><path stroke="${c}" stroke-width="6" d="M63 48 L167 152 M167 48 L63 152"/>`,
+  phone: c => `<rect x="80" y="20" width="70" height="140" rx="14" stroke="${c}" stroke-width="5"/><path stroke="${c}" stroke-width="4" d="M105 145 h20"/><path stroke="#FF5A7A" stroke-width="4" d="${bubble(150,30,40,26)}"/>`,
+  phoneLove: c => `<rect x="60" y="20" width="70" height="140" rx="14" stroke="#fff" stroke-width="5"/><path stroke="${c}" stroke-width="5" d="${bubble(130,30,60,40)}"/><path stroke="${c}" stroke-width="4" d="${heartP(168,60,11)}"/>`,
+  eye: c => `<path stroke="${c}" stroke-width="6" d="M30 100 Q115 20 200 100 Q115 180 30 100Z"/><circle cx="115" cy="100" r="28" stroke="${c}" stroke-width="6"/><circle cx="115" cy="100" r="8" fill="${c}"/>`,
+  away: c => woman(60) + man(150, c) + `<path stroke="${c}" stroke-width="4" d="M185 70 h30 m-10 -10 l10 10 l-10 10"/>`,
+  sparkle: c => `<path stroke="${c}" stroke-width="5" d="M115 25 L130 85 L190 100 L130 115 L115 175 L100 115 L40 100 L100 85Z"/><path stroke="${c}" stroke-width="4" d="M180 30 l8 16 l16 8 l-16 8 l-8 16 l-8 -16 l-16 -8 l16 -8z"/>`,
+  house: c => `<path stroke="${c}" stroke-width="6" d="M40 100 L115 35 L190 100 M60 85 V170 H170 V85"/><path stroke="${c}" stroke-width="5" d="${heartP(115,125,22)}"/>`,
+  lock: c => `<rect x="70" y="85" width="90" height="85" rx="14" stroke="${c}" stroke-width="6"/><path stroke="${c}" stroke-width="6" d="M88 85 V60 a27 27 0 0 1 54 0 V85"/><circle cx="115" cy="125" r="9" stroke="${c}" stroke-width="5"/>`,
+  think: c => man(90, c) + `<circle cx="130" cy="40" r="4" fill="#fff"/><circle cx="142" cy="28" r="6" stroke="#fff" stroke-width="3"/><path stroke="#FF6FA5" stroke-width="5" d="${heartP(185,30,26)}"/>`,
+  home: c => man(70, c) + `<path stroke="#FF6FA5" stroke-width="5" d="M115 110 L160 70 L205 110 M125 100 V190 H195 V100"/><path stroke="#FF6FA5" stroke-width="4" d="${heartP(160,140,14)}"/>`,
+  question: c => [60,115,170].map((x,i)=>`<text x="${x}" y="${120+i%2*30}" text-anchor="middle" font-size="${90-i*10}" font-weight="900" fill="none" stroke="${c}" stroke-width="3">?</text>`).join(''),
+  exclaim: c => `<path stroke="${c}" stroke-width="6" d="M115 18 L200 175 H30Z"/><path stroke="${c}" stroke-width="7" d="M115 70 V125"/><circle cx="115" cy="150" r="5" fill="${c}"/>`,
+  n100: c => `<text x="115" y="135" text-anchor="middle" font-size="110" font-weight="900" fill="${c}" stroke="none">100</text>` + [...Array(5)].map((_,i)=>`<circle cx="${55+i*30}" cy="175" r="9" stroke="${c}" stroke-width="3" ${i==0?`fill="${c}"`:''}/>`).join(''),
+  list: c => [40,90,140].map(y=>`<path stroke="${c}" stroke-width="5" d="M40 ${y+10} l12 12 l22 -24 M95 ${y+12} H200"/>`).join(''),
+  cal: c => `<rect x="35" y="40" width="160" height="140" rx="14" stroke="${c}" stroke-width="6"/><path stroke="${c}" stroke-width="6" d="M35 78 H195 M75 22 V55 M155 22 V55"/><text x="115" y="160" text-anchor="middle" font-size="68" font-weight="900" fill="${c}" stroke="none">30</text>`,
+  product: c => `<image href="product.png" x="45" y="-30" width="140" height="183" preserveAspectRatio="xMidYMid slice"/><rect x="45" y="-30" width="140" height="183" rx="10" stroke="${c}" stroke-width="4"/>`,
+  fire60: c => `<text x="90" y="135" text-anchor="middle" font-size="100" font-weight="900" fill="${c}" stroke="none">60</text><path stroke="#FF7A3D" stroke-width="5" d="M185 170 C150 170 145 135 165 110 C165 125 175 128 178 120 C175 100 185 85 195 78 C195 100 215 115 212 140 C210 160 200 170 185 170Z"/>`,
+  snow: c => man(70,'#fff') + `<g stroke="${c}" stroke-width="5" transform="translate(165,85)">${[0,60,120].map(a=>`<path transform="rotate(${a})" d="M0 -48 V48 M-12 -36 L0 -24 L12 -36 M-12 36 L0 24 L12 36"/>`).join('')}</g>`,
+  sad: c => `<g stroke="${c}" stroke-width="5"><path d="M115 30 C60 30 58 95 70 150 L60 190 M115 30 C170 30 172 95 160 150 L170 190"/><circle cx="115" cy="85" r="36"/><path d="M98 80 q6 4 12 0 M120 80 q6 4 12 0 M102 108 q13 -10 26 0"/></g>`,
+  bio: c => woman(50) + `<rect x="95" y="45" width="125" height="90" rx="8" stroke="${c}" stroke-width="5"/><circle cx="125" cy="80" r="12" stroke="#fff" stroke-width="4"/><text x="175" y="90" text-anchor="middle" font-size="26" font-weight="900" fill="#fff" stroke="none">Bio</text><path stroke="#fff" stroke-width="4" d="M158 125 V105 m-8 8 l8 -8 l8 8"/>`,
+  moon: c => `<path stroke="${c}" stroke-width="6" d="M140 30 A72 72 0 1 0 185 140 A58 58 0 1 1 140 30Z"/>` + [...Array(14)].map((_,i)=>{const a=i*Math.PI/7;return `<path stroke="${c}" stroke-width="2" opacity=".6" d="M${115+Math.cos(a)*88} ${100+Math.sin(a)*88} L${115+Math.cos(a)*100} ${100+Math.sin(a)*100}"/>`}).join('') + `<path stroke="${c}" stroke-width="3" d="M195 40 l5 10 l10 5 l-10 5 l-5 10 l-5 -10 l-10 -5 l10 -5z"/>`,
+};
+
+// ======== المشاهد: [النص, الأيقونة, اللون, كلمات ملوّنة, تأثير] ========
+const W='#ffffff', G='#F3C969', P='#FF6FA5', R='#FF4D6D', V='#B98CFF', C='#5CE1E6', O='#FF9F43';
+const SCENES = [
+  ['رسالة وحدة', 'msg', W, [], {}],
+  ['تخلي زوجك', 'man', G, ['زوجك'], {}],
+  ['يشتاق لك', 'heart', P, ['يشتاق'], {flash:P, big:'يشتاق'}],
+  ['وهو في الدوام..', 'clock', W, [], {}],
+  ['بالعقل الباطن', 'brain', V, ['الباطن'], {flash:V}],
+  ['لا ترسلين له:', 'cross', R, ['لا'], {}],
+  ['"وينك؟"', 'msgQ', R, ['"وينك؟"'], {}],
+  ['"ليش ما ترد؟"', 'phone', W, [], {}],
+  ['"اشتقت لك وانت ما تسأل"', 'sad', W, [], {}],
+  ['هذي الرسائل تخليه يحس إنه مراقب', 'eye', R, ['مراقب'], {}],
+  ['ويبعد أكثر', 'away', R, ['ويبعد'], {flash:R, big:'يبعد'}],
+  ['سوّي هذي الحركة:', 'sparkle', G, ['الحركة:'], {}],
+  ['رسالة ناقصة', 'msgDots', C, ['ناقصة'], {big:'ناقصة'}],
+  ['أرسلي له الساعة 11 الصبح:', 'sun', G, ['11'], {}],
+  ['"صار معي شي اليوم وذكرني فيك..', 'phoneLove', P, ['وذكرني'], {}],
+  ['أقول لك لما ترجع 🤍"', 'house', P, [], {}],
+  ['وبس. لا تكملين.', 'lock', R, ['تكملين.'], {}],
+  ['عقله الباطن ما يتحمل شي ناقص', 'brain', V, ['ناقص'], {flash:V}],
+  ['راح يفكر فيك طول الدوام', 'think', G, ['يفكر'], {}],
+  ['ويرجع البيت وهو مشتاق', 'home', G, ['مشتاق'], {flash:G}],
+  ['يعرف وش صار', 'question', C, [], {}],
+  ['بس انتبهي:', 'exclaim', R, ['انتبهي:'], {}],
+  ['هذي رسالة وحدة من 100 رسالة', 'n100', W, ['100'], {}],
+  ['ولو أرسلتيها بالوقت الغلط', 'clock', R, ['الغلط'], {}],
+  ['راح تنقلب عليك', 'cross', R, ['تنقلب'], {flash:R, big:'تنقلب'}],
+  ['أنا جمعت لك الرسائل كلها', 'list', G, [], {}],
+  ['وش ترسلين ومتى ترسلينه', 'msg', W, ['ومتى'], {}],
+  ['في خطة 30 يوم', 'cal', G, ['30'], {}],
+  ['داخل صندوق الشوق', 'product', G, ['صندوق', 'الشوق'], {flash:G}],
+  ['مع 60 تحدي', 'fire60', O, ['60'], {}],
+  ['و60 سؤال يفتح قلبه', 'heart', P, ['قلبه'], {}],
+  ['لا تخلين الشوق يبرد بينكم', 'snow', C, ['يبرد'], {}],
+  ['وانتي تقولين بكرا', 'sad', W, ['بكرا'], {}],
+  ['روحي الحين للرابط في البايو', 'bio', P, ['للرابط'], {cta:true}],
+  ['أعلى صفحتي', 'bio', P, [], {cta:true}],
+  ['وابدئي الليلة', 'moon', G, ['الليلة'], {cta:true}],
+];
+
+// ======== التوقيت: مدة كل كلمة حسب طولها (≈ 2.1 كلمة/ثانية) ========
+const WORDS = []; let t = 0.6;
+SCENES.forEach((s, si) => {
+  const ws = s[0].split(' ');
+  ws.forEach((w, wi) => {
+    const clean = w.replace(/["🤍.:؟،]/g, '');
+    let d = 0.2 + 0.052 * clean.length;
+    if (/[؟:.،]|\.\.$/.test(w)) d += 0.28;
+    WORDS.push({ w, t, d, si, hl: s[3].includes(w) });
+    t += d;
+  });
+  t += 0.1;
+});
+const END_START = t + 0.3, TOTAL = END_START + 3.6;
+SCENES.forEach((s, si) => { s.start = WORDS.find(x => x.si === si).t; });
+window.TOTAL = TOTAL; window.WORDS = WORDS;
+
+// ======== الرسم لكل لحظة t ========
+const $ = id => document.getElementById(id);
+const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
+let lastScene = -1;
+window.render = function (t) {
+  const endA = ease((t - END_START) / 0.6);
+  $('end').style.opacity = endA;
+  ['header','icon','word','big','cta'].forEach(id => $(id).style.visibility = endA >= 1 ? 'hidden' : 'visible');
+  $('ring').style.background = `conic-gradient(#F3C969 ${Math.min(1, Math.max(0, (t - END_START) / 1.5)) * 360}deg, rgba(243,201,105,.15) 0)`;
+  const hA = ease(t / 0.4) * (1 - endA);
+  $('header').style.opacity = hA;
+
+  let cur = null; for (const w of WORDS) if (t >= w.t) cur = w;
+  if (!cur || t > END_START) { $('word').style.opacity = 0; $('icon').style.opacity = 0; return; }
+  const sc = SCENES[cur.si], col = sc[2], fx = sc[4];
+  if (cur.si !== lastScene) { $('icon').innerHTML = `<svg viewBox="0 0 230 200" class="neon">${ICONS[sc[1]](col)}</svg>`; lastScene = cur.si; }
+  const st = t - sc.start;
+  const a = ease(st / 0.28);
+  const flick = st < 0.3 ? (Math.sin(st * 90) > -0.2 ? 1 : 0.45) : 1;
+  const pulse = 1 + Math.sin(t * 3) * 0.015;
+  const icon = $('icon');
+  icon.style.opacity = a * flick * (1 - endA);
+  icon.style.transform = `translate(-50%,-50%) scale(${(0.82 + 0.18 * a) * pulse})`;
+  icon.style.filter = `drop-shadow(0 0 3px ${col}) drop-shadow(0 0 10px ${col}) drop-shadow(0 0 22px ${col}88)`;
+  // الكلمة
+  const wa = ease((t - cur.t) / 0.1);
+  const wEl = $('word');
+  wEl.textContent = cur.w;
+  wEl.style.opacity = wa;
+  wEl.style.color = cur.hl ? col : '#fff';
+  wEl.style.textShadow = cur.hl ? `0 0 14px ${col}aa` : 'none';
+  // الوميض
+  const fl = $('flash');
+  if (fx.flash) { const fa = st < 0.12 ? st / 0.12 : Math.max(0, 1 - (st - 0.12) / 0.9); fl.style.opacity = fa * 0.75; fl.style.background = `radial-gradient(ellipse at 50% 50%, transparent 25%, ${fx.flash}55 70%, ${fx.flash}99 100%)`; }
+  else fl.style.opacity = 0;
+  // الكلمة الكبيرة خلف الأيقونة
+  const big = $('big');
+  if (fx.big) { big.textContent = fx.big; big.style.color = col; big.style.textShadow = `0 0 20px ${col}, 0 0 50px ${col}`; big.style.opacity = Math.min(ease(st / 0.4), 1) * 0.42; big.style.transform = `scale(${0.9 + 0.1 * ease(st / 0.6)})`; }
+  else big.style.opacity = 0;
+  // زر الرابط
+  const ctaStart = SCENES.find(x => x[4].cta).start;
+  $('cta').style.opacity = fx.cta ? ease((t - ctaStart) / 0.4) * (1 - endA) : 0;
+};
+render(0);
+</script>
+</body></html>
